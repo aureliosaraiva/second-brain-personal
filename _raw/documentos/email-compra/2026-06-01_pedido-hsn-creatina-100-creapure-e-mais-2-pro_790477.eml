@@ -1,0 +1,3173 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6359:5eaa:b0:29a:d4a1:3b28 with SMTP id px42csp363765rwb;
+        Mon, 1 Jun 2026 02:27:40 -0700 (PDT)
+X-Received: by 2002:a05:600c:c11c:b0:490:4663:691b with SMTP id 5b1f17b1804b1-490a2923a3bmr154098265e9.7.1780306059268;
+        Mon, 01 Jun 2026 02:27:39 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780306059; cv=none;
+        d=google.com; s=arc-20240605;
+        b=dbmsn0NXk5D+9QXHWleW9SxWX35HqQVPG5Sk3PCGycLMXm6RYn82euxG1DE4Vwf7AU
+         t77U0o3gR9olIZbqX/CawWiuJ1TM/mw31DBYp6kqJhsVlMGv98qX4vGhm1TbRabdaMW/
+         jWHeye4NmnImx/EEwDPDxrgl4gYqqDF9wSFGNDUBcoiuXlY9EXNs8hqQRD8UHrcEkY9p
+         adgfW7bwec4e9Uor/g/5WmnY/2mjdX628SLmtlAHKsoaSfYnSdYWDezjQvl7UF2+/Vng
+         rAGtRD+kDm1MKErRnmFiLwnqir6L6TqpuHcZcwPtbcMEsWI2ZUg1RHGoNrMDS55QmCwc
+         ig6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:bounces-to:mime-version:subject:message-id:to:from:date
+         :dkim-signature:dkim-signature;
+        bh=sXhDZERm/BK4F+eBMU7USNqmsZwNf1C+/L32LdUWzkQ=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=Ki07IZaLtj6cDMaySBgfvc6pKlpJ/1d1bQFUIpgfzt07w8m/OYHHgjksGvXWLtzPYx
+         trifDpwc5Dep5D8LhhMjC/+aPGHBYPXq7EzzeC3DLJmpBD1hPf12O66DOsYEq/6F+U/X
+         5vuzBkWSDm3HvoqAHV0nYCuWSSoVlSlAr9hjgN4jVQ78AdB1z957P9pDPehOf/2JzOL+
+         gR+l6H6fR7oPNQzHsWgwWrZwYUw+KE5UebFNXQ39YUkHHGN0DfDa8gwmQIodwk0kkS90
+         C7g56m3J2mgjv9mNqcuKf3AQLZq/PI/nDMN5Jvn43+yHFVHC3V8dMyfisFfNiVg3c4Pu
+         VQFQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@amazon.es header.s=yqjhwsipgo3kjycfsffiutnhfur6rrw6 header.b=cz0DL8BL;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=T0mdOMSR;
+       spf=pass (google.com: domain of 202606010927378367d77b0821475ebbc4d47eb960p0eu-c2vxlrb4gb53by@bounces.amazon.es designates 54.240.1.97 as permitted sender) smtp.mailfrom=202606010927378367d77b0821475ebbc4d47eb960p0eu-C2VXLRB4GB53BY@bounces.amazon.es;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=amazon.es
+Return-Path: <202606010927378367d77b0821475ebbc4d47eb960p0eu-C2VXLRB4GB53BY@bounces.amazon.es>
+Received: from a1-97.smtp-out.eu-west-1.amazonses.com (a1-97.smtp-out.eu-west-1.amazonses.com. [54.240.1.97])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-45ef34b1d1esi17226178f8f.3.2026.06.01.02.27.38
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 01 Jun 2026 02:27:39 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 202606010927378367d77b0821475ebbc4d47eb960p0eu-c2vxlrb4gb53by@bounces.amazon.es designates 54.240.1.97 as permitted sender) client-ip=54.240.1.97;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@amazon.es header.s=yqjhwsipgo3kjycfsffiutnhfur6rrw6 header.b=cz0DL8BL;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=T0mdOMSR;
+       spf=pass (google.com: domain of 202606010927378367d77b0821475ebbc4d47eb960p0eu-c2vxlrb4gb53by@bounces.amazon.es designates 54.240.1.97 as permitted sender) smtp.mailfrom=202606010927378367d77b0821475ebbc4d47eb960p0eu-C2VXLRB4GB53BY@bounces.amazon.es;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=amazon.es
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=yqjhwsipgo3kjycfsffiutnhfur6rrw6; d=amazon.es; t=1780306058;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=CHOGqFzI1ZzpEr5bcEKAYx+ASFwB5oHVC1b5rPRI0LU=;
+	b=cz0DL8BLfcrj47mPTx3ZBMyNON5oLrcIP0qcM5pTj2ZzW3ZlOdrij3+trbd9Dt3p
+	ELUI7D9q5c/ZLEIDJQcQt1LWkBUNRWTGhJ9LBugMx5DJe7hkYzYtXe/eTlSMSCIre7M
+	HP7rMdyDHsv7foC5cAOrXIwe8Wwe9d5+pHGVgyS8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1780306058;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=CHOGqFzI1ZzpEr5bcEKAYx+ASFwB5oHVC1b5rPRI0LU=;
+	b=T0mdOMSRHqESAuQcvlCFyiCuxtNLEhsnS3TnecUO/LZQdrXOXTPX642YSx6O5NKr
+	BBI4zYQbh1rDCA0rv0LxaXhqx0HprNLsEPftXoSmpDhTm7gVxzZqkIl+kwlW7Vlou6D
+	K9KtJ9/Wc4aot7td1vCM1XB3sPFo2Wlyb0RiCK74=
+Date: Mon, 1 Jun 2026 09:27:38 +0000
+From: "Amazon.es" <auto-confirm@amazon.es>
+To: aureliosaraiva@gmail.com
+Message-ID: <0102019e82829d91-69b19b92-0118-4b87-bbd6-3161df6ac7b9-000000@eu-west-1.amazonses.com>
+Subject: =?UTF-8?B?UGVkaWRvOiDigJxIU04gQ3JlYXRpbmEgMTAwJSBD?=
+ =?UTF-8?B?UkVBUFVSRS4uLuKAnSBlIG1haXMgMiBwcm9kdXRvcw==?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2987861_333295007.1780306058547"
+X-AMAZON-MAIL-RELAY-TYPE: notification
+Bounces-to: 202606010927378367d77b0821475ebbc4d47eb960p0eu-C2VXLRB4GB53BY@bounces.amazon.es
+X-AMAZON-METADATA: CA=C2VXLRB4GB53BY-CU=A24H7136JOAU9M
+X-Original-MessageID: <urn.rtn.msg.202606010927378367d77b0821475ebbc4d47eb960p0eu@1780306058553.>
+Feedback-ID: 1111703621::1.eu-west-1.UIAUrMfbpGrxavqnRE0yoZrAUBI9C7GRNUx/kUDo6B4=:AmazonSES
+X-SES-Outgoing: 2026.06.01-54.240.1.97
+
+------=_Part_2987861_333295007.1780306058547
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+
+ =20
+Os meus pedidos
+
+https://www.amazon.es/gp/css/order-history?ref_=3Dfed_yo_default
+
+A minha conta
+
+https://www.amazon.es/your-account?ref_=3Dfed_ya_default
+
+Comprar novamente
+
+https://www.amazon.es/gp/buyagain?ref_=3Dfed_bia_default
+
+
+    Agradecemos o seu pedido!
+Pedido efetuado
+
+Enviado
+
+Entrega em curso
+
+Entregue
+
+
+
+
+
+
+
+
+
+
+Chega amanh=C3=A3
+
+
+
+aurelio - Valencia, Comunidad Valenciana
+
+N.=C2=BA de pedido
+408-2354337-6931530
+
+
+
+Ver ou editar pedido
+https://www.amazon.es/your-orders/order-details?orderID=3D408-2354337-69315=
+30&ref_=3Dp_btn_fed_veo
+
+* HSN Creatina 100% CREAPURE em P=C3=B3 Sem Sabor 500g | 100% Monohidrato d=
+e Creatina Micronizada | N=C3=A3o Inclui Dosador | Sem Aditivos e Livre de =
+Contaminantes | No-GMO, Vegano, Sem Gl=C3=BAten
+  Quantidade: 1
+  29.9 EUR
+
+
+Total
+29.9 EUR
+
+
+
+Chega amanh=C3=A3
+
+
+
+aurelio - Valencia, Comunidad Valenciana
+
+N.=C2=BA de pedido
+408-4913288-7807533
+
+
+
+Ver ou editar pedido
+https://www.amazon.es/your-orders/order-details?orderID=3D408-4913288-78075=
+33&ref_=3Dp_btn_fed_veo
+
+* b.box Mini Lunch Box para Crian=C3=A7as | Lancheira Infantil Bento com 3 =
+Compartimentos (2 Herm=C3=A9ticos) | Lancheira para Crian=C3=A7as Ideal par=
+a Almo=C3=A7os e Lanches | Acomoda 1 Fruta Inteira | Sem BPA
+  Quantidade: 1
+  19.99 EUR
+
+* SZSIQI 20 unidades moldes de silicone, molde de bolso, molde savarin sili=
+cone, de silicone de substitui=C3=A7=C3=A3o espiral anti-aderentes para bol=
+os, di=C3=A2metro 6,5 cm, altura 2,8 cm
+  Quantidade: 1
+  7.99 EUR
+
+
+Total
+27.98 EUR
+
+
+
+
+
+Amazon.es es un nombre comercial de Amazon EU Sarl, Amazon Europe Core Sarl=
+, Amazon Media EU Sarl y Amazon EU Sarl, todas con domicilio social en 38 a=
+venue John F. Kennedy, L-1855 Luxemburgo. =C2=A92026 Amazon.com, Inc. o sus=
+ filiales. Amazon y todas las marcas relacionadas son marcas comerciales de=
+ Amazon.com, Inc. o sus filiales.
+
+Os produtos com a designa=C3=A7=C3=A3o [Enviado pela Amazon](https://www.am=
+azon.es/logistica_amazon?ref_=3Dfed_roclt_default_helpfba) (habitualmente d=
+enominados por FBA) normalmente s=C3=A3o vendidos por vendedores externos, =
+mas s=C3=A3o armazenados num centro de distribui=C3=A7=C3=A3o da Amazon e e=
+nviados para si a partir de l=C3=A1. Os produtos vendidos atrav=C3=A9s das =
+ofertas do armaz=C3=A9m tamb=C3=A9m est=C3=A3o marcados com a designa=C3=A7=
+=C3=A3o Enviado pela Amazon. Ofertas do armaz=C3=A9m =C3=A9 uma denomina=C3=
+=A7=C3=A3o comercial da Amazon EU Sarl e faz parte do grupo Amazon.com. Est=
+=C3=A3o dispon=C3=ADveis formul=C3=A1rios de reclama=C3=A7=C3=A3o para sua =
+utiliza=C3=A7=C3=A3o. Contacte o [servi=C3=A7o de apoio ao cliente](https:/=
+/www.amazon.es/gp/help/customer/contact-us?ref_=3Dfed_roclt_default_cu). As=
+ nossas pol=C3=ADticas de [devolu=C3=A7=C3=B5es](https://www.amazon.es/poli=
+tica_devoluciones?ref_=3Dfed_roclt_es_ret) e [reembolsos](https://www.amazo=
+n.es/politica_reembolsos?ref_=3Dfed_roclt_es_ref) aplicam-se a todos os pro=
+dutos que compra no nosso website. Para al=C3=A9m da garantia de devolu=C3=
+=A7=C3=A3o no prazo de 30 dias, os clientes residentes na Uni=C3=A3o Europe=
+ia t=C3=AAm o direito legal ao cancelamento/devolu=C3=A7=C3=A3o no prazo de=
+ 14 dias consecutivos (exceto em casos previstos nesta pol=C3=ADtica, tais =
+como compras de v=C3=ADdeos, DVD, =C3=A1udio, videojogos e produtos de soft=
+ware cujos selos tenham sido abertos). Salvo indica=C3=A7=C3=A3o em contr=
+=C3=A1rio, os produtos vendidos pela Amazon EU Sarl est=C3=A3o sujeitos ao =
+imposto sobre o valor acrescentado com base no pa=C3=ADs de entrega, de aco=
+rdo com as legisla=C3=A7=C3=B5es da UE referentes a vendas =C3=A0 dist=C3=
+=A2ncia. Se o seu pedido incluir um ou mais produtos de um vendedor que n=
+=C3=A3o seja a Amazon EU Sarl, tamb=C3=A9m poder=C3=A3o estar sujeitos a IV=
+A, consoante as pol=C3=ADticas comerciais do vendedor e a localiza=C3=A7=C3=
+=A3o das respetivas opera=C3=A7=C3=B5es. Saiba mais sobre o [IVA e as infor=
+ma=C3=A7=C3=B5es do vendedor](https://www.amazon.es/iva_marketplace?ref_=3D=
+fed_roclt_default_helpvat). Se comprar o(s) seu(s) produto(s) na [loja](htt=
+ps://www.amazon.es/marketplace?ref_=3Dfed_roclt_notsoldbyamznpen), o vended=
+or poder=C3=A1 solicitar mais informa=C3=A7=C3=B5es, como por exemplo o NIF=
+ ou o seu n=C3=BAmero de IVA, para poder emitir uma fatura v=C3=A1lida.
+
+Amazon.es
+------=_Part_2987861_333295007.1780306058547
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html lang=3D"pt" dir=3D"auto" xmlns=3D"http://www.w3.org/19=
+99/xhtml" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-=
+microsoft-com:office:office"><head><title></title><!--[if !mso]><!--><meta =
+http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><!--<![endif]--><meta =
+http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8"><meta na=
+me=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"><style t=
+ype=3D"text/css">#outlook a{padding:0}body{margin:0;padding:0;-webkit-text-=
+size-adjust:100%;-ms-text-size-adjust:100%}table,td{border-collapse:collaps=
+e;mso-table-lspace:0pt;mso-table-rspace:0pt}img{border:0;height:auto;line-h=
+eight:100%;outline:0;text-decoration:none;-ms-interpolation-mode:bicubic}p{=
+display:block;margin:13px 0}</style><!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">.mj-outlook-group-fix{width:100%!important}</s=
+tyle>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+600px){.mj-column-per-100{width:100%!important;max-width:100%}.mj-column-pe=
+r-50{width:50%!important;max-width:50%}.mj-column-px-90{width:90px!importan=
+t;max-width:90px}.mj-column-px-584{width:584px!important;max-width:584px}.m=
+j-column-px-144{width:144px!important;max-width:144px}.mj-column-px-NaN{wid=
+th:NaNNaN%!important;max-width:NaNNaN%}.mj-column-px-128{width:128px!import=
+ant;max-width:128px}.mj-column-per-25{width:25%!important;max-width:25%}.mj=
+-column-per-75{width:75%!important;max-width:75%}}</style><style media=3D"s=
+creen and (min-width:600px)">.moz-text-html .mj-column-per-100 { width:100%=
+ !important; max-width: 100%; }
+.moz-text-html .mj-column-per-50 { width:50% !important; max-width: 50%; }
+.moz-text-html .mj-column-px-90 { width:90px !important; max-width: 90px; }
+.moz-text-html .mj-column-px-584 { width:584px !important; max-width: 584px=
+; }
+.moz-text-html .mj-column-px-144 { width:144px !important; max-width: 144px=
+; }
+.moz-text-html .mj-column-px-NaN { width:NaNNaN% !important; max-width: NaN=
+NaN%; }
+.moz-text-html .mj-column-px-128 { width:128px !important; max-width: 128px=
+; }
+.moz-text-html .mj-column-per-25 { width:25% !important; max-width: 25%; }
+.moz-text-html .mj-column-per-75 { width:75% !important; max-width: 75%; }<=
+/style><style type=3D"text/css">
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+
+                   =20
+               =20
+               =20
+               =20
+               =20
+               =20
+            @media (prefers-color-scheme:dark){.rio-header-178,.rio-header-=
+178 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-button-268{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-268{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-button-269{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-269{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-header-179,.rio-header-179=
+ *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-header-180,.rio-heade=
+r-180 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-header-181,.rio-heade=
+r-181 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-218{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-270{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-270{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-text-219{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-220{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-221{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-222{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-223{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-224{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-225{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-226{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-227{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-228{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-229{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-230{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-231{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-232{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-233{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-182,.rio-heade=
+r-182 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-234{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-235{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-236{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-237{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-238{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-239{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-240{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-241{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-242{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-243{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-244{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-245{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-246{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-247{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-248{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-183,.rio-heade=
+r-183 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-249{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-250{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-251{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-252{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-253{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-254{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-255{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-256{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-257{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-258{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-259{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-260{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-184,.rio-heade=
+r-184 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-261{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-262{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-263{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-264{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-265{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-266{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-267{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-268{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-269{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-270{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-271{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-272{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-185,.rio-heade=
+r-185 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-273{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-274{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-275{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-276{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-277{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-278{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-279{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-280{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-281{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-186,.rio-heade=
+r-186 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-282{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-283{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-284{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-285{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-286{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-287{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-288{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-289{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-290{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-187,.rio-heade=
+r-187 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-291{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-292{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-293{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-294{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-295{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-296{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-188,.rio-heade=
+r-188 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-297{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-298{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-299{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-300{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-301{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-302{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-189,.rio-heade=
+r-189 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-header-190,.rio-heade=
+r-190 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-303{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-271{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-271{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-text-304{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-305{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-306{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-307{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-308{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-272{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-272{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-273{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-273{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-309{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-310{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-311{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-312{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-313{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-274{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-274{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-275{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-275{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-314{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-315{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-316{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-317{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-318{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-319{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-320{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-321{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-322{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-323{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-276{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-276{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-277{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-277{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-324{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-325{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-326{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-327{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-328{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-278{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-278{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-279{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-279{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-329{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-330{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-331{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-332{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-333{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-334{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-335{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-336{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-337{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-338{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-339{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-340{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-341{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-280{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-280{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-281{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-281{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media only screen and (min-width:600px){.rio-asin-image-gC7qh1Qok=
+Ts7ug8LGsafPs .productImageTd{height:120px!important}.rio-asin-image-gC7qh1=
+QokTs7ug8LGsafPs .productImage{max-height:120px!important;max-width:120px!i=
+mportant}}@media only screen and (min-width:600px){.rio-asin-image-siQEcadH=
+QwJdnQaUGUua2D .productImageTd{height:120px!important}.rio-asin-image-siQEc=
+adHQwJdnQaUGUua2D .productImage{max-height:120px!important;max-width:120px!=
+important}}@media only screen and (min-width:600px){.rio-asin-image-kcL163g=
+Rgo8h5tKCt14yaT .productImageTd{height:122px!important}.rio-asin-image-kcL1=
+63gRgo8h5tKCt14yaT .productImage{max-height:122px!important;max-width:122px=
+!important}}@media (prefers-color-scheme:dark){.rio-text-342{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-343{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-344{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-345{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-346{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-347{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-348{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-349{
+            color: #FFFFFF;
+            }}@media only screen and (min-width:600px){.rio-asin-image-jAQH=
+drvyjfV4EVzUb1uXnk .productImageTd{height:122px!important}.rio-asin-image-j=
+AQHdrvyjfV4EVzUb1uXnk .productImage{max-height:122px!important;max-width:12=
+2px!important}}@media (prefers-color-scheme:dark){.rio-text-350{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-351{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-352{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-353{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-354{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-355{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-356{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-357{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-358{
+            color: #2162A1;
+            }}@media (prefers-color-scheme:dark){.rio-text-359{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-360{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-361{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-362{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-363{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-364{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-365{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-366{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-367{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-368{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-369{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-370{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-371{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-372{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-373{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-374{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-375{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-282{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-282{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-283{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-283{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-376{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-377{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-378{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-379{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-380{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-284{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-284{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-285{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-285{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-381{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-382{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-383{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-384{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-385{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-386{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-387{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-388{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-389{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-390{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-286{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-286{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-287{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-287{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-391{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-392{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-393{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-394{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-395{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-288{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-288{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-289{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-289{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-396{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-397{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-398{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-399{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-400{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-401{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-402{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-403{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-404{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-405{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-406{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-407{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-408{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-290{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-290{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-291{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-291{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media only screen and (min-width:600px){.rio-asin-image-4YTyF2nFZ=
+d3H2xiPCGUeSP .productImageTd{height:120px!important}.rio-asin-image-4YTyF2=
+nFZd3H2xiPCGUeSP .productImage{max-height:120px!important;max-width:120px!i=
+mportant}}@media only screen and (min-width:600px){.rio-asin-image-gmLFizAK=
+i8VJeGUrrUdz3p .productImageTd{height:120px!important}.rio-asin-image-gmLFi=
+zAKi8VJeGUrrUdz3p .productImage{max-height:120px!important;max-width:120px!=
+important}}@media only screen and (min-width:600px){.rio-asin-image-kUPCSGq=
+8Js4uJd5DH5W7eG .productImageTd{height:122px!important}.rio-asin-image-kUPC=
+SGq8Js4uJd5DH5W7eG .productImage{max-height:122px!important;max-width:122px=
+!important}}@media (prefers-color-scheme:dark){.rio-text-409{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-410{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-411{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-412{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-413{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-414{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-415{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-416{
+            color: #FFFFFF;
+            }}@media only screen and (min-width:600px){.rio-asin-image-i59T=
+6gekYB3atybV8XrZRo .productImageTd{height:122px!important}.rio-asin-image-i=
+59T6gekYB3atybV8XrZRo .productImage{max-height:122px!important;max-width:12=
+2px!important}}@media (prefers-color-scheme:dark){.rio-text-417{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-418{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-419{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-420{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-421{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-422{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-423{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-424{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-425{
+            color: #2162A1;
+            }}@media (prefers-color-scheme:dark){.rio-text-426{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-427{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-428{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-429{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-430{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-431{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-432{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-433{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-434{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-435{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-436{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-437{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-438{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-439{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-440{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-441{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-442{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-292{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-292{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-293{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-293{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-443{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-444{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-445{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-446{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-447{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-294{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-294{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-295{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-295{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-448{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-449{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-450{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-451{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-452{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-453{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-454{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-455{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-456{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-457{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-296{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-296{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-297{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-297{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-458{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-459{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-460{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-461{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-462{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-298{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-298{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-299{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-299{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-463{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-464{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-465{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-466{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-467{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-468{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-469{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-470{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-471{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-472{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-473{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-474{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-475{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-300{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-300{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-301{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-301{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media only screen and (min-width:600px){.rio-asin-image-ouav2j5sy=
+o3QtFNvPbZPzV .productImageTd{height:120px!important}.rio-asin-image-ouav2j=
+5syo3QtFNvPbZPzV .productImage{max-height:120px!important;max-width:120px!i=
+mportant}}@media only screen and (min-width:600px){.rio-asin-image-x9JqrubG=
+h7dubRmCDJFywR .productImageTd{height:120px!important}.rio-asin-image-x9Jqr=
+ubGh7dubRmCDJFywR .productImage{max-height:120px!important;max-width:120px!=
+important}}@media only screen and (min-width:600px){.rio-asin-image-dcENVXv=
+9j4DjTYQLJC3qAP .productImageTd{height:122px!important}.rio-asin-image-dcEN=
+VXv9j4DjTYQLJC3qAP .productImage{max-height:122px!important;max-width:122px=
+!important}}@media (prefers-color-scheme:dark){.rio-text-476{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-477{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-478{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-479{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-480{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-481{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-482{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-483{
+            color: #FFFFFF;
+            }}@media only screen and (min-width:600px){.rio-asin-image-mGpP=
+CBWNxBywaJ7Akk8qBR .productImageTd{height:122px!important}.rio-asin-image-m=
+GpPCBWNxBywaJ7Akk8qBR .productImage{max-height:122px!important;max-width:12=
+2px!important}}@media (prefers-color-scheme:dark){.rio-text-484{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-485{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-486{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-487{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-488{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-489{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-490{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-491{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-492{
+            color: #2162A1;
+            }}@media (prefers-color-scheme:dark){.rio-text-493{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-494{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-495{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-496{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-497{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-498{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-499{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-500{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-501{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-502{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-503{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-504{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-505{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-506{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-507{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-508{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-509{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-302{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-302{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-303{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-303{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-510{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-511{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-512{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-513{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-514{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-304{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-304{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-305{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-305{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-515{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-516{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-517{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-518{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-519{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-520{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-521{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-522{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-523{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-524{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-306{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-306{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-307{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-307{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-525{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-526{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-527{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-528{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-529{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-308{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-308{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-309{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-309{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-text-530{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-531{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-532{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-533{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-534{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-535{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-536{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-537{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-538{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-539{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-540{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-541{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-542{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-310{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-310{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-button-311{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-311{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media only screen and (min-width:600px){.rio-asin-image-6TdyeSDoL=
+muArraaBRxZWg .productImageTd{height:120px!important}.rio-asin-image-6TdyeS=
+DoLmuArraaBRxZWg .productImage{max-height:120px!important;max-width:120px!i=
+mportant}}@media only screen and (min-width:600px){.rio-asin-image-o2Hx5fn1=
+E3mufYZ9E2ywsS .productImageTd{height:120px!important}.rio-asin-image-o2Hx5=
+fn1E3mufYZ9E2ywsS .productImage{max-height:120px!important;max-width:120px!=
+important}}@media only screen and (min-width:600px){.rio-asin-image-kwjHzQa=
+7WuUthAt4aYEq59 .productImageTd{height:122px!important}.rio-asin-image-kwjH=
+zQa7WuUthAt4aYEq59 .productImage{max-height:122px!important;max-width:122px=
+!important}}@media (prefers-color-scheme:dark){.rio-text-543{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-544{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-545{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-546{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-547{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-548{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-549{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-550{
+            color: #FFFFFF;
+            }}@media only screen and (min-width:600px){.rio-asin-image-ftFG=
+HGeibAJTD6MVy9j5vK .productImageTd{height:122px!important}.rio-asin-image-f=
+tFGHGeibAJTD6MVy9j5vK .productImage{max-height:122px!important;max-width:12=
+2px!important}}@media (prefers-color-scheme:dark){.rio-text-551{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-552{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-553{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-554{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-555{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-556{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-557{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-558{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-559{
+            color: #2162A1;
+            }}@media (prefers-color-scheme:dark){.rio-text-560{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-561{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-562{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-563{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-564{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-565{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-566{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-567{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-568{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-569{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-570{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-571{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-191,.rio-heade=
+r-191 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-button-312{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-312{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-header-192,.rio-header-192=
+ *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-text-572{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-button-313{
+          color: #565959 !important;
+          background: #FEFEFE !important;
+          border-color: #D5D9D9 !important;
+          }.rio-button-cta-secondary{
+          background: #FEFEFE !important;
+          }}[data-ogsc] .rio-button-313{
+        color: #565959 !important;
+        background: #FEFEFE !important;
+        border-color: #D5D9D9 !important;
+        }[data-ogsc] .rio-button-cta-secondary{
+        background: #FEFEFE !important;
+        }@media (prefers-color-scheme:dark){.rio-button-314{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-314{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media (prefers-color-scheme:dark){.rio-text-573{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-574{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-575{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-text-576{
+            color: #FFFFFF;
+            }}@media (prefers-color-scheme:dark){.rio-header-193,.rio-heade=
+r-193 *{
+            color: #FFFFFF !important;
+            }}@media (prefers-color-scheme:dark){.rio-button-315{
+          color: #0F1111 !important;
+          background: #FFD916 !important;
+          border-color: #FCD200 !important;
+          }.rio-button-cta-primary{
+          background: #FFD916 !important;
+          }}[data-ogsc] .rio-button-315{
+        color: #0F1111 !important;
+        background: #FFD916 !important;
+        border-color: #FCD200 !important;
+        }[data-ogsc] .rio-button-cta-primary{
+        background: #FFD916 !important;
+        }@media only screen and (max-width:599px){table.mj-full-width-mobil=
+e{width:100%!important}td.mj-full-width-mobile{width:auto!important}}
+         .amazon-logo {
+            background-color: #FFFFFF!important;
+        }
+       =20
+        .amazon-navbar-content{
+            font-family:Ember,'Amazon Ember',Arial,sans-serif;
+            font-size: 14px !important;
+            font-weight:700 !important;
+            background-color: #FFFFFF!important;
+        }
+        .amazon-logo.full{padding-left:0!important;padding-right:0!importan=
+t}.amazon-logo.zeroBorder{border:0;border-collapse:collapse;border-spacing:=
+0}.amazon-logo .full{padding-left:0!important;padding-right:0!important}.am=
+azon-logo .zeroBorder{border:0;border-collapse:collapse;border-spacing:0}.a=
+mazon-logo .light-img{background-color:#fff;background-image:linear-gradien=
+t(#fff,#fff)}@media (prefers-color-scheme:light){.amazon-logo .light-img{di=
+splay:block!important}.amazon-logo .dark-img{display:none!important}
+            .amazon-navbar-content {
+                font-family:Ember,'Amazon Ember',Arial,sans-serif;
+                background-color: #FFFFFF!important;
+                color:  #0F1111!important;
+            }
+             }@media (prefers-color-scheme:dark){.amazon-logo{background-co=
+lor:#181a1a!important}=20
+            .amazon-navbar-content {
+                background-color: #161D26 !important;
+                color:#FFFFFF!important;
+            }
+             .amazon-logo .light-img{display:none!important}.amazon-logo .d=
+ark-img{display:block!important}}[data-ogsc] .amazon-logo .content{backgrou=
+nd-color:#181a1a!important}[data-ogsc] .amazon-logo .light-img{display:none=
+!important}[data-ogsc] .amazon-logo .dark-img{display:block!important}.rio-=
+header strong{color:#067d62}@media (prefers-color-scheme:dark){.rio-header =
+*{
+            color: #FFFFFF !important;
+            }.rio-header a{color:#6ed6e6!important}.rio-header strong{color=
+:#13bd96!important}}
+        [data-ogsc] .rio-header,
+        [data-ogsc] .rio-header * {
+          color: #FFFFFF !important;
+        }
+        [data-ogsc] .rio-header a,[data-ogsc] .rio-header a>*{color:#6ed6e6=
+!important}[data-ogsc] .rio-header strong{color:#13bd96!important}@media (p=
+refers-color-scheme:dark){.rio-button *{
+          color: #0F1111 !important;
+          }}[data-ogsc] .rio-button *{
+        color: #0F1111 !important;
+        }@media (prefers-color-scheme:dark){.rio-card,.rio-card-text,.rio-c=
+ard-text>table,.rio-card>table{background-color:#181a1a!important}}[data-og=
+sc] .rio-card,[data-ogsc] .rio-card-text,[data-ogsc] .rio-card-text>table,[=
+data-ogsc] .rio-card>table{background-color:#181a1a!important}.rio-card-tex=
+t p+p{margin-top:1.2em}@media (prefers-color-scheme:dark){.rio-table-grid-t=
+d-bg{background:#252626!important}}[data-ogsc] .rio-table-grid-td-bg{backgr=
+ound:#252626!important}.rio-text strong{color:#067d62}.rio-text img:not([da=
+ta-emoji]){width:100%;height:auto}@media (prefers-color-scheme:dark){.rio-t=
+ext *{
+            color: #FFFFFF !important;
+            }.rio-text a,.rio-text a>*{color:#6ed6e6!important}.rio-text st=
+rong{color:#13bd96!important}}[data-ogsc] .rio-text *{
+          color: #FFFFFF !important;
+          }[data-ogsc] .rio-text a,[data-ogsc] .rio-text a>*{color:#6ed6e6!=
+important}[data-ogsc] .rio-text strong{color:#13bd96!important}
+        .alert-message a {
+            color: #007185 !important;
+            text-decoration: none !important;
+        }
+        @media (prefers-color-scheme:dark){
+            .alert-message a {
+                color: #6ED6E6 !important;
+            }
+            }
+        [data-ogsc] .alert-message a {
+            color: #6ED6E6 !important;
+        }
+        .rio-asin-image .productImage{mix-blend-mode:multiply}u+.body .rio-=
+asin-image .productImage{mix-blend-mode:initial!important}@media (prefers-c=
+olor-scheme:dark){.rio-asin-image .productImageTd{background-image:linear-g=
+radient(#fff,#fff)!important}.rio-asin-image .productImage{mix-blend-mode:i=
+nitial!important}}[data-ogsc] .rio-asin-image .productImageTd{background-im=
+age:linear-gradient(#fff,#fff)!important}[data-ogsc] .rio-asin-image .produ=
+ctImage{mix-blend-mode:initial!important}@media only screen and (min-width:=
+600px){u+.body .rio-asin-image .productImage{mix-blend-mode:multiply!import=
+ant}}@media (prefers-color-scheme:dark){.asin-container{background:#252626!=
+important}}[data-ogsc] .asin-container{background:#252626!important}.rio-as=
+in-container-image img{mix-blend-mode:multiply;object-fit:contain}@media (p=
+refers-color-scheme:dark){.rio-asin-container-image img{mix-blend-mode:init=
+ial!important}}u+.body .rio-asin-container-image img{mix-blend-mode:initial=
+!important}@media only screen and (min-width:600px){u+.body .rio-asin-conta=
+iner-image img{mix-blend-mode:multiply!important}}[data-ogsc] .rio-asin-con=
+tainer-image img{mix-blend-mode:initial!important}
+      @media (prefers-color-scheme: dark) {
+          .productHvePrimeDayPrice {
+              color: #FFFFFF !important;
+          }
+          .priceBadge {
+              color: #FF8C8C !important;
+          },
+          .priceDiscount {
+              background-color: #FF8C8C !important;
+          },
+          .productListPrice {
+              color: #FFFFFF !important;
+          }
+      }
+      [data-ogsc]  .productListPrice {
+          color: #FFFFFF !important;
+      }
+      [data-ogsc] .productHvePrimeDayPrice {
+          color: #FFFFFF !important;
+      }
+      [data-ogsc] .priceBadge {
+          color: #FF8C8C !important;
+      }=20
+      [data-ogsc] .priceDiscount {
+          background-color: #FF8C8C !important;
+      }=20
+     =20
+        @media (prefers-color-scheme: dark) {
+            .productHveDiscount {
+                color: #FF8C8C !important;
+            }
+            .productHvePrice {
+                color: #FFFFFF !important;
+            }
+        }
+        [data-ogsc]  .productHveDiscount {
+            color: #FF8C8C !important;
+        }
+        [data-ogsc] .productHvePrice {
+            color: #FFFFFF !important;
+        }
+       =20
+        .footer-text, .footer-card p, .footer-card li {
+            color: #494D4D;
+        }
+        .footer-card p{margin-top:20px}
+        .footer-card a {
+            color: #007185 !important;
+            text-decoration: none !important;
+        }
+        @media (prefers-color-scheme:dark){
+            .footer-card {
+                background-color: #303333 !important;
+            }
+           =20
+            .footer-card a {
+                color: #6ED6E6 !important;
+            }
+           =20
+            .footer-text, .footer-card p, .footer-card li {
+                color: #C8CCCC !important;
+            }
+            .lightFooterImg{display:none!important}.darkFooterImg{display:b=
+lock!important}}[data-ogsb] .footer-card{background-color:#303333!important=
+}
+        [data-ogsc] .footer-card a {
+            color: #6ED6E6 !important;
+        }
+        [data-ogsc] .footer-card li,[data-ogsc] .footer-card p,[data-ogsc] =
+.footer-text{color:#c8cccc!important}[data-ogsc] .lightFooterImg{display:no=
+ne!important}[data-ogsc] .darkFooterImg{display:block!important}</style><st=
+yle type=3D"text/css">@font-face{font-family:Ember;font-weight:700;src:loca=
+l("Ember"),url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_=
+Bd._CB1515450239_.WOFF) format("woff");mso-generic-font-family:swiss;mso-fo=
+nt-alt:"Arial"}@font-face{font-family:Ember;font-weight:600;src:local("Embe=
+r"),url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Bd._CB1=
+515450239_.WOFF) format("woff");mso-generic-font-family:swiss;mso-font-alt:=
+"Arial"}@font-face{font-family:Ember;font-weight:500;src:local("Ember"),url=
+(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Md._CB15154502=
+39_.WOFF) format("woff");mso-generic-font-family:swiss;mso-font-alt:"Arial"=
+}@font-face{font-family:Ember;font-weight:400;font-style:normal;src:local("=
+Ember"),url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Rg.=
+_CB1515450239_.WOFF) format("woff");mso-generic-font-family:swiss;mso-font-=
+alt:"Arial"}@font-face{font-family:Ember;font-weight:200;src:local("Ember")=
+,url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Lt._CB1515=
+450239_.WOFF) format("woff");mso-generic-font-family:swiss;mso-font-alt:"Ar=
+ial"}@font-face{font-family:"Amazon Ember";font-weight:700;src:local("Amazo=
+n Ember"),url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_B=
+d._CB1515450239_.WOFF) format("woff");mso-generic-font-family:swiss;mso-fon=
+t-alt:"Arial"}@font-face{font-family:"Amazon Ember";font-weight:600;src:loc=
+al("Amazon Ember"),url(https://m.media-amazon.com/images/G/01/outbound/Amaz=
+onEmber_Bd._CB1515450239_.WOFF) format("woff");mso-generic-font-family:swis=
+s;mso-font-alt:"Arial"}@font-face{font-family:"Amazon Ember";font-weight:50=
+0;src:local("Amazon Ember"),url(https://m.media-amazon.com/images/G/01/outb=
+ound/AmazonEmber_Md._CB1515450239_.WOFF) format("woff");mso-generic-font-fa=
+mily:swiss;mso-font-alt:"Arial"}@font-face{font-family:"Amazon Ember";font-=
+style:normal;font-weight:400;src:local("Amazon Ember"),url(https://m.media-=
+amazon.com/images/G/01/outbound/AmazonEmber_Rg._CB1515450239_.WOFF) format(=
+"woff");mso-generic-font-family:swiss;mso-font-alt:"Arial"}@font-face{font-=
+family:"Amazon Ember";font-weight:200;src:local("Amazon Ember"),url(https:/=
+/m.media-amazon.com/images/G/01/outbound/AmazonEmber_Lt._CB1515450239_.WOFF=
+) format("woff");mso-generic-font-family:swiss;mso-font-alt:"Arial"}*{font-=
+family:Ember,'Amazon Ember',Arial,sans-serif;border-spacing:0;margin:0;padd=
+ing:0}ol,ul{margin-left:32px!important}[data-ogsc] :root{--body-bg:#181A1A;=
+--body-color:#ffffff}.rootContent{background:#fff!important}.fonts,.sans,h1=
+,h2,h3,h4,h5,li,p,table,td,th{color:#0f1111}a{color:#007185;text-decoration=
+:none}@media screen and (max-width:599px){.mobile-only{display:initial!impo=
+rtant}.desktop-only{display:none!important;mso-hide:all!important}}@media s=
+creen and (min-width:600px){.mobile-only{display:none!important;mso-hide:al=
+l!important}}@media (prefers-color-scheme:light){:root{--body-bg:#ffffff;--=
+body-color:#000000}}@media (prefers-color-scheme:dark){:root{--body-bg:#181=
+A1A;--body-color:#ffffff}body{background-color:#181a1a!important}.fonts,.sa=
+ns,h1,h2,h3,h4,h5,li,p,table,td,th{color:#fff}a{color:#6ed6e6}.rootContent,=
+.rootContent>table{background:#181a1a!important}}[data-ogsc] .fonts,[data-o=
+gsc] .sans,[data-ogsc] h1,[data-ogsc] h2,[data-ogsc] h3,[data-ogsc] h4,[dat=
+a-ogsc] h5,[data-ogsc] li,[data-ogsc] p{color:#fff}[data-ogsc] a{color:#6ed=
+6e6}[data-ogsc] .rootContent,[data-ogsc] .rootContent>table{background:#181=
+a1a!important}body{background-color:var(--body-bg)!important;color:var(--bo=
+dy-color)!important;margin:0!important;padding:0}body>img{position:absolute=
+}table{border-spacing:0}h3,h4,h5,p,table th{font-weight:400;margin:0;paddin=
+g:0}td{padding:0}img{border:0}a,span,td{word-break:break-word!important}.bu=
+tton{background-color:#ffd814;color:#0f1111!important;border-radius:24px;pa=
+dding:1px 16px;display:inline-block;box-shadow:1px 2px 4px rgba(153,153,153=
+,.2);font-size:13px;line-height:29px;white-space:nowrap;text-decoration:non=
+e;margin-top:4px}.box-shadow a{box-shadow:1px 2px 4px rgba(153,153,153,.2)}=
+a,body,table,td{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}.ap=
+pleBody a,.appleFooter a{color:#007185!important;text-decoration:none}a[x-a=
+pple-data-detectors]{color:#007185!important;font-family:inherit!important;=
+font-size:inherit!important;font-weight:inherit!important;line-height:inher=
+it!important}u+#body a{color:#007185!important;font-family:inherit!importan=
+t;font-size:inherit!important;font-weight:inherit!important;line-height:inh=
+erit!important}#MessageViewBody a{color:#007185!important;font-family:inher=
+it!important;font-size:inherit!important;font-weight:inherit!important;line=
+-height:inherit!important}</style><meta content=3D"text/html; charset=3DUTF=
+-8" http-equiv=3D"Content-Type"><meta content=3D"telephone=3Dno" name=3D"fo=
+rmat-detection"><meta content=3D"width=3Ddevice-width,initial-scale=3D1;use=
+r-scalable=3Dno;" name=3D"viewport"><meta content=3D"IE=3D9; IE=3D8; IE=3D7=
+; IE=3DEDGE" http-equiv=3D"X-UA-Compatible"><meta name=3D"x-apple-disable-m=
+essage-reformatting"><meta content=3D"light dark" name=3D"color-scheme"><me=
+ta content=3D"light dark" name=3D"supported-color-schemes"><!--
+             =20
+             =20
+             =20
+              --><style type=3D"text/css">.productListPrice{color:#565959}.=
+productDiscount{color:#cc0c39}.productPrice{color:#0f1111}@media (prefers-c=
+olor-scheme:dark){.productListPrice{color:#fff!important}.productDiscount{c=
+olor:#ff8c8c!important}.productPrice{color:#fff!important}}[data-ogsc] .pro=
+ductListPrice{color:#fff!important}[data-ogsc] .productDiscount{color:#ff8c=
+8c!important}[data-ogsc] .productPrice{color:#fff!important}</style><style =
+type=3D"text/css">.dealBadge{background-color:#cc0c39;color:#fff}.dealText{=
+color:#cc0c39}@media (prefers-color-scheme:dark){.dealBadge{background-colo=
+r:#ff8c8c!important;color:#000!important}.dealText{color:#ff8c8c!important}=
+}[data-ogsc] .dealBadge{background-color:#ff8c8c!important;color:#000!impor=
+tant}[data-ogsc] .dealText{color:#ff8c8c!important}</style><!--[if gte mso =
+9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:AllowPNG />
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml>
+    <style>
+        body, h1, h2, h3, h4, table, th, td, p, li, a, .sans, .fonts {
+            font-family: Helvetica, Arial, sans-serif !important;
+        }
+        [data-ogsc] .rootContent, [data-ogsc] .rootContent > table{
+          background: #181A1A !important;
+        }
+    </style>
+    <![endif]--></head><body class=3D"body" style=3D"word-spacing:normal;">=
+<img width=3D"1" height=3D"1" src=3D"https://www.amazon.es/gp/r.html?C=3D20=
+0ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475e=
+bbc4d47eb960p0eu&R=3D3RY8FO5SD81SP&T=3DO&U=3Dhttps%3A%2F%2Fimages-eu.ssl-im=
+ages-amazon.com%2Fimages%2FG%2F01%2Fnav%2Ftransp.gif&H=3DY7WGOSWPEROR9CN1GL=
+4WABFDVDMA&ref_=3Dpe_112039931_1111703621_opens" alt=3D"" /><div style=3D"d=
+isplay:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-=
+width:0px;opacity:0;overflow:hidden;">Pedido: =E2=80=9CHSN Creatina 100% CR=
+EAPURE...=E2=80=9D e mais 2 produtos&#847; &zwnj; &nbsp; &#8199; &shy;&#847=
+; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj=
+; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp=
+; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#819=
+9; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy=
+;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847;=
+ &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj;=
+ &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp;=
+ &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199=
+; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;=
+&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; =
+&zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; =
+&nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; =
+&#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199;=
+ &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&=
+#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &=
+zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &=
+nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &=
+#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; =
+&shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#=
+847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &z=
+wnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &n=
+bsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#=
+8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &=
+shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#8=
+47; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zw=
+nj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nb=
+sp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8=
+199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &s=
+hy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#84=
+7; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwn=
+j; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbs=
+p; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#81=
+99; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &sh=
+y;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847=
+; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj=
+; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp=
+; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#819=
+9; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy=
+;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847;=
+ &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj;=
+ &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp;=
+ &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199=
+; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;=
+&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; =
+&zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; =
+&nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; =
+&#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199;=
+ &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&=
+#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &=
+zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &=
+nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &=
+#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; =
+&shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#=
+847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &z=
+wnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &n=
+bsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#=
+8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &=
+shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#8=
+47; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zw=
+nj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nb=
+sp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8=
+199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &s=
+hy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#84=
+7; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwn=
+j; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbs=
+p; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#81=
+99; &shy;&#847; &zwnj; &nbsp; &#8199; &shy;&#847; &zwnj; &nbsp; &#8199; &sh=
+y;&#847; &zwnj; &nbsp; &#8199; &shy;</div><div class=3D"body" lang=3D"pt" d=
+ir=3D"auto"> <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" class=3D"rootContent-outlook moduleId-rexBrand=
+IdentityWithBanner-outlook" role=3D"presentation" style=3D"width:600px;" wi=
+dth=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D"line-height:0px;font-size=
+:0px;mso-line-height-rule:exactly;"><![endif]--><div class=3D"rootContent m=
+oduleId-rexBrandIdentityWithBanner" style=3D"background:#ffffff;background-=
+color:#ffffff;margin:0px auto;max-width:600px;"><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#ffffff;background-color:#ffffff;width:100%;"><tbody><tr><td=
+ style=3D"direction:ltr;font-size:0px;padding:0px 0px 4px 0px;text-align:le=
+ft;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0"><![endif]--> <!--[if mso | IE]><tr><td align=3D"l=
+eft" class=3D"sonar-summary-banner-with-nav-outlook sonar-summary-banner-wi=
+th-nav-v1-outlook" width=3D"600px" ><![endif]-->                        <mj=
+-raw>    </mj-raw><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation" width=3D"100%" style=3D"width:100%"><tr><td width=3D"1=
+00%" align=3D"center" valign=3D"middle" style=3D"text-align:center;width:10=
+0%;padding:8px 0;background-color:#232F3E;background:linear-gradient(to rig=
+ht, #232F3E, #232F3E);font-size:14px;font-weight:bold;line-height:20px;font=
+-familiy:Ember,'Amazon Ember',Arial,sans-serif;"><!--[if mso | IE]><table w=
+idth=3D"600" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style=3D"width:600px"><tr><td width=3D"600" align=3D"center" valig=
+n=3D"middle" style=3D"width:600px; mso-line-height-rule:exactly; background=
+-color: #232F3E; background: linear-gradient(to right, #232F3E, #232F3E);">=
+<![endif]--><div role=3D"list" style=3D"width:100%;">   <span role=3D"listi=
+tem" style=3D"display:inline-block;">&#xA0;&#xA0;&#xA0;<a href=3D"https://w=
+ww.amazon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:2=
+02606010927378367d77b0821475ebbc4d47eb960p0eu&R=3D1HJ5005I5U8IU&T=3DC&U=3Dh=
+ttps%3A%2F%2Fwww.amazon.es%2Fgp%2Fcss%2Forder-history%3Fref_%3Dpe_112039931=
+_1111703621_TLH_00_01_BT_00_fed_yo_default&H=3DS9CHHDJK8FFFSRRXQUKMA8EJJYWA=
+&ref_=3Dpe_112039931_1111703621_TLH_00_01_BT_00_fed_yo_default" target=3D"_=
+blank" style=3D"color:#FFFFFF;text-decoration:none;white-space:nowrap;">Os =
+meus pedidos</a>&#xA0;&#xA0;&#xA0;</span>    <span role=3D"listitem" style=
+=3D"display:inline-block;">&#xA0;&#xA0;&#xA0;<a href=3D"https://www.amazon.=
+es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:20260601092=
+7378367d77b0821475ebbc4d47eb960p0eu&R=3D17YUT91DOAAUT&T=3DC&U=3Dhttps%3A%2F=
+%2Fwww.amazon.es%2Fyour-account%3Fref_%3Dpe_112039931_1111703621_TLH_00_02_=
+BT_00_fed_ya_default&H=3DFHNCYIIAVAJSV8KQDR1JZAUCZHWA&ref_=3Dpe_112039931_1=
+111703621_TLH_00_02_BT_00_fed_ya_default" target=3D"_blank" style=3D"color:=
+#FFFFFF;text-decoration:none;white-space:nowrap;">A minha conta</a>&#xA0;&#=
+xA0;&#xA0;</span>    <span role=3D"listitem" style=3D"display:inline-block;=
+">&#xA0;&#xA0;&#xA0;<a href=3D"https://www.amazon.es/gp/r.html?C=3D200ZVWEX=
+WRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4d4=
+7eb960p0eu&R=3D1022CD9VHY0QH&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fgp%2Fb=
+uyagain%3Fref_%3Dpe_112039931_1111703621_TLH_00_03_BT_00_fed_bia_default&H=
+=3DELKAXJVZNY4XNS3SMFGOQDXK7ESA&ref_=3Dpe_112039931_1111703621_TLH_00_03_BT=
+_00_fed_bia_default" target=3D"_blank" style=3D"color:#FFFFFF;text-decorati=
+on:none;white-space:nowrap;">Comprar novamente</a>&#xA0;&#xA0;&#xA0;</span>=
+</div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr><tr></tr></=
+table> <!--[if mso | IE]></td></tr><![endif]--> <!--[if mso | IE]></table><=
+![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></ta=
+ble><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" class=3D"rootContent-outlook moduleId-step=
+Tracker-outlook" role=3D"presentation" style=3D"width:600px;" width=3D"600"=
+ bgcolor=3D"#ffffff" ><tr><td style=3D"line-height:0px;font-size:0px;mso-li=
+ne-height-rule:exactly;"><![endif]--><div class=3D"rootContent moduleId-ste=
+pTracker" style=3D"background:#ffffff;background-color:#ffffff;margin:0px a=
+uto;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" role=3D"presentation" style=3D"background:#ffffff;backg=
+round-color:#ffffff;width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:4px 8px 4px 8px;text-align:left;"><!--[if mso | IE]><tabl=
+e role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><!=
+[endif]--> <!--[if mso | IE]><tr><td align=3D"left" class=3D"" width=3D"600=
+px" ><![endif]-->        <!--[if mso | IE]><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"rio-card-outlook" role=
+=3D"presentation" style=3D"width:584px;" width=3D"584" bgcolor=3D"#ffffff" =
+><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactl=
+y;"><![endif]--><div class=3D"rio-card" style=3D"background:#ffffff;backgro=
+und-color:#ffffff;margin:0px auto;border-radius:4px;max-width:584px;"><tabl=
+e align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"presentation" style=3D"background:#ffffff;background-color:#ffffff;width:1=
+00%;border-radius:4px;"><tbody><tr><td style=3D"direction:ltr;font-size:0px=
+;padding:4px 8px 4px 8px;text-align:left;"><!--[if mso | IE]><table role=3D=
+"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td ali=
+gn=3D"left" class=3D"" width=3D"584px" ><![endif]-->  <!--[if mso | IE]><ta=
+ble align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=
+=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" ><tr><td s=
+tyle=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![end=
+if]--><div style=3D"margin:0px auto;max-width:568px;"><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" s=
+tyle=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;pa=
+dding:0;text-align:left;"><!--[if mso | IE]><table role=3D"presentation" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"left" class=
+=3D"" style=3D"" ><![endif]--><div style=3D"font-family:Ember,'Amazon Ember=
+',Arial,sans-serif;font-size:15px;line-height:1;text-align:center;color:#00=
+0000;"><h2 style=3D"margin:0;padding:0;font-family:Ember,'Amazon Ember',Ari=
+al,sans-serif;font-weight:700;font-size:18px;line-height:22px;color:#0F1111=
+;" class=3D"rio-header rio-header-184"><div style=3D"padding-bottom:10px">A=
+gradecemos o seu pedido!</div></h2></div><!--[if mso | IE]></td></tr></tabl=
+e><![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr><=
+/table><![endif]--> <!--[if mso | IE]></td></tr><tr><td align=3D"left" clas=
+s=3D"" width=3D"584px" ><![endif]-->  <table cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"list" width=3D"100%" border=3D"0" style=3D"color:#000000;fon=
+t-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:2=
+2px;table-layout:auto;width:100%;border:none;"><tr><td width=3D"25%" valign=
+=3D"top" role=3D"listitem"><table cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%" border=3D"0" style=3D"color:#000000;font-f=
+amily:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px=
+;table-layout:auto;width:100%;border:none;"><tr><td style=3D"height:18px"><=
+table cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"10=
+0%" border=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember',Ar=
+ial,sans-serif;font-size:15px;line-height:22px;table-layout:auto;width:100%=
+;border:none;"><tr><td width=3D"50%" height=3D"18"> <table cellpadding=3D"0=
+" cellspacing=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" style=
+=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-si=
+ze:15px;line-height:22px;table-layout:auto;width:100%;border:none;"><tr><td=
+ height=3D"7"></td></tr><tr><td height=3D"4"></td></tr><tr><td height=3D"7"=
+></td></tr></table> </td><td height=3D"18"> <table cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"18" border=3D"0" style=3D"color:=
+#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;li=
+ne-height:22px;table-layout:auto;width:18;border:none;"><tr><td width=3D"18=
+" height=3D"18" align=3D"center"><div style=3D"border-radius:18px;backgroun=
+d:#1196AB;line-height:17px;box-shadow:0 0 0 2px #1196AB;"><img aria-label=
+=3D"Conclu=C3=ADdo" src=3D"https://m.media-amazon.com/images/G/01/outbound/=
+etc/steptracker-checkmark._CB552848383_.png" width=3D"19" height=3D"19" sty=
+le=3D"width:18px;height:18px;display:block;" alt=3D"Conclu=C3=ADdo"></div><=
+/td></tr></table> </td><td width=3D"50%" height=3D"18"> <table cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" =
+style=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;fo=
+nt-size:15px;line-height:22px;table-layout:auto;width:100%;border:none;"><t=
+r><td height=3D"7"></td></tr><tr><td height=3D"4" style=3D"background:#1196=
+AB"><div style=3D"width:100%;height:0;border-width:0;background:#1196AB;bor=
+der-bottom:4px solid #1196AB;border-radius:0 2px 2px 0;"></div></td></tr><t=
+r><td height=3D"7"></td></tr></table> </td></tr></table></td></tr><tr><td h=
+eight=3D"5"></td></tr><tr><td><div style=3D"font-family:Ember,'Amazon Ember=
+',Arial,sans-serif;font-size:15px;font-weight:700;line-height:21px;text-ali=
+gn:center;color:#0F1111;"><span class=3D"rio-text rio-text-249">Pedido efet=
+uado</span></div>  </td></tr></table></td><td width=3D"25%" valign=3D"top" =
+role=3D"listitem"><table cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Embe=
+r,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;table-lay=
+out:auto;width:100%;border:none;"><tr><td style=3D"height:18px"><table cell=
+padding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" border=
+=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sans-s=
+erif;font-size:15px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr><td width=3D"50%" height=3D"18">  <table cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" style=3D"color=
+:#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;l=
+ine-height:22px;table-layout:auto;width:100%;border:none;"><tr><td height=
+=3D"7"></td></tr><tr><td height=3D"4" style=3D"background:#E9E7E7"><div sty=
+le=3D"width:100%;height:0;border-width:0;background:#E9E7E7;border-bottom:4=
+px solid #E9E7E7;"></div></td></tr><tr><td height=3D"7"></td></tr></table><=
+/td><td height=3D"18">  <table cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" width=3D"18" border=3D"0" style=3D"color:#000000;font-family:=
+Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;table=
+-layout:auto;width:18;border:none;"><tr><td width=3D"18" height=3D"18" alig=
+n=3D"center"><div style=3D"border-radius:18px;background:#E9E7E7;line-heigh=
+t:17px;box-shadow:0 0 0 2px #E9E7E7;"><img aria-label=3D"Pendente" src=3D"h=
+ttps://m.media-amazon.com/images/G/01/outbound/etc/pixel.gif" width=3D"19" =
+height=3D"19" style=3D"width:18px;height:18px;display:block;" alt=3D"Penden=
+te"></div></td></tr></table></td><td width=3D"50%" height=3D"18">  <table c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" bor=
+der=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,san=
+s-serif;font-size:15px;line-height:22px;table-layout:auto;width:100%;border=
+:none;"><tr><td height=3D"7"></td></tr><tr><td height=3D"4" style=3D"backgr=
+ound:#E9E7E7"><div style=3D"width:100%;height:0;border-width:0;background:#=
+E9E7E7;border-bottom:4px solid #E9E7E7;"></div></td></tr><tr><td height=3D"=
+7"></td></tr></table></td></tr></table></td></tr><tr><td height=3D"5"></td>=
+</tr><tr><td> <div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-ser=
+if;font-size:15px;font-weight:400;line-height:21px;text-align:center;color:=
+#0F1111;"><span class=3D"rio-text rio-text-253">Enviado</span></div> </td><=
+/tr></table></td><td width=3D"25%" valign=3D"top" role=3D"listitem"><table =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" bo=
+rder=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sa=
+ns-serif;font-size:15px;line-height:22px;table-layout:auto;width:100%;borde=
+r:none;"><tr><td style=3D"height:18px"><table cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" style=3D"color:#00=
+0000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-=
+height:22px;table-layout:auto;width:100%;border:none;"><tr><td width=3D"50%=
+" height=3D"18">  <table cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Embe=
+r,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;table-lay=
+out:auto;width:100%;border:none;"><tr><td height=3D"7"></td></tr><tr><td he=
+ight=3D"4" style=3D"background:#E9E7E7"><div style=3D"width:100%;height:0;b=
+order-width:0;background:#E9E7E7;border-bottom:4px solid #E9E7E7;"></div></=
+td></tr><tr><td height=3D"7"></td></tr></table></td><td height=3D"18">  <ta=
+ble cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"18" =
+border=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,=
+sans-serif;font-size:15px;line-height:22px;table-layout:auto;width:18;borde=
+r:none;"><tr><td width=3D"18" height=3D"18" align=3D"center"><div style=3D"=
+border-radius:18px;background:#E9E7E7;line-height:17px;box-shadow:0 0 0 2px=
+ #E9E7E7;"><img aria-label=3D"Pendente" src=3D"https://m.media-amazon.com/i=
+mages/G/01/outbound/etc/pixel.gif" width=3D"19" height=3D"19" style=3D"widt=
+h:18px;height:18px;display:block;" alt=3D"Pendente"></div></td></tr></table=
+></td><td width=3D"50%" height=3D"18">  <table cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" style=3D"color:#0=
+00000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line=
+-height:22px;table-layout:auto;width:100%;border:none;"><tr><td height=3D"7=
+"></td></tr><tr><td height=3D"4" style=3D"background:#E9E7E7"><div style=3D=
+"width:100%;height:0;border-width:0;background:#E9E7E7;border-bottom:4px so=
+lid #E9E7E7;"></div></td></tr><tr><td height=3D"7"></td></tr></table></td><=
+/tr></table></td></tr><tr><td height=3D"5"></td></tr><tr><td> <div style=3D=
+"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;font-weig=
+ht:400;line-height:21px;text-align:center;color:#0F1111;"><span class=3D"ri=
+o-text rio-text-256">Entrega em curso</span></div> </td></tr></table></td><=
+td width=3D"25%" valign=3D"top" role=3D"listitem"><table cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" width=3D"100%" border=3D"0" style=
+=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-si=
+ze:15px;line-height:22px;table-layout:auto;width:100%;border:none;"><tr><td=
+ style=3D"height:18px"><table cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family=
+:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;tabl=
+e-layout:auto;width:100%;border:none;"><tr><td width=3D"50%" height=3D"18">=
+  <table cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D=
+"100%" border=3D"0" style=3D"color:#000000;font-family:Ember,'Amazon Ember'=
+,Arial,sans-serif;font-size:15px;line-height:22px;table-layout:auto;width:1=
+00%;border:none;"><tr><td height=3D"7"></td></tr><tr><td height=3D"4" style=
+=3D"background:#E9E7E7"><div style=3D"width:100%;height:0;border-width:0;ba=
+ckground:#E9E7E7;border-bottom:4px solid #E9E7E7;"></div></td></tr><tr><td =
+height=3D"7"></td></tr></table></td><td height=3D"18">  <table cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"18" border=3D"0" st=
+yle=3D"color:#000000;font-family:Ember,'Amazon Ember',Arial,sans-serif;font=
+-size:15px;line-height:22px;table-layout:auto;width:18;border:none;"><tr><t=
+d width=3D"18" height=3D"18" align=3D"center"><div style=3D"border-radius:1=
+8px;background:#E9E7E7;line-height:17px;box-shadow:0 0 0 2px #E9E7E7;"><img=
+ aria-label=3D"Pendente" src=3D"https://m.media-amazon.com/images/G/01/outb=
+ound/etc/pixel.gif" width=3D"19" height=3D"19" style=3D"width:18px;height:1=
+8px;display:block;" alt=3D"Pendente"></div></td></tr></table></td><td width=
+=3D"50%" height=3D"18">  <table cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"presentation" width=3D"100%" border=3D"0" style=3D"color:#000000;font-fami=
+ly:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;ta=
+ble-layout:auto;width:100%;border:none;"><tr><td height=3D"7"></td></tr><tr=
+><td height=3D"4"></td></tr><tr><td height=3D"7"></td></tr></table></td></t=
+r></table></td></tr><tr><td height=3D"5"></td></tr><tr><td> <div style=3D"f=
+ont-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;font-weight=
+:400;line-height:21px;text-align:center;color:#0F1111;"><span class=3D"rio-=
+text rio-text-259">Entregue</span></div> </td></tr></table></td></tr></tabl=
+e><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table=
+></div><!--[if mso | IE]></td></tr></table></td></tr><![endif]-->  <!--[if =
+mso | IE]></table><![endif]--></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--> <!--[if mso | IE]><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"rootContent-ou=
+tlook moduleId-divider-outlook" role=3D"presentation" style=3D"width:600px;=
+" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D"line-height:0px;font-=
+size:0px;mso-line-height-rule:exactly;"><![endif]--><div class=3D"rootConte=
+nt moduleId-divider" style=3D"background:#ffffff;background-color:#ffffff;m=
+argin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background:#f=
+fffff;background-color:#ffffff;width:100%;"><tbody><tr><td style=3D"directi=
+on:ltr;font-size:0px;padding:4px 8px 4px 8px;text-align:left;"><!--[if mso =
+| IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0"><![endif]--><!--[if mso | IE]><tr><td align=3D"left" class=3D"" wi=
+dth=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" class=3D"rio-card-outlook" role=3D"presentation" style=3D"widt=
+h:584px;" width=3D"584" ><tr><td style=3D"line-height:0px;font-size:0px;mso=
+-line-height-rule:exactly;"><![endif]--><div class=3D"rio-card" style=3D"ma=
+rgin:0px auto;border-radius:4px;max-width:584px;"><table align=3D"center" b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"width:100%;border-radius:4px;"><tbody><tr><td style=3D"direction:ltr;fo=
+nt-size:0px;padding:0px 8px 0px 8px;text-align:left;"><!--[if mso | IE]><ta=
+ble role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=
+<tr><td align=3D"left" class=3D"" width=3D"584px" ><![endif]--><p style=3D"=
+border-top:solid 1px #BBBFBF;font-size:1px;margin:0px auto;width:100%;"></p=
+><!--[if mso | IE]><table align=3D"left" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" style=3D"border-top:solid 1px #BBBFBF;font-size:1px;margin:0=
+px auto;width:568px;" role=3D"presentation" width=3D"568px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table></td></tr></table><![endif]--></td></tr></tbody></table><=
+/div><!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!--[if mso =
+| IE]></table><![endif]--></td></tr></tbody></table></div><!--[if mso | IE]=
+></td></tr></table><![endif]--> <!--[if mso | IE]><table align=3D"center" b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"rootContent-outloo=
+k moduleId-rexMultiOrderCard-outlook" role=3D"presentation" style=3D"width:=
+600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D"line-height:0px=
+;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div class=3D"roo=
+tContent moduleId-rexMultiOrderCard" style=3D"background:#ffffff;background=
+-color:#ffffff;margin:0px auto;max-width:600px;"><table align=3D"center" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#ffffff;background-color:#ffffff;width:100%;"><tbody><tr><td=
+ style=3D"direction:ltr;font-size:0px;padding:4px 8px 4px 8px;text-align:le=
+ft;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0"><![endif]--> <!--[if mso | IE]><tr><td align=3D"l=
+eft" class=3D"rex-multi-order-card-outlook rex-multi-order-card-v1-outlook"=
+ width=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"rio-card-outlook" role=3D"presentation" style=3D"w=
+idth:584px;" width=3D"584" bgcolor=3D"#ffffff" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div class=
+=3D"rio-card" style=3D"background:#ffffff;background-color:#ffffff;margin:0=
+px auto;border-radius:4px;max-width:584px;"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ackground:#ffffff;background-color:#ffffff;width:100%;border-radius:4px;"><=
+tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:4px 8px 4px 8px;=
+text-align:left;"><!--[if mso | IE]><table role=3D"presentation" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0"><![endif]-->        <!--[if mso | IE=
+]><tr><td align=3D"left" class=3D"" width=3D"584px" ><table align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"prese=
+ntation" style=3D"width:568px;" width=3D"568" ><tr><td style=3D"line-height=
+:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D=
+"margin:0px auto;max-width:568px;"><table align=3D"center" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;=
+"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-align:=
+left;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0"><tr><td align=3D"left" class=3D"" style=3D"vert=
+ical-align:top;width:568px;" ><![endif]--><div class=3D"mj-column-per-100 m=
+j-outlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;d=
+isplay:inline-block;vertical-align:top;width:100%;"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbod=
+y><tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>=
+<tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-wo=
+rd;"><!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:568px;=
+" width=3D"568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-he=
+ight-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:568=
+px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"dire=
+ction:ltr;font-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><tabl=
+e role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><t=
+r><td align=3D"left" class=3D"" style=3D"vertical-align:top;width:568px;" >=
+<![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"=
+font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-a=
+lign:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-al=
+ign:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" style=
+=3D"font-size:0px;padding:0;word-break:break-word;"><div style=3D"font-fami=
+ly:Ember,'Amazon Ember',Arial,sans-serif;font-size:18px;font-weight:700;lin=
+e-height:22px;text-align:left;color:#0F1111;"><span class=3D"rio-text rio-t=
+ext-535">Chega amanh=C3=A3</span></div></td></tr><tr><td align=3D"left" cla=
+ss=3D"rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;">=
+<div aria-hidden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div>=
+</td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-se=
+rif;font-size:15px;font-weight:400;line-height:21px;text-align:left;color:#=
+0F1111;"><span class=3D"rio-text rio-text-538"><b>aurelio - Valencia, Comun=
+idad Valenciana</b></span></div></td></tr><tr><td align=3D"left" style=3D"f=
+ont-size:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Em=
+ber,'Amazon Ember',Arial,sans-serif;font-size:15px;font-weight:400;line-hei=
+ght:21px;text-align:left;color:#0F1111;"><span class=3D"rio-text rio-text-5=
+41"><span>N.=C2=BA de pedido</span> <span>=E2=80=AB408-2354337-6931530</spa=
+n></span></div></td></tr><tr><td align=3D"left" style=3D"font-size:0px;padd=
+ing:0;word-break:break-word;"><!--[if mso | IE]><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentati=
+on" style=3D"width:568px;" width=3D"568" ><tr><td style=3D"line-height:0px;=
+font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"marg=
+in:0px auto;max-width:568px;"><table align=3D"center" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tb=
+ody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-align:left;=
+"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0"><tr><td align=3D"left" class=3D"" style=3D"vertica=
+l-align:top;width:568px;" ><![endif]--><div class=3D"mj-column-per-100 mj-o=
+utlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;disp=
+lay:inline-block;vertical-align:top;width:100%;"><table border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><=
+tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><mj=
+-raw>  </mj-raw><tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-s=
+ize:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=
+=3D"height:12px;line-height:12px">&nbsp;</div></td></tr><tr><td align=3D"le=
+ft" style=3D"font-size:0px;padding:0;word-break:break-word;"><table cellpad=
+ding=3D"0" cellspacing=3D"0" border=3D"0" role=3D"presentation"><tr><td cla=
+ss=3D"rio-button-cta-primary" style=3D"text-align:center;border-radius:24px=
+;mso-padding-alt:6px 16px;mso-border-alt:1px solid #FCD200;background:#FFD9=
+16;"><a target=3D"_blank" class=3D"rio-button rio-button-primary rio-button=
+-310" href=3D"https://www.amazon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6=
+WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4d47eb960p0eu&R=3D3O=
+88VR59S55AO&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fyour-orders%2Forder-det=
+ails%3ForderID%3D408-2354337-6931530%26ref_%3Dpe_112039931_1111703621_p_btn=
+_fed_veo&H=3DABZOLPRF8OKFHPRTHMSGFQRLXQCA&ref_=3Dpe_112039931_1111703621_p_=
+btn_fed_veo" style=3D"border:1px solid #FCD200;background:#FFD916;mso-borde=
+r-alt:none;font-family:Ember,'Amazon Ember',Arial,sans-serif;color:#0F1111;=
+text-decoration:none;border-radius:24px;padding:6px 16px;mso-padding-alt:0;=
+display:inline-block;box-shadow:1px 2px 4px rgba(153, 153, 153, 0.2);font-s=
+ize:13px;line-height:18px;white-space:nowrap;text-shadow:0 0 0.1px transpar=
+ent;"><span style=3D"text-decoration: none;">Ver ou editar pedido</span></a=
+></td></tr></table></td></tr></tbody></table></td></tr></tbody></table></di=
+v><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table=
+></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr>  <tr><td =
+align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!-=
+-[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=
+=3D"568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-ru=
+le:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><t=
+able align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:l=
+tr;font-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=
+=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td =
+align=3D"left" class=3D"" style=3D"vertical-align:top;width:568px;" ><![end=
+if]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-s=
+ize:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:t=
+op;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:to=
+p;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" class=3D"rio=
+-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><div aria=
+-hidden=3D"true" style=3D"height:12px;line-height:12px">&nbsp;</div></td></=
+tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:break=
+-word;"><!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:56=
+8px;" width=3D"568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-lin=
+e-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width=
+:568px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"=
+direction:ltr;font-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><=
+table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+"><tr><td align=3D"left" class=3D"" style=3D"width:568px;" ><![endif]--><di=
+v class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0;lin=
+e-height:0;text-align:left;display:inline-block;width:100%;direction:ltr;">=
+<!--[if mso | IE]><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation" ><tr><td style=3D"align:left;vertical-align:top;width:=
+142px;" ><![endif]--><div class=3D"mj-column-per-25 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:25%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;padding-right:8px;padding-left:0;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody>       <!-- TODO fallback can be removed after at least 2week b=
+ake time and validating that all emails are getting the link from productIm=
+ageConnection https://issues.amazon.com/issues/TxN-996 -->  <mj-raw>  </mj-=
+raw><tr><td align=3D"left" class=3D"rio-asin-image" style=3D"font-size:0px;=
+padding:0;word-break:break-word;"><table style=3D"width: 100%; border-radiu=
+s: 4px;" class=3D"rio-asin-image-ftFGHGeibAJTD6MVy9j5vK" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>=
+<tr><td class=3D"productImageTd" style=3D"background-image:linear-gradient(=
+rgba(15, 17, 17, 0.03), rgba(15, 17, 17, 0.03));border-radius:4px;position:=
+relative;width:100%;height:64px;vertical-align:middle;text-align:center;pad=
+ding:8px;"><a target=3D"_blank" href=3D"https://www.amazon.es/gp/r.html?C=
+=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b082=
+1475ebbc4d47eb960p0eu&R=3D4J113MNL3OOR&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.e=
+s%2Fdp%2FB072C4VWZ2%3Fref_%3Dpe_112039931_1111703621_i_fed_asin_title&H=3DW=
+WRS7LTVYWBGGCWPFBMQWJEGAAEA&ref_=3Dpe_112039931_1111703621_i_fed_asin_title=
+" style=3D"background-color:transparent;display:inline-block;"><img style=
+=3D"width:100%;height:auto;max-height:64px;max-width:64px;margin:auto;displ=
+ay:block;" class=3D"productImage" width=3D"122" src=3D"https://m.media-amaz=
+on.com/images/I/71gX4wYVYHL._SS90_.jpg" alt=3D"HSN Creatina 100% CREAPURE e=
+m P=C3=B3 Sem Sabor 500g | 100% Monohidrato de Creatina Micronizada | N=C3=
+=A3o Inclui Dosador | Sem Aditivos e Livre de Contaminantes | No-GMO, Vegan=
+o, Sem Gl=C3=BAten"></a></td></tr></tbody></table></td></tr></tbody></table=
+></td></tr></tbody></table></div><!--[if mso | IE]></td><td style=3D"align:=
+left;vertical-align:top;width:426px;" ><![endif]--><div class=3D"mj-column-=
+per-75 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;directi=
+on:ltr;display:inline-block;vertical-align:top;width:75%;"><table border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%=
+"><tbody><tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">=
+<tbody><mj-raw>  </mj-raw><tr><td align=3D"left" style=3D"font-size:0px;pad=
+ding:0;word-break:break-word;"><div style=3D"font-family:Ember,'Amazon Embe=
+r',Arial,sans-serif;font-size:15px;font-weight:400;line-height:21px;text-al=
+ign:left;color:#0F1111;"><span class=3D"rio-text rio-text-551"><a href=3D"h=
+ttps://www.amazon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:r=
+tn:msg:202606010927378367d77b0821475ebbc4d47eb960p0eu&R=3D1TSCIDGVCZEMM&T=
+=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fdp%2FB072C4VWZ2%3Fref_%3Dpe_11203993=
+1_1111703621_t_fed_asin_title&H=3DT6BIAUDPNKLIFKTS8ANGKTESUQEA&ref_=3Dpe_11=
+2039931_1111703621_t_fed_asin_title" target=3D"_blank" style=3D"color: #0F1=
+111;">HSN Creatina 100% CREAPURE em P=C3=B3 ...</a></span></div></td></tr> =
+<tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:0px;padding:=
+0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"height:4px;lin=
+e-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" style=3D"font-si=
+ze:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Ember,'A=
+mazon Ember',Arial,sans-serif;font-size:13px;font-weight:400;line-height:18=
+px;text-align:left;color:#565959;"><span class=3D"rio-text rio-text-552">Ve=
+ndido por HSNstore</span></div></td></tr>  <tr><td align=3D"left" class=3D"=
+rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><div a=
+ria-hidden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div></td><=
+/tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:brea=
+k-word;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;fo=
+nt-size:13px;font-weight:400;line-height:18px;text-align:left;color:#565959=
+;"><span class=3D"rio-text rio-text-554">Estado: Novo</span></div></td></tr=
+> <tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:0px;paddin=
+g:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"height:4px;l=
+ine-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" style=3D"font-=
+size:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Ember,=
+'Amazon Ember',Arial,sans-serif;font-size:13px;font-weight:400;line-height:=
+18px;text-align:left;color:#565959;"><span class=3D"rio-text rio-text-555">=
+Quantidade: 1</span></div></td></tr>  <tr><td align=3D"left" class=3D"rio-s=
+pacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-h=
+idden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div></td></tr><=
+tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-wor=
+d;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-si=
+ze:18px;font-weight:400;line-height:22px;text-align:left;color:#0F1111;"><s=
+pan class=3D"rio-text rio-text-558"><mj-raw></mj-raw>  <span role=3D"region=
+" aria-label=3D"{amount=3D29.9, currencyCode=3D{smallestAmount=3D0.01, code=
+=3DEUR}, label=3Dnull, pricingIncrement=3Dnull}" style=3D"font-size: 18px; =
+font-weight: 400; vertical-align: baseline;"><!-- MSO-specific style for Ou=
+tlook --><!--[if mso]><table cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" ><tr> <td style=3D"font-size: 18px; font-weight: 400; vertical-align: mi=
+ddle; padding: 0;"><span style=3D"display: inline-block;">29</span></td>  <=
+td style=3D"font-size: 18px; vertical-align: top; padding: 0;"><sup style=
+=3D"position: relative; top: 2px;">90</sup></td> <td style=3D"font-size: 18=
+px; vertical-align: top; padding: 0;"><sup style=3D"position: relative; top=
+: 2px;">=E2=82=AC</sup></td></tr></table><![endif]--><!-- Non-MSO rendering=
+ for other email clients --><!--[if !mso]><!-->29<sup style=3D"font-size: 1=
+0px; position: relative; top: 2px;">90</sup><sup style=3D"font-size: 10px; =
+position: relative; top: 2px;">=E2=82=AC</sup><!--<![endif]--> </span><mj-r=
+aw></mj-raw></span></div></td></tr></tbody></table></td></tr></tbody></tabl=
+e></div><!--[if mso | IE]></td></tr></table><![endif]--></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if =
+mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></td></tr=
+></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--></td=
+></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--=
+></td></tr></tbody></table></td></tr></tbody></table></div><!--[if mso | IE=
+]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso=
+ | IE]></td></tr></table><![endif]--></td></tr><tr><td align=3D"left" class=
+=3D"rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><d=
+iv aria-hidden=3D"true" style=3D"height:12px;line-height:12px">&nbsp;</div>=
+</td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><table width=3D"100%" role=3D"presentation" border=3D"0" cel=
+lspacing=3D"0" cellpadding=3D"0"><tr><td style=3D"width:100%;height:1px;pad=
+ding-top:0px;padding-bottom:0px;padding-left:0px;padding-right:0px;backgrou=
+nd-color:#BBBFBF;"><p style=3D"border-top:solid 1px #BBBFBF;font-size:1px;m=
+argin:0px auto;width:100%;"></p><!--[if mso | IE]><table align=3D"left" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 1px=
+ #BBBFBF;font-size:1px;margin:0px auto;width:568px;" role=3D"presentation" =
+width=3D"568px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr></table></td></tr><tr><td align=3D"=
+left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--[if mso =
+| IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"present=
+ation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"le=
+ft" class=3D"" style=3D"vertical-align:top;width:568px;" ><![endif]--><div =
+class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;tex=
+t-align:left;direction:ltr;display:inline-block;vertical-align:top;width:10=
+0%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0=
+;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" width=3D"100%"><tbody><tr><td align=3D"left" class=3D"rio-spacer" sty=
+le=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"t=
+rue" style=3D"height:12px;line-height:12px">&nbsp;</div></td></tr><tr><td a=
+lign=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--=
+[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=
+=3D"568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-ru=
+le:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><t=
+able align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:l=
+tr;font-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=
+=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td =
+align=3D"left" class=3D"" style=3D"vertical-align:top;width:568px;" ><![end=
+if]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-s=
+ize:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:t=
+op;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:to=
+p;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"fon=
+t-size:0px;padding:0;word-break:break-word;"><table cellpadding=3D"0" cells=
+pacing=3D"0" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family=
+:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;tabl=
+e-layout:auto;width:100%;border:none;"><tr><mj-raw></mj-raw></td><td align=
+=3D"left" style=3D"width: 50%; padding-right: 30px; font-size: 14px;">Total=
+</td><td align=3D"right" style=3D"width: 50%; font-size: 14px; font-weight:=
+ bold;"><mj-raw></mj-raw><mj-raw> </mj-raw>  29.90=E2=82=AC<mj-raw></mj-raw=
+></td></tr></table></td></tr></tbody></table></td></tr></tbody></table></di=
+v><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table=
+></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></=
+table></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><=
+![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></ta=
+ble><![endif]--></td></tr><tr><td align=3D"left" class=3D"rio-spacer" style=
+=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"tru=
+e" style=3D"height:12px;line-height:12px">&nbsp;</div></td></tr><tr><td ali=
+gn=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><table=
+ width=3D"100%" role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0"><tr><td style=3D"width:100%;height:1px;padding-top:0px;padding-=
+bottom:0px;padding-left:0px;padding-right:0px;background-color:#BBBFBF;"><p=
+ style=3D"border-top:solid 1px #BBBFBF;font-size:1px;margin:0px auto;width:=
+100%;"></p><!--[if mso | IE]><table align=3D"left" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-top:solid 1px #BBBFBF;font-size:1p=
+x;margin:0px auto;width:568px;" role=3D"presentation" width=3D"568px" ><tr>=
+<td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr></table></td></tr></tbody></table><=
+/td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif=
+]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table></t=
+d></tr><![endif]--> <!--[if mso | IE]><tr><td align=3D"left" class=3D"rio-s=
+pacer-outlook" width=3D"584px" ><![endif]--><div aria-hidden=3D"true" style=
+=3D"height:12px;line-height:12px">&nbsp;</div><!--[if mso | IE]></td></tr><=
+![endif]--> <!--[if mso | IE]><tr><td align=3D"left" class=3D"" width=3D"58=
+4px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"present=
+ation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"le=
+ft" class=3D"" style=3D"vertical-align:top;width:568px;" ><![endif]--><div =
+class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;tex=
+t-align:left;direction:ltr;display:inline-block;vertical-align:top;width:10=
+0%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0=
+;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"font-size:0px;p=
+adding:0;word-break:break-word;"><!--[if mso | IE]><table align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"present=
+ation" style=3D"width:568px;" width=3D"568" ><tr><td style=3D"line-height:0=
+px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"m=
+argin:0px auto;max-width:568px;"><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;">=
+<tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-align:le=
+ft;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0"><tr><td align=3D"left" class=3D"" style=3D"vertic=
+al-align:top;width:568px;" ><![endif]--><div class=3D"mj-column-per-100 mj-=
+outlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;dis=
+play:inline-block;vertical-align:top;width:100%;"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>=
+<tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><t=
+r><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word=
+;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-siz=
+e:18px;font-weight:700;line-height:22px;text-align:left;color:#0F1111;"><sp=
+an class=3D"rio-text rio-text-535">Chega amanh=C3=A3</span></div></td></tr>=
+<tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:0px;padding:=
+0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"height:4px;lin=
+e-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" style=3D"font-si=
+ze:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Ember,'A=
+mazon Ember',Arial,sans-serif;font-size:15px;font-weight:400;line-height:21=
+px;text-align:left;color:#0F1111;"><span class=3D"rio-text rio-text-538"><b=
+>aurelio - Valencia, Comunidad Valenciana</b></span></div></td></tr><tr><td=
+ align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><d=
+iv style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15p=
+x;font-weight:400;line-height:21px;text-align:left;color:#0F1111;"><span cl=
+ass=3D"rio-text rio-text-541"><span>N.=C2=BA de pedido</span> <span>=E2=80=
+=AB408-4913288-7807533</span></span></div></td></tr><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;word-break:break-word;"><!--[if mso | IE]>=
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" ><tr><t=
+d style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![=
+endif]--><div style=3D"margin:0px auto;max-width:568px;"><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px=
+;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"presentation"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"left" cl=
+ass=3D"" style=3D"vertical-align:top;width:568px;" ><![endif]--><div class=
+=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-ali=
+gn:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0;"><t=
+able border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"=
+ width=3D"100%"><tbody><mj-raw>  </mj-raw><tr><td align=3D"left" class=3D"r=
+io-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><div ar=
+ia-hidden=3D"true" style=3D"height:12px;line-height:12px">&nbsp;</div></td>=
+</tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:bre=
+ak-word;"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=3D"p=
+resentation"><tr><td class=3D"rio-button-cta-primary" style=3D"text-align:c=
+enter;border-radius:24px;mso-padding-alt:6px 16px;mso-border-alt:1px solid =
+#FCD200;background:#FFD916;"><a target=3D"_blank" class=3D"rio-button rio-b=
+utton-primary rio-button-310" href=3D"https://www.amazon.es/gp/r.html?C=3D2=
+00ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475=
+ebbc4d47eb960p0eu&R=3D1WIZKMLARZTHQ&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2=
+Fyour-orders%2Forder-details%3ForderID%3D408-4913288-7807533%26ref_%3Dpe_11=
+2039931_1111703621_p_btn_fed_veo&H=3D6JSSJ34K3FXZPWDZ6KWIKXE5ZQIA&ref_=3Dpe=
+_112039931_1111703621_p_btn_fed_veo" style=3D"border:1px solid #FCD200;back=
+ground:#FFD916;mso-border-alt:none;font-family:Ember,'Amazon Ember',Arial,s=
+ans-serif;color:#0F1111;text-decoration:none;border-radius:24px;padding:6px=
+ 16px;mso-padding-alt:0;display:inline-block;box-shadow:1px 2px 4px rgba(15=
+3, 153, 153, 0.2);font-size:13px;line-height:18px;white-space:nowrap;text-s=
+hadow:0 0 0.1px transparent;"><span style=3D"text-decoration: none;">Ver ou=
+ editar pedido</span></a></td></tr></table></td></tr></tbody></table></td><=
+/tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--><=
+/td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif=
+]--></td></tr>  <tr><td align=3D"left" style=3D"font-size:0px;padding:0;wor=
+d-break:break-word;"><!--[if mso | IE]><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=
+=3D"width:568px;" width=3D"568" ><tr><td style=3D"line-height:0px;font-size=
+:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px au=
+to;max-width:568px;"><table align=3D"center" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><=
+td style=3D"direction:ltr;font-size:0px;padding:0;text-align:left;"><!--[if=
+ mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td align=3D"left" class=3D"" style=3D"vertical-align:top=
+;width:568px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-grou=
+p-fix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-=
+block;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td styl=
+e=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=
+=3D"left" class=3D"rio-spacer" style=3D"font-size:0px;padding:0;word-break:=
+break-word;"><div aria-hidden=3D"true" style=3D"height:12px;line-height:12p=
+x">&nbsp;</div></td></tr><tr><td align=3D"left" style=3D"font-size:0px;padd=
+ing:0;word-break:break-word;"><!--[if mso | IE]><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentati=
+on" style=3D"width:568px;" width=3D"568" ><tr><td style=3D"line-height:0px;=
+font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"marg=
+in:0px auto;max-width:568px;"><table align=3D"center" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tb=
+ody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-align:left;=
+"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0"><tr><td align=3D"left" class=3D"" style=3D"width:5=
+68px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0;line-height:0;text-align:left;display:inline-block;widt=
+h:100%;direction:ltr;"><!--[if mso | IE]><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" role=3D"presentation" ><tr><td style=3D"align:left;ve=
+rtical-align:top;width:142px;" ><![endif]--><div class=3D"mj-column-per-25 =
+mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;=
+display:inline-block;vertical-align:top;width:25%;"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbod=
+y><tr><td style=3D"vertical-align:top;padding:0;padding-right:8px;padding-l=
+eft:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" width=3D"100%"><tbody>       <!-- TODO fallback can be removed a=
+fter at least 2week bake time and validating that all emails are getting th=
+e link from productImageConnection https://issues.amazon.com/issues/TxN-996=
+ -->  <mj-raw>  </mj-raw><tr><td align=3D"left" class=3D"rio-asin-image" st=
+yle=3D"font-size:0px;padding:0;word-break:break-word;"><table style=3D"widt=
+h: 100%; border-radius: 4px;" class=3D"rio-asin-image-ftFGHGeibAJTD6MVy9j5v=
+K" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" w=
+idth=3D"100%"><tbody><tr><td class=3D"productImageTd" style=3D"background-i=
+mage:linear-gradient(rgba(15, 17, 17, 0.03), rgba(15, 17, 17, 0.03));border=
+-radius:4px;position:relative;width:100%;height:64px;vertical-align:middle;=
+text-align:center;padding:8px;"><a target=3D"_blank" href=3D"https://www.am=
+azon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606=
+010927378367d77b0821475ebbc4d47eb960p0eu&R=3D8HXMWZZXQIHR&T=3DC&U=3Dhttps%3=
+A%2F%2Fwww.amazon.es%2Fdp%2FB091SYJ8JZ%3Fref_%3Dpe_112039931_1111703621_i_f=
+ed_asin_title&H=3DOLJAEKFM1IHS2QQQRU8JXUHV86SA&ref_=3Dpe_112039931_11117036=
+21_i_fed_asin_title" style=3D"background-color:transparent;display:inline-b=
+lock;"><img style=3D"width:100%;height:auto;max-height:64px;max-width:64px;=
+margin:auto;display:block;" class=3D"productImage" width=3D"122" src=3D"htt=
+ps://m.media-amazon.com/images/I/71NccuHlS4L._SS90_.jpg" alt=3D"b.box Mini =
+Lunch Box para Crian=C3=A7as | Lancheira Infantil Bento com 3 Compartimento=
+s (2 Herm=C3=A9ticos) | Lancheira para Crian=C3=A7as Ideal para Almo=C3=A7o=
+s e Lanches | Acomoda 1 Fruta Inteira | Sem BPA"></a></td></tr></tbody></ta=
+ble></td></tr></tbody></table></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td><td style=3D"align:left;vertical-align:top;width:426px;" ><![endi=
+f]--><div class=3D"mj-column-per-75 mj-outlook-group-fix" style=3D"font-siz=
+e:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top=
+;width:75%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top=
+;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><mj-raw>  </mj-raw><tr><td align=3D=
+"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><div style=
+=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;font-w=
+eight:400;line-height:21px;text-align:left;color:#0F1111;"><span class=3D"r=
+io-text rio-text-551"><a href=3D"https://www.amazon.es/gp/r.html?C=3D200ZVW=
+EXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4=
+d47eb960p0eu&R=3DNYR0V45GPLEE&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fdp%2F=
+B091SYJ8JZ%3Fref_%3Dpe_112039931_1111703621_t_fed_asin_title&H=3DT1EASEH8PD=
+7ZHDK0OAKZ41EEGPEA&ref_=3Dpe_112039931_1111703621_t_fed_asin_title" target=
+=3D"_blank" style=3D"color: #0F1111;">b.box Mini Lunch Box para Crian=C3=A7=
+a...</a></span></div></td></tr> <tr><td align=3D"left" class=3D"rio-spacer"=
+ style=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=
+=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div></td></tr><tr><t=
+d align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><=
+div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-size:13=
+px;font-weight:400;line-height:18px;text-align:left;color:#565959;"><span c=
+lass=3D"rio-text rio-text-552">Vendido por b.box for kids Europe</span></di=
+v></td></tr>  <tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-siz=
+e:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"=
+height:4px;line-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" st=
+yle=3D"font-size:0px;padding:0;word-break:break-word;"><div style=3D"font-f=
+amily:Ember,'Amazon Ember',Arial,sans-serif;font-size:13px;font-weight:400;=
+line-height:18px;text-align:left;color:#565959;"><span class=3D"rio-text ri=
+o-text-554">Estado: Novo</span></div></td></tr> <tr><td align=3D"left" clas=
+s=3D"rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><=
+div aria-hidden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div><=
+/td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break=
+:break-word;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-ser=
+if;font-size:13px;font-weight:400;line-height:18px;text-align:left;color:#5=
+65959;"><span class=3D"rio-text rio-text-555">Quantidade: 1</span></div></t=
+d></tr>  <tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:0px=
+;padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"heigh=
+t:4px;line-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" style=
+=3D"font-size:0px;padding:0;word-break:break-word;"><div style=3D"font-fami=
+ly:Ember,'Amazon Ember',Arial,sans-serif;font-size:18px;font-weight:400;lin=
+e-height:22px;text-align:left;color:#0F1111;"><span class=3D"rio-text rio-t=
+ext-558"><mj-raw></mj-raw>  <span role=3D"region" aria-label=3D"{amount=3D1=
+9.99, currencyCode=3D{smallestAmount=3D0.01, code=3DEUR}, label=3Dnull, pri=
+cingIncrement=3Dnull}" style=3D"font-size: 18px; font-weight: 400; vertical=
+-align: baseline;"><!-- MSO-specific style for Outlook --><!--[if mso]><tab=
+le cellpadding=3D"0" cellspacing=3D"0" border=3D"0" ><tr> <td style=3D"font=
+-size: 18px; font-weight: 400; vertical-align: middle; padding: 0;"><span s=
+tyle=3D"display: inline-block;">19</span></td>  <td style=3D"font-size: 18p=
+x; vertical-align: top; padding: 0;"><sup style=3D"position: relative; top:=
+ 2px;">99</sup></td> <td style=3D"font-size: 18px; vertical-align: top; pad=
+ding: 0;"><sup style=3D"position: relative; top: 2px;">=E2=82=AC</sup></td>=
+</tr></table><![endif]--><!-- Non-MSO rendering for other email clients -->=
+<!--[if !mso]><!-->19<sup style=3D"font-size: 10px; position: relative; top=
+: 2px;">99</sup><sup style=3D"font-size: 10px; position: relative; top: 2px=
+;">=E2=82=AC</sup><!--<![endif]--> </span><mj-raw></mj-raw></span></div></t=
+d></tr></tbody></table></td></tr></tbody></table></div><!--[if mso | IE]></=
+td></tr></table><![endif]--></div><!--[if mso | IE]></td></tr></table><![en=
+dif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table>=
+<![endif]--></td></tr></tbody></table></td></tr></tbody></table></div><!--[=
+if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div>=
+<!--[if mso | IE]></td></tr></table><![endif]--></td></tr><tr><td align=3D"=
+left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--[if mso =
+| IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"present=
+ation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"le=
+ft" class=3D"" style=3D"vertical-align:top;width:568px;" ><![endif]--><div =
+class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;tex=
+t-align:left;direction:ltr;display:inline-block;vertical-align:top;width:10=
+0%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0=
+;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" width=3D"100%"><tbody><tr><td align=3D"left" class=3D"rio-spacer" sty=
+le=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"t=
+rue" style=3D"height:8px;line-height:8px">&nbsp;</div></td></tr><tr><td ali=
+gn=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"=
+568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"p=
+resentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=
+=3D"left" class=3D"" style=3D"width:568px;" ><![endif]--><div class=3D"mj-c=
+olumn-per-100 mj-outlook-group-fix" style=3D"font-size:0;line-height:0;text=
+-align:left;display:inline-block;width:100%;direction:ltr;"><!--[if mso | I=
+E]><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" ><tr><td style=3D"align:left;vertical-align:top;width:142px;" ><![end=
+if]--><div class=3D"mj-column-per-25 mj-outlook-group-fix" style=3D"font-si=
+ze:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:to=
+p;width:25%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top=
+;padding:0;padding-right:8px;padding-left:0;"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>    =
+   <!-- TODO fallback can be removed after at least 2week bake time and val=
+idating that all emails are getting the link from productImageConnection ht=
+tps://issues.amazon.com/issues/TxN-996 -->  <mj-raw>  </mj-raw><tr><td alig=
+n=3D"left" class=3D"rio-asin-image" style=3D"font-size:0px;padding:0;word-b=
+reak:break-word;"><table style=3D"width: 100%; border-radius: 4px;" class=
+=3D"rio-asin-image-ftFGHGeibAJTD6MVy9j5vK" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td class=
+=3D"productImageTd" style=3D"background-image:linear-gradient(rgba(15, 17, =
+17, 0.03), rgba(15, 17, 17, 0.03));border-radius:4px;position:relative;widt=
+h:100%;height:64px;vertical-align:middle;text-align:center;padding:8px;"><a=
+ target=3D"_blank" href=3D"https://www.amazon.es/gp/r.html?C=3D200ZVWEXWRVQ=
+N&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4d47eb9=
+60p0eu&R=3D2Q3ZRLPKSLNGY&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fdp%2FB0D1K=
+K868W%3Fref_%3Dpe_112039931_1111703621_i_fed_asin_title&H=3DWUPTQUM9AQXDDZI=
+GIBHTPXPZAQQA&ref_=3Dpe_112039931_1111703621_i_fed_asin_title" style=3D"bac=
+kground-color:transparent;display:inline-block;"><img style=3D"width:100%;h=
+eight:auto;max-height:64px;max-width:64px;margin:auto;display:block;" class=
+=3D"productImage" width=3D"122" src=3D"https://m.media-amazon.com/images/I/=
+71yYU7k3lvL._SS90_.jpg" alt=3D"SZSIQI 20 unidades moldes de silicone, molde=
+ de bolso, molde savarin silicone, de silicone de substitui=C3=A7=C3=A3o es=
+piral anti-aderentes para bolos, di=C3=A2metro 6,5 cm, altura 2,8 cm"></a><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e></div><!--[if mso | IE]></td><td style=3D"align:left;vertical-align:top;w=
+idth:426px;" ><![endif]--><div class=3D"mj-column-per-75 mj-outlook-group-f=
+ix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-blo=
+ck;vertical-align:top;width:75%;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D=
+"vertical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><mj-raw>  </mj-raw=
+><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:break-w=
+ord;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;font-=
+size:15px;font-weight:400;line-height:21px;text-align:left;color:#0F1111;">=
+<span class=3D"rio-text rio-text-551"><a href=3D"https://www.amazon.es/gp/r=
+.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367=
+d77b0821475ebbc4d47eb960p0eu&R=3D3NXT3X0A7Z8V1&T=3DC&U=3Dhttps%3A%2F%2Fwww.=
+amazon.es%2Fdp%2FB0D1KK868W%3Fref_%3Dpe_112039931_1111703621_t_fed_asin_tit=
+le&H=3DUJOUX0N4F9JH2Q9NK5DJFXK9JVKA&ref_=3Dpe_112039931_1111703621_t_fed_as=
+in_title" target=3D"_blank" style=3D"color: #0F1111;">SZSIQI 20 unidades mo=
+ldes de sili...</a></span></div></td></tr> <tr><td align=3D"left" class=3D"=
+rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><div a=
+ria-hidden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div></td><=
+/tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:brea=
+k-word;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-serif;fo=
+nt-size:13px;font-weight:400;line-height:18px;text-align:left;color:#565959=
+;"><span class=3D"rio-text rio-text-552">Vendido por Siqimaoyi</span></div>=
+</td></tr>  <tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:=
+0px;padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"he=
+ight:4px;line-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" styl=
+e=3D"font-size:0px;padding:0;word-break:break-word;"><div style=3D"font-fam=
+ily:Ember,'Amazon Ember',Arial,sans-serif;font-size:13px;font-weight:400;li=
+ne-height:18px;text-align:left;color:#565959;"><span class=3D"rio-text rio-=
+text-554">Estado: Novo</span></div></td></tr> <tr><td align=3D"left" class=
+=3D"rio-spacer" style=3D"font-size:0px;padding:0;word-break:break-word;"><d=
+iv aria-hidden=3D"true" style=3D"height:4px;line-height:4px">&nbsp;</div></=
+td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-break:=
+break-word;"><div style=3D"font-family:Ember,'Amazon Ember',Arial,sans-seri=
+f;font-size:13px;font-weight:400;line-height:18px;text-align:left;color:#56=
+5959;"><span class=3D"rio-text rio-text-555">Quantidade: 1</span></div></td=
+></tr>  <tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size:0px;=
+padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"height=
+:4px;line-height:4px">&nbsp;</div></td></tr><tr><td align=3D"left" style=3D=
+"font-size:0px;padding:0;word-break:break-word;"><div style=3D"font-family:=
+Ember,'Amazon Ember',Arial,sans-serif;font-size:18px;font-weight:400;line-h=
+eight:22px;text-align:left;color:#0F1111;"><span class=3D"rio-text rio-text=
+-558"><mj-raw></mj-raw>  <span role=3D"region" aria-label=3D"{amount=3D7.99=
+, currencyCode=3D{smallestAmount=3D0.01, code=3DEUR}, label=3Dnull, pricing=
+Increment=3Dnull}" style=3D"font-size: 18px; font-weight: 400; vertical-ali=
+gn: baseline;"><!-- MSO-specific style for Outlook --><!--[if mso]><table c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0" ><tr> <td style=3D"font-siz=
+e: 18px; font-weight: 400; vertical-align: middle; padding: 0;"><span style=
+=3D"display: inline-block;">7</span></td>  <td style=3D"font-size: 18px; ve=
+rtical-align: top; padding: 0;"><sup style=3D"position: relative; top: 2px;=
+">99</sup></td> <td style=3D"font-size: 18px; vertical-align: top; padding:=
+ 0;"><sup style=3D"position: relative; top: 2px;">=E2=82=AC</sup></td></tr>=
+</table><![endif]--><!-- Non-MSO rendering for other email clients --><!--[=
+if !mso]><!-->7<sup style=3D"font-size: 10px; position: relative; top: 2px;=
+">99</sup><sup style=3D"font-size: 10px; position: relative; top: 2px;">=E2=
+=82=AC</sup><!--<![endif]--> </span><mj-raw></mj-raw></span></div></td></tr=
+></tbody></table></td></tr></tbody></table></div><!--[if mso | IE]></td></t=
+r></table><![endif]--></div><!--[if mso | IE]></td></tr></table><![endif]--=
+></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![end=
+if]--></td></tr></tbody></table></td></tr></tbody></table></div><!--[if mso=
+ | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[i=
+f mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></td></=
+tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--></=
+td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]=
+--></td></tr><tr><td align=3D"left" class=3D"rio-spacer" style=3D"font-size=
+:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"true" style=3D"h=
+eight:12px;line-height:12px">&nbsp;</div></td></tr><tr><td align=3D"left" s=
+tyle=3D"font-size:0px;padding:0;word-break:break-word;"><table width=3D"100=
+%" role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><=
+tr><td style=3D"width:100%;height:1px;padding-top:0px;padding-bottom:0px;pa=
+dding-left:0px;padding-right:0px;background-color:#BBBFBF;"><p style=3D"bor=
+der-top:solid 1px #BBBFBF;font-size:1px;margin:0px auto;width:100%;"></p><!=
+--[if mso | IE]><table align=3D"left" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" style=3D"border-top:solid 1px #BBBFBF;font-size:1px;margin:0px =
+auto;width:568px;" role=3D"presentation" width=3D"568px" ><tr><td style=3D"=
+height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr></table></td></tr><tr><td align=3D"=
+left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--[if mso =
+| IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=3D"568" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=3D"present=
+ation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"le=
+ft" class=3D"" style=3D"vertical-align:top;width:568px;" ><![endif]--><div =
+class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;tex=
+t-align:left;direction:ltr;display:inline-block;vertical-align:top;width:10=
+0%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0=
+;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" width=3D"100%"><tbody><tr><td align=3D"left" class=3D"rio-spacer" sty=
+le=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"t=
+rue" style=3D"height:12px;line-height:12px">&nbsp;</div></td></tr><tr><td a=
+lign=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><!--=
+[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" class=3D"" role=3D"presentation" style=3D"width:568px;" width=
+=3D"568" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-ru=
+le:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:568px;"><t=
+able align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:l=
+tr;font-size:0px;padding:0;text-align:left;"><!--[if mso | IE]><table role=
+=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td =
+align=3D"left" class=3D"" style=3D"vertical-align:top;width:568px;" ><![end=
+if]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-s=
+ize:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:t=
+op;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:to=
+p;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"fon=
+t-size:0px;padding:0;word-break:break-word;"><table cellpadding=3D"0" cells=
+pacing=3D"0" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family=
+:Ember,'Amazon Ember',Arial,sans-serif;font-size:15px;line-height:22px;tabl=
+e-layout:auto;width:100%;border:none;"><tr><mj-raw></mj-raw></td><td align=
+=3D"left" style=3D"width: 50%; padding-right: 30px; font-size: 14px;">Total=
+</td><td align=3D"right" style=3D"width: 50%; font-size: 14px; font-weight:=
+ bold;"><mj-raw></mj-raw><mj-raw> </mj-raw>  27.98=E2=82=AC<mj-raw></mj-raw=
+></td></tr></table></td></tr></tbody></table></td></tr></tbody></table></di=
+v><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table=
+></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></=
+table></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><=
+![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></ta=
+ble><![endif]--></td></tr><tr><td align=3D"left" class=3D"rio-spacer" style=
+=3D"font-size:0px;padding:0;word-break:break-word;"><div aria-hidden=3D"tru=
+e" style=3D"height:12px;line-height:12px">&nbsp;</div></td></tr><tr><td ali=
+gn=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><table=
+ width=3D"100%" role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0"><tr><td style=3D"width:100%;height:1px;padding-top:0px;padding-=
+bottom:0px;padding-left:0px;padding-right:0px;background-color:#BBBFBF;"><p=
+ style=3D"border-top:solid 1px #BBBFBF;font-size:1px;margin:0px auto;width:=
+100%;"></p><!--[if mso | IE]><table align=3D"left" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-top:solid 1px #BBBFBF;font-size:1p=
+x;margin:0px auto;width:568px;" role=3D"presentation" width=3D"568px" ><tr>=
+<td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr></table></td></tr></tbody></table><=
+/td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif=
+]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table></t=
+d></tr><![endif]--> <!--[if mso | IE]></table><![endif]--></td></tr></tbody=
+></table></div><!--[if mso | IE]></td></tr></table></td></tr><![endif]-->  =
+<!--[if mso | IE]></table><![endif]--></td></tr></tbody></table></div><!--[=
+if mso | IE]></td></tr></table><![endif]--> <!--[if mso | IE]><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"rootC=
+ontent-outlook moduleId-marketingSlot-outlook" role=3D"presentation" style=
+=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D"line-=
+height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div cl=
+ass=3D"rootContent moduleId-marketingSlot" style=3D"background:#ffffff;back=
+ground-color:#ffffff;margin:0px auto;max-width:600px;"><table align=3D"cent=
+er" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"background:#ffffff;background-color:#ffffff;width:100%;"><tbody><t=
+r><td style=3D"direction:ltr;font-size:0px;padding:4px 8px 4px 8px;text-ali=
+gn:left;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0"><![endif]-->        <!--[if mso | IE]></tabl=
+e><![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr><=
+/table><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" class=3D"rootContent-outlook moduleId-t=
+ransactionalFooter-outlook" role=3D"presentation" style=3D"width:600px;" wi=
+dth=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D"line-height:0px;font-size=
+:0px;mso-line-height-rule:exactly;"><![endif]--><div class=3D"rootContent m=
+oduleId-transactionalFooter" style=3D"background:#ffffff;background-color:#=
+ffffff;margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backg=
+round:#ffffff;background-color:#ffffff;width:100%;"><tbody><tr><td style=3D=
+"direction:ltr;font-size:0px;padding:4px 0px 0px 0px;text-align:left;"><!--=
+[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0"><![endif]--> <!--[if mso | IE]><tr><td align=3D"left" clas=
+s=3D"sonar-footer-outlook sonar-footer-v1-outlook" width=3D"600px" ><![endi=
+f]--><style type=3D"text/css">.footer-text, .footer-card p, .footer-card li=
+ {
+            color: #494D4D;
+        }
+        .footer-card p{margin-top:20px}
+        .footer-card a {
+            color: #007185 !important;
+            text-decoration: none !important;
+        }
+        @media (prefers-color-scheme:dark){
+            .footer-card {
+                background-color: #303333 !important;
+            }
+           =20
+            .footer-card a {
+                color: #6ED6E6 !important;
+            }
+           =20
+            .footer-text, .footer-card p, .footer-card li {
+                color: #C8CCCC !important;
+            }
+            .lightFooterImg{display:none!important}.darkFooterImg{display:b=
+lock!important}}[data-ogsb] .footer-card{background-color:#303333!important=
+}
+        [data-ogsc] .footer-card a {
+            color: #6ED6E6 !important;
+        }
+        [data-ogsc] .footer-card li,[data-ogsc] .footer-card p,[data-ogsc] =
+.footer-text{color:#c8cccc!important}[data-ogsc] .lightFooterImg{display:no=
+ne!important}[data-ogsc] .darkFooterImg{display:block!important}</style><ta=
+ble class=3D"footer-card" data-sonar-role=3D"footer" width=3D"100%" cellspa=
+cing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" style=3D"ba=
+ckground-color:#F0F2F2;width:100%;"><tr><td width=3D"100%" align=3D"left" s=
+tyle=3D"width:100%;padding-bottom:4px;text-align:left"><table width=3D"100%=
+" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" st=
+yle=3D"width:100%;"><tr><td class=3D"footer-text" style=3D"width:100%;paddi=
+ng:0 16px 16px 16px;font-family:Ember,'Amazon Ember',Arial,sans-serif;font-=
+size:14px;line-height:20px;color:#494D4D;"><div style=3D"margin-top:20px;">=
+Amazon.es es un nombre comercial de Amazon EU Sarl, Amazon Europe Core Sarl=
+, Amazon Media EU Sarl y Amazon EU Sarl, todas con domicilio social en 38 a=
+venue John F. Kennedy, L-1855 Luxemburgo. =C2=A92026 Amazon.com, Inc. o sus=
+ filiales. Amazon y todas las marcas relacionadas son marcas comerciales de=
+ Amazon.com, Inc. o sus filiales.</div> <div style=3D"margin-top:20px;"><p>=
+Os produtos com a designa=C3=A7=C3=A3o <a href=3D"https://www.amazon.es/gp/=
+f.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:20260601092737836=
+7d77b0821475ebbc4d47eb960p0eu&R=3DEW4OOMMSXAWC&T=3DC&U=3Dhttps%3A%2F%2Fwww.=
+amazon.es%2Flogistica_amazon%3Fref_%3Dpe_112039931_1111703621_fed_roclt_def=
+ault_helpfba&H=3DBSVA40BNAQVD6AFWRFF8U8NMRT4A&ref_=3Dpe_112039931_111170362=
+1_fed_roclt_default_helpfba" rel=3D"nofollow">Enviado pela Amazon</a> (habi=
+tualmente denominados por FBA) normalmente s=C3=A3o vendidos por vendedores=
+ externos, mas s=C3=A3o armazenados num centro de distribui=C3=A7=C3=A3o da=
+ Amazon e enviados para si a partir de l=C3=A1. Os produtos vendidos atrav=
+=C3=A9s das ofertas do armaz=C3=A9m tamb=C3=A9m est=C3=A3o marcados com a d=
+esigna=C3=A7=C3=A3o Enviado pela Amazon. Ofertas do armaz=C3=A9m =C3=A9 uma=
+ denomina=C3=A7=C3=A3o comercial da Amazon EU Sarl e faz parte do grupo Ama=
+zon.com.</p>
+<p>Est=C3=A3o dispon=C3=ADveis formul=C3=A1rios de reclama=C3=A7=C3=A3o par=
+a sua utiliza=C3=A7=C3=A3o. Contacte o <a href=3D"https://www.amazon.es/gp/=
+r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:20260601092737836=
+7d77b0821475ebbc4d47eb960p0eu&R=3D1QKD10PIRTSEI&T=3DC&U=3Dhttps%3A%2F%2Fwww=
+.amazon.es%2Fgp%2Fhelp%2Fcustomer%2Fcontact-us%3Fref_%3Dpe_112039931_111170=
+3621_fed_roclt_default_cu&H=3DG1YBEACRMDICKOKDXRYW4Q42OJQA&ref_=3Dpe_112039=
+931_1111703621_fed_roclt_default_cu" rel=3D"nofollow">servi=C3=A7o de apoio=
+ ao cliente</a>.</p>
+<p>As nossas pol=C3=ADticas de <a href=3D"https://www.amazon.es/gp/f.html?C=
+=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b082=
+1475ebbc4d47eb960p0eu&R=3D2UAMJQIKQ4QGA&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.=
+es%2Fpolitica_devoluciones%3Fref_%3Dpe_112039931_1111703621_fed_roclt_es_re=
+t&H=3DATRL3XRI6ZJ4LIVVLLFD661FYFMA&ref_=3Dpe_112039931_1111703621_fed_roclt=
+_es_ret" rel=3D"nofollow">devolu=C3=A7=C3=B5es</a> e <a href=3D"https://www=
+.amazon.es/gp/f.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202=
+606010927378367d77b0821475ebbc4d47eb960p0eu&R=3D1C4FQFTMSUTMP&T=3DC&U=3Dhtt=
+ps%3A%2F%2Fwww.amazon.es%2Fpolitica_reembolsos%3Fref_%3Dpe_112039931_111170=
+3621_fed_roclt_es_ref&H=3DB51I253S3TIVGKNOFFY1BVNETBGA&ref_=3Dpe_112039931_=
+1111703621_fed_roclt_es_ref" rel=3D"nofollow">reembolsos</a> aplicam-se a t=
+odos os produtos que compra no nosso website. Para al=C3=A9m da garantia de=
+ devolu=C3=A7=C3=A3o no prazo de 30 dias, os clientes residentes na Uni=C3=
+=A3o Europeia t=C3=AAm o direito legal ao cancelamento/devolu=C3=A7=C3=A3o =
+no prazo de 14 dias consecutivos (exceto em casos previstos nesta pol=C3=AD=
+tica, tais como compras de v=C3=ADdeos, DVD, =C3=A1udio, videojogos e produ=
+tos de software cujos selos tenham sido abertos).</p>
+<p>Salvo indica=C3=A7=C3=A3o em contr=C3=A1rio, os produtos vendidos pela A=
+mazon EU Sarl est=C3=A3o sujeitos ao imposto sobre o valor acrescentado com=
+ base no pa=C3=ADs de entrega, de acordo com as legisla=C3=A7=C3=B5es da UE=
+ referentes a vendas =C3=A0 dist=C3=A2ncia. Se o seu pedido incluir um ou m=
+ais produtos de um vendedor que n=C3=A3o seja a Amazon EU Sarl, tamb=C3=A9m=
+ poder=C3=A3o estar sujeitos a IVA, consoante as pol=C3=ADticas comerciais =
+do vendedor e a localiza=C3=A7=C3=A3o das respetivas opera=C3=A7=C3=B5es. S=
+aiba mais sobre o <a href=3D"https://www.amazon.es/gp/f.html?C=3D200ZVWEXWR=
+VQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4d47e=
+b960p0eu&R=3D14KON09FIWTU4&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%2Fiva_mark=
+etplace%3Fref_%3Dpe_112039931_1111703621_fed_roclt_default_helpvat&H=3DTQRA=
+TUOYSOQAAPUQCK00KSS9SH4A&ref_=3Dpe_112039931_1111703621_fed_roclt_default_h=
+elpvat" rel=3D"nofollow">IVA e as informa=C3=A7=C3=B5es do vendedor</a>.</p=
+>
+<p>Se comprar o(s) seu(s) produto(s) na <a href=3D"https://www.amazon.es/gp=
+/f.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3Durn:rtn:msg:2026060109273783=
+67d77b0821475ebbc4d47eb960p0eu&R=3D7I1A3O6F7U4Z&T=3DC&U=3Dhttps%3A%2F%2Fwww=
+.amazon.es%2Fmarketplace%3Fref_%3Dpe_112039931_1111703621_fed_roclt_notsold=
+byamznpen&H=3DETAADBOC10M5FDUPMNXFRBAOR44A&ref_=3Dpe_112039931_1111703621_f=
+ed_roclt_notsoldbyamznpen" rel=3D"nofollow">loja</a>, o vendedor poder=C3=
+=A1 solicitar mais informa=C3=A7=C3=B5es, como por exemplo o NIF ou o seu n=
+=C3=BAmero de IVA, para poder emitir uma fatura v=C3=A1lida.</p></div></td>=
+</tr></table><a href=3D"https://www.amazon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=
+=3DARKWVD6WADA3&M=3Durn:rtn:msg:202606010927378367d77b0821475ebbc4d47eb960p=
+0eu&R=3D27MDXR1QHMSYW&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.es%3Fref_%3Dpe_112=
+039931_1111703621_TF_05_04_LNK_08&H=3DXNRXTJNHMUD2LRAZIMQ4OTANBTEA&ref_=3Dp=
+e_112039931_1111703621_TF_05_04_LNK_08" target=3D"_blank"><img src=3D"https=
+://m.media-amazon.com/images/G/01/outbound/OutboundTemplates/Smile_Logo_Lig=
+ht._BG240,242,242_.png" alt=3D"Amazon.es" height=3D"43" width=3D"86" align=
+=3D"left" class=3D"lightFooterImg" style=3D"display:block;"> <!--[if !mso]>=
+<! --><img src=3D"https://m.media-amazon.com/images/G/01/outbound/OutboundT=
+emplates/Smile_Logo_Dark.png" alt=3D"Amazon.es" height=3D"43" width=3D"86" =
+align=3D"left" class=3D"darkFooterImg" style=3D"display:none;"><!--<![endif=
+]--></a></td></tr></table><!--[if mso | IE]></td></tr><![endif]--> <!--[if =
+mso | IE]></table><![endif]--></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--></div><img width=3D"1" height=3D"1" src=
+=3D"https://www.amazon.es/gp/r.html?C=3D200ZVWEXWRVQN&K=3DARKWVD6WADA3&M=3D=
+urn:rtn:msg:202606010927378367d77b0821475ebbc4d47eb960p0eu&R=3DOAP19H3BW97O=
+&T=3DE&U=3Dhttps%3A%2F%2Fimages-eu.ssl-images-amazon.com%2Fimages%2FG%2F01%=
+2Fnav%2Ftransp.gif&H=3DAKA7Z0KTEKISPXPDQEQSFP4J6KQA&ref_=3Dpe_112039931_111=
+1703621_open" alt=3D"" /></body></html>
+------=_Part_2987861_333295007.1780306058547--

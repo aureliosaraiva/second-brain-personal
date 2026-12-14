@@ -1,0 +1,596 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:7527:b0:28d:14fb:3a23 with SMTP id k39csp384499rwg;
+        Tue, 28 Apr 2026 02:30:05 -0700 (PDT)
+X-Received: by 2002:a05:600c:4fcd:b0:485:7f02:afd5 with SMTP id 5b1f17b1804b1-48a77aea3ddmr32638605e9.13.1777368604889;
+        Tue, 28 Apr 2026 02:30:04 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777368604; cv=none;
+        d=google.com; s=arc-20240605;
+        b=BllvO9c5SnEPXtlxkuEPa3pWi3fpy2C3YlTrynFqDJMBHEBZRo9H2QHhb7d8RM5vXO
+         JDbHEgkFGPMoYt2CMemGbdZMx7EXOXTAUQN/mZRqUHMHM0J6BiD8ACmVtvrt+kFGxwEN
+         YjLWKbUD6DlDl08S2dNYZ51v+b32kOeWngWjFhg/qDsuB+t9fxt3yFDlurgho3UBo2a4
+         J2PWDqTxNe5iKuK2GR/68mXYOfLtHq1o1C+vYYKn9tVnK+stzXWjA5mh5Lv3ff8TN944
+         jj9yAvvXn1p+MgoG2jiFjupcCuts2LO+1zI00JqSl+/jecdd+mFZonVFeGbabCvPgxnN
+         YHfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:feedback-id
+         :list-unsubscribe-post:list-unsubscribe:date:subject:to:reply-to
+         :from:message-id:dkim-signature:dkim-signature;
+        bh=FSTy3+Pv2/VrcI4aGC5+2xOMsfug1SghARYeNcW92Dk=;
+        fh=ghuz/UEFOAyEiKFnLQh5Ak9IVLv7QnN/fBdmM/ThCPE=;
+        b=Eu49UoYFA+MJtYEvdhJK0RQbPiMA7jG1JmqMyIMW43/14ReFR905zg0v86LZeTzL1B
+         z0/HVznhMQOfSNoLZaJlePlG26YdAPshjKd0cFjwm9xPeE7+xfTawTho1UnY5gJj+CYe
+         gl5zULXysswZgTjaKaL/gaywFNd8BRJ+md/ZgdqDfdnYhmQ58iY1qQUtudXVeSoNn4tJ
+         9Nr7f+vT3T1MwwBPqgi2ml2QUHPXN7W25Ys4NYROGVtVrmE3McpyZ4ebHO8OofTU7kHZ
+         ZcIfyF4WUssp4gRz0wQTHqTXZnyC2Ib5UodQ15WGQtsB8agijNBbI9GecS3lasBooMTw
+         itdA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@clientescurenergia.es header.s=mailjet header.b=JaNHSHxq;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet2 header.b=eLZCBblf;
+       spf=pass (google.com: domain of 102ded61.caaacjbb21caaaaaaaaabcd5zekaaykizuqaaaaaacur0wbp8h4b@bnc3.clientescurenergia.es designates 185.189.238.154 as permitted sender) smtp.mailfrom=102ded61.CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b@bnc3.clientescurenergia.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=clientescurenergia.es
+Return-Path: <102ded61.CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b@bnc3.clientescurenergia.es>
+Received: from o154.p27.mailjet.com (o154.p27.mailjet.com. [185.189.238.154])
+        by mx.google.com with UTF8SMTPS id ffacd0b85a97d-44641c4520esi3322927f8f.456.2026.04.28.02.30.04
+        for <Aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 28 Apr 2026 02:30:04 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 102ded61.caaacjbb21caaaaaaaaabcd5zekaaykizuqaaaaaacur0wbp8h4b@bnc3.clientescurenergia.es designates 185.189.238.154 as permitted sender) client-ip=185.189.238.154;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@clientescurenergia.es header.s=mailjet header.b=JaNHSHxq;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet2 header.b=eLZCBblf;
+       spf=pass (google.com: domain of 102ded61.caaacjbb21caaaaaaaaabcd5zekaaykizuqaaaaaacur0wbp8h4b@bnc3.clientescurenergia.es designates 185.189.238.154 as permitted sender) smtp.mailfrom=102ded61.CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b@bnc3.clientescurenergia.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=clientescurenergia.es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=clientescurenergia.es; i=clientes@clientescurenergia.es; s=mailjet; t=1777368604; x=1777375804;
+  h=Message-Id: From: Reply-To: To: Subject: Date:
+   List-Unsubscribe: List-Unsubscribe-Post: Feedback-Id:
+   X-CSA-Complaints: X-MJ-Mid: X-REPORT-ABUSE-TO:
+   MIME-Version: Content-Type: Content-Transfer-Encoding: To:
+   From: Sender: Subject: Date;
+  bh=FSTy3+Pv2/VrcI4aGC5+2xOMsfug1SghARYeNcW92Dk=;
+  b=JaNHSHxq4X7WAot8dzI77xzWxhLnIc0Tow+bOOgXfcZfXWwHDrd7/k16M
+ ke5cjf4RNLrDFIIc+aN1VOgz0OjeshN+NfAgiJ5OJe3DqgeRpcq9sTxqLbyQ
+ EB8r8vzYvwA2nyMWZsiEBTVWirp8NgA22wBKpZI4GLqGUxSy5oV4Ac=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=bnc3.mailjet.com; s=mailjet2; t=1777368604; x=1777375804;
+  h=Message-Id: From: Reply-To: To: Subject: Date:
+   List-Unsubscribe: List-Unsubscribe-Post: Feedback-Id:
+   X-CSA-Complaints: X-MJ-Mid: X-REPORT-ABUSE-TO:
+   MIME-Version: Content-Type: Content-Transfer-Encoding: To:
+   From: Sender: Subject: Date;
+  bh=FSTy3+Pv2/VrcI4aGC5+2xOMsfug1SghARYeNcW92Dk=;
+  b=eLZCBblfhuzH8M5X2SylDnke0YDYVQN08+lOQRKtq4yERRpw5qHYsfO0B
+ i7kwErLXlxyu+sMeKY9vlRPe/Nk2LHpBR0DQdIvfASXbi937EITlUy4PZpN7
+ fQW/Uo1U/smtRnuZuMDPeopjNr0beHnH9bBUlkbGVncAk1QGt6YwaM=
+Return-Path:
+	<102ded61.CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b@bnc3.clientescurenergia.es>
+Message-Id: <102ded61.CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b@mailjet.com>
+From: =?UTF-8?b?Q3VyZW5lcmfDrWE=?= <clientes@clientescurenergia.es>
+Reply-To: =?UTF-8?Q?Curenerg=C3=ADa?= <noresponder@clientescurenergia.es>
+To: PEDRO FRANCISCO <Aureliosaraiva@gmail.com>
+Subject: =?UTF-8?Q?Confirmaci=C3=B3n_de_pago?=
+Date: Tue, 28 Apr 2026 09:30:03 +0000
+List-Unsubscribe:
+	<mailto:unsub-102ded61.svwxl.x0v22pwgzqz3g@bnc3.mailjet.com>,
+	<https://svwxl.mjt.lu/unsub2?m=CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE&b=102ded61&e=fdabf725&x=7W7REdrSno_gWRn__G-20MM9I9mgE8-U6VV0EYbz068>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-Id: 771120225;14568770;4084758042.2862035.1690833:MJ
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html xmlns:mso=3D"urn:schemas-microsoft-com:office:office" xmlns:msdt=3D"u=
+uid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta content=3D"telephone=3Dno" name=3D"format-detection">
+<meta name=3D"format-detection" content=3D"date=3Dno">
+<meta name=3D"format-detection" content=3D"address=3Dno">
+<meta name=3D"format-detection" content=3D"email=3Dno">
+
+<title>Curenerg=C3=ADa</title>
+<style>
+/* GENERAL STYLE RESETS */
+	 /*remove blue links for iOS*/
+  a[x-apple-data-detectors] {color: inherit !important;text-decoration: non=
+e !important;font-size: inherit !important;font-family: inherit !important;=
+font-weight: inherit !important;line-height: inherit !important;}
+  	body, #bodyTable { height:100% !important; width:100% !important; margin=
+:0 !important; padding:0 !important; }
+  	table, td { border-collapse:collapse; }
+	@media only screen and (max-width: 480px) {
+			table.body {float:left;width:100% !important;padding:0;font-size:13px !i=
+mportant}
+		.izqmob{text-align:left !important; float:left !important; padding-left: =
+25px !important}
+		.ancho{width:100% !important}
+		.ancho2{width:90% !important}
+		.ancho_mob{width:97% !important}
+		.border_none{border: none !important}
+		.ancho260{width:260px !important}
+		.iber{margin:20px 0 0 25% !important}
+		td.izqui{text-align:left !important}
+		.oculto{display:none !important}
+		.pe{width:80% !important;padding-top:3px !important}
+		.izq{text-align:left !important; float:left !important}
+		.right{text-align:right!important; float:right!important}
+		.center{align-content: center;!important}
+		.alto30{height: 32px !important}
+		.ancho25{width:25px!important}
+		.pad_mob{padding: 10px 0px 15px 0px !important}
+    .ancho13{width:13px!important}
+    .txt_box{padding-top: 10px !important}
+    .nopad{padding: 0px !important}
+    .ptop {padding-top: 20px !important}
+	 .ptop10 {padding-top: 5px !important}
+		.mostrar{display: initial !important}
+		 .ancho_tabla3{width: 60% !important}
+		.ancho_tabla5{width: 50% !important}
+    .ancho_tabla2{width: 20% !important}
+    .ancho_tabla{width: 30% !important}
+	.ancho_tabla4{width: 30% !important}
+	=09
+	=09
+		/* Estos son los estilos con los que controlamos la cabecera*/
+		.imgMovil {width: 100%!important; max-width: 100%!important; height: auto=
+ !important; max-height: auto !important; }
+        img.img100pc {width:100% !important; height:auto !important;}
+		.hidearea {width: 0px !important; display: none !important;}
+		.hidearea a {display: none !important;}
+		.hidearea img {display: none !important;}
+		.deviceWidth {width:100%!important; height: auto; }=09
+		/* Fin estilos cabecera*/
+	}=09
+	.Snippet,.ExternalClass{font-size:13px !important}
+	td,tr{border-collapse:collapse !important}
+	table td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+	a{cursor:pointer !important;border:0 !important}
+	img{border:0 !important}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt=3D"string">KH73QUX3E7S7-511873181-952928</mso:_dlc_=
+DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt=3D"string">e857a7de-8def-4b72-bd80-b395c043=
+e8a3</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt=3D"string">https://hogarthww.sharepoint.com/site=
+s/HGRM_Production/_layouts/15/DocIdRedir.aspx?ID=3DKH73QUX3E7S7-511873181-9=
+52928, KH73QUX3E7S7-511873181-952928</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body bgcolor=3D"#FFFFFF" style=3D"font-family:Arial,Helvetica,sans-serif;f=
+ont-size:13px;color:#000511">
+<!--Inicio del texto del PREHEADER-->=20
+
+<span style=3D"display:none; font-size:1px; color:#ffffff; line-height:1px;=
+ font-family:Tahoma, Geneva, sans-serif; max-height:0px; max-width:0px; opa=
+city:0; overflow:hidden; mso-hide:all" class=3D"oculto">=C2=A0</span>=20
+=20
+<!--Fin del texto del PREHEADER-->=20
+=20
+<!--Impression Tag & User Match Tag-->=20
+
+=20
+<!--Fin de Impression Tag & User Match Tag-->=20
+<table width=3D"600" border=3D"0" align=3D"center" cellpadding=3D"0" cellsp=
+acing=3D"0" style=3D"margin: 0 auto" class=3D"body">
+ <tr>
+    <td>
+      <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" class=3D"ancho" align=3D"left">
+     <tr>
+      <td>=C2=A0</td>
+     </tr>
+        <tr>
+          <td style=3D"padding-left:24px; color:#262626;font-size:12px;font=
+-family:Arial,Helvetica,sans-serif" class=3D"izqmob">Si no puede ver correc=
+tamente este mensaje pulsa=C2=A0<a href=3D"https://svwxl.mjt.lu/lnk/CAAACJB=
+b21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/1/=
+kFNyTrJ3b9moIJyyrkvG9A/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBp=
+L3F1ZXJ5L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPVRjZUF1Y1M2WktVRlBVWU9BeWtzSmZ=
+FZEJsTkRrUWx4NnVvRTlFNEdZcDlvZEhSd2N6b3ZMM05sY25acGJtWnZjbTB1Y1hWaFpHbGxibl=
+JqYkc5MVpDNWxkUzloY0drdmNYVmxjbmt2VFdWemMyVnVaMlZ5TDB4aGJtUnBibWRRWVdkbFVYV=
+mxjbmslMmZRbUYwWTJoSlpEMDNOekV4TWpBeU1qVW1VM0JzYVhSSlpEMHhORFUyT0RjMk9TWk1Z=
+VzVrYVc1blVHRm5aVWxrUFdOQ1YyUlpVa2hsTkdFd2VYbFFkMGswTFZRNVpuWlBjM2ROT0RFJTN=
+kJkRhdGE9Qk1uQkNQMzA4Y0d4YkclMmJHTnJEZGlidTlraXFUTjZ5N0d5bnZmUm13dktVM056RX=
+hNakF5TWpVdE1UUTFOamczTnpBdE1nJTNkJTNk" target=3D"_blank" style=3D"color:#0=
+00">aqu=C3=AD</a></td>
+        </tr>
+        <tr>
+      <td>=C2=A0</td>
+      </tr>
+      </table>
+
+    </td>
+  </tr>
+    <tr bgcolor=3D"#626971">
+        <td>
+            <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpaddin=
+g=3D"0">
+                <tr bgcolor=3D"#626971">
+                    <td bgcolor=3D"#626971" class=3D"ancho13"><img src=3D"h=
+ttps://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00315_CUR=
+_separador.png" alt=3D"" width=3D"24" class=3D"ancho13"></td>
+                    <td width=3D"92%" bgcolor=3D"#626971" valign=3D"bottom"=
+>
+                        <table width=3D"40%" border=3D"0" cellspacing=3D"0"=
+ cellpadding=3D"0" align=3D"left" bgcolor=3D"#626971">
+                            <tr bgcolor=3D"#626971">
+                                <td bgcolor=3D"#626971">=C2=A0</td>
+                            </tr>
+                            <tr bgcolor=3D"#626971">
+                                <td bgcolor=3D"#626971" height=3D"60"><a hr=
+ef=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur=
+0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/2/JOXjxn7qrlFw4Gg-BwKqNw/aHR0cHM6Ly9zZX=
+J2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5L01lc3Nlbmdlci9UcmFja2VyUXVlc=
+nk_VXJpPWYxdDJVZTViN1d4RHJqQloxWGM4U0thcXhpUkltdmR0b2NSN3EyRCUyZlpRdG9kSFJ3=
+Y3pvdkwzZDNkeTVqZFhKbGJtVnlaMmxoTG1Wekx3JTNkJTNkJkRhdGE9bVVNdjBjNzNWSWFnSlA=
+1MnVRaGtuNUl1UXJUZ1JZemR4cExxdkgweW1TTTNOekV4TWpBeU1qVXRNVFExTmpnM056QXRNQS=
+UzZCUzZA" target=3D"_blank"><img src=3D"https://iberdrola-images-svfm.s3-eu=
+-west-1.amazonaws.com/iberdrola/00315_CUR_curenergia.png" alt=3D"COMERCIALI=
+ZADOR DE =C3=9ALTIMO RECURSO - Grupo Iberdrola" width=3D"175" height=3D"60"=
+ style=3D"display:block" title=3D"COMERCIALIZADOR DE =C3=9ALTIMO RECURSO - =
+Grupo Iberdrola" border=3D"0"></a></td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td bgcolor=3D"#626971" class=3D"ancho13"><img src=3D"h=
+ttps://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00315_CUR=
+_separador.png" alt=3D"" width=3D"24" class=3D"ancho13"></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr bgcolor=3D"#626971">
+        <td bgcolor=3D"#626971">=C2=A0</td>
+    </tr>
+<tr>
+    <td bgcolor=3D"#e6e6e6"><table width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0">
+      <tbody>
+        <tr>
+          <td width=3D"35" class=3D"ancho25"><img src=3D"https://iberdrola-=
+images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00315_CUR_separador.png" a=
+lt=3D"" width=3D"35" class=3D"ancho25"></td>
+          <td style=3D"color:#427314; font-size:13px; font-family:Arial,Hel=
+vetica,sans-serif; text-align:left; text-decoration: none; padding: 10px 0;=
+">
+              <strong>N=C3=BAmero de contrato:</strong> <span style=3D"colo=
+r:#000000;">357268775</span><br>
+              <!--<strong>Direcci=C3=B3n de suministro:</strong> <span clas=
+s=3D"enlacedireccion"><span style=3D"color:#fb00d5;font-weight: bold">xxxxx=
+xxxx</span></span><br></td>-->
+<td width=3D"35" class=3D"ancho25"><img src=3D"https://iberdrola-images-svf=
+m.s3-eu-west-1.amazonaws.com/iberdrola/00315_CUR_separador.png" alt=3D"" wi=
+dth=3D"35" class=3D"ancho25"></td>
+          </tr>
+        </tbody>
+      </table></td>
+    </tr>
+
+      <!-- ...Bloque Imagen Cabecera.......................................=
+.............. -->
+              <!-- MODELO ESCRITORIO / Cabecera Oculto Movil -->
+<tr class=3D"hidearea">
+  <td align=3D"center" valign=3D"top">
+   <table class=3D"deviceWidth" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"600">
+    <tr>
+     <td align=3D"center" valign=3D"top"><a href=3D"#" target=3D"_blank"><i=
+mg src=3D"https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrol=
+a/00315_CUR_cabecera.png" alt=3D"" width=3D"600" class=3D"img100pc" border=
+=3D"0"></a>
+     </td>
+    </tr>
+   </table>
+  </td>
+ </tr>
+ <!-- End MODELO ESCRITORIO / Cabecera Oculto Movil -->
+
+ <!-- Cabecera Movil / Oculto en Escritorio -->
+ <tr class=3D"imgMovil">
+  <td align=3D"center" valign=3D"top">
+   <table class=3D"deviceWidth" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"600">
+    <tr>
+     <td align=3D"center" valign=3D"top"><a href=3D"#" target=3D"_blank"><i=
+mg src=3D"https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrol=
+a/00315_CUR_cabecera_mob.png" width=3D"1" border=3D"0" class=3D"imgMovil"><=
+/a>
+     </td>
+    </tr>
+   </table>
+  </td>
+ </tr>
+ <!-- END Cabecera Movil / Oculto en Escritorio -->
+
+ <!-- ...END Bloque Imagen Cabecera........................................=
+....... -->
+  <tr>
+      <td>
+          <table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0">
+              <tr>
+                  <td><img src=3D"https://iberdrola-images-svfm.s3-eu-west-=
+1.amazonaws.com/iberdrola/00315_CUR_separador.png" alt=3D"" width=3D"35" he=
+ight=3D"20" class=3D"ancho25"></td>
+                  <td>=C2=A0</td>
+                  <td><img src=3D"https://iberdrola-images-svfm.s3-eu-west-=
+1.amazonaws.com/iberdrola/00315_CUR_separador.png" alt=3D"" width=3D"35" he=
+ight=3D"20" class=3D"ancho25 alto30"></td>
+              </tr>
+
+              <tr>
+          <td>=C2=A0</td>
+          <td align=3D"left" style=3D"color:#333333;font-size:14px;font-fam=
+ily:Arial,Helvetica,sans-serif;line-height:18px; text-align:left">
+              Estimado cliente,<br><br>
+              El pago de <span style=3D"color:#427314"><strong>84.02 euros =
+se ha realizado correctamente</strong>.</span><br><br>
+              Recuerda que puedes consultar el estado de tus facturas y ele=
+gir como pagarlas siempre que quieras a trav=C3=A9s de este enlace:
+          </td>
+          <td>=C2=A0</td>
+        </tr>
+        <tr>
+    <td>=C2=A0</td>
+    <td height=3D"20" align=3D"left">=C2=A0 </td>
+    <td>=C2=A0</td>
+     </tr>
+  <tr>
+    <td>=C2=A0</td>
+    <td align=3D"center"><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAA=
+AAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/3/dfFesIV=
+aPaB-MISbWGWuCg/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ=
+5L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPTluMkRzclJpMWsxaVgzRGJtekJKYXNjZHpOOE=
+RlTTJFSjdUZDV3R1lFeEpvZEhSd2N6b3ZMM2QzZHk1amRYSmxibVZ5WjJsaExtVnpMMmx1Wm04d=
+lkyaGhkR0p2ZEQ5MWMyVnlQVmhIVFZkTVRWcGFVMGhYVDBoTVRFaEhUQSUzZCUzZCZEYXRhPW1V=
+TXYwYzczVklhZ0pQNTJ1UWhrbjVJdVFyVGdSWXpkeHBMcXZIMHltU00zTnpFeE1qQXlNalV0TVR=
+RMU5qZzNOekF0TUElM2QlM2Q" target=3D"_blank"><img src=3D"https://iberdrola-i=
+mages-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00315_CUR_cta1.png" alt=3D"=
+Ver mis opciones de pago" title=3D"Ver mis opciones de pago" width=3D"250">=
+</a></td>
+    <td>=C2=A0</td>
+     </tr>
+        <tr>
+            <td>=C2=A0</td>
+            <td height=3D"20" align=3D"left">=C2=A0 </td>
+            <td>=C2=A0</td>
+        </tr>
+              <tr>
+                  <td>=C2=A0</td>
+                  <td align=3D"right" height=3D"20"></td>
+                  <td>=C2=A0</td>
+              </tr>
+              <tr bgcolor=3D"#626971">
+                  <td bgcolor=3D"#626971">=C2=A0</td>
+                  <td bgcolor=3D"#626971" align=3D"center" style=3D"font-si=
+ze:16px;font-family:Arial,Helvetica,sans-serif;line-height:20px; color:#fff=
+fff; padding: 15px 0"><strong>Curenerg=C3=ADa</strong></td>
+                  <td bgcolor=3D"#626971">=C2=A0</td>
+              </tr>
+
+              <tr bgcolor=3D"#e8e9e9">
+        <td>=C2=A0</td>
+        <td>
+            <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpaddin=
+g=3D"0">
+                <tbody>
+                    <tr>
+                        <td>=C2=A0</td>
+                        <td>=C2=A0</td>
+                        <td>=C2=A0</td>
+                    </tr>
+                    <tr>
+                        <td width=3D"25%" align=3D"center" valign=3D"top" c=
+lass=3D"ancho3"><a href=3D"tel:+34900924660" target=3D"_blank"><img src=3D"=
+https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_ic=
+otel.png" alt=3D"" width=3D"34" style=3D"text-align: center" border=3D"0"><=
+/a></td>
+                        <td align=3D"center" width=3D"25%" class=3D"ancho3"=
+><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAA=
+AAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/4/gIvnRWrWbV0VdTWObj3IcQ/aHR0cHM6=
+Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5L01lc3Nlbmdlci9UcmFja2V=
+yUXVlcnk_VXJpPWYxdDJVZTViN1d4RHJqQloxWGM4U0thcXhpUkltdmR0b2NSN3EyRCUyZlpRdG=
+9kSFJ3Y3pvdkwzZDNkeTVqZFhKbGJtVnlaMmxoTG1Wekx3JTNkJTNkJkRhdGE9bVVNdjBjNzNWS=
+WFnSlA1MnVRaGtuNUl1UXJUZ1JZemR4cExxdkgweW1TTTNOekV4TWpBeU1qVXRNVFExTmpnM056=
+QXRNQSUzZCUzZA" target=3D"_blank"><img src=3D"https://iberdrola-images-svfm=
+.s3-eu-west-1.amazonaws.com/iberdrola/00024_icoweb.png" alt=3D"" width=3D"3=
+4" style=3D"text-align: center" border=3D"0"></a></td>
+                        <td align=3D"center" width=3D"25%" class=3D"ancho3"=
+><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAA=
+AAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/5/qkCy3RrSfEFkg3JMOH9FLw/aHR0cHM6=
+Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5L01lc3Nlbmdlci9UcmFja2V=
+yUXVlcnk_VXJpPW9SekVlQkt1bWsyQWY3MzBBelRDVko5Qm5wTDNWOWVqV2h6VmFDTzliVmhvZE=
+hSd2N6b3ZMMk5zYVdWdWRHVnpZM1Z5TG5CaFoyVXViR2x1YXk5QmNIQkRiR2xsYm5SbGN3JTNkJ=
+TNkJkRhdGE9bVVNdjBjNzNWSWFnSlA1MnVRaGtuNUl1UXJUZ1JZemR4cExxdkgweW1TTTNOekV4=
+TWpBeU1qVXRNVFExTmpnM056QXRNQSUzZCUzZA" target=3D"_blank"><img src=3D"https=
+://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_icoapp.=
+png" alt=3D"" width=3D"34" style=3D"text-align: center" border=3D"0"></a></=
+td>
+                        <td align=3D"center" width=3D"25%" class=3D"ancho3"=
+><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAA=
+AAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/6/jpwSKOUpIP00BiwaY6uv3Q/aHR0cHM6=
+Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5L01lc3Nlbmdlci9UcmFja2V=
+yUXVlcnk_VXJpPTlZVEZlZkxudGg0alFEUkMxNElXJTJmWjVwVlNVaUh5aEJhTFFSVEI0Q1dtbG=
+9kSFJ3Y3pvdkwyOW1hV05wYm1GekxtTjFjbVZ1WlhKbmFXRXVaWE12YzJWaGNtTm8mRGF0YT1tV=
+U12MGM3M1ZJYWdKUDUydVFoa241SXVRclRnUll6ZHhwTHF2SDB5bVNNM056RXhNakF5TWpVdE1U=
+UTFOamczTnpBdE1BJTNkJTNk" target=3D"_blank"><img src=3D"https://iberdrola-i=
+mages-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_icopunto.png" alt=3D"=
+" width=3D"34" style=3D"text-align: center" border=3D"0"></a></td>
+                    </tr>
+                    <tr>
+                        <td height=3D"5" style=3D"font-size: 0"><img src=3D=
+"https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_s=
+eparador.png" alt=3D"" width=3D"5" height=3D"5" style=3D"border: 0"></td>
+                        <td height=3D"5" style=3D"font-size: 0"><img src=3D=
+"https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_s=
+eparador.png" alt=3D"" width=3D"5" height=3D"5" style=3D"border: 0"></td>
+                        <td height=3D"5" style=3D"font-size: 0"><img src=3D=
+"https://iberdrola-images-svfm.s3-eu-west-1.amazonaws.com/iberdrola/00024_s=
+eparador.png" alt=3D"" width=3D"5" height=3D"5" style=3D"border: 0"></td>
+                    </tr>
+                    <tr>
+                        <td align=3D"center" style=3D"color:#666666;font-si=
+ze:10px;font-family:Arial,Helvetica,sans-serif;line-height: 13px; text-alig=
+n:center">
+                            <a href=3D"tel:+34800760719" target=3D"_blank" =
+style=3D"text-decoration: none; color: #666666">800=C2=A0760=C2=A0719</a><b=
+r><a href=3D"tel:+34911253657" target=3D"_blank" style=3D"text-decoration: =
+none; color: #666666">91=C2=A0125=C2=A036=C2=A057</a><br><a href=3D"tel:+34=
+946460196" target=3D"_blank" style=3D"text-decoration: none; color: #666666=
+">94=C2=A0646=C2=A001=C2=A096</a><br>
+                        </td>
+                        <td align=3D"center" style=3D"color:#666666;font-si=
+ze:10px;font-family:Arial,Helvetica,sans-serif;line-height: 13px; text-alig=
+n:center"><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAAAAAAABCD5zEkAA=
+YKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/7/lQGp3QS7vP61KA13rbfU7w=
+/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5L01lc3Nlbmdlci=
+9UcmFja2VyUXVlcnk_VXJpPWYxdDJVZTViN1d4RHJqQloxWGM4U0thcXhpUkltdmR0b2NSN3EyR=
+CUyZlpRdG9kSFJ3Y3pvdkwzZDNkeTVqZFhKbGJtVnlaMmxoTG1Wekx3JTNkJTNkJkRhdGE9bVVN=
+djBjNzNWSWFnSlA1MnVRaGtuNUl1UXJUZ1JZemR4cExxdkgweW1TTTNOekV4TWpBeU1qVXRNVFE=
+xTmpnM056QXRNQSUzZCUzZA" target=3D"_blank" style=3D"text-decoration: none; =
+color: #666666">curenergia.es</a></td>
+                        <td align=3D"center" valign=3D"top" style=3D"color:=
+#666666;font-size:10px;font-family:Arial,Helvetica,sans-serif;line-height:1=
+3px; text-align:center"><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAA=
+AAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/8/tmM_4NXA=
+yJcB-a8NidAevQ/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5=
+L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPW9SekVlQkt1bWsyQWY3MzBBelRDVko5Qm5wTDN=
+WOWVqV2h6VmFDTzliVmhvZEhSd2N6b3ZMMk5zYVdWdWRHVnpZM1Z5TG5CaFoyVXViR2x1YXk5Qm=
+NIQkRiR2xsYm5SbGN3JTNkJTNkJkRhdGE9bVVNdjBjNzNWSWFnSlA1MnVRaGtuNUl1UXJUZ1JZe=
+mR4cExxdkgweW1TTTNOekV4TWpBeU1qVXRNVFExTmpnM056QXRNQSUzZCUzZA" target=3D"_b=
+lank" style=3D"text-decoration: none; color: #666666">App<br>Curenerg=C3=AD=
+a clientes</a></td>
+                        <td align=3D"center" valign=3D"top" style=3D"color:=
+#666666;font-size:10px;font-family:Arial,Helvetica,sans-serif;line-height:1=
+3px; text-align:center"><a href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21cAAAA=
+AAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/9/x9RLS5k4=
+-bK1BTmwyYskqg/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F1ZXJ5=
+L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPTlZVEZlZkxudGg0alFEUkMxNElXJTJmWjVwVlN=
+VaUh5aEJhTFFSVEI0Q1dtbG9kSFJ3Y3pvdkwyOW1hV05wYm1GekxtTjFjbVZ1WlhKbmFXRXVaWE=
+12YzJWaGNtTm8mRGF0YT1tVU12MGM3M1ZJYWdKUDUydVFoa241SXVRclRnUll6ZHhwTHF2SDB5b=
+VNNM056RXhNakF5TWpVdE1UUTFOamczTnpBdE1BJTNkJTNk" target=3D"_blank" style=3D=
+"text-decoration: none; color: #666666">Puntos <br>de Atenci=C3=B3n</a></td=
+>
+                    </tr>
+                    <tr>
+                        <td>=C2=A0</td>
+                        <td>=C2=A0</td>
+                        <td>=C2=A0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </td>
+        <td>=C2=A0</td>
+    </tr>
+<tr bgcolor=3D"#e8e9e9">
+          <td>=C2=A0</td>
+<td align=3D"left" style=3D"color:#00402a;font-size:10px;font-family:Arial,=
+Helvetica,sans-serif;line-height:13px; text-align:left" class=3D"text-dark"=
+>
+Esta direcci=C3=B3n de correo est=C3=A1 destinada =C3=BAnicamente al env=C3=
+=ADo de requerimientos de pago, por favor no conteste a este correo.<br>
+Si usted recibe por error este mensaje, por favor comun=C3=ADquelo a <span>=
+<a href=3D"mailto:clientes@tucurenergia.es" target=3D"_blank" style=3D"text=
+-decoration:none">clientes@tucurenergia.es</a></span> y borre inmediatament=
+e tanto el mensaje como cualquier anexo o copia del mismo, ya que contiene =
+informaci=C3=B3n confidencial, dirigida exclusivamente a su destinatario y =
+cuya utilizaci=C3=B3n o divulgaci=C3=B3n a terceros est=C3=A1n prohibidas p=
+or la ley, pudiendo dar lugar a responsabilidades civiles y/o penales.<br><=
+br></td>
+<td>=C2=A0</td>
+        </tr>
+    <tr bgcolor=3D"#e8e9e9">
+        <td>=C2=A0</td>
+        <td align=3D"left" style=3D"color:#427314;font-size:11px;font-famil=
+y:Arial,Helvetica,sans-serif">
+            <table width=3D"55%" border=3D"0" align=3D"left" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"ancho">
+                <tr>
+                    <td valign=3D"top" style=3D"font-family:Arial, Helvetic=
+a, sans-serif;font-size:11px;line-height:15px;color:#427314">
+                        Comunicaci=C3=B3n realizada por <br>Curenerg=C3=ADa=
+ Comercializador de =C3=9Altimo Recurso, S.A.U.<br>
+                        SGSUR-00527
+                    </td>
+                </tr>
+                <tr>
+                    <td height=3D"10"></td>
+                </tr>
+            </table>
+            <table width=3D"40%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" class=3D"ancho izq" align=3D"right">
+                <tr>
+                    <td align=3D"right" valign=3D"top" style=3D"font-family=
+:Arial, Helvetica, sans-serif;font-size:11px;line-height:15px;color:#427314=
+" class=3D"izq"><strong>=C2=A9 2026 Curenerg=C3=ADa Comercializador<br clas=
+s=3D"oculto"> de =C3=9Altimo Recurso S.A.U.<br>Reservados todos los derecho=
+s.</strong></td>
+                </tr>
+                <tr>
+                    <td height=3D"10"></td>
+                </tr>
+            </table>
+        </td>
+        <td>=C2=A0</td>
+    </tr>
+    <tr bgcolor=3D"#ffffff">
+        <td>=C2=A0</td>
+        <td height=3D"10" align=3D"left">=C2=A0</td>
+        <td>=C2=A0</td>
+    </tr>
+ </table></td>
+  </tr>
+
+<tr>=20
+   <td>=C2=A0</td>
+   <td>=C2=A0</td>
+    <td>=C2=A0</td>=20
+  </tr> =20
+</table>
+<span id=3D"unsubs" style=3D"font-size:11px;font-family:Arial;color:#999999=
+;"></span>
+<img src=3D"https://servinform.quadientcloud.eu/api/query/Messenger/Tracker=
+Query?Uri=3DNYlTCFP8rJyY3HyPugTED8E%2fp2pAo45Wg60BLihIMxBodHRwczovL3NlcnZpb=
+mZvcm0ucXVhZGllbnRjbG91ZC5ldS9tZXNzZW5nZXIvbWFpbC90cmFja2FibGUucG5n&amp;Dat=
+a=3D8sVHT1sbaSvBrqHtyt5f1y3VXS6%2bxAi0CFPCBrLHSH03NzExMjAyMjUtMTQ1Njg3NzAtM=
+w%3d%3d" alt=3D"" height=3D"1" width=3D"1" border=3D"0"/><br/><a style=3D"f=
+ont-family: Arial, sans-serif;" href=3D"https://svwxl.mjt.lu/lnk/CAAACJBb21=
+cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/0/lPy=
+Wrfj7P3psrLorkKC0xg/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvYXBpL3F=
+1ZXJ5L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPVRjZUF1Y1M2WktVRlBVWU9BeWtzSmZFZE=
+JsTkRrUWx4NnVvRTlFNEdZcDlvZEhSd2N6b3ZMM05sY25acGJtWnZjbTB1Y1hWaFpHbGxiblJqY=
+kc5MVpDNWxkUzloY0drdmNYVmxjbmt2VFdWemMyVnVaMlZ5TDB4aGJtUnBibWRRWVdkbFVYVmxj=
+bmslMmZRbUYwWTJoSlpEMDNOekV4TWpBeU1qVW1VM0JzYVhSSlpEMHhORFUyT0RjMk9TWk1ZVzV=
+rYVc1blVHRm5aVWxrUFdOQ1YyUlpVa2hsTkdFd2VYbFFkMGswTFZRNVpuWlBjM2ROT0RFJTNkJk=
+RhdGE9Qk1uQkNQMzA4Y0d4YkclMmJHTnJEZGlidTlraXFUTjZ5N0d5bnZmUm13dktVM056RXhNa=
+kF5TWpVdE1UUTFOamczTnpBdE1nJTNkJTNk?b=3D1">&#8203;</a><a style=3D"text-deco=
+ration: none; display: inline-block;" href=3D"https://svwxl.mjt.lu/lnk/CAAA=
+CJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAAAACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE=
+/0/lPyWrfj7P3psrLorkKC0xg/aHR0cHM6Ly9zZXJ2aW5mb3JtLnF1YWRpZW50Y2xvdWQuZXUvY=
+XBpL3F1ZXJ5L01lc3Nlbmdlci9UcmFja2VyUXVlcnk_VXJpPVRjZUF1Y1M2WktVRlBVWU9BeWtz=
+SmZFZEJsTkRrUWx4NnVvRTlFNEdZcDlvZEhSd2N6b3ZMM05sY25acGJtWnZjbTB1Y1hWaFpHbGx=
+iblJqYkc5MVpDNWxkUzloY0drdmNYVmxjbmt2VFdWemMyVnVaMlZ5TDB4aGJtUnBibWRRWVdkbF=
+VYVmxjbmslMmZRbUYwWTJoSlpEMDNOekV4TWpBeU1qVW1VM0JzYVhSSlpEMHhORFUyT0RjMk9TW=
+k1ZVzVrYVc1blVHRm5aVWxrUFdOQ1YyUlpVa2hsTkdFd2VYbFFkMGswTFZRNVpuWlBjM2ROT0RF=
+JTNkJkRhdGE9Qk1uQkNQMzA4Y0d4YkclMmJHTnJEZGlidTlraXFUTjZ5N0d5bnZmUm13dktVM05=
+6RXhNakF5TWpVdE1UUTFOamczTnpBdE1nJTNkJTNk?b=3D3">
+<img src=3D"https://svwxl.mjt.lu/oo/CAAACJBb21cAAAAAAAAABCD5zEkAAYKIZUQAAAA=
+AACur0wBp8H4b_50Pj6eyQfiOtpea1OUSMwAZzNE/73f96943/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+</a></body>
+</html>
+=

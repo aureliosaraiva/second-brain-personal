@@ -1,0 +1,463 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7301:85c7:b0:328:5411:957a with SMTP id hy7csp5022500dyc;
+        Wed, 2 Sep 2026 01:19:29 -0700 (PDT)
+X-Received: by 2002:a05:600c:a47:b0:499:7a15:fcec with SMTP id 5b1f17b1804b1-49ce5844d77mr45312625e9.13.1788337168899;
+        Wed, 02 Sep 2026 01:19:28 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1788337168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oq8L+xZHbzy9n3WFlc9eIHfrJk4rVnSj/xS583eZh+cWF0Dm6S04T/ODxcBlrhVIam
+         NZt/6HKz/hZu/Ky8npU5dRpeqlw1/1yrU/BQw7WT7dwIGXPGebfpxINb5vl22up7qjvY
+         zUMd/59MGejJy5deWwK/f58HylIYCW1PkIZjZGp06sbNJyvTvap7DR83xNgpQOaH9aog
+         kLtBkBIN6fasXSqisyiospEhWTCnf1UxfrUsppdUJ4ZPlC7nTPzFnzhnKZF2060xj2rf
+         lb3KZRayZ4O/R+3MzQbddQ0GjSq1vb89kbSbDI+EITYLVKQh1LYuboey8mcyBp+DoSZ/
+         p1Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:auto-submitted:content-transfer-encoding:mime-version
+         :subject:message-id:to:reply-to:from:date:dkim-signature
+         :dkim-signature;
+        bh=2frq9g5iH9NfhtFW46nBh2JT5GirPdtMlPTRdleExEk=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=QD5M3JHL88tGHF0dhl0yJ1m0PwETfzJhTvWXG4gESJxV2hlUdlLPgSgQgcL7xL63MT
+         n/K+8bQ+6krzTxVEWCG3oH10Sq1AWMgLXIF4gXPDP1IxTnvAC8PmshTja/ND1OJAptTr
+         IpNykCUY6cVFbwhWyHudhlKmZ4Sc5XenkoKmHYGKsuXaGIzwFXqjoBT8vxgCUdI2eMec
+         8UoM4fLSYnbQKtaKxq3IN+ZNCNX3rOHfMjgzQHKZgKuZqt1xfwaIIH9dMP+Bu/K2G3m3
+         sQmFoBKNPfqiFE9jWVDjT2YFoV5QUMvC5E0a3avkCK3RS3oruV3waAsTkUvkRL3M1iIr
+         raKQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=nazgvfit4bwza3fg6jmezacbrxtyflmk header.b=QfegkRpI;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=YWm7fZ2K;
+       spf=pass (google.com: domain of 010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+Return-Path: <010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com>
+Received: from a89-130.smtp-out.eu-west-1.amazonses.com (a89-130.smtp-out.eu-west-1.amazonses.com. [54.240.89.130])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-48448e73090si4035861f8f.68.2026.09.02.01.19.28
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Sep 2026 01:19:28 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) client-ip=54.240.89.130;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=nazgvfit4bwza3fg6jmezacbrxtyflmk header.b=QfegkRpI;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=YWm7fZ2K;
+       spf=pass (google.com: domain of 010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=nazgvfit4bwza3fg6jmezacbrxtyflmk; d=instructure.com;
+	t=1788337168;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UdBt/Mpx7Od/SqVqIQLqZCdyIsEJfjNbB9nNIr/lmzI=;
+	b=QfegkRpI7sNJ53AZu1lLB71xVJOIobK9UuB3MyQHT/HTXUzyLO7sz0LSRdJNdp0P
+	iTaBFA4Am87TLClhdzdWWQNrzoAWmd9KgS+XOvkcW4p/mpegJ8DXf6YmRHZTV8qTzO7
+	P9Pnkq+uqcM//IW5/sBmj32RzSefTnyB4hWf9w4w=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1788337168;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=UdBt/Mpx7Od/SqVqIQLqZCdyIsEJfjNbB9nNIr/lmzI=;
+	b=YWm7fZ2KCAMpp7uCPphp0f/cw/WqGnBNqJysRx0JQ13l2uDUAZKbQzo4Us2k5DrY
+	z12vfhqAoWzODu68L5GCh76MvggyrPFtSAAbmn8tkoJeHAPg8I/TSiOye3wn3u3fMyi
+	FiHwWZNef6ZLcBHeAe2pwnhSrbXHowwYRw+yHcBg=
+X-On-bounce-route-to: notification-service-failures-dub-prod
+Date: Wed, 2 Sep 2026 08:19:28 +0000
+From: JORGE MORATALLA COLLADO <notifications@instructure.com>
+Reply-To: 
+	JORGE MORATALLA COLLADO via Canvas Notifications <reply+0ac9a6f918d2b95a-17424~136559856-1788337135@eu.notifications.canvaslms.com>
+To: aureliosaraiva@gmail.com
+Message-ID: <010201a06133a067-d04e7066-3334-4b6b-8569-77e2ccea9b9a-000000@eu-west-1.amazonses.com>
+Subject: =?UTF-8?Q?JORGE_MORATALLA_COLLADO_=28IA_FALL_25_M=C3=B3dulo_10:?=
+ =?UTF-8?Q?_TFM_Edici=C3=B3n_04=29_acaba_de_enviarle_un_mensaje_en_Canvas.?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_6a97dc1061741_39b59fd01019b0";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Auto-Submitted: auto-generated
+Feedback-ID: ::1.eu-west-1.CDFBpfQ07SahGQPZB7Ir4JqPGHM3SOPZFkMN2i69bek=:AmazonSES
+X-SES-Outgoing: 2026.09.02-54.240.89.130
+
+
+----==_mimepart_6a97dc1061741_39b59fd01019b0
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+  Tema: TFM
+
+Gracias Aurelio la reviso
+
+El 28 ago 2026, a las 14:26, Aurelio SARAIVA <notifications@instructure.c=
+om> escribi=C3=B3:
+
+=EF=BB=BF
+TFM
+
+Hola Jorge, he entregado la versi=C3=B3n final del TFM.
+
+[Aurelio SARAIVA]
+Aurelio SARAIVA
+<mailto:>
+
+Puede contestar a este mensaje en Canvas respondiendo directamente a este=
+ correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie sesi=
+=C3=B3n en Canvas y responda mediante la bandeja de entrada.
+
+[https://du11hjcvx0uqb.cloudfront.net/dist/images/email_signature-d2c5880=
+612.png]
+Ver este mensaje en Mensajer=C3=ADa <https://campus.europaeducationgroup.=
+es/conversations/2459816>  |  Actualice las configuraciones de sus notifi=
+caciones<https://campus.europaeducationgroup.es/profile/communication>
+
+
+=EF=81=90 Please consider your environmental responsibility before printi=
+ng this e-mail.
+
+De conformidad con lo establecido en el Reglamento (UE) 2016/679 del Parl=
+amento Europeo y del Consejo de 27 de abril de 2016, relativo a la protec=
+ci=C3=B3n de las personas f=C3=ADsicas en lo que respecta al tratamiento =
+de datos personales, le informamos que sus datos ser=C3=A1n tratados en c=
+alidad de responsable del tratamiento, por la entidad que le env=C3=ADa l=
+a presente comunicaci=C3=B3n perteneciente al Grupo Europa Education y co=
+nsultables en nuestra pol=C3=ADtica de privacidad (https://universidadeur=
+opea.com/politica-privacidad/).La finalidad del tratamiento ser=C3=A1 man=
+tener la relaci=C3=B3n adquirida con usted, as=C3=AD como gestionar las c=
+omunicaciones realizadas a trav=C3=A9s del correo electr=C3=B3nico. La ba=
+se de legitimaci=C3=B3n del tratamiento es el mantenimiento de la relaci=C3=
+=B3n contractual y el inter=C3=A9s leg=C3=ADtimo. No se comunicar=C3=A1n =
+o ceder=C3=A1n datos a terceros. Usted podr=C3=A1 ejercitar sus derechos =
+de acceso, rectificaci=C3=B3n o supresi=C3=B3n, limitaci=C3=B3n de su tra=
+tamiento, oposici=C3=B3n, portabilidad y a oponerse a decisiones individu=
+ales automatizadas, en cualquier momento, enviando un correo a dpo@univer=
+sidadeuropea.es<mailto:dpo@universidadeuropea.es>.Puede consultar m=C3=A1=
+s informaci=C3=B3n sobre este tratamiento de datos en la Pol=C3=ADtica de=
+ Privacidad mencionada anteriormente. El contenido de este correo electr=C3=
+=B3nico y sus documentos adjuntos va dirigido =C3=BAnicamente a la person=
+a o entidad que se muestra como destinatario y puede contener datos confi=
+denciales o privilegiados. Si Ud. no es el destinatario y recibe este cor=
+reo electr=C3=B3nico por error, rogamos se ponga en contacto con nosotros=
+ y destruya de inmediato el mensaje por error recibido con todos sus docu=
+mentos adjuntos sin leerlos ni hacer ning=C3=BAn uso de los datos que en =
+ellos figuren, ateni=C3=A9ndose a las consecuencias que de un uso indebid=
+o de dichos datos puedan derivarse.
+
+In accordance with the provisions of Regulation (EU) 2016/679 of the Euro=
+pean Parliament and of the Council of 27 April 2016 on the protection of =
+natural persons with regard to the processing of personal data, we inform=
+ you that your data Will be processed, as the data controller, by the ent=
+ity sending you this communication, which belongs to the Europa Education=
+ Group and can be consulted in our privacy policy (https://universidadeur=
+opea.com/politica-privacidad/).The purpose of the processing will be to m=
+aintain the relationship established with you, as well as to manage commu=
+nications made via email. The legal basis for the processing is the maint=
+enance of the contractual relationship and legitimate interest. No data w=
+ill be communicated or transferred to third parties. You may exercise you=
+r rights of access, rectification, erasure, restriction of processing, ob=
+jection, portability and to object to automated individual decisions at a=
+ny time by sending an email to dpo@universidadeuropea.es<mailto:dpo@unive=
+rsidadeuropea.es>. You can find more information about this data processi=
+ng in the Privacy Policy mentioned above.The content of this e-mail and i=
+ts attachments is intended solely for the person or entity shown as the r=
+ecipient and may contain confidential or privileged information. If you a=
+re not the intended recipient and  have receive this e-mail in error, ple=
+ase contact us and immediately destroy the message and all its attachment=
+s without reading them or making any use of the data contained therein, a=
+ccepting the consequences that may arise from the misuse of such data.
+
+  Puede contestar a este mensaje en Canvas respondiendo directamente a es=
+te correo electr=C3=B3nico o mediante este v=C3=ADnculo: https://campus.e=
+uropaeducationgroup.es/conversations/2459816.  Si debe incluir un archivo=
+ adjunto, inicie sesi=C3=B3n en Canvas y responda mediante la bandeja de =
+entrada.
+
+
+
+
+
+
+
+________________________________________
+
+Ha recibido este mensaje de correo electr=C3=B3nico porque est=C3=A1 part=
+icipando en una o m=C3=A1s clases utilizando Canvas.  Para cambiar o desa=
+ctivar las notificaciones de correo electr=C3=B3nico, visite: =
+
+https://campus.europaeducationgroup.es/profile/communication
+
+
+----==_mimepart_6a97dc1061741_39b59fd01019b0
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html dir=3D"ltr" lang=3D"es">
+<head>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+  <style type=3D"text/css">
+/*
+Changes to font size (14->16) for smaller screens
+table[class=3Dbody] is the only selector that works for all vendors
+*/
+@media only screen and (max-width: 620px) {
+  table[class=3Dbody] p,
+  table[class=3Dbody] ul,
+  table[class=3Dbody] ol,
+  table[class=3Dbody] td,
+  table[class=3Dbody] span,
+  table[class=3Dbody] a {
+    font-size: 16px !important;
+  }
+  /* remove padding for mobile so no gray shows */
+  table[class=3Dbody] .bodycell {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  /* reduce padding from 20->10 for mobile */
+  table[class=3Dbody] .maincell {
+    padding: 10px !important;
+  }
+}
+/*
+ExternalClass fixes Outlook.com / Hotmail emails
+*/
+@media all {
+  .ExternalClass {
+    width: 100%;
+  }
+  .ExternalClass,
+  .ExternalClass p,
+  .ExternalClass span,
+  .ExternalClass font,
+  .ExternalClass td,
+  .ExternalClass div {
+    line-height: 100%;
+  }
+}
+  </style>
+</head>
+<!--
+background: white (could be gray)
+default sans serif fonts, 14px, 1.3, #444444
+vendor prefixes for Outlook (-ms) and iOS (-webkit)
+Margin is capitalized to fix Outlook.com
+-->
+<body class=3D"" style=3D"background-color:#ffffff; font-family:'Open San=
+s', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida Sans Unicode', T=
+ahoma, 'Sans Serif'; font-size:14px; color: #444444; line-height:1.3; Mar=
+gin:0; padding:0; -ms-text-size-adjust:100%; -webkit-font-smoothing:antia=
+liased; -webkit-text-size-adjust:100%;">
+
+  <!-- body: background table (if body has a color, this should match) --=
+>
+  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"body" =
+style=3D"border-collapse:separate; background-color:#ffffff; width:100%; =
+box-sizing:border-box; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+    <tr>
+      <!-- width and max-width so it can scale for mobile -->
+      <td class=3D"bodycell" style=3D"max-width:600px; width:100%; font-f=
+amily:'Open Sans', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida S=
+ans Unicode', Tahoma, 'Sans Serif'; font-size:14px; vertical-align:top; d=
+isplay:block; box-sizing:border-box; padding:10px; Margin:0 auto !importa=
+nt;">
+
+<!-- for older versions of Outlook that don't support max-width -->
+<!--[if (gte mso 9)|(IE)]>
+<table width=3D"600" align=3D"center" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0"><tr><td>
+<![endif]-->
+
+        <!-- main: white box for content -->
+        <table class=3D"main" style=3D"background:#fff; width:100%; borde=
+r-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">
+          <tr>
+            <td class=3D"maincell" style=3D"font-family:sans-serif; font-=
+size:14px; vertical-align:top; box-sizing:border-box; padding:20px;">
+
+                    =
+
+<h4>
+  TFM
+</h4>
+
+<p>
+  Gracias Aurelio la reviso<br/>
+<br/>
+El 28 ago 2026, a las 14:26, Aurelio SARAIVA &lt;notifications@instructur=
+e.com&gt; escribi=C3=B3:<br/>
+<br/>
+=EF=BB=BF<br/>
+TFM<br/>
+<br/>
+Hola Jorge, he entregado la versi=C3=B3n final del TFM.<br/>
+<br/>
+[Aurelio SARAIVA]<br/>
+Aurelio SARAIVA<br/>
+&lt;mailto:&gt;<br/>
+<br/>
+Puede contestar a este mensaje en Canvas respondiendo directamente a este=
+ correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie sesi=
+=C3=B3n en Canvas y responda mediante la bandeja de entrada.<br/>
+<br/>
+[<a href=3D'https://du11hjcvx0uqb.cloudfront.net/dist/images/email_signat=
+ure-d2c5880612.png'>https://du11hjcvx0uqb.cloudfront.net/dist/images/emai=
+l_signature-d2c5880612.png</a>]<br/>
+Ver este mensaje en Mensajer=C3=ADa &lt;<a href=3D'https://campus.europae=
+ducationgroup.es/conversations/2459816'>https://campus.europaeducationgro=
+up.es/conversations/2459816</a>&gt;  |  Actualice las configuraciones de =
+sus notificaciones&lt;<a href=3D'https://campus.europaeducationgroup.es/p=
+rofile/communication'>https://campus.europaeducationgroup.es/profile/comm=
+unication</a>&gt;<br/>
+<br/>
+<br/>
+=EF=81=90 Please consider your environmental responsibility before printi=
+ng this e-mail.<br/>
+<br/>
+De conformidad con lo establecido en el Reglamento (UE) 2016/679 del Parl=
+amento Europeo y del Consejo de 27 de abril de 2016, relativo a la protec=
+ci=C3=B3n de las personas f=C3=ADsicas en lo que respecta al tratamiento =
+de datos personales, le informamos que sus datos ser=C3=A1n tratados en c=
+alidad de responsable del tratamiento, por la entidad que le env=C3=ADa l=
+a presente comunicaci=C3=B3n perteneciente al Grupo Europa Education y co=
+nsultables en nuestra pol=C3=ADtica de privacidad (<a href=3D'https://uni=
+versidadeuropea.com/politica-privacidad/'>https://universidadeuropea.com/=
+politica-privacidad/</a>).La finalidad del tratamiento ser=C3=A1 mantener=
+ la relaci=C3=B3n adquirida con usted, as=C3=AD como gestionar las comuni=
+caciones realizadas a trav=C3=A9s del correo electr=C3=B3nico. La base de=
+ legitimaci=C3=B3n del tratamiento es el mantenimiento de la relaci=C3=B3=
+n contractual y el inter=C3=A9s leg=C3=ADtimo. No se comunicar=C3=A1n o c=
+eder=C3=A1n datos a terceros. Usted podr=C3=A1 ejercitar sus derechos de =
+acceso, rectificaci=C3=B3n o supresi=C3=B3n, limitaci=C3=B3n de su tratam=
+iento, oposici=C3=B3n, portabilidad y a oponerse a decisiones individuale=
+s automatizadas, en cualquier momento, enviando un correo a dpo@universid=
+adeuropea.es&lt;mailto:dpo@universidadeuropea.es&gt;.Puede consultar m=C3=
+=A1s informaci=C3=B3n sobre este tratamiento de datos en la Pol=C3=ADtica=
+ de Privacidad mencionada anteriormente. El contenido de este correo elec=
+tr=C3=B3nico y sus documentos adjuntos va dirigido =C3=BAnicamente a la p=
+ersona o entidad que se muestra como destinatario y puede contener datos =
+confidenciales o privilegiados. Si Ud. no es el destinatario y recibe est=
+e correo electr=C3=B3nico por error, rogamos se ponga en contacto con nos=
+otros y destruya de inmediato el mensaje por error recibido con todos sus=
+ documentos adjuntos sin leerlos ni hacer ning=C3=BAn uso de los datos qu=
+e en ellos figuren, ateni=C3=A9ndose a las consecuencias que de un uso in=
+debido de dichos datos puedan derivarse.<br/>
+<br/>
+In accordance with the provisions of Regulation (EU) 2016/679 of the Euro=
+pean Parliament and of the Council of 27 April 2016 on the protection of =
+natural persons with regard to the processing of personal data, we inform=
+ you that your data Will be processed, as the data controller, by the ent=
+ity sending you this communication, which belongs to the Europa Education=
+ Group and can be consulted in our privacy policy (<a href=3D'https://uni=
+versidadeuropea.com/politica-privacidad/'>https://universidadeuropea.com/=
+politica-privacidad/</a>).The purpose of the processing will be to mainta=
+in the relationship established with you, as well as to manage communicat=
+ions made via email. The legal basis for the processing is the maintenanc=
+e of the contractual relationship and legitimate interest. No data will b=
+e communicated or transferred to third parties. You may exercise your rig=
+hts of access, rectification, erasure, restriction of processing, objecti=
+on, portability and to object to automated individual decisions at any ti=
+me by sending an email to dpo@universidadeuropea.es&lt;mailto:dpo@univers=
+idadeuropea.es&gt;. You can find more information about this data process=
+ing in the Privacy Policy mentioned above.The content of this e-mail and =
+its attachments is intended solely for the person or entity shown as the =
+recipient and may contain confidential or privileged information. If you =
+are not the intended recipient and  have receive this e-mail in error, pl=
+ease contact us and immediately destroy the message and all its attachmen=
+ts without reading them or making any use of the data contained therein, =
+accepting the consequences that may arise from the misuse of such data.
+</p>
+
+  <table border=3D"0" style=3D"border-collapse: collapse">
+    <tr height=3D"30px">
+      <td></td>
+    </tr>
+    <tr >
+      <td align=3D"left" width=3D"50" style=3D"width: 50px"><img style=3D=
+"border-radius: 50px; height: 50px; width: 50px;" height=3D"50" width=3D"=
+50" src=3D"https://canvas.instructure.com/images/messages/avatar-50.png" =
+alt=3D"JORGE MORATALLA COLLADO"> </td>
+      <td width=3D"10"></td>
+      <td>
+        <table border=3D"0" style=3D"font-size: 14px; color: #444444; bac=
+kground-color: #ffffff; font-family: 'Open Sans', 'Lucida Grande', 'Segoe=
+ UI', Arial, Verdana, 'Lucida Sans Unicode', Tahoma, 'Sans Serif';" valig=
+n=3D"top" align=3D"left">
+          <tr>
+            <td valign=3D"bottom" align=3D"left">
+                <b>JORGE MORATALLA COLLADO</b>
+            </td>
+          </tr>
+          <tr>
+            <td valign=3D"top" align=3D"left">
+              <a href=3D"mailto:">
+                =
+
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+<p>Puede contestar a este mensaje en Canvas respondiendo directamente a e=
+ste correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie s=
+esi=C3=B3n en Canvas y responda mediante la bandeja de entrada.</p>
+
+
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.main -->
+
+        <!-- logo: branding -->
+        <table class=3D"logo" style=3D"width:100%; box-sizing:border-box;=
+ border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">=
+
+          <tr>
+            <td class=3D"logocell" style=3D"text-align:center; vertical-a=
+lign:top; box-sizing:border-box; padding:10px;">
+              <img src=3D"https://du11hjcvx0uqb.cloudfront.net/dist/image=
+s/email_signature-d2c5880612.png" alt=3D"">
+            </td>
+          </tr>
+        </table>
+        <!-- /.logo -->
+
+        <!-- footer: gray text below main -->
+        <table class=3D"footer" style=3D"width:100%; box-sizing:border-bo=
+x; border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; =
+">
+          <tr>
+            <td class=3D"footercell" style=3D"font-family:sans-serif; fon=
+t-size:14px; vertical-align:top; color:#a8b9c6; font-size:12px; text-alig=
+n:center; padding:10px; box-sizing:border-box; ">
+
+                <a href=3D"https://campus.europaeducationgroup.es/convers=
+ations/2459816">
+      Ver este mensaje en Mensajer=C3=ADa
+  </a> &nbsp;|&nbsp;
+
+                <a href=3D"https://campus.europaeducationgroup.es/profile=
+/communication" style=3D"white-space: nowrap;">Actualice las configuracio=
+nes de sus notificaciones</a>
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.footer -->
+
+<!--[if (gte mso 9)|(IE)]>
+</td></tr></table>
+<![endif]-->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /.body -->
+
+</body>
+</html>
+
+----==_mimepart_6a97dc1061741_39b59fd01019b0--

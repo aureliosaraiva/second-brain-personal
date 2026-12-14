@@ -1,0 +1,1366 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:5194:b0:299:bf0a:85a6 with SMTP id 20csp742249rwk;
+        Thu, 28 May 2026 01:15:57 -0700 (PDT)
+X-Received: by 2002:a05:6214:5d05:b0:8bc:81:c1db with SMTP id 6a1803df08f44-8cc7b5d27dcmr438151776d6.43.1779956156834;
+        Thu, 28 May 2026 01:15:56 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1779956156; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Q6PgBLM8JD8aBBAWLBE71PdkoN7nM2n4pnOqBazAsodBuUjP8kocVHe1AcCjfitFMD
+         3yHuwx3QFFAusJNHcO0TswtndF4tJftaQRogkgt2D6ypxm/0WB2nBNOVEB7vlYizmtjI
+         LDZ+ZUwD9usEs7W0OhwCu1LcdxXNqac8QED30w6mpyuUvkYC/YkOF+159udbxc5Zbau2
+         xJv4CnDPTf6LGoyJJkZP+oOCJPrWVgQ01B8zV3g0pFHANsCCTBTFVlFhb1SJE9xHYTVU
+         grRRFzTSzxCkr1DPNuHk0Yu+DMNg1MLMx6qWS5fvbjlsdIRyCf9DALIhlRQ7ws0TRlPb
+         uvxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe-post:precedence:mime-version:subject
+         :message-id:to:reply-to:from:date:list-unsubscribe:dkim-signature
+         :dkim-signature;
+        bh=w7mJa/Ienkoevup0zbUZTfuBRPGc9igpbPZK7Agxs90=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=KK8s1kseCNzIDs5ev3Q36Knm5RdeAFjjvdL7G+62dZuSJY6VOgZZXJpmPTm1q4vIdP
+         MvrT9aAjdAIcS5ij/HIVXUfF2evWEPAy4FxBOehX2AulpdHkTKvmqFOi99MVwOJH7g11
+         SxOPACUrmjgULgiyEl0PUeSRLmmwXsYQCkj4NSUQAFSgrjvp6BGP+9OXxPa+HPKczB15
+         0QIDiw0mQ8ioWemzNjZunqker1nXd7hzFGPgZ3o0G51D/ujKjEX7Bfge18pxQ97VnWoZ
+         z+PubGMQWNVCraxltfCaYxNgM8Ri4A+eyCTMWsc3nJD2EaZmgXcWI+do/RgaGWVGl8xP
+         jtLQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@bf57x.hubspotemail.net header.s=hs2 header.b=TgvgbL4H;
+       dkim=pass header.i=@myinvestor.es header.s=hs1 header.b=H3Z0PPf9;
+       spf=pass (google.com: domain of 1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net designates 143.244.94.252 as permitted sender) smtp.mailfrom="1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Return-Path: <1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net>
+Received: from bd77hce.bf57x.hubspotemail.net (bd77hce.bf57x.hubspotemail.net. [143.244.94.252])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8cc8137c6d0si254200576d6.598.2026.05.28.01.15.56
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 28 May 2026 01:15:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net designates 143.244.94.252 as permitted sender) client-ip=143.244.94.252;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bf57x.hubspotemail.net header.s=hs2 header.b=TgvgbL4H;
+       dkim=pass header.i=@myinvestor.es header.s=hs1 header.b=H3Z0PPf9;
+       spf=pass (google.com: domain of 1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net designates 143.244.94.252 as permitted sender) smtp.mailfrom="1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Received: by 172.16.165.25 with SMTP id a0b2377bl4ybydxp56zfks5i6bbra9xeg6dnhkkjvlz;
+        Thu, 28 May 2026 08:15:53 GMT
+DKIM-Signature: v=1; s=hs2; d=bf57x.hubspotemail.net; 
+        i=@bf57x.hubspotemail.net; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=w7mJa/Ienkoevup0zbUZTfuBRPGc9igpbPZK7Agxs90=; 
+        b=TgvgbL4HucNSUe25dsshhnfTRtc+c2tM2ff1p5w/LDEO3KVP9ono3GkZinOR+8
+         2FWRr4+HBuSolYkNmwWiFmprwQTQBoHhxN7omTQ1O4J6eEfsRZnMVEDhAG7d3s0
+         ROc8LdiduQjw8VdGxkrVh0KPDMwVMYTyWMxEZ9LCUflSUuUofUuEIBEUWCwTrAi
+         5wloVOIU6z6OrKq4emEX3iXSgA+Mz/J8jXY6uDRJS3IoH0IceM2EodEkCT+ozD8
+         aXHQGRmLS6Q4x7FNkt0IQfyqjfcJ0ZeuZPvkYQkc3AUKsHePkrGM2i9RJYtLFsD
+         Ggg/DA6IIeyQuHBpSjP9XubZoR9g==; q=dns/txt; t=1779956153; 
+        x=1780218953;
+DKIM-Signature: v=1; s=hs1; d=myinvestor.es; i=@myinvestor.es; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=w7mJa/Ienkoevup0zbUZTfuBRPGc9igpbPZK7Agxs90=; 
+        b=H3Z0PPf9ChXt/E77n3jw4U8EUPwMY8tbtNGQeT0dhlWUCeDfDX64wb2W7VQNos
+         zkK3QLFOETCtybynKyoytL/HU98dn9n/IsaAObwo2XLQKBZa+sOgxJ4ESOMvCBM
+         Y70K47feyggYMTnGZRF2JkdpxoP1wMvA40sk+3Z8l9HosQmuXoKtJVSMbbYVd7I
+         RwJS65XKzLLC6ANPbniWb9jdc16NUUFe5qIR8XgKAcVGrhU+wFlPDLRQ37kwo0q
+         tx8Jf3wxTIabBUltqCMRwIXe+4Dw2lH7hkOR1+uqRWnSurGSSUEEHYmqNp4HXwA
+         fOmjd5rbXeZYS4PKhLMnEzzo0wiA==; q=dns/txt; t=1779956153; 
+        x=1780218953;
+Return-Path: <1axb3ri5wspfxzl79vg23y4cgapmuiul044r3u-aureliosaraiva=gmail.com@bf57x.hubspotemail.net>
+X-HS-Cid: 1axfvia68nfjpvli6v3kxko1hlpx0gap9ubn0a
+List-Unsubscribe: <mailto:1axdfsue6wvgsh21la8t8x4rmuz69ia1e3ni9m-aureliosaraiva=gmail.com@bf57x.hubspotemail.net?subject=unsubscribe>, <https://hs-4268397.s.hubspotemail.net/subscription-preferences/v2/unsubscribe-all?data=aM2L-Qv4YyCMW2LmQ5D6KfTlgW8DXb4117ql15Vlbc4P6fBpHDW9c2_kp79M3zBW8JSPhr3gFflGW6vD4D_4Ghg5gW16mYf_4pFzDWN4-Cx2wq9-1yW65M_--8b-KsmW76NYq742rwRHW1RvtVy7jrv3rw2fzRDjfpQ2>
+Date: Thu, 28 May 2026 10:15:53 +0200
+From: MyInvestor <comunicaciones@myinvestor.es>
+Reply-To: no-reply@myinvestor.es
+To: aureliosaraiva@gmail.com
+Message-ID: <1779956152202.d0043efb-6cd5-48f6-96d4-6d07e707d24c@bf57x.hubspotemail.net>
+Subject: =?utf-8?Q?Cu=C3=A9ntanos_tu_experiencia?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_7045_1202320770.1779956153352"
+Precedence: bulk
+X-Report-Abuse-To: abuse@hubspot.com (see
+ https://policy.hubspot.com/abuse-complaints)
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: aectrsv:aig8x5t9:aidf:HubSpot
+
+------=_Part_7045_1202320770.1779956153352
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+=C2=A1Ay=C3=BAdanos a mejorar! Queremos saber todo lo que esperas de nosotr=
+os, lo que fue bien y lo que fue menos bien.
+
+Email_Rescate
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+Encuesta de satisfacci=C3=B3n
+
+=E2=80=8A
+
+=E2=80=8A
+
+Hola, AURELIO:
+
+=E2=80=8A
+
+=C2=BFQu=C3=A9 tal te va con MyInvestor? =C2=BFEchas algo de menos?
+
+Este es tu momento para decirnos todo lo que esperas de nosotros, lo que es=
+t=C3=A1 yendo bien y menos bien.
+
+No te llevar=C3=A1 m=C3=A1s de 5 minutos y nos ayudar=C3=A1 a mejorar nuest=
+ros productos y servicios.
+
+=E2=80=8A
+
+=E2=80=8A
+
+Quiero dar mi opini=C3=B3n
+
+=E2=80=8A
+
+(https://myinvestor.limesurvey.net/625729?lang=3Des&CID=3D003665576&CP=3D0&=
+CCI=3D0&CPA=3D1&CPF=3D0&CCC=3D0&CPP=3D0&CH=3D0&CI=3D1&CIA=3D0&CIPP=3D0&CIF=
+=3D1&CICI=3D1&CIU=3D0&CTF=3D0&CSH=3D0&CAT=3D1&CATT=3D0&CATE=3D0&CTD=3D0&CTC=
+=3D1&CS=3D0&CSV=3D0&CSM=3D0&CSC=3D0&CD=3D1&CDV6=3D0&CSF=3D0&CCR=3D0&CNAP=3D=
+0&CPR=3D0&newtest=3DY )
+
+=E2=80=8A
+
+=E2=80=8A
+
+Muchas gracias por tu confianza
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+=E2=80=8A
+
+Sobre MyInvestor
+
+MyInvestor es un neobanco experto en inversi=C3=B3n. Est=C3=A1 supervisado =
+por el Banco de Espa=C3=B1a y la Comisi=C3=B3n Nacional del Mercado de Valo=
+res. Tus ahorros est=C3=A1n garantizados por el
+Fondo Espa=C3=B1ol de Garant=C3=ADa de Dep=C3=B3sitos.
+
+(https://cw5pp04.na1.hubspotlinks.com/Ctc/S+113/cw5Pp04/VVTGhv1lh6DcW5rg6wK=
+4Vym_yW4lQ0X35hhCszN4Yn9Mv2_2-RW50kgx26lZ3mMW418CJV2vp1BgW24w1ml21vqhnW6dTj=
+GP5bXxHgW8zcYtC3Zr922N24PRVY5j1v1Vp8XDY2L4dVQW7FTLJf1BxlNbVVv__N5spBS6W613l=
+T51s8YnpN6KbkCgWhd2zW92NQj_2zvLTnW9c9lfV1Cb9_HW36KMzZ253rk1VQpC33350QYVW4qt=
+CFZ65Bmr4W4CL_hl3qX5SfdVjxkb04 )
+
+Puedes consultar todos los detalles de nuestros productos en
+myinvestor.es
+
+(https://cw5pp04.na1.hubspotlinks.com/Ctc/S+113/cw5Pp04/VVTGhv1lh6DcW5rg6wK=
+4Vym_yW4lQ0X35hhCszW4Yn9M94PqfyrV1J0Lf8Mxl4YW4WbZMc8_S8CTW4LCKSy7xFwYRW7wL9=
+b68Y357rW8FdfFQ1f8-zMW7Nr4hn7WVMMxW5vXlLY1mhHndW7N5MWT1YcT9BW1qF7Dh1_fZ9JMz=
+z-5tnJDz4W6HvCWx4JF9sZW9jblXG8lt4XmW8GcWLp6FCl6xVWngG357tZN3W5YhW9_6qM09221=
+L2 )
+
+En MyInvestor nos tomamos muy en serio el tratamiento de los datos personal=
+es de nuestros clientes o de quienes se interesan por nuestros productos y =
+servicios. Por eso queremos que puedas consultar en cualquier momento la in=
+formaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica co=
+mo cliente de MyInvestor
+en este enlace. (https://cw5pp04.na1.hubspotlinks.com/Ctc/S+113/cw5Pp04/VVT=
+Ghv1lh6DcW5rg6wK4Vym_yW4lQ0X35hhCszN4Yn9MP2_2-RW5BW0B06lZ3lYW4gMytL8zM02vW6=
+3MCbX84YrZXW4kZ3ZF5l12ScW1ZgcHK47YKnDW45Pdmc140wPxW4wbchx47FBfVW7BkvdD8K7kg=
+DW2Z33Gb3gPJ_2W22Tqsd8tWZxlW5yhR8m12Mmn0N93wHdqmhkQXN32B2tMLFKZjN4GYgNztfmg=
+lW69BNj-8rwVjbW7QJ1Gp5Z-TrxW3Zsm-n5wBty3W265VGZ7QFyMnW6HXykB7Zhrq5f5v6ZDg04=
+ )
+
+MyInvestor Banco S.A., C/ Columela, 8, Madrid, Espa=C3=B1a 28001, Espa=C3=
+=B1a
+
+Darme de baja (https://hs-4268397.s.hubspotemail.net/hs/preferences-center/=
+es/direct?data=3DW2nXS-N30h-RPW4t60H-3dtZs2W36FB7K3f_BnLW3R7mn93yXns1W2KS8g=
+32HzmDHW1N5cpn2r0gHrW4hfgFx32jzCVW2nJn4R4cH6trW3QNR2L2-GLwZW4mH8xP45qc5gW43=
+GNWs36F2CtW4kH14v47tpqHW4pxT4645W4zSW2-nql821hnnZW3BWPjd4krys-W3z7tJ82xYj48=
+W3H4rBd1NdJHwW47xf3l23gNPkW24_6lY1NhzssW1XdHN12YHnh8W20Zxwf30qH-kW2x_-M01Q5=
+qQnW1W_kG33yPMPtW218K9p2qBLrpW2YprGH3bxLqnW3d2Kz-3F8nv7W4rCW811LF3WLW2PhyF1=
+4rwsp1W49kHvn3C15Q9W383vQR1SbbXrW4r4b512KDvwBW2KVyX149yfzYW1QbLK232k4mhW3SK=
+Fdw2xR2ZHW4cJt3J4kJH5YW2sTz993VMXtYW1QhPRF1ZsY4xW3g22yF49QrK-W2TrX1G2CZb4RW=
+1BKfpp47xj1SW1Bhlzr2WpFFSW20W7j61SqfrbW2r85dd3T3PjZW3K2VLZ2vRbx9W3gjf3d3Mbc=
+MPW1Qmxn-36j8KZW1LhP8l3QBkrsW2qWnNt2nGGXLW2w0FXM49S4RJW3zgD-C1Qld8SW2w0cY13=
+bhPSPW400vkx4pr5RTW365mZz3GSWDNW3zfnn92KyM4mW3ZvSxp2w40M8W1QfK5z2zWVlPW43Wf=
+Vc2YtbyWW2-Mnqv2qV4WpW4fLN6H2-JVcwf3XX4N-04 )
+Gestionar preferencias (https://hs-4268397.s.hubspotemail.net/hs/preference=
+s-center/es/page?data=3DW2nXS-N30h-RPW4t60H-3dtZs2W36FB7K3f_BnLW3R7mn93yXns=
+1W2KS8g32HzmDHW1N5cpn2r0gHrW4hfgFx32jzCVW2nJn4R4cH6trW3QNR2L2-GLwZW4mH8xP45=
+qc5gW43GNWs36F2CtW4kH14v47tpqHW4pxT4645W4zSW2-nql821hnnZW3BWPjd4krys-W3z7tJ=
+82xYj48W3H4rBd1NdJHwW47xf3l23gNPkW24_6lY1NhzssW1XdHN12YHnh8W20Zxwf30qH-kW2x=
+_-M01Q5qQnW1W_kG33yPMPtW218K9p2qBLrpW2YprGH3bxLqnW3d2Kz-3F8nv7W4rCW811LF3WL=
+W2PhyF14rwsp1W49kHvn3C15Q9W383vQR1SbbXrW4r4b512KDvwBW2KVyX149yfzYW1QbLK232k=
+4mhW3SKFdw2xR2ZHW4cJt3J4kJH5YW2sTz993VMXtYW1QhPRF1ZsY4xW3g22yF49QrK-W2TrX1G=
+2CZb4RW1BKfpp47xj1SW1Bhlzr2WpFFSW20W7j61SqfrbW2r85dd3T3PjZW3K2VLZ2vRbx9W3gj=
+f3d3MbcMPW1Qmxn-36j8KZW1LhP8l3QBkrsW2qWnNt2nGGXLW2w0FXM49S4RJW3zgD-C1Qld8SW=
+2w0cY13bhPSPW400vkx4pr5RTW365mZz3GSWDNW3zfnn92KyM4mW3ZvSxp2w40M8W1QfK5z2zWV=
+lPW43WfVc2YtbyWW2-Mnqv2qV4WpW4fLN6H2-JVcwf3XX4N-04 )
+------=_Part_7045_1202320770.1779956153352
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www=
+.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3=
+.org/1999/xhtml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:=
+v=3D"urn:schemas-microsoft-com:vml" lang=3D"es"><head>
+    <title>Cu=C3=A9ntanos tu experiencia</title>
+    <meta property=3D"og:title" content=3D"Cu=C3=A9ntanos tu experiencia">
+    <meta name=3D"twitter:title" content=3D"Cu=C3=A9ntanos tu experiencia">
+   =20
+   =20
+   =20
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:cont=
+ent-box !important;box-sizing:content-box !important;vertical-align:middle}=
+.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px=
+ 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px=
+}.hs-breadcrumb-menu-divider:before{content:'=E2=80=BA';padding-left:10px}.=
+hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 2=
+0px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:n=
+one;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1p=
+x, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;w=
+idth:1px}
+</style>
+<!-- $$__SECOND_PASS_CSS_HEAD__$$ -->
+    <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    <w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+      <w:DontUseAdvancedTypographyReadingMail/>
+    </w:WordDocument>
+  </xml>
+ =20
+  <style>
+    ul > li {
+      text-indent: -1em;
+    }
+  </style>
+<![endif]-->
+<!--[if mso]>
+<style type=3D"text/css">
+ body, td {font-family: Arial, Helvetica, sans-serif;}
+ .hse-body-wrapper-table {background-color: #EAF0F6;}
+</style>
+<![endif]-->
+<!--[if mso | IE]>
+  <style type=3D"text/css">
+    .hse-column-container { border: none !important; padding: 0 !important;=
+ }
+  </style>
+<![endif]-->
+   =20
+     =20
+ =20
+ =20
+   =20
+  <meta name=3D"generator" content=3D"HubSpot"><meta property=3D"og:url" co=
+ntent=3D"https://myinvestor-4268397.hs-sites.com/-temporary-slug-f49602af-c=
+533-45c6-9064-1e64dc4ca539"><meta name=3D"robots" content=3D"noindex,follow=
+"><!--[if !((mso)|(IE))]><!-- --><style type=3D"text/css">@media only scree=
+n and (max-width:639px){img.stretch-on-mobile,.hs_rss_email_entries_table i=
+mg,.hs-stretch-cta .hs-cta-img{height:auto !important;width:100% !important=
+}
+.display_block_on_small_screens{display:block}.hs_padded{padding-left:20px =
+!important;padding-right:20px !important}
+.hs-hm,table.hs-hm{display:none}.hs-hd{display:block !important}table.hs-hd=
+{display:table !important}
+}@media only screen and (max-width:639px){.hse-border-m{border-left:1px sol=
+id #eaf0f6 !important;border-right:1px solid #eaf0f6 !important;box-sizing:=
+border-box}
+.hse-border-bottom-m{border-bottom:1px solid #eaf0f6 !important}.hse-border=
+-top-m{border-top:1px solid #eaf0f6 !important}
+.hse-border-top-hm{border-top:none !important}.hse-border-bottom-hm{border-=
+bottom:none !important}
+}.moz-text-html .hse-column-container{max-width:600px !important;width:600p=
+x !important}
+.moz-text-html .hse-column{display:table-cell;vertical-align:top}.moz-text-=
+html .hse-section .hse-size-12{max-width:600px !important;width:600px !impo=
+rtant}
+@media only screen and (min-width:640px){.hse-column-container{max-width:60=
+0px !important;width:600px !important}
+.hse-column{display:table-cell;vertical-align:top}.hse-section .hse-size-12=
+{max-width:600px !important;width:600px !important}
+}@media only screen and (max-width:639px){ #section-0 .hse-column-container=
+{padding-top:0px !important;padding-bottom:0px !important;background-color:=
+transparent !important}
+#section-0{background-color:#fff !important} }</style><!--<![endif]--><styl=
+e type=3D"text/css">#hs_body #hs_cos_wrapper_main a[x-apple-data-detectors]=
+{color:inherit !important;text-decoration:none !important;font-size:inherit=
+ !important;font-family:inherit !important;font-weight:inherit !important;l=
+ine-height:inherit !important}
+a{text-decoration:underline}p{margin:0}body{-ms-text-size-adjust:100%;-webk=
+it-text-size-adjust:100%;-webkit-font-smoothing:antialiased;moz-osx-font-sm=
+oothing:grayscale}
+table{border-spacing:0;mso-table-lspace:0;mso-table-rspace:0}table,td{borde=
+r-collapse:collapse}
+img{-ms-interpolation-mode:bicubic}p,a,li,td,blockquote{mso-line-height-rul=
+e:exactly}
+.ShadowHTML p,.sh-modified-inline p{margin:0}</style></head>
+  <body id=3D"hs_body" bgcolor=3D"#ffffff" width=3D"100%" style=3D"font-fam=
+ily:Arial, sans-serif; font-size:15px; color:#23496d; word-break:break-word=
+; background-color:#ffffff; margin:0; padding:0!important; mso-line-height-=
+rule:exactly">
+    <div id=3D"preview_text" style=3D"display:none;font-size:1px;color:#EAF=
+0F6;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;=
+" lang=3D"es">=C2=A1Ay=C3=BAdanos a mejorar! Queremos saber todo lo que esp=
+eras de nosotros, lo que fue bien y lo que fue menos bien.=E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD &nbsp;
+</div>
+   =20
+<!--[if gte mso 9]>
+<v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fill=3D"t">
+    <v:fill type=3D"tile" size=3D"100%,100%" color=3D"#ffffff"/>
+</v:background>
+<![endif]-->
+    <div class=3D"hse-body-background" lang=3D"es" style=3D"background-colo=
+r:#eaf0f6" bgcolor=3D"#eaf0f6">
+      <table role=3D"presentation" class=3D"hse-body-wrapper-table" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"margin:0; padding:0; width:100% !impo=
+rtant; min-width:320px !important; height:100% !important" width=3D"100%" h=
+eight=3D"100%">
+        <tbody><tr>
+          <td class=3D"hse-body-wrapper-td" valign=3D"top" style=3D"font-fa=
+mily:Arial, sans-serif; font-size:15px; color:#23496d; word-break:break-wor=
+d">
+            <div id=3D"hs_cos_wrapper_main" class=3D"hs_cos_wrapper hs_cos_=
+wrapper_widget hs_cos_wrapper_type_dnd_area" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"dnd_area">  <div id=3D"section-0" class=3D"hse-section" =
+style=3D"padding-left:10px; padding-right:10px; background-color:#ffffff" b=
+gcolor=3D"#ffffff">
+   =20
+     =20
+      <!--[if gte mso 9]><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"widt=
+h:100%" bgcolor=3D"#ffffff"><tbody><tr><td valign=3D"top"><![endif]-->
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation">
+      <tr>
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-0-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:b=
+reak-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module-0-0-0" class=
+=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=
+=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-=
+general-type=3D"widget" data-hs-cos-type=3D"module">
+<meta charset=3D"utf-8">
+<meta content=3D"width=3Ddevice-width" name=3D"viewport">
+<meta content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible">
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta content=3D"telephone=3Dno,address=3Dno,email=3Dno,date=3Dno,url=3Dno"=
+ name=3D"format-detection">
+<title>Email_Rescate</title>
+<!--[if mso]>
+            <style>
+                * {
+                    font-family: sans-serif !important;
+                }
+            </style>
+        <![endif]-->
+<!--[if !mso]><!-->
+<!-- <![endif]-->
+<style>
+html {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+* {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+td {
+    vertical-align: top;
+    mso-table-lspace: 0pt !important;
+    mso-table-rspace: 0pt !important;
+}
+a {
+    text-decoration: none;
+}
+img {
+    -ms-interpolation-mode:bicubic;
+}
+@media only screen and (min-device-width: 320px) and (max-device-width: 374=
+px) {
+    u ~ div .email-container {
+        min-width: 320px !important;
+    }
+}
+@media only screen and (min-device-width: 375px) and (max-device-width: 413=
+px) {
+    u ~ div .email-container {
+        min-width: 375px !important;
+    }
+}
+@media only screen and (min-device-width: 414px) {
+    u ~ div .email-container {
+        min-width: 414px !important;
+    }
+}
+</style>
+<!--[if gte mso 9]>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+        <![endif]-->
+<style>
+@media only screen and (max-device-width: 599px), only screen and (max-widt=
+h: 599px) {
+    .eh {
+        height:auto !important;
+    }
+    .desktop {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        min-height: 0 !important;
+    }
+    .mobile {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        float: none !important;
+    }
+    .email-container {
+        width: 100% !important;
+        margin: auto !important;
+    }
+    .stack-column,
+    .stack-column-center {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        direction: ltr !important;
+    }
+    .wid-auto {
+        width:auto !important;
+    }
+    .table-w-full-mobile {
+        width: 100%;
+    }
+    .full-button {
+        width: 100% !important;
+    }
+   =20
+   =20
+    .mobile-center {
+        text-align: center;
+    }
+    .mobile-center > table {
+        display: inline-block;
+        vertical-align: inherit;
+    }
+    .mobile-left {
+        text-align: left;
+    }
+    .mobile-left > table {
+        display: inline-block;
+        vertical-align: inherit;
+    }
+    .mobile-right {
+        text-align: right;
+    }
+    .mobile-right > table {
+        display: inline-block;
+        vertical-align: inherit;
+    }
+}
+</style>
+<div style=3D"background-color:#ffffff">
+<!--[if gte mso 9]>
+                <v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fil=
+l=3D"t">
+                <v:fill type=3D"tile" color=3D"#ffffff"/>
+                </v:background>
+                <![endif]-->
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tbody><tr>
+<td valign=3D"top" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word">
+<table bgcolor=3D"#ffffff" style=3D"margin:0 auto;" align=3D"center" id=3D"=
+brick_container" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"=
+600" class=3D"email-container">
+<tbody><tr>
+<td width=3D"600" style=3D"font-family:Arial, sans-serif; font-size:15px; c=
+olor:#23496d; word-break:break-word">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"600" align=3D"center" style=3D"font-family:Arial, sans-serif; =
+font-size:15px; color:#23496d; word-break:break-word; background-color:#fff=
+fff" bgcolor=3D"#ffffff">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word; background-color:#ff=
+ffff" bgcolor=3D"#ffffff">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word; vertical-align:middle; background-c=
+olor:#ffffff; border-radius:8px; padding-left:16px; padding-right:16px" bgc=
+olor=3D"#ffffff">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:8px; height:8px; font-size:8px">=E2=80=8A</div>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"155" align=3D"center=
+"><img src=3D"https://media.marka-img.com/8cc756aa/xN1hqYWd9iTI5ih8ltq6mWZj=
+glbzrv.png" width=3D"155" border=3D"0" style=3D"outline:none; text-decorati=
+on:none; min-width:155px; width:155px; height:auto; display:block" height=
+=3D"auto"></td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:8px; height:8px; font-size:8px">=E2=80=8A</div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:40px; height:40px; font-size:40px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word; vertical-align:middl=
+e; height:200px; background-color:#dff1ed; border-radius:16px" bgcolor=3D"#=
+dff1ed" height=3D"200">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:16px; height:16px; font-size:16px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"600" align=3D"center=
+"><img src=3D"https://hs-4268397.f.hubspotemail.net/hub/4268397/hubfs/Comun=
+icaciones-myinvestor-1.png?width=3D1200&amp;upscale=3Dtrue&amp;name=3DComun=
+icaciones-myinvestor-1.png" width=3D"600" border=3D"0" style=3D"outline:non=
+e; text-decoration:none; width:100%; height:auto; display:block" height=3D"=
+auto"></td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:16px; height:16px; font-size:16px">=E2=80=8A</div=
+>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:40px; height:40px; font-size:40px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word">
+<div style=3D"line-height:40px;text-align:center;"><span style=3D"color:#28=
+2828;font-weight:700;font-family:Arial,Arial,sans-serif;font-size:32px;line=
+-height:40px;text-align:center;">Encuesta de satisfacci=C3=B3n</span></div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:40px; height:40px; font-size:40px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word; background-color:#f1=
+f1f1; border-radius:16px; padding-left:24px; padding-right:24px" bgcolor=3D=
+"#f1f1f1">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:32px; height:32px; font-size:32px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:24px;text-align:left;"><span style=3D"color:#2828=
+28;font-weight:700;font-family:Arial,Arial,sans-serif;font-size:16px;line-h=
+eight:24px;text-align:left;">Hola, AURELIO:</span></div>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:16px; height:16px; font-size:16px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:24px;text-align:left;"><span style=3D"color:#2828=
+28;font-family:Arial,Arial,sans-serif;font-size:16px;line-height:24px;text-=
+align:left;">=C2=BFQu=C3=A9 tal te va con MyInvestor? =C2=BFEchas algo de m=
+enos? <br>
+Este es tu momento para decirnos todo lo que esperas de nosotros, lo que es=
+t=C3=A1 yendo bien y menos bien.<br>
+=20
+No te llevar=C3=A1 m=C3=A1s de 5 minutos y nos ayudar=C3=A1 a mejorar nuest=
+ros productos y servicios. </span></div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+</td>
+</tr>
+ =20
+</tbody></table>
+</td>
+</tr>
+ =20
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:24px; height:24px; font-size:24px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<a href=3D"https://myinvestor.limesurvey.net/625729?lang=3Des&amp;CID=3D003=
+665576&amp;CP=3D0&amp;CCI=3D0&amp;CPA=3D1&amp;CPF=3D0&amp;CCC=3D0&amp;CPP=
+=3D0&amp;CH=3D0&amp;CI=3D1&amp;CIA=3D0&amp;CIPP=3D0&amp;CIF=3D1&amp;CICI=3D=
+1&amp;CIU=3D0&amp;CTF=3D0&amp;CSH=3D0&amp;CAT=3D1&amp;CATT=3D0&amp;CATE=3D0=
+&amp;CTD=3D0&amp;CTC=3D1&amp;CS=3D0&amp;CSV=3D0&amp;CSM=3D0&amp;CSC=3D0&amp=
+;CD=3D1&amp;CDV6=3D0&amp;CSF=3D0&amp;CCR=3D0&amp;CNAP=3D0&amp;CPR=3D0&amp;n=
+ewtest=3DY" style=3D"color:#00a4bd" data-hs-link-id=3D"0" data-hs-link-id-v=
+2=3D"czSaVT7Q" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word; vertical-align:middle; background-c=
+olor:#0046de; border-radius:40px; padding-left:24px; padding-right:24px" bg=
+color=3D"#0046de">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:12px; height:12px; font-size:12px">=E2=80=8A</div=
+>
+</td>
+</tr>
+ =20
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" align=3D"center">
+<div style=3D"line-height:24px;text-align:center;"><span style=3D"color:#ff=
+ffff;font-weight:700;font-family:Arial,Arial,sans-serif;font-size:16px;line=
+-height:24px;text-align:center;">Quiero dar mi opini=C3=B3n</span></div>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:12px; height:12px; font-size:12px">=E2=80=8A</div=
+>
+</td>
+</tr>
+ =20
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+  <tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:32px; height:32px; font-size:32px">=E2=80=8A</div=
+>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+ =20
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:40px; height:40px; font-size:40px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word; background-color:#ff=
+ffff" bgcolor=3D"#ffffff">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word">
+<div style=3D"line-height:24px;text-align:center;"><span style=3D"color:#28=
+2828;font-weight:700;font-family:Arial,Arial,sans-serif;font-size:20px;line=
+-height:24px;text-align:center;">Muchas gracias por tu confianza</span></di=
+v>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:40px; height:40px; font-size:40px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word; vertical-align:middl=
+e">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"100%">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td width=3D"100%" align=3D"center" style=3D"font-family:Arial, sans-serif;=
+ font-size:15px; color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td align=3D"center" style=3D"font-family:Arial, sans-serif; font-size:15px=
+; color:#23496d; word-break:break-word">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"116" align=3D"center" style=3D"font-family:Arial, sans-serif; =
+font-size:15px; color:#23496d; word-break:break-word"><img src=3D"https://m=
+edia.marka-img.com/8cc756aa/YBuLQaxC9Gvr62hrhonNx8FYKevbQY.png" width=3D"11=
+6" border=3D"0" style=3D"outline:none; text-decoration:none; min-width:116p=
+x; width:116px; height:auto; display:block" height=3D"auto"></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:32px; height:32px; font-size:32px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://www.facebook.com/MyInvestorES/" style=3D"color:#00a4bd" =
+data-hs-link-id=3D"0" data-hs-link-id-v2=3D"K24ZuTYH" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/dZU2wMfcns4AMTNhBXckgsjfrcJbLp.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://twitter.com/MyInvestorES" style=3D"color:#00a4bd" data-h=
+s-link-id=3D"0" data-hs-link-id-v2=3D"TOkwPsYY" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/94bGp6c6lMj9HZskf1yk3jiXHAFeqd.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://www.instagram.com/myinvestores" style=3D"color:#00a4bd" =
+data-hs-link-id=3D"0" data-hs-link-id-v2=3D"CyxGTBmx" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/PgsjW9SdRSh39LKbxyqC2MvZWVBmqn.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://t.me/myinvestornews" style=3D"color:#00a4bd" data-hs-lin=
+k-id=3D"0" data-hs-link-id-v2=3D"t1hSL5PE" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/uZ4CWb5g9BY2ZuPad16aFHxAJ6J0wD.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://www.linkedin.com/company/myinvestor/" style=3D"color:#00=
+a4bd" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"KPp9fu4P" target=3D"_blan=
+k">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/dEkvZhkpnzlpCQvOIgLf3ceSJo3mYH.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://www.youtube.com/channel/UCc9nsd1tjDdw32wLcM5OOWQ" style=
+=3D"color:#00a4bd" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"iTxsUm4+" ta=
+rget=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/i3OhB0aVJEHQPnFiTeE3EAMn1iH4mG.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://open.spotify.com/show/1wtNYaVyWpEWKVPLrtraoZ?si=3DrWddTT=
+Y7Q2ebU6YJbFG9Rw" style=3D"color:#00a4bd" data-hs-link-id=3D"0" data-hs-lin=
+k-id-v2=3D"sENgnovZ" target=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/L8YCNteHU8DmjXEqB0J8QP6GDBsO7P.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; width:9.71%" width=3D"9.71%">=E2=80=8A</td>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24">
+<a href=3D"https://www.ivoox.com/escuchar-myinvestor_nq_742061_1.html" styl=
+e=3D"color:#00a4bd" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"+hQ1MoUh" t=
+arget=3D"_blank">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"24" style=3D"font-family:Arial, sans-serif; font-size:15px; co=
+lor:#23496d; word-break:break-word; vertical-align:middle">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"24"><img src=3D"http=
+s://media.marka-img.com/8cc756aa/9ne1g6KIgexOPXKJKXtVUqn1UHWDiC.png" width=
+=3D"24" border=3D"0" style=3D"outline:none; text-decoration:none; border:no=
+ne; min-width:24px; width:24px; height:auto; display:block" height=3D"auto"=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:32px; height:32px; font-size:32px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td width=3D"600" style=3D"font-family:Arial, sans-serif; font-size:15px; c=
+olor:#23496d; word-break:break-word"><img src=3D"https://media.marka-img.co=
+m/8cc756aa/zIsZLdA4hOhJZEllikEUlWO3ho1vjH.png" width=3D"600" border=3D"0" s=
+tyle=3D"outline:none; text-decoration:none; width:100%; height:auto; displa=
+y:block" height=3D"auto"></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:32px; height:32px; font-size:32px">=E2=80=8A</div=
+>
+</td>
+</tr>
+<tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word; vertical-align:middle" width=3D"100%">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody><tr>
+<td width=3D"100%" style=3D"font-family:Arial, sans-serif; font-size:15px; =
+color:#23496d; word-break:break-word">
+<table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+<tbody><tr>
+<td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; =
+word-break:break-word">
+<div style=3D"line-height:16px;text-align:left;"><span style=3D"color:#2828=
+28;font-weight:700;font-family:Arial,Arial,sans-serif;font-size:12px;line-h=
+eight:16px;text-align:left;">Sobre MyInvestor<br></span><span style=3D"colo=
+r:#282828;font-family:Arial,Arial,sans-serif;font-size:12px;line-height:16p=
+x;text-align:left;">MyInvestor es un neobanco experto en inversi=C3=B3n. Es=
+t=C3=A1 supervisado por el Banco de Espa=C3=B1a y la Comisi=C3=B3n Nacional=
+ del Mercado de Valores. Tus ahorros est=C3=A1n garantizados por el </span>=
+<a style=3D"color:#282828; font-family:Arial,Arial,sans-serif; font-size:12=
+px; line-height:16px; text-align:left; text-decoration:underline" href=3D"h=
+ttps://cw5pp04.na1.hubspotlinks.com/Ctc/S+113/cw5Pp04/VVTGhv1lh6DcW5rg6wK4V=
+ym_yW4lQ0X35hhCszN4Yn9Mv2_2-RW50kgx26lZ3mMW418CJV2vp1BgW24w1ml21vqhnW6dTjGP=
+5bXxHgW8zcYtC3Zr922N24PRVY5j1v1Vp8XDY2L4dVQW7FTLJf1BxlNbVVv__N5spBS6W613lT5=
+1s8YnpN6KbkCgWhd2zW92NQj_2zvLTnW9c9lfV1Cb9_HW36KMzZ253rk1VQpC33350QYVW4qtCF=
+Z65Bmr4W4CL_hl3qX5SfdVjxkb04" align=3D"left" data-hs-link-id=3D"0" data-hs-=
+link-id-v2=3D"mMo5ScdM" target=3D"_blank">
+<span>Fondo Espa=C3=B1ol de Garant=C3=ADa de Dep=C3=B3sitos.<br></span></a>=
+<span style=3D"color:#282828;font-family:Arial,Arial,sans-serif;font-size:1=
+2px;line-height:16px;text-align:left;"> <br>Puedes consultar todos los deta=
+lles de nuestros productos en </span><a style=3D"color:#282828; font-family=
+:Arial,Arial,sans-serif; font-size:12px; line-height:16px; text-align:left;=
+ text-decoration:underline" href=3D"https://cw5pp04.na1.hubspotlinks.com/Ct=
+c/S+113/cw5Pp04/VVTGhv1lh6DcW5rg6wK4Vym_yW4lQ0X35hhCszW4Yn9M94PqfyrV1J0Lf8M=
+xl4YW4WbZMc8_S8CTW4LCKSy7xFwYRW7wL9b68Y357rW8FdfFQ1f8-zMW7Nr4hn7WVMMxW5vXlL=
+Y1mhHndW7N5MWT1YcT9BW1qF7Dh1_fZ9JMzz-5tnJDz4W6HvCWx4JF9sZW9jblXG8lt4XmW8GcW=
+Lp6FCl6xVWngG357tZN3W5YhW9_6qM09221L2" align=3D"left" data-hs-link-id=3D"0"=
+ data-hs-link-id-v2=3D"Tt8KtGe0" target=3D"_blank">
+<span>myinvestor.es<br></span></a><span style=3D"color:#282828;font-family:=
+Arial,Arial,sans-serif;font-size:12px;line-height:16px;text-align:left;"> <=
+br>En MyInvestor nos tomamos muy en serio el tratamiento de los datos perso=
+nales de nuestros clientes o de quienes se interesan por nuestros productos=
+ y servicios. Por eso queremos que puedas consultar en cualquier momento la=
+ informaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica=
+ como cliente de MyInvestor </span><a style=3D"color:#282828; font-family:A=
+rial,Arial,sans-serif; font-size:12px; line-height:16px; text-align:left; t=
+ext-decoration:underline" href=3D"https://cw5pp04.na1.hubspotlinks.com/Ctc/=
+S+113/cw5Pp04/VVTGhv1lh6DcW5rg6wK4Vym_yW4lQ0X35hhCszN4Yn9MP2_2-RW5BW0B06lZ3=
+lYW4gMytL8zM02vW63MCbX84YrZXW4kZ3ZF5l12ScW1ZgcHK47YKnDW45Pdmc140wPxW4wbchx4=
+7FBfVW7BkvdD8K7kgDW2Z33Gb3gPJ_2W22Tqsd8tWZxlW5yhR8m12Mmn0N93wHdqmhkQXN32B2t=
+MLFKZjN4GYgNztfmglW69BNj-8rwVjbW7QJ1Gp5Z-TrxW3Zsm-n5wBty3W265VGZ7QFyMnW6HXy=
+kB7Zhrq5f5v6ZDg04" align=3D"left" data-hs-link-id=3D"0" data-hs-link-id-v2=
+=3D"SZ+ooUjx" target=3D"_blank">
+<span>en este enlace.</span></a></div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div></td></tr></tbody></table>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module-0-0-1" class=3D=
+"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"=
+color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-gene=
+ral-type=3D"widget" data-hs-cos-type=3D"module"><table role=3D"presentation=
+" class=3D"hse-footer hse-secondary" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"font-family:Arial, sans-serif; font-size:12px; line-h=
+eight:135%; color:#23496d; margin-bottom:0; padding:0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; font-size:15px; color:#23496d; word-break:break-word; text-align:cen=
+ter; margin-bottom:0; line-height:135%; padding:10px 20px">
+        <p style=3D"font-family:arial, helvetica, sans-serif;font-size:12px=
+;font-weight:normal;text-decoration:none;font-style:normal;color:#23496d">
+          MyInvestor Banco S.A., C/ Columela, 8, Madrid, Espa=C3=B1a 28001,=
+ Espa=C3=B1a
+        </p>
+        <p>
+          <a data-unsubscribe=3D"true" href=3D"https://hs-4268397.s.hubspot=
+email.net/hs/preferences-center/es/direct?data=3DW2nXS-N30h-RPW4t60H-3dtZs2=
+W36FB7K3f_BnLW3R7mn93yXns1W2KS8g32HzmDHW1N5cpn2r0gHrW4hfgFx32jzCVW2nJn4R4cH=
+6trW3QNR2L2-GLwZW4mH8xP45qc5gW43GNWs36F2CtW4kH14v47tpqHW4pxT4645W4zSW2-nql8=
+21hnnZW3BWPjd4krys-W3z7tJ82xYj48W3H4rBd1NdJHwW47xf3l23gNPkW24_6lY1NhzssW1Xd=
+HN12YHnh8W20Zxwf30qH-kW2x_-M01Q5qQnW1W_kG33yPMPtW218K9p2qBLrpW2YprGH3bxLqnW=
+3d2Kz-3F8nv7W4rCW811LF3WLW2PhyF14rwsp1W49kHvn3C15Q9W383vQR1SbbXrW4r4b512KDv=
+wBW2KVyX149yfzYW1QbLK232k4mhW3SKFdw2xR2ZHW4cJt3J4kJH5YW2sTz993VMXtYW1QhPRF1=
+ZsY4xW3g22yF49QrK-W2TrX1G2CZb4RW1BKfpp47xj1SW1Bhlzr2WpFFSW20W7j61SqfrbW2r85=
+dd3T3PjZW3K2VLZ2vRbx9W3gjf3d3MbcMPW1Qmxn-36j8KZW1LhP8l3QBkrsW2qWnNt2nGGXLW2=
+w0FXM49S4RJW3zgD-C1Qld8SW2w0cY13bhPSPW400vkx4pr5RTW365mZz3GSWDNW3zfnn92KyM4=
+mW3ZvSxp2w40M8W1QfK5z2zWVlPW43WfVc2YtbyWW2-Mnqv2qV4WpW4fLN6H2-JVcwf3XX4N-04=
+" style=3D"font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#F=
+FFFFF; font-weight:normal; text-decoration:underline; font-style:normal" da=
+ta-hs-link-id=3D"0" data-hs-link-id-v2=3D"SFRZzEXk" target=3D"_blank">Darme=
+ de baja</a>
+          <a data-unsubscribe=3D"true" href=3D"https://hs-4268397.s.hubspot=
+email.net/hs/preferences-center/es/page?data=3DW2nXS-N30h-RPW4t60H-3dtZs2W3=
+6FB7K3f_BnLW3R7mn93yXns1W2KS8g32HzmDHW1N5cpn2r0gHrW4hfgFx32jzCVW2nJn4R4cH6t=
+rW3QNR2L2-GLwZW4mH8xP45qc5gW43GNWs36F2CtW4kH14v47tpqHW4pxT4645W4zSW2-nql821=
+hnnZW3BWPjd4krys-W3z7tJ82xYj48W3H4rBd1NdJHwW47xf3l23gNPkW24_6lY1NhzssW1XdHN=
+12YHnh8W20Zxwf30qH-kW2x_-M01Q5qQnW1W_kG33yPMPtW218K9p2qBLrpW2YprGH3bxLqnW3d=
+2Kz-3F8nv7W4rCW811LF3WLW2PhyF14rwsp1W49kHvn3C15Q9W383vQR1SbbXrW4r4b512KDvwB=
+W2KVyX149yfzYW1QbLK232k4mhW3SKFdw2xR2ZHW4cJt3J4kJH5YW2sTz993VMXtYW1QhPRF1Zs=
+Y4xW3g22yF49QrK-W2TrX1G2CZb4RW1BKfpp47xj1SW1Bhlzr2WpFFSW20W7j61SqfrbW2r85dd=
+3T3PjZW3K2VLZ2vRbx9W3gjf3d3MbcMPW1Qmxn-36j8KZW1LhP8l3QBkrsW2qWnNt2nGGXLW2w0=
+FXM49S4RJW3zgD-C1Qld8SW2w0cY13bhPSPW400vkx4pr5RTW365mZz3GSWDNW3zfnn92KyM4mW=
+3ZvSxp2w40M8W1QfK5z2zWVlPW43WfVc2YtbyWW2-Mnqv2qV4WpW4fLN6H2-JVcwf3XX4N-04" =
+style=3D"font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#FFF=
+FFF; font-weight:normal; text-decoration:underline; font-style:normal" data=
+-hs-link-id=3D"0" data-hs-link-id-v2=3D"qjPJqCop" target=3D"_blank">Gestion=
+ar preferencias</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+      <!--[if gte mso 9]></td></tr></table><![endif]-->
+  =20
+  </div></div>
+          </td>
+        </tr>
+      </tbody></table>
+    </div>
+ =20
+<img src=3D"https://cw5Pp04.na1.hubspotlinks.com/Cto/S+113/cw5Pp04/VWZJ9x9b=
+4rlCN90y9J3hB-SRW2NZxg55PBZ-QW52hR228fYJCg2cY1" alt=3D"" width=3D"1" height=
+=3D"1" border=3D"0" style=3D"display:none!important;min-height:1px!importan=
+t;width:1px!important;border-width:0!important;margin-top:0!important;margi=
+n-bottom:0!important;margin-right:0!important;margin-left:0!important;paddi=
+ng-top:0!important;padding-bottom:0!important;padding-right:0!important;pad=
+ding-left:0!important"></body></html>
+------=_Part_7045_1202320770.1779956153352--
+

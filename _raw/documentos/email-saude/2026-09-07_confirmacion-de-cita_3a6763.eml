@@ -1,0 +1,432 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7301:85c7:b0:328:5411:957a with SMTP id hy7csp11078012dyc;
+        Mon, 7 Sep 2026 10:00:22 -0700 (PDT)
+X-Received: by 2002:a05:6512:2c8e:b0:5b6:422:a61b with SMTP id 2adb3069b0e04-5b617056a45mr8198944e87.27.1788800422257;
+        Mon, 07 Sep 2026 10:00:22 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1788800422; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S2soD6szdj35uq/yFb+8mjEU3ITx8CdyLqahmrzYtHn2qG6sM8603wVQfvvIYGI4zu
+         sgOVREzT7MjKmLz4+hvFHU/LGPNvBQRAo1ULBJKynoZNO2wVajOL9PPcnTSqO3TBPwQo
+         +U7pDfKIjhOT3+mVm7tovWSuVQ7G/PNdrGyy4TprocTIAUQ4d/Twch4jxr9LXKzvSy+y
+         72AIZcR0X42RJd3ceHIUvCziPgN8qz54f/+Cr4unT61Im21B2iQzA+Oopg5vdhV4GSUL
+         VGv3RurEKw6n2TeeqDJpmKTIUU17Xjh0H+A2Pq5SdXlMA0mMyPKahpNSLJtbaWYaPsgo
+         36vA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:subject:message-id:to:from:date:dkim-signature;
+        bh=OSL5VsMYsQIkHs7dHP4Nr04SWIzyLHK/XVua34ivhHs=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=bJUDLnZ4J24NKsql12i+cThsiccN8YZ47G8oYr8GRTuM7p9Q189hTnuHTYssS+OizD
+         zx40/4Agdn/43J5Akc3iVOMiIA9Kq9lSmRMN0clGpJ53MfT8TXjDZrTKIYF4NHuoT/2s
+         Qu3XQInDfMd7Uptn1YbEIDw502nE5EMDqyjo+3j6ca48GMOuLIq82qHLeFXmveCHc450
+         /OalrO/v8VH9z6NJkqfUFa47qflufX7kLmplOXfFR2S4T2CXdSM0J7cgXaDoZVC5ikwQ
+         foVXtZ7Ngmk95lVOjSzybdQZ5ix7b81UBGKZTy9taRYobd33xC8noL2tdea6qKgPVx+y
+         5MEA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@sanitas.es header.s=mlabsselector1 header.b=gtqzphbf;
+       spf=pass (google.com: domain of no-reply@sanitas.es designates 85.158.142.112 as permitted sender) smtp.mailfrom=no-reply@sanitas.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=sanitas.es
+Return-Path: <no-reply@sanitas.es>
+Received: from mail1.bemta45.messagelabs.com (mail1.bemta45.messagelabs.com. [85.158.142.112])
+        by mx.google.com with ESMTPS id 2adb3069b0e04-5b74fb68887si5709389e87.25.2026.09.07.10.00.21
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Sep 2026 10:00:22 -0700 (PDT)
+Received-SPF: pass (google.com: domain of no-reply@sanitas.es designates 85.158.142.112 as permitted sender) client-ip=85.158.142.112;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@sanitas.es header.s=mlabsselector1 header.b=gtqzphbf;
+       spf=pass (google.com: domain of no-reply@sanitas.es designates 85.158.142.112 as permitted sender) smtp.mailfrom=no-reply@sanitas.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=sanitas.es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sanitas.es;
+	s=mlabsselector1; t=1788800421; i=@sanitas.es;
+	bh=OSL5VsMYsQIkHs7dHP4Nr04SWIzyLHK/XVua34ivhHs=;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	b=gtqzphbfEEZ3vzlR9MtkOPr4kas+/tJZ8mBbkXX8ry5ifYyJOqJR5YrCcuXImn7xn
+	 3CV8yAmHHGnQOn520JdXTTw6XP7S8QQ+D+QU2XOMFinueL/VuBVr2AK9lI8x4FueLZ
+	 xzLsvgLOJqYyZIhWMtc+dRb2lSdGDCMMEWCO9lbQ1iwoK9BuEvClzd8G86LpTPngOI
+	 W1sU3fWdSR6HQ6Nf3K5vEhGLVydtnuZ3PtFN5O/S6oKSLgI5qhHM4ZgmN6aoPowlnE
+	 96bdiF1/N4/j0CZW7b3PsdZSN9XhtxsPinqNY2V6RIZ4Y7yY9ASPaDvLWB/ZIn+SaK
+	 2Ob1cQTjJQkpQ==
+X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFrrJIsWRWlGSWpSXmKPExsUi4tM0SXfJ23l
+  ZBj+XiVh0n33J7MDosXPWXfYAxijWzLyk/IoE1oz5HXdYC16WV0w828HWwHglqouRi0NI4BSj
+  xP6nX5m7GDk5WAS0JQ7/fwtmswkYSrw9eZEVxBYRkJG4Pu0fWJxXIFKi88kZsLiwgL7Et89vW
+  CHighInZz5hAbGZBcIkDh+/xwhiCwkoSDy80gsWlxAIlnj87i/zBEauWUhaZiFpmcXIAWSrSS
+  xrVYIIa0ssW/iaGcI2lThz/hNUuaLElO6H7BC2kcSDFSeZFjCyr2K0LE4tKkst0jXSSyrKTM8
+  oyU3MzNFLrNJN1EstLcovSNXNyy8qyTDUS08u0EstLtYrrsxNzknRy0st2cQIDEeuDwJxOxh3
+  XWnTP8QoycGkJMqrcmhelhBfUn5KZUZicUZ8UWlOavEhRhkODiUJ3srXQDnBotT01Iq0zBxgb
+  MCkJTh4lER4lS4ApXmLCxJzizPTIVKnGL057m64tJeZ4/+hK0By5WEQuRtM7gOTz7b8PcAsxJ
+  KXn5cqJc678BXQCAGQERmleXALYDF+iVFWSpiXkYGBQYinILUoN7MEVf4VozgHo5IwLx/IFJ7
+  MvBK4O14BncgEdOLyKrATSxIRUlINTA6u28RKWBU/z1MVEmDj2bRlc6GpoLNw3EHzRZ+7oi22
+  /tAw1y05FVSiVD/znllqo6cw44d7T09XKjjOuti0a/Xhh5nvG+Q7ej9M00j1XrjuTHytjfuTv
+  zsSEt9LnQ6p/7zRvuCkm+gUr1OswkoccauXPflXsZG/gLFVulZz+4rwUww7H+pNf+AncezJpW
+  9mvP+Ovvj7P2BW1zZOkXSJT7uFD7InGEtJT/56oFuippbv7MRvLi33I633P9q71M1Swu6bbeS
+  i1lMBdv/EXi87pPmu4mLuo0dc3b6tvaYMGya+fslvqLJA8HrVWkkTjx1BX8I2vin/4sE4O8kv
+  q1d+xU2zOvvlB9dMZWWLMmV+o8RSnJFoqMVcVJwIABKl19psAwAA
+X-Env-Sender: no-reply@sanitas.es
+X-Msg-Ref: server-7.tower-840.messagelabs.com!1788800419!17855!1
+X-Originating-IP: [20.76.130.146]
+X-SYMC-ESS-Client-Auth: outbound-route-from=pass
+X-StarScan-Received:
+X-StarScan-Version: 9.122.2; banners=-,-,-
+X-VirusChecked: Checked
+Received: (qmail 1009919 invoked from network); 7 Sep 2026 17:00:20 -0000
+Received: from unknown (HELO azmercurio.sanitas.dom) (20.76.130.146)
+  by server-7.tower-840.messagelabs.com with ECDHE-RSA-AES256-GCM-SHA384 encrypted SMTP; 7 Sep 2026 17:00:20 -0000
+Received: from messaging-ms-api-v1-deploy-79899869df-mxzr2 ([172.23.128.102]) by azmercurio.sanitas.dom over TLS secured channel with Microsoft SMTPSVC(10.0.17763.1697);
+	 Mon, 7 Sep 2026 19:00:19 +0200
+Date: Mon, 7 Sep 2026 19:00:19 +0200 (CEST)
+From: "no-reply@sanitas.es" <no-reply@sanitas.es>
+To: aureliosaraiva@gmail.com
+Message-ID: <1008822064.613126.1788800419683@messaging-ms-api-v1-deploy-79899869df-mxzr2>
+Subject: =?UTF-8?Q?_Confirmaci=C3=B3n_de_cita?=
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_613125_24602520.1788800419616"
+Return-Path: no-reply@sanitas.es
+X-OriginalArrivalTime: 07 Sep 2026 17:00:19.0677 (UTC) FILETIME=[5D2220D0:01DD3EEA]
+
+------=_Part_613125_24602520.1788800419616
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8" />
+<meta name=3D"viewport" content=3D"width=3Ddevice-width; initial-scale=3D1.=
+0; maximum-scale=3D1.0;" />
+<meta name=3D"format-detection" content=3D"telephone=3Dno" />
+<title></title>
+
+<style type=3D"text/css">
+
+body {
+=09margin: 0 !important;=09
+=09padding: 0!important;
+=09width: 100% !important;
+=09-webkit-text-size-adjust: 100% !important;
+=09-ms-text-size-adjust: 100% !important;
+=09-webkit-font-smoothing: antialiased !important;
+=09
+}
+
+table{
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+    font-family: Arial, Helvetica, sans-serif;
+}
+img{  -ms-interpolation-mode:bicubic; }
+
+
+@media only screen and (min-width : 480px) and (max-width : 600px) {
+
+table[class=3Dwrapper]{width:100% !important;} =20
+.wrapper{width:100% !important;} =20
+}
+
+@media only screen and (max-width : 480px){
+ =20
+table[class=3Dwrapper]{width:100% !important;} =20
+.wrapper{width:100% !important;}
+.centrado{text-align: center;} =20
+}
+
+@media only screen and landscape(min-width: 320px)and(max-width: 480px){
+ =20
+table[class=3Dwrapper]{width:100% !important;} =20
+.wrapper{width:100% !important;}=20
+.centrado{text-align: center;} =20
+ =20
+}
+/* Hover styles for buttons */
+        .button-td,
+        .button-a,
+    .button-b,
+    .text-a,
+    .text-b,
+    .text-c {
+            transition: all 100ms ease-in;
+        }
+        .button-td:hover,
+        .button-a:hover {
+            background: #00548c !important;
+            border-color: #00548c !important;
+        }
+        .button-b:hover {
+            background: #a4219b !important;
+            border-color: #a4219b !important;
+        }
+    .button-c:hover {
+            background: #bfddf1 !important;
+            border-color: #bfddf1 !important;
+        }
+    .text-a:hover {
+            color: #00548C !important;
+        }
+      .text-b:hover {
+            color: #00548B !important;
+        }
+      .text-c:hover {
+            color: #7fbce3 !important;
+        } =20
+=20
+
+</style>
+</head>
+<body bgcolor=3D"#f7f7f7">
+
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f7f7f7">
+    <tr>
+      <td align=3D"center" valign=3D"top">
+        <table width=3D"600" border=3D"0" align=3D"center" cellpadding=3D"0=
+" cellspacing=3D"0" class=3D"wrapper" bgcolor=3D"#ffffff">
+            <tr>
+              <td><img src=3D"https://images-traz.sanitas.es/ID65_TPV_cabec=
+era.jpg" width=3D"600" alt=3D"Sanitas Dental" style=3D"display: block; bord=
+er:none; width:100%;" border=3D"0"/></td>
+            </tr>
+            <tr>
+              <td align=3D"right" valign=3D"top" bgcolor=3D"#ffffff" style=
+=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px;color:#6c6e71;=
+ line-height:140%; text-decoration: none;"></td>
+            </tr>
+            <tr><td></td></tr>
+          =20
+            <tr>
+              <td align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF"><table =
+width=3D"100%" border=3D"0" cellspacing=3D"20" cellpadding=3D"0"  bgcolor=
+=3D"#ffffff">
+                <tbody>
+                  <tr>
+                    <td align=3D"center" valign=3D"top" style=3D"font-famil=
+y:Arial, Helvetica, sans-serif; font-size:20px; color:#00335b;line-height:1=
+.3; font-weight: bold;">Aurelio, te confirmamos tu cita</td>
+                  </tr>
+                </tbody>
+              </table></td>
+            </tr>
+            <tr>
+              <td align=3D"center" valign=3D"top"   ><table width=3D"100%" =
+border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bgcolor=3D"#f5faff">
+                <tbody>
+                  <tr>
+                    <td align=3D"center" valign=3D"top" bgcolor=3D"#f5faff"=
+><table width=3D"290" border=3D"0" align=3D"left" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"wrapper">
+                      <tbody>
+                        <tr>
+                          <td align=3D"center" valign=3D"top"><table width=
+=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+                            <tbody>
+                              <tr>
+                                <td align=3D"center" valign=3D"top" style=
+=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#008385=
+;line-height:140%;text-decoration: none;"><table width=3D"100%" border=3D"0=
+" cellspacing=3D"10" cellpadding=3D"0">
+                                  <tbody>
+                                    <tr>
+                                      <td width=3D"50%" align=3D"center" va=
+lignn=3D"top" style=3D"font-family:Arial, Helvetica, sans-serif; font-size:=
+16px; color:#008385;line-height:140%;text-decoration: none;"><img src=3D"ht=
+tps://images-traz.sanitas.es/cita-navy.png" width=3D"44" height=3D"42" alt=
+=3D"calendario"/></td>
+                                      <td width=3D"50%" align=3D"center" va=
+lign=3D"middle" style=3D"font-family:Arial, Helvetica, sans-serif; font-siz=
+e:16px; color:#008385;line-height:140%;text-decoration: none;"><img src=3D"=
+https://images-traz.sanitas.es/reloj-nv.png" width=3D"38" height=3D"38" alt=
+=3D"calendario"/></td>
+                                      </tr>
+                                    <tr>
+                                      <td align=3D"center" valign=3D"top" s=
+tyle=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#00=
+335b;line-height:140%;text-decoration: none;"><strong>11 - Ene - 2027<br>
+                                        10:00  h.*</strong></td>
+                                      <td align=3D"center" valign=3D"top" s=
+tyle=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#00=
+335b;line-height:140%;text-decoration: none;">Duraci&oacute;n<br>
+                                        aprox. <strong>30 min. </strong></t=
+d>
+                                      </tr>
+                                    </tbody>
+                                  </table></td>
+                              </tr>
+                              </tbody>
+                          </table></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                      <table width=3D"290" border=3D"0" align=3D"right" cel=
+lpadding=3D"0" cellspacing=3D"0" class=3D"wrapper">
+                        <tbody>
+                          <tr>
+                            <td align=3D"center" valign=3D"top"><table widt=
+h=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+                              <tbody>
+                                <tr>
+                                  <td align=3D"center" valign=3D"top" style=
+=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#008385=
+;line-height:140%;text-decoration: none;"><table width=3D"100%" border=3D"0=
+" cellspacing=3D"10" cellpadding=3D"0">
+                                    <tbody>
+                                      <tr>
+                                        <td width=3D"50%" align=3D"center" =
+valign=3D"buttom" style=3D"font-family:Arial, Helvetica, sans-serif; font-s=
+ize:16px; color:#008385;line-height:140%;text-decoration: none;"><img src=
+=3D"https://images-traz.sanitas.es/sillon-nv.png" width=3D"38" height=3D"38=
+" alt=3D"calendario"/></td>
+                                        <td width=3D"50%" align=3D"center" =
+valign=3D"middle" style=3D"font-family:Arial, Helvetica, sans-serif; font-s=
+ize:16px; color:#008385;line-height:140%;text-decoration: none;"><img src=
+=3D"https://images-traz.sanitas.es/dentista-nv.png" width=3D"38" height=3D"=
+38" alt=3D"calendario"/></td>
+                                      </tr>
+                                      <tr>
+                                        <td align=3D"center" valign=3D"top"=
+ style=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#=
+00335b;line-height:140%;text-decoration: none;"><strong>Higiene Bucal</stro=
+ng></td>
+                                        <td align=3D"center" valign=3D"top"=
+ style=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#=
+00335b;line-height:140%;text-decoration: none;"><strong>Higienes Bucodental=
+es 2<br>
+                                          <spam></spam>
+                                        </strong></td>
+                                      </tr>
+                                    </tbody>
+                                  </table></td>
+                                </tr>
+                              </tbody>
+                            </table></td>
+                          </tr>
+                        </tbody>
+                    </table></td>
+                  </tr>
+                </tbody>
+              </table></td>
+            </tr>
+            <tr>
+              <td align=3D"left" valign=3D"top" bgcolor=3D"#ffffff" style=
+=3D"border-top: 1px solid #DBE1E7; border-bottom: 1px solid #DBE1E7;"><tabl=
+e width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"20">
+                <tbody>
+                  <tr>
+                    <td width=3D"75%" align=3D"center" valign=3D"top" style=
+=3D"font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#6c6e71=
+; line-height:140%;"><img src=3D"https://images-traz.sanitas.es/ubicacion.p=
+ng" width=3D"38" height=3D"38" alt=3D"ubicaci=C3=B3n"/><br>
+                      <a href=3D"https://www.sanitas.es/dental/clinicas-den=
+tales-milenium/valencia/valencia/valencia-calle-colon-corte-ingles" class=
+=3D"text-a" style=3D"font-family:Arial, Helvetica, sans-serif; font-size:22=
+px; color:#0079c8; line-height:130%; text-decoration:none; font-weight: bol=
+d;">Cl=C3=ADnica Dental Sanitas Milenium El Corte Ingl=C3=A9s Col=C3=B3n</a=
+><br>
+                      Calle Col=C3=B3n  (Planta 3=C2=AA  El Corte Ingl=C3=
+=A9s), 27 - 46004 Valencia, Valencia<br>
+                      <span style=3D"font-family:Arial, Helvetica, sans-ser=
+if; font-size:16px; color:#00335b;line-height:140%;text-decoration: none;">=
+<a href=3D"https://maps.google.com/?q=3D39.469484,-0.372132" class=3D"text-=
+a" style=3D"font-family:Arial, Helvetica, sans-serif; font-size:13px; color=
+:#0079c8;line-height:140%;text-decoration: none; font-weight: normal;">Ver =
+mapa</a></span></td>
+                  </tr>
+                </tbody>
+              </table></td>
+            </tr>
+            <tr>
+                        <tr>
+            <td align=3D"left" valign=3D"top"><table width=3D"100%" border=
+=3D"0" cellspacing=3D"15" cellpadding=3D"0">
+              <tbody>
+                <tr>
+                  <td align=3D"center" valign=3D"top" style=3D"font-family:=
+Arial, Helvetica, sans-serif; font-size:18px; color:#00335b; line-height:14=
+0%; ">Si no puedes acudir, por favor ll=C3=A1manos para cancelar o modifica=
+r tu cita</td>
+                </tr>
+                <tr>
+                  <td align=3D"center" valign=3D"top" style=3D"font-family:=
+Arial, Helvetica, sans-serif; font-size:16px; color:#6c6e71; line-height:14=
+0%;"><a href=3D"tel:962565457" class=3D"text-a" style=3D"font-family:Arial,=
+ Helvetica, sans-serif; font-size:24px; color:#0079c8;line-height:140%;text=
+-decoration: none; font-weight: bold;"><img src=3D"https://images-traz.sani=
+tas.es/tel-cyan.png" width=3D"28" height=3D"36" alt=3D"tel=C3=A9fono"/><br>
+                    962565457</a></td>
+                </tr>
+              </tr>
+=09=09=09=09=09
+<tr>
+=09=09=09=09=09  <td align=3D"center" valign=3D"top" style=3D"font-family:A=
+rial, Helvetica, sans-serif; font-size:18px; color:#00335b; line-height:140=
+%;">No olvidemos todo lo aprendido. Si presentas s=C3=ADntomas de infecci=
+=C3=B3n respiratoria, por favor, reprograma tu cita.</td>
+    =09=09=09=09=09</tr>
+=09=09=09=09  </tbody>
+=09=09=09=09</table></td>
+=09=09=09  </tr>
+=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09  <td><img src=3D"https://images-traz.sanitas.es/foother%20sost=
+enibilidad%20c02.png"></td>
+=09=09=09=09  <td align=3D"center" valign=3D"top"></td>
+=09=09=09=09</tr>
+=09=09=09=09<tr>
+=09=09=09
+=09=09=09=09  <td align=3D"center" valign=3D"top"><table width=3D"100%" bor=
+der=3D"0" align=3D"center" cellpadding=3D"0" cellspacing=3D"12" bgcolor=3D"=
+#ffffff" >
+=09=09=09=09=09<tr>
+=09=09=09=09=09  <td align=3D"center" valign=3D"middle" style=3D"font-weigh=
+t:normal; font-size: 13px; font-family: Arial, Helvetica, sans-serif;color:=
+#00335b;text-decoration:none; text-align:center; line-height: 1.3;">Este me=
+nsaje y sus archivos adjuntos son confidenciales y contienen informaci=C3=
+=B3n para uso exclusivo de sus destinatarios. Si por un error de env=C3=ADo=
+ o transmisi=C3=B3n ha recibido este mensaje y no es un destinatario final =
+autorizado, no est=C3=A1 permitido usar, imprimir, copiar o difundir este m=
+ensaje bajo ning=C3=BAn concepto, agradeci=C3=A9ndole que proceda a la dest=
+rucci=C3=B3n del mismo y a la notificaci=C3=B3n del incidente. Para m=C3=A1=
+s informaci=C3=B3n relativa al tratamiento de datos y ejercicio de derechos=
+ seg=C3=BAn la normativa de protecci=C3=B3n de datos puede visitar <a href=
+=3D"https://www.sanitas.es/RGPD" style=3D"font-family:Arial, Helvetica, san=
+s-serif; font-size:13px; text-decoration:none; color:#0079c8;">https://www.=
+sanitas.es/RGPD</a></td>
+=09=09=09=09=09</tr>
+=09=09=09=09=09<tr>
+=09=09=09=09=09  <td align=3D"center" valign=3D"middle" style=3D"font-weigh=
+t:normal; font-size: 13px; font-family: Arial, Helvetica, sans-serif;color:=
+#00335b;text-decoration:none; text-align:center;">
+=09=09=09=09=09  <a href=3D"https://www.sanitas.es" target=3D"_blank" class=
+=3D"text-a" style=3D"font-family:Arial, Helvetica, sans-serif; font-size:13=
+px; text-decoration:none; color:#0079c8;">sanitas.es</a> <span style=3D"fon=
+t-weight:normal; font-size: 13px; font-family: Arial, Helvetica, sans-serif=
+;color:#0079c8;text-decoration:none;"> &nbsp; | &nbsp; </span>=20
+=09=09=09=09=09  <a href=3D"https://www.sanitas.es/sanitas/seguros/es/aviso=
+_legal/index.html" target=3D"_blank" class=3D"text-a" style=3D"font-family:=
+Arial, Helvetica, sans-serif; font-size:13px; text-decoration:none; color:#=
+0079c8;">Aviso Legal</a></td>
+=09=09=09=09=09</tr>
+=09=09=09=09  </table></td>
+=09=09=09=09</tr>
+=09=09=09</table></td>
+=09=09</tr>
+=09  </table>
+=09 =20
+=09</body>
+=09</html>
+
+<img width=3D'1' height=3D'1' border=3D'0' style=3D'display: none' src=3D'h=
+ttps://api.sanitas.es/messaging-ms-publico/api/v1/communication/p/TTAacH8Jg=
+UPKZ0xF7JDdAvRHEXs0Tv4Pv6e?apikey=3DfoP90RmJ12lbg6e98u3WeqAG65si7oyI' />
+------=_Part_613125_24602520.1788800419616
+Content-Type: application/octet-stream; name=cita.ics
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=cita.ics
+
+QkVHSU46VkNBTEVOREFSClZFUlNJT046Mi4wCkNBTFNDQUxFOkdSRUdPUklBTgpQUk9ESUQ6U0FO
+SVRBUwpCRUdJTjpWRVZFTlQKVUlEOjI3NzM3MDYyCkRUU1RBTVA6MjAyNjA5MDdUMTkwMDE4CkRU
+U1RBUlQ7VFpJRD1FdXJvcGUvTWFkcmlkOjIwMjcwMTExVDEwMDAwMApEVEVORDtUWklEPUV1cm9w
+ZS9NYWRyaWQ6MjAyNzAxMTFUMTAzMDAwClNVTU1BUlk6Q2l0YSBlbiBDbMOtbmljYSBEZW50YWwg
+U2FuaXRhcyBNaWxlbml1bSBFbCBDb3J0ZSBJbmdsw6lzIENvbMOzbgpMT0NBVElPTjpDYWxsZSBD
+b2zDs24gIChQbGFudGEgM8KqICBFbCBDb3J0ZSBJbmdsw6lzKSwgMjcgLSA0NjAwNCBWYWxlbmNp
+YSwgVmFsZW5jaWEKREVTQ1JJUFRJT046SGlnaWVuZSBCdWNhbApFTkQ6VkVWRU5UCkVORDpWQ0FM
+RU5EQVI=
+------=_Part_613125_24602520.1788800419616--

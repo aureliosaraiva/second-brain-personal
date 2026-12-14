@@ -1,0 +1,205 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7301:85c7:b0:328:5411:957a with SMTP id hy7csp1643908dyc;
+        Sun, 30 Aug 2026 05:07:30 -0700 (PDT)
+X-Received: by 2002:a05:620a:4048:b0:939:1d67:2231 with SMTP id af79cd13be357-9391d67286dmr1530627485a.34.1788091650493;
+        Sun, 30 Aug 2026 05:07:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1788091650; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TXTxnTsvilDzHUVYQmwivYeNn2+mol2pGal4yKectRX6bPjxEWEz/7SCS3WNcznkih
+         3GZ470O8wL+uzmRtFiWqlDk9XTgAx5WggeF5gFsRWjNEYA14pHC5SpUXXa2gW+GWebGX
+         tFVn3F8nEcC+phWhfC8PUCoVkMGylwF+U5zBnLb6wONkeU0b4BAEyqLhKoYu3KKv/FCC
+         +6Hpu4Xn2leYvb3hDMWK57f7A/F433U2A+6Ddl9kGUf7gJq9BWyumFYuf76CJ7K9WW3S
+         pw0yCn/a/ve5uzWQgobbIzBjlwGApMTsdK8ScpmZcmxvFKMeuV7ld5TPautiB90tAYab
+         W32w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:message-id:subject:to:reply-to:from:date:user-agent
+         :sender:dkim-signature:dkim-signature;
+        bh=PM5/foVEW4dQYp1MZjNTg5xCnI2Sz5zchBreItqkkEE=;
+        fh=UDsHdC708byoAnS7zO++zm0lc3XcTIwAsDB/Pm7IKs0=;
+        b=QVq2p/nM4EF+TsN16lTcg7NzqohVfyinHKxiBw+fKDdxPAw6R/uRIDEredqpcNYwpd
+         eUJBGlTxA5XkPY/6+mhDNydc5/NAoXjfWP+iRnT4PDsy7kzIqsamuPUBSZkqvINegYnn
+         ktSC6KpgZA9mrn4qXfqIKWNqgYuJtQH4BaeB/oit5fzIBfQMacFpHMENN38LdecV4sB2
+         xgXriUtgTPeX4a4RO0Lu8QYh2nYxr9PCH6UyCAGB+yFWnaQEfRWjsK5TEaLDry0/iZRr
+         WTb3B39pJcHlqtQF8UKY+mZCtCMJu4uvpmzTAB1NaJFsS32Q2RvcYSNogLjFUNIslKfI
+         cqMw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dguests.com header.s=pic header.b=homm3rUj;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=sHflbH+P;
+       spf=pass (google.com: domain of bounce+237719.15344d-aureliosaraiva=gmail.com@dguests.com designates 69.72.43.5 as permitted sender) smtp.mailfrom="bounce+237719.15344d-Aureliosaraiva=gmail.com@dguests.com"
+Return-Path: <bounce+237719.15344d-Aureliosaraiva=gmail.com@dguests.com>
+Received: from v55.v5c0b6788.use4.send.mailgun.net (v55.v5c0b6788.use4.send.mailgun.net. [69.72.43.5])
+        by mx.google.com with UTF8SMTPS id af79cd13be357-939174ee9b1si562947685a.94.2026.08.30.05.07.30
+        for <Aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 30 Aug 2026 05:07:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+237719.15344d-aureliosaraiva=gmail.com@dguests.com designates 69.72.43.5 as permitted sender) client-ip=69.72.43.5;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@dguests.com header.s=pic header.b=homm3rUj;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=sHflbH+P;
+       spf=pass (google.com: domain of bounce+237719.15344d-aureliosaraiva=gmail.com@dguests.com designates 69.72.43.5 as permitted sender) smtp.mailfrom="bounce+237719.15344d-Aureliosaraiva=gmail.com@dguests.com"
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=dguests.com; q=dns/txt; s=pic; t=1788091649; x=1788098849;
+ h=Content-Type: Mime-Version: Message-ID: Subject: Subject: To: To: Reply-To: From: From: Date: Sender: Sender: X-Feedback-Id;
+ bh=PM5/foVEW4dQYp1MZjNTg5xCnI2Sz5zchBreItqkkEE=;
+ b=homm3rUjAOhomNU9wGA2SOCiLTpKnXTQdWe/HlxrpI1ENpq5mKjpfj7IPnbQBkT78rulup1cm6PDlIsq3TAXm7389YCpRpHmcMv8WO1IY2RucrGV43Vlp00+kuEocvM0dfS0CCwTwSSuJJVBsWlZmHXuoS9JGp4FDfxf0hJzpUE=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1788091649; x=1788098849;
+ h=Content-Type: Mime-Version: Message-ID: Subject: Subject: To: To: Reply-To: From: From: Date: Sender: Sender: X-Feedback-Id;
+ bh=PM5/foVEW4dQYp1MZjNTg5xCnI2Sz5zchBreItqkkEE=;
+ b=sHflbH+PjX0Pj3RaBwm+lbIaQRyhjTlsa0VUpvJohG1njP6ZjppH3oqoKwLxeMhqBdhhoFNwNwOGc4Zldn0CjZPMVY+wiK3ssvrrvpYWyWiy/jvjYHgDBenwppXNrasvC3od6ANRYRe34ayT6S7Zxvuqf9anPDugd6va29pjW4M=
+X-Mailgun-Sid: WyI1Y2Y5YyIsImF1cmVsaW9zYXJhaXZhQGdtYWlsLmNvbSIsIjE1MzQ0ZCJd
+X-Feedback-Id: contato@dguests.com::6160a29afb209e2982a38907:mailgun
+Received: from www.dguests.com (ec2-54-245-139-178.us-west-2.compute.amazonaws.com
+ [54.245.139.178]) by
+ 808253c6cb7edb4ac130e6a24a2ff73ced3cf41a207c3fa52f23face2ce5a3b9 with SMTP id
+ 6a941d018a4d8d0df54d34fb; Sun, 30 Aug 2026 12:07:29 GMT
+X-Mailgun-Sending-Ip: 69.72.43.5
+Sender: contato@dguests.com
+User-Agent: CodeIgniter
+Date: Sun, 30 Aug 2026 09:07:29 -0300
+From: "DGuests" <contato@dguests.com>
+Return-Path: <contato@dguests.com>
+Reply-To: "contato@dguests.com" <contato@dguests.com>
+To: Aureliosaraiva@gmail.com
+Subject: Reserva Confirmada - Dino Vila =?UTF-8?Q?Ol=C3=ADmpia?=
+X-Sender: contato@dguests.com
+X-Mailer: CodeIgniter
+X-Priority: 3 (Normal)
+Message-ID: <6a941d014c937@dguests.com>
+Mime-Version: 1.0
+Content-Type: multipart/alternative; boundary="B_ALT_6a941d014c983"
+
+This is a multi-part message in MIME format.
+Your email application may not support this format.
+
+--B_ALT_6a941d014c983
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+** Esta é uma mensagem automática -- não responda a essa mensagem. **
+
+
+
+
+
+
+
+
+
+
+
+
+ Reserva Confirmada
+
+
+
+ Prezado(a) Aurelio saraiva ,
+
+
+
+ Local: Dino Vila Olímpia
+
+
+ Data: 30.Ago.2026
+
+
+ Horário: 11:30
+
+
+ Quantidade de Pessoas: 5
+
+
+ Para alterar sua reserva acesse:
+
+ Clique aqui
+
+
+
+
+ Atenciosamente,
+
+
+ Equipe DGuests
+
+
+--B_ALT_6a941d014c983
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd">
+<html>
+ <head>
+ <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8" /=
+>
+ <title>DGuests</title>
+ </head>
+ <body bgcolor=3D"#ffffff" style=3D"font-family:Arial, Helvetica, sans-seri=
+f; font-size:14px; margin:20px; padding:0;">
+ <center>
+ <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"730" styl=
+e=3D"border: 1px solid #ccc;">
+ <tr>
+ <td height=3D"30" align=3D"center" valign=3D"middle" style=3D"font-family:=
+Arial, Helvetica, sans-serif; font-size:12px; color:#666666;">
+ ** Esta é uma mensagem automática -- não responda a essa mensagem. **
+ </td>
+ </tr>
+ <tr>
+ <td height=3D"80" align=3D"left" valign=3D"middle" style=3D"font-family:Ar=
+ial, Helvetica, sans-serif; color:#f0ab00; background-color:#ecf0f1; border=
+-bottom:10px solid #f0ab00; padding-left: 20px;">
+ <a href=3D"http://www.dguests.com.br/" target=3D"_blank" style=3D"text-dec=
+oration:none; border:none;">
+ <img src=3D"http://www.dguests.com/assets/images/logo/logo2.png" alt=3D"DG=
+uests" width=3D"200" border=3D"0" style=3D"display:block; color:#ffffff; fo=
+nt-size:24px;" />
+ </a>
+ </td>
+ </tr>
+ <tr>
+ <td align=3D"left" valign=3D"top" style=3D"font-family:Arial, Helvetica, s=
+ans-serif; font-size:14px; color:#000000; padding: 20px;">
+ <br />
+ <b style=3D"font-size:24px; color:#f0ab00;">Reserva Confirmada</b>
+ <br />
+ <br />
+ <br />
+ Prezado(a) <b>Aurelio saraiva </b>,
+ <br />
+ <br />
+ <br />
+ Local: <b style=3D"font-size:18px;">Dino Vila Olímpia</b>
+ <br />
+ <br />
+ Data: 30.Ago.2026
+ <br />
+ <br />
+ Horário: 11:30
+ <br />
+ <br />
+ Quantidade de Pessoas: 5
+ <br />
+ <br />
+ Para alterar sua reserva acesse:
+ <br />
+ <a href=3D"http://www.dguests.com.br/alterar_reserva/YNXOW" target=3D"_bla=
+nk">Clique aqui</a>
+ <br />
+ <br />
+ <br />
+ <br />
+ Atenciosamente,
+ <br />
+ <br />
+ <b>Equipe DGuests</b>
+ <br />
+ <br />
+ <br />
+ </td>
+ </tr>
+ </table>
+ </center>
+ </body>
+</html>
+
+--B_ALT_6a941d014c983--

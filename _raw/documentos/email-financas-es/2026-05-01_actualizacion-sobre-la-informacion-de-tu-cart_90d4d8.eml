@@ -1,0 +1,633 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:311e:b0:28d:14fb:3a23 with SMTP id c30csp369749rwe;
+        Fri, 1 May 2026 14:04:54 -0700 (PDT)
+X-Received: by 2002:a05:6214:5191:b0:89c:6a86:e632 with SMTP id 6a1803df08f44-8b6665f1c01mr20925016d6.18.1777669493984;
+        Fri, 01 May 2026 14:04:53 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777669493; cv=none;
+        d=google.com; s=arc-20240605;
+        b=KzrQqxKIk8IEWKpBDweB4YMK5AuM+gZmrOZ3br34EWOUxHiLeoexz6zBPqLkxtygVO
+         1lOKWPpkV7p98oeoAtJQj0dTnRpAH0rduw91PQXHgjk0AuLBCC3ALjIOxJU8Ur/NH1+K
+         p+5lANaOqi4EdUzu3MY0VzXeiQQbCdQkIZnj274bmHsIpU6Za9SSO8I9yGx2snK7mHex
+         xLba9Y8A/34nXIdv+O20J8XliTMHt9pFK0zKxjOft60pn7ZBygz4ml5UA6RmezMssOk0
+         v/q8gdBZBLvGcL7X7WsTzCU3vvhTjQnk2XaCxA1/cMY4lHUNhznMBTo6PsSzqyYVcPWd
+         qkhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:subject:message-id:to:reply-to:from:date
+         :dkim-signature:dkim-signature;
+        bh=QaK9o6L69cxoS+F8gqD5AwPe6eDUHSUuCNaBN8n9otA=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=NCdZIpjh1O6W0cmWyfxIRxebuczqcDXcQpTjzmQ1GLbCA7uKJbeIrxATNsCXKy4r7Y
+         GWihj8TWeYRX48JQH2gKayA40+I9Qw+R+HWuADBsqS9AbBK413pdfqoTUniqJ+yVRzll
+         JLxLRN/yaSQtcvaPCyd1jfhgBSn1o+T3V7Qm3QlJzv4YwaKlWLTaQyl8ehLC8M/4LE0X
+         0N9FVVfCEtPL7eglAjmMCLcLZ/w9HmE0EjLMcg4bkw/epRld7vo4qcHyvX2AcYuNX+qd
+         8RRQxkjifElGEfbgA2Ix9WO+e4bMZIPWzWeufDviE7LvdcCZBbeZk9XIU2gRPaTdUO4q
+         Y/Hw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@transactional.hubspotemail.net header.s=hs1 header.b=QvuqEvYV;
+       dkim=pass header.i=@myinvestor.es header.s=hs2 header.b=Hyh4bvzc;
+       spf=pass (google.com: domain of 1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.108 as permitted sender) smtp.mailfrom="1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Return-Path: <1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net>
+Received: from 4f2ozi.transactional.hubspotemail.net (4f2ozi.transactional.hubspotemail.net. [108.179.150.108])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b53bcff086si57674166d6.272.2026.05.01.14.04.53
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 01 May 2026 14:04:53 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.108 as permitted sender) client-ip=108.179.150.108;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@transactional.hubspotemail.net header.s=hs1 header.b=QvuqEvYV;
+       dkim=pass header.i=@myinvestor.es header.s=hs2 header.b=Hyh4bvzc;
+       spf=pass (google.com: domain of 1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.108 as permitted sender) smtp.mailfrom="1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Received: by 172.16.240.69 with SMTP id ayfv0sbrrs8u88bi3qud3do93461g4hclqo6rwi;
+        Fri, 1 May 2026 21:04:45 GMT
+DKIM-Signature: v=1; s=hs1; d=transactional.hubspotemail.net; 
+        i=@transactional.hubspotemail.net; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=QaK9o6L69cxoS+F8gqD5AwPe6eDUHSUuCNaBN8n9otA=; 
+        b=QvuqEvYV9CTznh5KfoNkeK7teN0sVgvxec3nwZ9VYTGRitnHjiW/zHcv8opn4F
+         jcYZlFi8VDl55o/mavpR/ntiSh+x/7sk70Wm67zF/W0xxD20340q/W5jkx15VT8
+         dZrqB1RyiXNf84geR2Ds9FJ2nOccHYXl2eh0DQBzfsie4pjzvW+0e33XD0e3eUp
+         erlRNMOuMvfGd/ntPpiLNqgtyki26RFQdg8QPH7Wf7L3oJKQGKJoG8lqPkr4hvM
+         SYKiePJX3QSS8xeuGPtVybqHVCDT94M3Nkm7N6f2ynOq4aiISo/flXFIw9MKraV
+         /OfLp6BbmiXW29XNQHuctISqC2kg==; q=dns/txt; t=1777669485; 
+        x=1777932285;
+DKIM-Signature: v=1; s=hs2; d=myinvestor.es; i=@myinvestor.es; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=QaK9o6L69cxoS+F8gqD5AwPe6eDUHSUuCNaBN8n9otA=; 
+        b=Hyh4bvzc9vUpeaZ9LRYJW2Lyc7Fqrwu3jrvMyy5lhITaIu5sfjrvIe61NCw9/m
+         EVNkvRlQKiIuSds0DFM0jtSVR2L+BJWAT4Er5QMODnP+5xctvjWXLM3tnv91mTN
+         2gm7rh3jrg/3jBQFfNF1B6d9hg7zKRFKcqwv9jrLcJZlKK4GPiFG0jXM4CYN0UC
+         I7sbH+3NBKfVJz1ruAfANPDElcKngdv5qmNppvpQVyGNAHYTNjYjrEhy2tehj/7
+         Vj4p6qPo5gFac2wciGlNsdKCQf8bOsddKlasDkER5vpXbkTzUTIs864J80dcf8A
+         CJ38M6UOz2h/WeVThk5+HpdpYlIA==; q=dns/txt; t=1777669485; 
+        x=1777932285;
+Return-Path: <1axbq8pr9hepdx285nj20jr9rb6o5rwylpawju-aureliosaraiva=gmail.com@transactional.hubspotemail.net>
+X-HS-Cid: 1axezlt2nrfubsz5witvkrni7ybg2isk07gf12
+Date: Fri, 1 May 2026 23:04:45 +0200
+From: MyInvestor <comunicaciones@myinvestor.es>
+Reply-To: no-reply@myinvestor.es
+To: aureliosaraiva@gmail.com
+Message-ID: <1777669485228.9b2d39cd-0268-4f87-a5f7-0ce6f4610094@transactional.hubspotemail.net>
+Subject: =?utf-8?Q?Actualizaci=C3=B3n_sobre_la_informaci=C3=B3n_de_tu_cartera?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_818572_1973933119.1777669485303"
+X-Report-Abuse-To: abuse@hubspot.com (see
+ https://policy.hubspot.com/abuse-complaints)
+Feedback-ID: aectrsv:aig6gtn0:aidf:HubSpot
+
+------=_Part_818572_1973933119.1777669485303
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hola, AURELIO:
+
+Queremos informarte de que es posible que hace unos minutos hayas recibido =
+un email con informaci=C3=B3n sobre carteras que no corresponde a tu posici=
+=C3=B3n.
+
+Sentimos las molestias. No es necesario que hagas nada. Puedes ignorar o el=
+iminar ese email.
+
+Adem=C3=A1s, hemos mejorado la app: desde ma=C3=B1ana podr=C3=A1s consultar=
+ las rentabilidades de tu cartera de forma clara y actualizada cada mes.
+
+Agradecemos tu comprensi=C3=B3n.
+
+MyInvestor
+
+Sobre MyInvestor
+
+MyInvestor es un neobanco experto en inversi=C3=B3n. Est=C3=A1 supervisado =
+por el Banco de Espa=C3=B1a y la Comisi=C3=B3n Nacional del Mercado de Valo=
+res. Tus ahorros est=C3=A1n garantizados por el Fondo Espa=C3=B1ol de Garan=
+t=C3=ADa de Dep=C3=B3sitos (https://www.fgd.es/es/Entidades_Credito.html ) =
+.
+
+Puedes consultar todos los detalles de nuestros productos en myinvestor.es =
+(https://myinvestor.es )
+
+En MyInvestor nos tomamos muy en serio el tratamiento de los datos personal=
+es de nuestros clientes o de quienes se interesan por nuestros productos y =
+servicios. Por eso queremos que puedas consultar en cualquier momento la in=
+formaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica co=
+mo cliente de MyInvestor en este enlace. (https://myinvestor.es/legal/polit=
+ica-privacidad/ )
+
+https://hs-4268397.s.hubspotemail.net/hs/preferences-center/es/page?data=3D=
+W2nXS-N30h-GLW4kGCKk38xtL4W4frsjm3Q_q03W24VhDV2vxWdJW1LgWR74cHBYFW25jHCg2B2=
+j-PW2KCdkd329Z1CW3P6k6t1BdSRqW2FXgj22HZ-5YW4tG7Wz1NfvW2W3NSLFw1VdW5dW1Xn_1T=
+1ZtqfrW43Z9cR36g8jPW3BMvtJ3bflcGW4hCsRz2TGZSCW3DWDqF1Xfw9qW2YPHj_1V2XNKW3XX=
+RzL2PMVVjW4p7czw34FNlqW2zWRlp257sVSW2MGJ6n3_MnbXW3gs9Gm3_B96hW3bhPC54pnZdVW=
+3ZxvsG43WH0LW4rw1M332j_8NW3GYt1_1-YpkrW3K8hgL2-bQYSW1BmZ_72r0Dn9W2szjxW36p_=
+gJW2-szWB4fr6MSW309gZp1--ZlbW2-DL512TxS32W233-wj1ZqpYdW2PVftP2xJRFKW41qfdx2=
+Hs1SrW43SkqY2zxvPXW3G_n1P1NnbN6W3BXCmr3ddGd5W1Sx0Ry45x2rVW2xXrWW1QccJ4W32gB=
+3v1VyYwPW2FMvv332BB-sW2PKwqk1Q6BzJW4rb0LM2-m79fW4ms3DY4hmtMgW235b0P2MN-V8W3=
+2hpd4348WpdW2My1xj3GQRHLW3dwCLg1-YvfyW3ghqRT1_rXz1W2zKPHw2Ymj7pW3ZLcDq2MzNQ=
+YW3Hdktf1BsvBZW3VBQHg4ppQYkW3484f93BMYW0W214xbx2Krr9KW30mMZP3GV_lyW1XwJfR30=
+GCyTW34CFqJ3S-k4f0
+
+MyInvestor Banco S.A.,  C/ Columela, 8,  Madrid, Espa=C3=B1a
+------=_Part_818572_1973933119.1777669485303
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www=
+.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3=
+.org/1999/xhtml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:=
+v=3D"urn:schemas-microsoft-com:vml" lang=3D"es"><head><!--[if !mso]><!--><l=
+ink rel=3D"stylesheet" type=3D"text/css" hs-webfonts=3D"true" href=3D"https=
+://fonts.googleapis.com/css?family=3DLato|Lato:i,b,bi&amp;display=3Dswap"><=
+!--<![endif]-->
+    <title>Actualizaci=C3=B3n sobre la informaci=C3=B3n de tu cartera</titl=
+e>
+    <meta property=3D"og:title" content=3D"Actualizaci=C3=B3n sobre la info=
+rmaci=C3=B3n de tu cartera">
+    <meta name=3D"twitter:title" content=3D"Actualizaci=C3=B3n sobre la inf=
+ormaci=C3=B3n de tu cartera">
+   =20
+   =20
+   =20
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:cont=
+ent-box !important;box-sizing:content-box !important;vertical-align:middle}=
+.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px=
+ 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px=
+}.hs-breadcrumb-menu-divider:before{content:'=E2=80=BA';padding-left:10px}.=
+hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 2=
+0px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:n=
+one;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1p=
+x, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;w=
+idth:1px}
+</style>
+<!-- $$__SECOND_PASS_CSS_HEAD__$$ -->
+    <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    <w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+      <w:DontUseAdvancedTypographyReadingMail/>
+    </w:WordDocument>
+  </xml>
+ =20
+  <style>
+    ul > li {
+      text-indent: -1em;
+    }
+  </style>
+<![endif]-->
+<!--[if mso]>
+<style type=3D"text/css">
+ body, td {font-family: Arial, Helvetica, sans-serif;}
+ .hse-body-wrapper-table {background-color: #FFFFFF;}
+</style>
+<![endif]-->
+<!--[if mso | IE]>
+  <style type=3D"text/css">
+    .hse-column-container { border: none !important; padding: 0 !important;=
+ }
+  </style>
+<![endif]-->
+   =20
+     =20
+ =20
+ =20
+   =20
+  <meta name=3D"generator" content=3D"HubSpot"><meta property=3D"og:url" co=
+ntent=3D"https://myinvestor-4268397.hs-sites.com/-temporary-slug-2e657971-9=
+dff-4108-8b4e-a6f0241a1c18"><meta name=3D"robots" content=3D"noindex,follow=
+"><!--[if !((mso)|(IE))]><!-- --><style type=3D"text/css">@media only scree=
+n and (max-width:639px){img.stretch-on-mobile,.hs_rss_email_entries_table i=
+mg,.hs-stretch-cta .hs-cta-img{height:auto !important;width:100% !important=
+}
+.display_block_on_small_screens{display:block}.hs_padded{padding-left:20px =
+!important;padding-right:20px !important}
+.hs-hm,table.hs-hm{display:none}.hs-hd{display:block !important}table.hs-hd=
+{display:table !important}
+}@media only screen and (max-width:639px){.hse-border-m{border-left:1px sol=
+id #eaf0f6 !important;border-right:1px solid #eaf0f6 !important;box-sizing:=
+border-box}
+.hse-border-bottom-m{border-bottom:1px solid #eaf0f6 !important}.hse-border=
+-top-m{border-top:1px solid #eaf0f6 !important}
+.hse-border-top-hm{border-top:none !important}.hse-border-bottom-hm{border-=
+bottom:none !important}
+}.moz-text-html .hse-column-container{max-width:600px !important;width:600p=
+x !important}
+.moz-text-html .hse-column{display:table-cell;vertical-align:top}.moz-text-=
+html .hse-section .hse-size-12{max-width:600px !important;width:600px !impo=
+rtant}
+@media only screen and (min-width:640px){.hse-column-container{max-width:60=
+0px !important;width:600px !important}
+.hse-column{display:table-cell;vertical-align:top}.hse-section .hse-size-12=
+{max-width:600px !important;width:600px !important}
+}@media only screen and (max-width:639px){.hse-body-wrapper-td{padding-top:=
+20px !important}
+#section-0 .hse-column-container{background-color:#fff !important} }@media =
+only screen and (max-width:639px){ #section_1716880605966 .hse-column-conta=
+iner{background-color:#fff !important}
+}@media only screen and (max-width:639px){ #section-2 .hse-column-container=
+{background-color:#fff !important}
+}@media only screen and (max-width:639px){ #section-7 .hse-column-container=
+{background-color:#fff !important}
+}@media only screen and (max-width:639px){.hse-body-wrapper-td{padding-bott=
+om:20px !important}
+#section-8 .hse-column-container{background-color:#f1f1f1 !important} }</st=
+yle><!--<![endif]--><style type=3D"text/css">#hs_body #hs_cos_wrapper_main =
+a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !im=
+portant;font-size:inherit !important;font-family:inherit !important;font-we=
+ight:inherit !important;line-height:inherit !important}
+a{text-decoration:underline}p{margin:0}body{-ms-text-size-adjust:100%;-webk=
+it-text-size-adjust:100%;-webkit-font-smoothing:antialiased;moz-osx-font-sm=
+oothing:grayscale}
+table{border-spacing:0;mso-table-lspace:0;mso-table-rspace:0}table,td{borde=
+r-collapse:collapse}
+img{-ms-interpolation-mode:bicubic}p,a,li,td,blockquote{mso-line-height-rul=
+e:exactly}
+.ShadowHTML p,.sh-modified-inline p{margin:0}</style></head>
+  <body id=3D"hs_body" bgcolor=3D"#FFFFFF" style=3D"margin:0 !important; pa=
+dding:0 !important; font-family:Arial, sans-serif; font-size:16px; color:#4=
+44444; word-break:break-word">
+   =20
+   =20
+<!--[if gte mso 9]>
+<v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fill=3D"t">
+    <v:fill type=3D"tile" size=3D"100%,100%" color=3D"#ffffff"/>
+</v:background>
+<![endif]-->
+    <div class=3D"hse-body-background" lang=3D"es" style=3D"background-colo=
+r:#ffffff" bgcolor=3D"#ffffff">
+      <table role=3D"presentation" class=3D"hse-body-wrapper-table" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"margin:0; padding:0; width:100% !impo=
+rtant; min-width:320px !important; height:100% !important" width=3D"100%" h=
+eight=3D"100%">
+        <tbody><tr>
+          <td class=3D"hse-body-wrapper-td" valign=3D"top" style=3D"font-fa=
+mily:Arial, sans-serif; font-size:16px; color:#444444; word-break:break-wor=
+d; padding-top:20px; padding-bottom:20px">
+            <div id=3D"hs_cos_wrapper_main" class=3D"hs_cos_wrapper hs_cos_=
+wrapper_widget hs_cos_wrapper_type_dnd_area" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"dnd_area">  <div id=3D"section-0" class=3D"hse-section h=
+se-section-first" style=3D"padding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container hse-border hse-border-top hse-bord=
+er-m hse-border-top-m" style=3D"min-width:280px; max-width:600px; margin:0 =
+auto; border-left:1px solid #eaf0f6; border-right:1px solid #eaf0f6; box-si=
+zing:border-box; border-top:1px solid #eaf0f6; background-color:#ffffff" bg=
+color=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;border-left:1px solid #E=
+AF0F6;border-right:1px solid #EAF0F6;border-top:1px solid #EAF0F6" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"hse-border hse-b=
+order-top hse-border-m hse-border-top-m" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-0-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module-0-0-0" class=3D"hs_cos_wrapper hs_cos_wr=
+apper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size=
+: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-=
+hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"presentat=
+ion" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Arial, sans-serif; color:#444444; word-break:break-word; text-align=
+:center; padding:24px; font-size:0px">
+        <img alt=3D"Frame 1055-1" src=3D"https://hs-4268397.f.hubspotemail.=
+net/hub/4268397/hubfs/Frame%201055-1.png?width=3D370&amp;upscale=3Dtrue&amp=
+;name=3DFrame%201055-1.png" style=3D"outline:none; text-decoration:none; ma=
+x-width:100%; font-size:16px" width=3D"185" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+<div id=3D"hs_cos_wrapper_module-0-0-1" class=3D"hs_cos_wrapper hs_cos_wrap=
+per_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size: =
+inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs=
+-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"presentatio=
+n" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; color:#444444; word-break:break-word; text-align:center; padding:0px=
+; font-size:0px">
+        <img alt=3D"Divider =F0=9F=94=93" src=3D"https://hs-4268397.f.hubsp=
+otemail.net/hub/4268397/hubfs/Divider%20%F0%9F%94%93.png?width=3D1196&amp;u=
+pscale=3Dtrue&amp;name=3DDivider%20%F0%9F%94%93.png" style=3D"outline:none;=
+ text-decoration:none; max-width:100%; font-size:16px" width=3D"598" align=
+=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1716880605966" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container hse-border hse-border-m" style=3D"=
+min-width:280px; max-width:600px; margin:0 auto; border-left:1px solid #eaf=
+0f6; border-right:1px solid #eaf0f6; box-sizing:border-box; background-colo=
+r:#ffffff" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;border-left:1px solid #E=
+AF0F6;border-right:1px solid #EAF0F6" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation" class=3D"hse-border hse-border-m" width=3D"600" bgcolo=
+r=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column_1716880605966_0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module_17168806059441" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"=
+presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Arial, sans-serif; color:#444444; word-break:break-word; text-align=
+:center; padding:10px 20px; font-size:0px">
+        <img alt=3D"Comunicaciones-myinvestor-1" src=3D"https://hs-4268397.=
+f.hubspotemail.net/hub/4268397/hubfs/Comunicaciones-myinvestor-1.png?width=
+=3D1116&amp;upscale=3Dtrue&amp;name=3DComunicaciones-myinvestor-1.png" styl=
+e=3D"outline:none; text-decoration:none; max-width:100%; font-size:16px" wi=
+dth=3D"558" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-2" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container hse-border hse-border-m" style=3D"=
+min-width:280px; max-width:600px; margin:0 auto; border-left:1px solid #eaf=
+0f6; border-right:1px solid #eaf0f6; box-sizing:border-box; background-colo=
+r:#ffffff; padding-top:20px" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;border-left:1px solid #E=
+AF0F6;border-right:1px solid #EAF0F6" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation" class=3D"hse-border hse-border-m" width=3D"600" bgcolo=
+r=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;padding-top:20px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-2-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Arial, sans-serif; font-size:16px; color:#444444; word-break:b=
+reak-word; padding:0px 20px 24px"><div id=3D"hs_cos_wrapper_module-2-0-1" c=
+lass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" st=
+yle=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-c=
+os-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wr=
+apper_module-2-0-1_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_w=
+rapper_type_rich_text" style=3D"color: inherit; font-size: inherit; line-he=
+ight: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"ric=
+h_text"><p style=3D"line-height:150%"><span style=3D"color: #000000;">Hola,=
+ AURELIO:</span></p>
+<p data-start=3D"196" data-end=3D"374" style=3D"line-height:150%">&nbsp;</p=
+>
+<p style=3D"line-height:150%; font-weight:normal" data-start=3D"215" data-e=
+nd=3D"347">Queremos informarte de que es posible que hace unos minutos haya=
+s recibido un email con informaci=C3=B3n sobre carteras que no corresponde =
+a tu posici=C3=B3n.</p>
+<p style=3D"line-height:150%; font-weight:normal" data-start=3D"215" data-e=
+nd=3D"347">&nbsp;</p>
+<p style=3D"line-height:150%; font-weight:normal" data-start=3D"349" data-e=
+nd=3D"430">Sentimos las molestias. No es necesario que hagas nada. Puedes i=
+gnorar o eliminar ese email.</p>
+<p data-start=3D"376" data-end=3D"452" style=3D"line-height:150%">&nbsp;</p=
+>
+<p data-start=3D"454" data-end=3D"577" style=3D"line-height:150%">Adem=C3=
+=A1s, hemos mejorado la app: <span style=3D"font-weight: bold;">desde ma=C3=
+=B1ana podr=C3=A1s consultar las rentabilidades de tu cartera de forma clar=
+a y actualizada cada mes.</span></p>
+<p data-start=3D"454" data-end=3D"577" style=3D"line-height:150%">&nbsp;</p=
+>
+<p data-start=3D"579" data-end=3D"631" style=3D"line-height:150%">Agradecem=
+os tu comprensi=C3=B3n.</p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-7" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container hse-border hse-border-m" style=3D"=
+min-width:280px; max-width:600px; margin:0 auto; border-left:1px solid #eaf=
+0f6; border-right:1px solid #eaf0f6; box-sizing:border-box; background-colo=
+r:#ffffff" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;border-left:1px solid #E=
+AF0F6;border-right:1px solid #EAF0F6" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation" class=3D"hse-border hse-border-m" width=3D"600" bgcolo=
+r=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-7-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Arial, sans-serif; font-size:16px; color:#444444; word-break:b=
+reak-word; padding:20px 20px 56px"><div id=3D"hs_cos_wrapper_module-7-0-0" =
+class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" s=
+tyle=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-=
+cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_w=
+rapper_module-7-0-0_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_=
+wrapper_type_rich_text" style=3D"color: inherit; font-size: inherit; line-h=
+eight: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"ri=
+ch_text"><h2 style=3D"margin:0; font-weight:normal; font-size:16px; line-he=
+ight:150%"><span style=3D"font-weight: bold; color: #000000;">MyInvestor</s=
+pan></h2></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-8" class=3D"hse-section hse-section-last" style=3D"pad=
+ding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container hse-border-bottom hse-border hse-b=
+order-bottom-m hse-border-m" style=3D"min-width:280px; max-width:600px; mar=
+gin:0 auto; border-left:1px solid #eaf0f6; border-right:1px solid #eaf0f6; =
+box-sizing:border-box; border-bottom:1px solid #eaf0f6; background-color:#f=
+1f1f1" bgcolor=3D"#f1f1f1">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;border-bottom:1px solid =
+#EAF0F6;border-left:1px solid #EAF0F6;border-right:1px solid #EAF0F6" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"hse-border-bo=
+ttom hse-border hse-border-bottom-m hse-border-m" width=3D"600" bgcolor=3D"=
+#f1f1f1">
+      <tr style=3D"background-color:#f1f1f1;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-8-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Arial, sans-serif; font-size:16px; color:#444444; word-break:b=
+reak-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module-8-0-0" class=
+=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=
+=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-=
+general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapp=
+er_module-8-0-0_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrap=
+per_type_rich_text" style=3D"color: inherit; font-size: inherit; line-heigh=
+t: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_t=
+ext"><p style=3D"font-size:12px; line-height:125%"><span style=3D"font-weig=
+ht: bold; color: #000000;">Sobre MyInvestor</span></p>
+<p style=3D"font-size:12px; line-height:125%"><br><span style=3D"color: #28=
+2828;"><span style=3D"font-weight: bold;">MyInvestor es un neobanco experto=
+ en inversi=C3=B3n.</span> Est=C3=A1 supervisado por el Banco de Espa=C3=B1=
+a y la Comisi=C3=B3n Nacional del Mercado de Valores. Tus ahorros est=C3=A1=
+n garantizados por el <a href=3D"https://www.fgd.es/es/Entidades_Credito.ht=
+ml" rel=3D"noopener" style=3D"color:#1c6fc9; text-decoration:none; font-wei=
+ght:bold" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"O11D1Uhz" target=3D"_=
+blank">Fondo Espa=C3=B1ol de Garant=C3=ADa de Dep=C3=B3sitos</a>.</span></p=
+>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #282828=
+;">Puedes consultar todos los detalles de nuestros productos en <a href=3D"=
+https://myinvestor.es" rel=3D"noopener" style=3D"color:#1c6fc9; text-decora=
+tion:none; font-weight:bold" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"jA=
+aziEAF" target=3D"_blank">myinvestor.es</a></span></p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #282828=
+;">En MyInvestor nos tomamos muy en serio el tratamiento de los datos perso=
+nales de nuestros clientes o de quienes se interesan por nuestros productos=
+ y servicios. Por eso queremos que puedas consultar en cualquier momento la=
+ informaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica=
+ como cliente de MyInvestor <a href=3D"https://myinvestor.es/legal/politica=
+-privacidad/" rel=3D"noopener" style=3D"color:#1c6fc9; text-decoration:none=
+; font-weight:bold" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"dnw/g0gv" t=
+arget=3D"_blank">en este enlace.</a></span></p>
+<p style=3D"font-size:12px; line-height:175%">&nbsp;</p></div></div></td></=
+tr></tbody></table>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Arial, sans-serif; font-size:16px; color:#444444; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_17580233131951"=
+ class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" =
+style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs=
+-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div style=3D"disp=
+lay:none;opacity:0;color:#f5f5f5;visibility:hidden;font-size:0">
+https://hs-4268397.s.hubspotemail.net/hs/preferences-center/es/page?data=3D=
+W2nXS-N30h-GLW4kGCKk38xtL4W4frsjm3Q_q03W24VhDV2vxWdJW1LgWR74cHBYFW25jHCg2B2=
+j-PW2KCdkd329Z1CW3P6k6t1BdSRqW2FXgj22HZ-5YW4tG7Wz1NfvW2W3NSLFw1VdW5dW1Xn_1T=
+1ZtqfrW43Z9cR36g8jPW3BMvtJ3bflcGW4hCsRz2TGZSCW3DWDqF1Xfw9qW2YPHj_1V2XNKW3XX=
+RzL2PMVVjW4p7czw34FNlqW2zWRlp257sVSW2MGJ6n3_MnbXW3gs9Gm3_B96hW3bhPC54pnZdVW=
+3ZxvsG43WH0LW4rw1M332j_8NW3GYt1_1-YpkrW3K8hgL2-bQYSW1BmZ_72r0Dn9W2szjxW36p_=
+gJW2-szWB4fr6MSW309gZp1--ZlbW2-DL512TxS32W233-wj1ZqpYdW2PVftP2xJRFKW41qfdx2=
+Hs1SrW43SkqY2zxvPXW3G_n1P1NnbN6W3BXCmr3ddGd5W1Sx0Ry45x2rVW2xXrWW1QccJ4W32gB=
+3v1VyYwPW2FMvv332BB-sW2PKwqk1Q6BzJW4rb0LM2-m79fW4ms3DY4hmtMgW235b0P2MN-V8W3=
+2hpd4348WpdW2My1xj3GQRHLW3dwCLg1-YvfyW3ghqRT1_rXz1W2zKPHw2Ymj7pW3ZLcDq2MzNQ=
+YW3Hdktf1BsvBZW3VBQHg4ppQYkW3484f93BMYW0W214xbx2Krr9KW30mMZP3GV_lyW1XwJfR30=
+GCyTW34CFqJ3S-k4f0
+</div></div></td></tr></tbody></table>
+<div id=3D"hs_cos_wrapper_module-8-0-2" class=3D"hs_cos_wrapper hs_cos_wrap=
+per_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size: =
+inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs=
+-cos-type=3D"module"><table role=3D"presentation" class=3D"hse-footer hse-s=
+econdary" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-=
+family:Arial, sans-serif; font-size:12px; line-height:135%; color:#23496d; =
+margin-bottom:0; padding:0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; font-size:16px; color:#444444; word-break:break-word; text-align:cen=
+ter; margin-bottom:0; line-height:135%; padding:10px 20px">
+          <p style=3D"font-size: 13px; line-height: 125%;"><span style=3D"f=
+ont-family: Lato, Tahoma, sans-serif;">MyInvestor Banco S.A.,&nbsp; C/ Colu=
+mela, 8,&nbsp; Madrid, Espa=C3=B1a</span></p>
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div></div>
+          </td>
+        </tr>
+      </tbody></table>
+    </div>
+ =20
+<img src=3D"https://cw5Pp04.na1.hubspotlinks.com/Cto/S+113/cw5Pp04/VWyJDr7v=
+w0jLW4ZFR-48rJn64W5q0Twr5NydN-W6hnp8l8fYJCg2cY1" alt=3D"" width=3D"1" heigh=
+t=3D"1" border=3D"0" style=3D"display:none!important;min-height:1px!importa=
+nt;width:1px!important;border-width:0!important;margin-top:0!important;marg=
+in-bottom:0!important;margin-right:0!important;margin-left:0!important;padd=
+ing-top:0!important;padding-bottom:0!important;padding-right:0!important;pa=
+dding-left:0!important"></body></html>
+------=_Part_818572_1973933119.1777669485303--
+

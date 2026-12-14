@@ -1,0 +1,269 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:488b:b0:28d:14fb:3a23 with SMTP id pe11csp2088487rwc;
+        Mon, 18 May 2026 15:08:45 -0700 (PDT)
+X-Received: by 2002:a5d:5d83:0:b0:44a:9b52:8891 with SMTP id ffacd0b85a97d-45e5c5c8be2mr29421564f8f.11.1779142125599;
+        Mon, 18 May 2026 15:08:45 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1779142125; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=E2DwvwoMMx7Ng0Jn1HCsfY5xz+Z1lDFmXsCmzKT61qSdvvn3cV8NQrus820gPLExzd
+         4PSqSbu5sslJsSwNegfQHn+T7zPZYXkHjsuHtcg5RzFeXk39h0eH5ja2rnYSftxpwmb1
+         3foDxesEphNjoU+N36Z6hzyyuIYT6c59fHlGLIEPfBjeVgcJFrVaKmFgxkbtHI8Pbwrh
+         nvB6QdRS95jyzIhymFM3uEGG+bJUuIDGC0QPMxqVdM5koovpuGg9DQV5QIaSRY/y+vnF
+         zEw79B4CZGQrqh7jMdjmh2Kf2aMP7bEYJbcvjjZnmgFrSX5BmZKPFL2uDtTRoi1NqwMV
+         gmUQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=dQLM7sETGmxc9faiKO/FbeNnDjJmL1CTGaAWzRZvnZ4=;
+        fh=BcpT4EWNyFQgA6rpkVW0xBfMWzoXsGeMS86XUEY5Ka4=;
+        b=KOkEqpVDam6R26G0JWHCE4eqe71OnNArpqdm7TBwE+oK/O/Q+KUdccseWg2YmzasHW
+         UYA5S+DOMiGLKG7WtKh4Z1GD18/LNjoEMy0EJBo2eY7yVCNmxjhRgQ1gko9uOSHSvFDc
+         0SKfSmtF1bwzeyB7NGiXyBla300wiTrVdyRL8CEzGNn1ZWNGTPCrG3+sOICApBVgmjZ4
+         7JTFojer+vTp3IqQa19rjRwkxx+1SGvY0RSD9RaOrlP3u2Aibfn1EnJ4YHamSLS41QgU
+         3TMweMX6pxqtz1Ips95rm0ZUObdFMBAx+xsGraM++IEy1jU7zOnT+4Y+HaiGDUxhNqYl
+         NlLQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@lequipmodelfloripa.com.br header.s=google header.b=mP8BK7Y6;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of cleber@lequipmodelfloripa.com.br designates 209.85.220.41 as permitted sender) smtp.mailfrom=cleber@lequipmodelfloripa.com.br;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=lequipmodelfloripa.com.br;
+       dara=pass header.i=@gmail.com
+Return-Path: <cleber@lequipmodelfloripa.com.br>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id ffacd0b85a97d-45e66d7b2afsor1144977f8f.4.2026.05.18.15.08.44
+        for <aureliosaraiva@gmail.com>
+        (Google Transport Security);
+        Mon, 18 May 2026 15:08:44 -0700 (PDT)
+Received-SPF: pass (google.com: domain of cleber@lequipmodelfloripa.com.br designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@lequipmodelfloripa.com.br header.s=google header.b=mP8BK7Y6;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of cleber@lequipmodelfloripa.com.br designates 209.85.220.41 as permitted sender) smtp.mailfrom=cleber@lequipmodelfloripa.com.br;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=lequipmodelfloripa.com.br;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1779142124; cv=none;
+        d=google.com; s=arc-20240605;
+        b=L0hGZH8QsjjBMtI+blE5fjTBlNWBAvmPL7gHSWBqMaaDDKQwPEENB08Cu+GRdVYu51
+         Z/WlnXImBIC8mGb4gGho+OVvFk6RBu2p399fXZ0bp9Llh5BJC1vFEUn7UCYci3LY0Kth
+         WUH+7BXIszIczPb3CpSTgAPv1bTxy6JjCxsctQkqvelLXBuqFLrJoPYqhAHpvORUHvB7
+         DGLHlY2TUBmtmd5Kvjxh7ZGvUbeAWja3B7YQ7HFV4IpUvdTTOrx+f0Cl9W+UuWPzC21G
+         EqCppLSGdKf8AS5NR5YcgoQ7lggCjqWdABY5S/kc/sAF31AUg1yafkIJy2S3tGnMcqTJ
+         Jxqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=dQLM7sETGmxc9faiKO/FbeNnDjJmL1CTGaAWzRZvnZ4=;
+        fh=BcpT4EWNyFQgA6rpkVW0xBfMWzoXsGeMS86XUEY5Ka4=;
+        b=BHUx5eG3dj/A1YX+wn+Q21fMZhWdTEtafP96GcoOdDLllt4LlxUgsUvofZzcXj/ij8
+         ErQIcP8k1Mq1v3e/ubT1qkAUmowx8MPxAEPfdyf8/gnkacV3lSzdo7irAjy7LGZFVUaY
+         ynGYqfOdhE0hHWg38M3SB4i+ZWX3YAJ2sSY6zkdNxn0XFW8vHOmHyi9Iv+iVzDuXo6G2
+         PyhjPCJ/xqtZvZj7erdJcaJmxhLztc828HW5tyYONhHcv1ebgm+nIh9brM2WncUNvvae
+         STHDFb6KqrITzKi28n96/M+plu7sa1X5PfcGLg5ATZ9cjS04qhNOVaps9jHX7QgA8ZN0
+         8ZyA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=lequipmodelfloripa.com.br; s=google; t=1779142124; x=1779746924; dara=google.com;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=dQLM7sETGmxc9faiKO/FbeNnDjJmL1CTGaAWzRZvnZ4=;
+        b=mP8BK7Y62OIlWttKZlE6Uy2yG1qQGSIENXi67MhJ8hFeyUifoq/eDJkhcL0siQkB3y
+         CTZPtkbl6bU3/rW96GCKGuktTP95z9X/Vydhqq+KodnqdNZIB4jm9yTSWXBVDZXX0ZGI
+         pECxqYje0L6uprjrHgFrUcrdXu099etpnZfL8Mi/IKNNJ8peuVyHOlAnrGqS4uut0wtR
+         ebx2zv4yx4Pvn25orNc100lnlONcG4GZScwxko3Hm0YI+sSSu9TLonrhqIVnsMmcbAKe
+         ZSzR48xszhAN9xblOA05wggc+voFCAqce7E7jrpeF2jdQTgcRbeTfb7LzCoUweY2kndC
+         D92A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1779142124; x=1779746924;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=dQLM7sETGmxc9faiKO/FbeNnDjJmL1CTGaAWzRZvnZ4=;
+        b=B4m7mby8caDe0NYw0QujEy5O3E/qNYtpXpP/3NAmpujsef2rgV64oJwapSavaTgAly
+         8inEdu4ipaqjwK9fgC0zJcQuJJ9h6SV9kRQDqhKsaCeN3J8Y2utVLXiMgUDIGuievqAa
+         UFBnPlSPIlDMDDbCXpCpZ3UBfAr8MgqXFcTJZXoPFTadg4585gvLPwHEzda66vsNWr5u
+         TPuUZvX9Ugxbb+qjpDfNVsX+WbCslUFksOjV5KvFOJGREG8tIiztxysrDFcuNrgdkiLn
+         ZDgGYR4A3Ykhi5BKXa+WeG2Z24nQd3JZ7TPfkp0GCgBk3G3LZdSV58W2jUcQ7MZ4X7hq
+         Fidg==
+X-Gm-Message-State: AOJu0YzTaCUvaTrzonn8hesdFc9drIHpKKFBJfUz8ZeTY4h3/GnkEcoF
+	VtdTlyL1WQqZa84dXQccVNrwN4BMC3GFc10EK0AsL6GKlo2eQ9eacBIz2p/3EAdRJ7nMAT/kn4f
+	QVjPsHFpqMA4mRwuAoYyoA50W0lpEaT1acRRJCcz6CMwAWHVouQPOb059Ew==
+X-Gm-Gg: Acq92OHJVJa1ENpHumGdnqDeVC68nVeCNCDRQwA7J1jKEJv2Ok8N3qJMkKAc1COmr3q
+	xAjLY9ja2/sgb+Chk7sMFT7WgZb1cSMcoUhT5wzMMDW3uyZU6lqg5CmeBX1drx4OwiiblDVO04b
+	K98ribHk9iJcWqaX3pUJFUvM7NLzUR2EXuL3rpaXnBpFZal2Cj7kR4Ruzx5d6FjoEDnuB3GFQw2
+	y9Mnk99la8vYSCxLrVIRV6ueQhiiod4cgi4HzzOPtyjgN6GrX25qMVXty8mfoRFWOdJ96UHuH8A
+	zx6BJDNT+o45iLAVhzBgXd9qcXUH2OgCTCHZF7t/9tDgY0mwSeP+ZvTNcVeAu/2k5ZZFf04jLGS
+	dqa3WXlo=
+X-Received: by 2002:a5d:5d83:0:b0:44a:9b52:8891 with SMTP id
+ ffacd0b85a97d-45e5c5c8be2mr29421457f8f.11.1779142124099; Mon, 18 May 2026
+ 15:08:44 -0700 (PDT)
+MIME-Version: 1.0
+References: <CA+2kChW2nNQEBgSyz+AiLkmvCRzTg=94kzqfkmr7AjHSPa0-4w@mail.gmail.com>
+ <CA+2kChVDXN7yFMzGV9aSds3ZuC0dGTWRPb+p4pN2zoLopTZhfg@mail.gmail.com> <CA+NMgo_jfsF5JpRvgPQHgOTwiJHbkAX3f-osoxHYHHwuj58M5g@mail.gmail.com>
+In-Reply-To: <CA+NMgo_jfsF5JpRvgPQHgOTwiJHbkAX3f-osoxHYHHwuj58M5g@mail.gmail.com>
+From: "Cleber K. Azevedo - L'equip Model" <cleber@lequipmodelfloripa.com.br>
+Date: Mon, 18 May 2026 19:08:33 -0300
+X-Gm-Features: AVHnY4KQVt-PHFdjCAxnFudOdtbwtywEvKLtfSkqrBThSKNP9o71y642bKP2qU0
+Message-ID: <CA+2kChVMbGY2oXH+PJVa4UiGa1S3U0cpf2CeZeY6Kb+d7pAjaA@mail.gmail.com>
+Subject: Re: Sobre site L'equip (Preciso da sua ajuda, agora vai dar certo)
+To: Aurelio Saraiva <aureliosaraiva@gmail.com>
+Content-Type: multipart/alternative; boundary="0000000000004fe8fa06521ece21"
+
+--0000000000004fe8fa06521ece21
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Oi, Aur=C3=A9lio!
+Que bom=E2=80=A6. Obrigado
+
+
+
+
+Em seg., 18 de mai. de 2026 =C3=A0s 18:54, Aurelio Saraiva <
+aureliosaraiva@gmail.com> escreveu:
+
+> Oi cleber, tudo bem? Sorry, vi a mensagem so agora. Amanh=C3=A3 assino
+> digitalmente e te envio
+>
+> *{* name     : "Aur=C3=A9lio Saraiva",
+>   title    : "Software Engineer",
+>
+>   phone    : "+34 664857238",
+>   location : "Valencia, Spain" *}*
+>
+>
+> Em seg., 18 de mai. de 2026, 09:20, Cleber K. Azevedo - L'equip Model <
+> cleber@lequipmodelfloripa.com.br> escreveu:
+>
+>> Oi Aur=C3=A9lio, tudo bem?! Quanto tempo...
+>> Preciso da sua ajuda.. lembro que em 2022 entrei em contato com voc=C3=
+=AA para
+>> fazermos a transfer=C3=AAncia da titularidade do dom=C3=ADnio para o meu=
+ cpf. Entrei
+>> em contato com a Registro.br e me deram uma solu=C3=A7=C3=A3o, preenchi =
+um formul=C3=A1rio
+>> (em anexo) onde voc=C3=AA assina atrav=C3=A9s do Gov.br e junto *uma* *c=
+=C3=B3pia do
+>> CPF em pdf frente e verso*, assim mando para eles fazerem a troca da
+>> titularidade. (Lembro que antes teria que ir em cart=C3=B3rio e voc=C3=
+=AA estava
+>> morando afastado de um, soube que voc=C3=AA est=C3=A1 fora do pa=C3=ADs =
+tamb=C3=A9m), pode me
+>> ajudar, por favor?
+>> Tentei te chamar no whatsapp, e no messenger FB, e no insta, sem retorno=
+.
+>> Meu whats =C3=A9 +55 48 98822-6487, me d=C3=A1 um oi l=C3=A1...
+>>
+>> Deixo em anexo o PDF para voc=C3=AA assinar e me devolver e dou sequ=C3=
+=AAncia.
+>>
+>> Documentos do titular atual
+>>
+>>    - C=C3=B3pia do CPF.
+>>
+>> Documentos do novo titular
+>>
+>>    - C=C3=B3pia do CPF.
+>>
+>>
+>> Obrigado!
+>>
+>>
+
+--0000000000004fe8fa06521ece21
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Oi, Aur=C3=A9lio!=C2=A0</div><div dir=3D"auto">Que bom=E2=
+=80=A6. Obrigado=C2=A0</div><div><br clear=3D"all"><br clear=3D"all"><div><=
+div dir=3D"ltr" class=3D"gmail_signature" data-smartmail=3D"gmail_signature=
+"><div dir=3D"ltr"><div><br></div><div><img src=3D"https://ci3.googleuserco=
+ntent.com/mail-sig/AIorK4yvOcQ4iwcSfBIQfysnhwodqVad_R4v9Vjt91SahWyCekNxvTJS=
+9qwjEb5ySVPCoNkG7JENOZuhO-8G"></div></div></div></div></div><div><br><div c=
+lass=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_=
+attr">Em seg., 18 de mai. de 2026 =C3=A0s 18:54, Aurelio Saraiva &lt;<a hre=
+f=3D"mailto:aureliosaraiva@gmail.com">aureliosaraiva@gmail.com</a>&gt; escr=
+eveu:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
+x 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=
+=3D"auto"><div>Oi cleber, tudo bem? Sorry, vi a mensagem so agora. Amanh=C3=
+=A3 assino digitalmente e te envio=C2=A0</div><div><br></div><div data-smar=
+tmail=3D"gmail_signature"><div dir=3D"ltr"><div><p><strong style=3D"font-si=
+ze:14px;font-family:SFMono-Medium,&quot;SF Mono&quot;,&quot;Segoe UI Mono&q=
+uot;,&quot;Roboto Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Courier,monospac=
+e;color:rgb(23,43,77)">{</strong><span style=3D"font-size:14px;font-family:=
+SFMono-Medium,&quot;SF Mono&quot;,&quot;Segoe UI Mono&quot;,&quot;Roboto Mo=
+no&quot;,&quot;Ubuntu Mono&quot;,Menlo,Courier,monospace;color:rgb(23,43,77=
+)">=C2=A0name =C2=A0 =C2=A0 : &quot;Aur=C3=A9lio Saraiva&quot;,</span><br s=
+tyle=3D"color:rgb(23,43,77);font-family:SFMono-Medium,&quot;SF Mono&quot;,&=
+quot;Segoe UI Mono&quot;,&quot;Roboto Mono&quot;,&quot;Ubuntu Mono&quot;,Me=
+nlo,Courier,monospace;font-size:14px"><span style=3D"font-size:14px;font-fa=
+mily:SFMono-Medium,&quot;SF Mono&quot;,&quot;Segoe UI Mono&quot;,&quot;Robo=
+to Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Courier,monospace;color:rgb(23,=
+43,77)">=C2=A0 title =C2=A0 =C2=A0: &quot;Software Engineer</span><span sty=
+le=3D"font-size:14px;font-family:SFMono-Medium,&quot;SF Mono&quot;,&quot;Se=
+goe UI Mono&quot;,&quot;Roboto Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Cou=
+rier,monospace;color:rgb(23,43,77)">&quot;,</span></p><p style=3D"font-size=
+:12px"><span style=3D"font-family:SFMono-Medium,&quot;SF Mono&quot;,&quot;S=
+egoe UI Mono&quot;,&quot;Roboto Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Co=
+urier,monospace;font-size:14px;color:rgb(23,43,77)">=C2=A0 phone =C2=A0 =C2=
+=A0: &quot;+34 664857238&quot;,</span><br style=3D"color:rgb(23,43,77);font=
+-family:SFMono-Medium,&quot;SF Mono&quot;,&quot;Segoe UI Mono&quot;,&quot;R=
+oboto Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Courier,monospace;font-size:=
+14px"><span style=3D"font-family:SFMono-Medium,&quot;SF Mono&quot;,&quot;Se=
+goe UI Mono&quot;,&quot;Roboto Mono&quot;,&quot;Ubuntu Mono&quot;,Menlo,Cou=
+rier,monospace;font-size:14px;color:rgb(23,43,77)">=C2=A0 location : &quot;=
+Valencia, Spain&quot;=C2=A0</span><strong style=3D"font-family:SFMono-Mediu=
+m,&quot;SF Mono&quot;,&quot;Segoe UI Mono&quot;,&quot;Roboto Mono&quot;,&qu=
+ot;Ubuntu Mono&quot;,Menlo,Courier,monospace;font-size:14px;color:rgb(23,43=
+,77)">}</strong><br></p><div style=3D"font-size:small"><div></div></div><p>=
+</p></div><span style=3D"font-family:arial,sans-serif;font-size:13px"><div =
+style=3D"font-family:Verdana,Arial,Helvetica,sans-serif;font-size:9px;text-=
+align:justify;color:rgb(102,102,102)"></div></span></div></div></div><br><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Em seg., 18 =
+de mai. de 2026, 09:20, Cleber K. Azevedo - L&#39;equip Model &lt;<a href=
+=3D"mailto:cleber@lequipmodelfloripa.com.br" target=3D"_blank">cleber@lequi=
+pmodelfloripa.com.br</a>&gt; escreveu:<br></div><blockquote class=3D"gmail_=
+quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
+204);padding-left:1ex"><div dir=3D"ltr"><div>Oi Aur=C3=A9lio, tudo bem?! Qu=
+anto tempo...</div><div class=3D"gmail_quote"><div dir=3D"ltr"><div>Preciso=
+ da sua ajuda.. lembro que em 2022 entrei em contato com voc=C3=AA para faz=
+ermos a transfer=C3=AAncia da titularidade do dom=C3=ADnio para o meu cpf. =
+Entrei em contato com a Registro.br e me deram uma solu=C3=A7=C3=A3o, preen=
+chi um formul=C3=A1rio (em anexo) onde voc=C3=AA assina atrav=C3=A9s do Gov=
+.br e junto <b>uma</b> <b>c=C3=B3pia do CPF em pdf frente e verso</b>, assi=
+m mando para eles fazerem a troca da titularidade. (Lembro que antes teria =
+que ir em cart=C3=B3rio e voc=C3=AA estava morando afastado de um, soube qu=
+e voc=C3=AA est=C3=A1 fora do pa=C3=ADs tamb=C3=A9m), pode me ajudar, por f=
+avor?</div><div>Tentei te chamar no whatsapp, e no messenger FB, e no insta=
+, sem retorno.</div><div>Meu whats =C3=A9=C2=A0+55 48 98822-6487, me d=C3=
+=A1 um oi l=C3=A1...</div><div><br></div><div>Deixo em anexo o PDF para voc=
+=C3=AA assinar e me devolver e dou sequ=C3=AAncia.</div><div><br></div><div=
+><h3 style=3D"border:0px;outline:0px;margin:15px 0px 0px;padding:0px;list-s=
+tyle:none;font-size:18px;font-weight:400;line-height:22px;width:819.984px;d=
+isplay:inline-block;font-family:Roboto,Arial;color:rgb(0,0,0)">Documentos d=
+o titular atual</h3><ul style=3D"border:0px;outline:0px;margin:15px 0px;pad=
+ding:0px 0px 0px 45px;list-style:none;font-family:Roboto,Arial;font-size:16=
+px;color:rgb(0,0,0)"><li style=3D"border:0px;outline:0px;margin:0px;padding=
+:0px;list-style:none;font-family:Roboto,Arial">C=C3=B3pia do CPF.</li></ul>=
+<h3 style=3D"border:0px;outline:0px;margin:15px 0px 0px;padding:0px;list-st=
+yle:none;font-size:18px;font-weight:400;line-height:22px;width:819.984px;di=
+splay:inline-block;font-family:Roboto,Arial;color:rgb(0,0,0)">Documentos do=
+ novo titular</h3><ul style=3D"border:0px;outline:0px;margin:15px 0px;paddi=
+ng:0px 0px 0px 45px;list-style:none;font-family:Roboto,Arial;font-size:16px=
+;color:rgb(0,0,0)"><li style=3D"border:0px;outline:0px;margin:0px;padding:0=
+px;list-style:none;font-family:Roboto,Arial">C=C3=B3pia do CPF.</li></ul><d=
+iv><font face=3D"Roboto, Arial" style=3D"font-family:Roboto,Arial;color:rgb=
+(0,0,0)"><span style=3D"font-size:16px;font-family:Roboto,Arial"><br></span=
+></font></div><div><font face=3D"Roboto, Arial" style=3D"font-family:Roboto=
+,Arial;color:rgb(0,0,0)"><span style=3D"font-size:16px;font-family:Roboto,A=
+rial">Obrigado!</span></font></div></div><div><div dir=3D"ltr" class=3D"gma=
+il_signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><div><br>=
+</div><div><img src=3D"https://ci3.googleusercontent.com/mail-sig/AIorK4yvO=
+cQ4iwcSfBIQfysnhwodqVad_R4v9Vjt91SahWyCekNxvTJS9qwjEb5ySVPCoNkG7JENOZuhO-8G=
+"></div></div></div></div></div>
+</div></div>
+</blockquote></div>
+</blockquote></div></div>
+
+--0000000000004fe8fa06521ece21--

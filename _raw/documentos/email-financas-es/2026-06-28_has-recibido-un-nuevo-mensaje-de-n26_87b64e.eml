@@ -1,0 +1,1430 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:5146:b0:29f:191f:680a with SMTP id 6csp3394237rwj;
+        Sun, 28 Jun 2026 08:29:11 -0700 (PDT)
+X-Received: by 2002:ac8:6105:0:b0:519:5238:96dd with SMTP id d75a77b69052e-51a727f3e35mr207388121cf.41.1782660551496;
+        Sun, 28 Jun 2026 08:29:11 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782660551; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hzA70pyf9h/JQ0fhqztIDBJMo1tm/FZWsyKPCC04BXZvPwB8KgnySKtiVkg9E+7MBB
+         OF2vWWOAoC0qeI+8a0Pt0576z7FUFpQKptcK9m/08QlExt8g+mKjlq+i41TcGaqaYLAR
+         xAl9Fykdh3vfdjRO9jBakTSy5JUs1zRqduJFFO6Dvs2U1dhilWi7/+1sbf8Q3rFIsWAV
+         kWKClCkPt6hQdAK7Qz2Rb4J7JNffzgP6dZr0pDXjbBDqjY6K452VDtfBAK9OV7vAnq/e
+         9LlIyme7m6FinpGzqJWoSCApmC394DW10vXTrA6c8BwjU3hO743HpOYupHRRuaf7i+Mr
+         etkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:mime-version:from:date
+         :content-transfer-encoding:dkim-signature:dkim-signature;
+        bh=ZVhRCfICUvPDMpj53UM64gm2L/kkKYxnD7YQhupEOug=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=qfqd4rmz/mif8miypZomVp3mpRL5yJTK1rMPQXYzHbAuoFQ6d9gPFhThAdWMN4Gp0B
+         LuKFQ00/SxIMj+gUZpQMu7q+82GttsmJ7vcicKgqEdUSB1H5xEvZ8yl/GHgvjzfK3+3m
+         A++EaQoPfhlXJfS3TAPo43Yr+buUXtYksO4K1g95j0dcYDbfN4RcMD03hZEX6IJw4lMi
+         f7HOosahICxBJG2cdDntQG55SeCoi50Swyk9Ttu9B/kz4ylimpai427PLJKWGRRTWHDM
+         kSeROIKJ+/32q4+wV3Z35K79efo7x3uwiBiJD3GuIUKAdnPthx5XqU4I6+o7jLtG+ywA
+         uNxQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@n26.com header.s=s1 header.b=iwLsI056;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=kyRWanor;
+       spf=pass (google.com: domain of bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com designates 167.89.71.219 as permitted sender) smtp.mailfrom="bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=n26.com
+Return-Path: <bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com>
+Received: from o1.mail.number26.de (o1.mail.number26.de. [167.89.71.219])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8eeb2f99da9si36383126d6.519.2026.06.28.08.29.11
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 28 Jun 2026 08:29:11 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com designates 167.89.71.219 as permitted sender) client-ip=167.89.71.219;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@n26.com header.s=s1 header.b=iwLsI056;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=kyRWanor;
+       spf=pass (google.com: domain of bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com designates 167.89.71.219 as permitted sender) smtp.mailfrom="bounces+1369857-ce4c-aureliosaraiva=gmail.com@mail.n26.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=n26.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=n26.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1782660550;
+	bh=ZVhRCfICUvPDMpj53UM64gm2L/kkKYxnD7YQhupEOug=;
+	b=iwLsI056VAnS6kAMbrlsdPpgaDKJQdmkJnN9EPR9YzHJNcLB9QHSQ32mrcc2ux9gSfCJ
+	/tcRavRJwaLieJXTA/vOjns/pbnkdDw6NuLImtJJpFCOKO517B7cqsJDK+t0U+7IkQaJK4
+	9bKEmA537RA708p/lCv7mdtwoQVXiZIzzeS995bBq0gszDSmU1EvIb10p0HL6Umu5Ejbx2
+	J2FbVkfUpna5cfD5Z+UyMjJcB5xZAaOlQAf5/+qHaGtkx43Z6zj1wtnHR4jF46TVhpXTX3
+	yUYhpkBvBRWQxE/Jg8f1mPrFOTfrJowBUhkEFAGWO4WthW76i4zzg5FdKobCXduw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1782660550;
+	bh=ZVhRCfICUvPDMpj53UM64gm2L/kkKYxnD7YQhupEOug=;
+	b=kyRWanoriPzxdYYkL8FZzhqYWLWHSDDmFDOP9+5n8zhBJVvDVJ5g6EE47OoIgpvS+KDm
+	hRmX1SFeEekZZ2P6/8sv7exEuyPca2TGfCWkntCA66sWMDlmxKjFIUPjKQogE6fjN/7VIU
+	VO0Jpjco/jj6YuVWA7/ehBpVWkkFd6vGk=
+Received: by recvd-canary-6464bbc48b-jc8zg with SMTP id recvd-canary-6464bbc48b-jc8zg-1-6A413DC6-5C
+	2026-06-28 15:29:10.546779974 +0000 UTC m=+491854.787353381
+Received: from MTM2OTg1Nw (unknown)
+	by geopod-ismtpd-10 (SG) with HTTP
+	id kb-Cc_v5Qn-0bK5gLs4YvQ
+	Sun, 28 Jun 2026 15:29:10.506 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Sun, 28 Jun 2026 15:29:10 +0000 (UTC)
+From: N26 <noreply@n26.com>
+Mime-Version: 1.0
+Message-ID: <kb-Cc_v5Qn-0bK5gLs4YvQ@geopod-ismtpd-10>
+Subject: Has recibido un nuevo mensaje de N26
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EeBQyqmhU2CsBHUA9o8nF+8CiIEmwgqbIZiZLCJoauzlCPQdyC34sdW5o6?=
+ =?us-ascii?Q?LZYN0Kj+v5aOrxO9qDM1nUdPXDN7qjsKlzg7tkj?=
+ =?us-ascii?Q?a94F=2FBA=2Fh7=2FP=2F2QOY9h3CebIVrBmQLNyqCHRbB6?=
+ =?us-ascii?Q?YwvlI=2F3VbT6XQfb9jTdHewXGp2tDJm4ZN514yaL?=
+ =?us-ascii?Q?q6urf+kQ6AdZnbgpPmkBk93Sc8eTlHAE9PqPtEb?=
+ =?us-ascii?Q?=2FA+qxC29GLLMor0klh+OjE=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDsPyUTnMagHRCjb?=
+ =?us-ascii?Q?=2F65GublhyflDEqg8rVsKPYq39=2FAm9bVWOO+gdvP?=
+ =?us-ascii?Q?bDteT=2FoF7ymsaTVm5QjlEuEHLN9SHpCtKwzrcNH?=
+ =?us-ascii?Q?tzli5cYKUTGpZYPE3OwumyJXEV=2FmntAnzyMW7Fc?=
+ =?us-ascii?Q?=2F3hogSBZIvsEHFBF70vj6fjs22dKkNyyuFQM+XM?=
+ =?us-ascii?Q?Q=3D=3D?=
+To: aureliosaraiva@gmail.com
+X-Entity-ID: u001.6jl5YZFJkpBsLHtmkVsuxQ==
+
+ <!doctype html>
+ <html xmlns=3D"http://www.w3.org/1999/xhtml"
+  xmlns:v=3D"urn:schemas-microsoft-com:vml"
+  xmlns:o=3D"urn:schemas-microsoft-com:office:office" =20
+  lang=3D"es">
+
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+" />
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0" />
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <meta content=3D"telephone=3Dno" name=3D"format-detection" />
+    <meta content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible"/>
+    <meta name=3D"format-detection" content=3D"address=3Dno" />
+    <meta name=3D"x-apple-disable-message-reformatting" />
+    <meta name=3D"color-scheme" content=3D"light dark">
+    <meta name=3D"supported-color-schemes" content=3D"light dark">
+    <title>N26</title>
+    <style type=3D"text/css">
+      .preheader {
+      display: none;
+      max-height: 0;
+      overflow: hidden;
+      }
+      .legaltop {
+      padding-top:0px;
+      }
+      .round {
+      -webkit-border-radius:12px;=20
+      border-radius:12px;
+      }
+      .stylingblock-content-wrapper {
+      max-width:650px;
+      }=20
+      .test-list {
+      padding-right: 24px;
+      padding-left: 48px;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #1b1b1b;
+      font-size: 16px;
+      line-height: 22px;
+    }
+      .chat {
+      padding-left:5px;
+      padding-right:5px;
+      }
+      .minmax {
+      min-width:200px;
+      max-width:200px;=20
+      }
+      .pchat {
+      padding-left:10px;
+      }=20
+      .intendedbanner {
+      width:75%!important;
+      }=20
+      .background-image-banner {
+      background-size: cover;
+      height: 100%;
+      overflow: hidden;
+      border-radius:12px!important;
+      }
+      .twomobile {
+      padding-left:24px!important;=20
+      padding-right:24px!important;=20
+      }
+      .twomobileimage {
+      padding-left:24px!important;=20
+      padding-right:24px!important;
+      }=20
+      .tc-no-padding {padding-left:0px!important; padding-right:0px!importa=
+nt; }
+      /* Prevents Gmail from displaying an download button on large, non-li=
+nked images.*/
+      .a6S {
+      display: none !important;
+      opacity: 0.01 !important;
+      }
+      /* Removes added table space in Outlook. */
+      table,
+      td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+      }
+      /* Keeps fonts sharp on browsers and Webkit clients)*/
+      body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      }
+      /* Dark Mode */   =20
+      :root {
+      color-scheme: light dark;
+      supported-color-schemes: light dark;
+      }   =20
+      @media (prefers-color-scheme: dark) {
+  =20
+      /* Hides Light Mode-Only Content, Like Images */
+.light-icon, [data-ogsc] .light-icon {
+    display: none !important;
+    }
+  /* Shows Dark Mode-Only Content, Like Images */=20
+.dark-iconWrapper, .dark-icon, [data-ogsc] .dark-iconWrapper, [data-ogsc] .=
+dark-icon {=20
+    display: block !important;=20
+    }
+ /* Custom Dark Mode Font Colors */
+ p, ul, li, span, a, [data-ogsc] p, [data-ogsc] ul, [data-ogsc] li, [data-o=
+gsc] span, [data-ogsc] a {
+  color: #FFFFFF !important;
+    }
+/* Custom Dark Mode Background Color */
+.wheat-50, [data-ogsc] .wheat-50 {
+  background-color: #2d2d2d !important; /* grey815 */
+    }=20
+.w-100, [data-ogsc] .w-100  {
+  background-color: #22403A !important; /* teal850 */
+    }  =20
+.bg-w-100, [data-ogsc] .bg-w-100 {
+  background-color: #22403A !important; /* teal 850 */
+    }=20
+  .w-200, [data-ogsc] .w-200  {
+  background-color: #2C554C !important; /* teal825 */
+    } =20
+
+ .disclaimer, [data-ogsc] .disclaimer {
+  background-color:#1B1B1B !important; /* neutral900 */
+    }              =20
+             =20
+   }
+  =20
+    </style>
+    <style type=3D"text/css" data-ignore-inlining=3D"">
+      a {
+      text-decoration: none;
+      }
+      .link:hover {
+      text-decoration: none !important;
+      }
+      u + #body a {
+      color: inherit;
+      text-decoration: none;
+      font-size: inherit;
+      font-family: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      }
+      a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    </style>
+    <style type=3D"text/css" data-ignore-inlining=3D"">
+      table, td {
+      mso-table-lspace:0pt;
+      mso-table-rspace:0pt;
+      }
+      table {
+      border-collapse: collapse;
+      }
+      th, td {
+      padding: 0;
+      }
+      body {
+      margin: 0;
+      padding: 0;
+      }
+      @media screen and (max-width: 480px) {
+      u ~ div {
+      min-width: 100vw !important;
+      }
+      }
+    </style>
+    <style>
+      .frame {
+      background: #ffffff;
+      } =20
+      .wrapper {
+      max-width:650px;
+      margin:0 auto;
+      text-align:center;=20
+      mso-element-frame-width:650px;=20
+      mso-element:para-border-div;=20
+      mso-element-left:center;=20
+      mso-element-wrap:no-wrap-beside;
+      .supadding-top-alt: 50px;
+      }
+    </style>
+    <style data-ignore-inlining=3D"">
+      @media screen and (max-width: 480px) {
+      u + #body {
+      min-width: 100vw !important;
+      }
+      }
+      @media only screen and (min-device-width: 1024px) and (max-device-hei=
+ght: 1366px) and (-webkit-min-device-pixel-ratio: 2)  and (orientation: por=
+trait)  {
+      .des-pr50 {
+      padding-right: 50px !important;
+      }
+      .des-pl50 {
+      padding-left: 50px !important;
+      }
+      .indentedbanner {
+      width:500px!important;
+      }=20
+      .intendedbanner {
+      width:500px!important;
+      }=20
+      }
+    </style>
+    <!--[if gt mso 15]>
+    <style type=3D"text/css" media=3D"all">
+      /* Outlook 2016 Height Fix */
+      table, tr, td {border-collapse: collapse;}
+      tr { font-size:0px; line-height:0px; border-collapse: collapse; }
+    </style>
+    <![endif]-->
+    <!--[if mso]>
+    <style type=3D"text/css">
+      body, table, td, h1, h2, h3, p {
+      font-family: Arial, Helvetica, sans-serif !important;
+      }
+      table {
+      border-collapse: collapse;
+      border-spacing: 0;=20
+      }
+      .mso-hide {
+      display:none!important;
+      mso-hide: all;
+      }
+    </style>
+    <![endif]-->
+    <!--[if (gte mso 9)|(IE)]>
+    <style type=3D"text/css">
+      .mso-hide {
+      display:none!important;
+      mso-hide: all;
+      }
+      .test-list {
+        mso-margin-bottom-alt: 16px;
+        mso-margin-right: 16px;
+      }
+    </style>
+    <![endif]-->
+    <!--[if gte mso 9]>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+    <style type=3D"text/css">
+      .tdsupport a.cmp_parsed_url {
+      display:none; =20
+      }
+      a {
+      text-decoration: none;
+      }
+      .bubble {
+      max-width:300px; =20
+      }
+      .supportbg {
+      background-image: url('https://s3.eu-central-1.amazonaws.com/n26-adme=
+dia/icons/support/neon_empty.png');
+      background-position: top center;
+      background-size: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      }
+      .support {
+      font-size:10px;
+      line-height: 17px;
+      padding-right:6px;
+      padding-left:6px;
+      }
+      .tdsupport {
+      padding: 4px 8px 4px 8px;
+      font-size:10px;=20
+      line-height:16px;
+      }
+      .link:hover {=20
+      text-decoration: none !important;
+      }    =20
+      .button {
+      -webkit-transition-duration: 0.4s;
+      transition-duration: 0.4s;
+      transition: box-shadow .3s;
+      }
+      .button:hover {=20
+      box-shadow: 0 4px 8px rgba(33,33,33,.2);
+      }
+      body
+      {
+      margin:0 !important;
+      padding:0 !important;
+      }
+      .social        {
+      padding-right:25px;
+      }
+    </style>
+    <style type=3D"text/css">
+      a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+      }
+      .BlackFooter a {
+      text-decoration: none!important;
+      color: #1B1B1B!important;
+      }
+      .BlackFooter p {
+      text-decoration: none!important;
+      color: #1B1B1B!important;
+      }
+      .appleFooter a {
+      text-decoration: none!important;
+      color: #FFFFFF!important;
+      }
+      .appleFooter p {
+      text-decoration: none!important;
+      color: #FFFFFF!important;
+      }
+      @media screen {
+      @font-face {
+      font-family:'Roboto',sans-serif, Arial;
+      font-weight: normal;
+      font-style: normal;
+      }
+      @font-face {
+      font-family:'Roboto',sans-serif, Arial;
+      font-weight: 600;
+      font-style: normal;
+      }
+      }
+      @media screen and (-webkit-min-device-pixel-ratio: 0),
+      and (min--moz-device-pixel-ratio: 0) {
+      #normal {
+      font-weight: normal !important;
+      }
+      }
+    </style>
+    <style type=3D"text/css">
+      @media screen and (min-width: 750px) {=20
+      .td,
+      .tfoot,
+      .thead {
+      display: table-cell !important;
+      }
+      .des-pt1 {
+      padding-top: 16px !important;
+      }
+      .des-pt2 {
+      padding-top: 32px !important;
+      }
+      .des-pt3 {
+      padding-top: 48px !important;
+      }
+      .des-pr50 {
+      padding-right: 50px !important;
+      }
+      .des-pl50 {
+      padding-left: 50px !important;
+      }
+      .des-pb1 {
+      padding-bottom: 16px !important;
+      }
+      .des-pb2 {
+      padding-bottom: 32px !important;
+      }
+      .des-pb3 {
+      padding-bottom: 48px !important;
+      }=20
+      .intendedbanner {
+      width:500px!important;
+      } =20
+      .indentedbanner {
+      width:500px!important;
+      } =20
+      .twomobile {
+      padding-left:24px!important;=20
+      padding-right:24px!important;} =20
+      .chat {
+      padding-left:125px;
+      padding-right:125px;
+      }=20
+      .pchat {
+      padding-left:35px;
+      } =20
+      .minmax {
+      min-width:400px;
+      max-width:400px; }
+      }   =20
+      @media screen and (min-width:601px) {
+      .container {
+      width: 100%!important;
+      max-width: 600px!important;
+      }
+      .container1 {
+      width: 100%!important;
+      max-width: 600px!important;
+      }
+      }
+      @media screen and (max-width: 480px) {
+      .two-column .column { max-width: 100% !important; text-align: center =
+!important; }
+      .two-column img { max-width: 100% !important; height: auto !important=
+; }
+      .center { text-align: center !important; }
+      .center1 { padding: 20px 20px 0px !important; }
+      .roundpadding {padding-left:24px!important; padding-right:24px!import=
+ant}=20
+      .twocolumndivleft {padding-left:12px!important; padding-right:12px!im=
+portant }
+      .twocolumndivright {padding-left:12px!important; padding-right:12px!i=
+mportant }
+      .tc-some-padding, .tc-2x2l-padding, .tc-2x2r-padding {padding-left:36=
+px!important; padding-right:36px!important }
+      .tc-right-padding {padding-right:36px!important; padding-left:36px!im=
+portant }
+      .tc-left-padding {padding-left:36px!important; padding-right:36px!imp=
+ortant;
+      }
+      .colimg img {max-width: 100% !important; object-fit: cover; max-heigh=
+t: 215px!important; }=20
+      .tcdesktop {
+      padding-bottom:16px!important;
+      }=20
+      .mobilebanner img {
+      object-fit: cover;=20
+      height:400px;
+      }
+      .fullmobilebanner img {
+      object-fit: cover;=20
+      height:500px;
+      }
+      .bulleticon {
+      padding-left:24px!important;}
+      .bulletpadding {
+      padding-left:16px;
+      padding-right: 24px!important;
+      }
+      }
+      @media screen and (min-width: 481px) and (max-width: 599px) {
+      .two-column .column { max-width: 100% !important; text-align: center =
+!important; }
+      .two-column img { max-width: 100% !important; height: auto !important=
+; }
+      .colimg img {max-width: 100% !important; object-fit: cover; max-heigh=
+t: 215px!important; } =20
+      .center { text-align: center !important; }
+      .center1 { padding: 20px 20px 0px !important; }=20
+      .legaltop {padding-top:4px;} =20
+      }
+      @media screen and (min-width: 481px) {
+      .bulleticon {
+      padding-left:0px!important;
+      }=20
+      .bulletpadding {
+      padding-left:48px;
+      padding-right: 24px!important;
+      }=20
+      .tcdesktop {
+      padding-bottom:32px!important;
+      } =20
+      .smartphoneimage {
+      max-width:80%!important;
+      }=20
+      .desktopicon {
+      padding-left:40px!important;
+      } =20
+      .desktopiconh3 {
+      padding-left:16px!important;
+      }   =20
+      .twocolumndivleft {
+      padding-left:50px!important;=20
+      padding-right:0px!important;
+      }  =20
+      .twocolumndivright {
+      padding-right:50px!important;=20
+      padding-left:0px!important;=20
+      }=20
+      .tc-left-padding {
+      padding-left:74px!important;
+      padding-right:12px!important;
+      }
+      .tc-right-padding {
+      padding-right:74px!important;=20
+      padding-left:12px!important;
+      } =20
+      .tc-some-padding {
+      padding-right:74px!important;=20
+      padding-left:74px!important;=20
+      } =20
+      .tc-2x2l-padding {
+      padding-right:37px!important;=20
+      padding-left:74px!important;
+      }
+      .tc-2x2r-padding {
+      padding-right:74px!important;=20
+      padding-left:37px!important;
+      }
+      .des-pr50 {
+      padding-right: 50px !important;
+      }
+      .des-pl50 {
+      padding-left: 50px !important;
+      }
+      }
+      @media screen and (max-width: 749px) {
+      .margin-mobile      {
+      margin: 0 1% !important;
+      }=20
+      .chat {
+      padding-left:125px;
+      padding-right:125px;
+      }=20
+      .pchat {
+      padding-left:35px;
+      }=20
+      .minmax {
+      min-width:400px;
+      max-width:400px;=20
+      } =20
+      }
+      @media screen and (max-width: 480px) {
+      .legaltop {padding-top:4px;} =20
+      .bulleticon {
+      padding-left:48px!important;
+      }
+      .column {
+      max-width:100%!important;
+      }=20
+      .smartphoneimage {
+      max-width:100%;
+      }=20
+      .bubble {
+      max-width:170px; =20
+      }
+      .intendedbanner {
+      max-width:80%!important;
+      }
+      .tcmobile {
+      padding-bottom:32px!important;
+      }
+      .tccopy {
+      padding-bottom:16px!important;
+      }  =20
+      .indentedbanner {
+      max-width:100%!important;
+      }               =20
+      .preheader {
+      display:none!important;
+      }
+      .support {
+      font-size:10px;
+      line-height: 17px;
+      padding-right:12px;
+      padding-left:9px;
+      }
+      .tdsupport {
+      padding: 4px 2px 4px 2px;
+      }
+      .chat {=20
+      padding-left:18px;
+      padding-right:18px;
+      }
+      .pchat {
+      padding-left:25px;
+      }
+      .minmax {
+      min-width:300px;
+      max-width:300px;=20
+      } =20
+      .logo {
+      padding-left:0px;
+      }
+      .img-max-mobile {
+      max-width: 100% !important;
+      height: auto !important;
+      }
+      .h2 {
+      font-size:24px!important;
+      line-height:32px!important;
+      }
+      .h1 {
+      font-size:32px!important;
+      line-height:40px!important;
+      }
+      .social
+      {
+      padding-right:20px!important;
+      } =20
+      .button-left {
+      padding-bottom:50px!important;
+      }
+      .des-pt1 {
+      padding-top: 16px !important;
+      }
+      .des-pt2 {
+      padding-top: 32px !important;
+      }
+      .des-pt3 {
+      padding-top: 48px !important;
+      }
+      .des-pb1 {
+      padding-bottom: 16px !important;
+      }
+      .des-pb2 {
+      padding-bottom: 32px !important;
+      }
+      .des-pb3 {
+      padding-bottom: 48px !important;
+      }
+      .des-pr50 {
+      padding-right: 12px !important;
+      }
+      .des-pl50 {
+      padding-left: 12px !important;
+      }
+      }
+      @media screen and (max-width: 440px) {
+      .mobilebanner img {
+      object-fit: cover;=20
+      height:360px;
+      } =20
+      .fullmobilebanner img {
+      object-fit: cover;=20
+      height:450px;
+      }
+      .bulleticon {
+      padding-left:48px!important;}
+      }=20
+      @media screen and (max-width: 400px) {
+      .mobilebanner img {
+      object-fit: cover;=20
+      height:320px;
+      } =20
+      .fullmobilebanner img {
+      object-fit: cover;=20
+      height:400px;
+      }
+      .bulleticon {
+      padding-left:48px!important;}
+      }=20
+      @media screen and (max-width: 340px) {
+      .mobilebanner img {
+      object-fit: cover;=20
+      height:300px;
+      }
+      .fullmobilebanner img {
+      object-fit: cover;=20
+      height:375px;
+      }=20
+      .bulleticon {
+      padding-left:64px!important;
+      } =20
+      .smartphoneimage {
+      max-width:100%;
+      }  =20
+      .bubble {
+      max-width:130px;
+      }
+      .support {
+      font-size:10px;
+      line-height: 17px;
+      padding-right:5px;
+      padding-left:6px;
+      }
+      .tdsupport {
+      padding: 4px 2px 4px 2px;
+      }
+      .mobile-hide {
+      display: none!important;
+      }
+      .social
+      {
+      padding-right:10px!important;
+      } =20
+      }
+      @media screen and (max-width: 260px) {
+      .smartphoneimage {
+      max-width:100%;
+      }  =20
+      .bubble {
+      max-width:90px; =20
+      }
+      .support {
+      font-size:10px;
+      line-height: 17px;
+      padding-right:5px;
+      padding-left:6px;
+      } =20
+      .des-pr50 {
+      padding-right: 2px !important;
+      }
+      .des-pl50 {
+      padding-left: 2px !important;
+      }
+      }
+    </style>
+  </head>
+  <body style=3D"background:#FFFFFF;" id=3D"body">
+    <!-- Preheader -->=20
+    <div class=3D"preheader" style=3D"display:none;max-height:0;overflow:hi=
+dden;">=20
+      Informaci=C3=B3n relevante sobre tu cuenta.
+    </div>
+    <div style=3D"display: none; width: 0px; height: 0px; max-height: 0px; =
+overflow: hidden;">
+      &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;
+    </div>
+    <!-- //Preheader --> =20
+    <!-- OUTSIDE FRAME -->
+    <div class=3D"frame full-wrap" style=3D"background-color:#FFFFFF; margi=
+n:0 auto;" width=3D"100%" align=3D"center">
+      <!--[if (gte mso 9)|(IE)]>
+      <table cellspacing=3D"0" padding=3D"0" border=3D"0" width=3D"650" bgc=
+olor=3D"#FFFFFF" style=3D"table-layout:fixed;">
+        <tr>
+          <td align=3D"center" bgcolor=3D"#FFFFFF">
+            <![endif]-->
+            <div style=3D"max-width:650px">
+              <!--LOGO SECTION START-->        =20
+              <!-- Inner frame -->
+              <div class =3D"wheat-50" style=3D"background-color:#FAF8F5;ma=
+x-width:650px;margin:0 auto;">
+                <!--[if (gte mso 9)|(IE)]>
+                <table cellspacing=3D"0" padding=3D"0" border=3D"0" width=
+=3D"650" bgcolor=3D"#FAF8F5">
+                  <tr>
+                    <td align=3D"center" bgcolor=3D"#FAF8F5">
+                      <![endif]-->
+                      <!-- Central table for content -->
+                      <div class =3D"wheat-50" style=3D"background-color:#F=
+AF8F5; text-align:left;max-width:100%;margin:0 auto;">
+                        <!-- start logo -->
+                        <div class=3D"table wheat-50" style=3D"background-c=
+olor:#FAF8F5;">
+                          <!--[if (gte mso 9)|(IE)]>
+                          <table cellspacing=3D"0" padding=3D"0" border=3D"=
+0" width=3D"650" bgcolor=3D"#FAF8F5">
+                            <tr>
+                              <td align=3D"left" width=3D"50" height=3D"10"=
+ valign=3D"top" bgcolor=3D"#FAF8F5">
+                                <![endif]-->
+                                <!--[if (gte mso 9)|(IE)]>
+                              </td>
+                              <td align=3D"center" valign=3D"top" bgcolor=
+=3D"#FAF8F5">
+                                <![endif]-->=20
+                                <div class=3D"des-pl50 des-pr50 td wheat-50=
+" style=3D"padding-top:32px; padding-bottom:16px; text-align:left;mso-margi=
+n-top-alt: 20px; mso-margin-bottom-alt: 20px;">
+                                  <a href=3D"https://n26.com/" target=3D"_b=
+lank" style=3D"font-family:'Work Sans','Roboto',sans-serif;">
+                                  <img class=3D"logo light-icon"  alt=3D"N2=
+6 - TheMobileBank" src=3D"https://n26-admedia.s3.eu-central-1.amazonaws.com=
+/icons/logo_06736A.png" width=3D"46" style=3D"font-size:18px;color:#FAF8F5;=
+display: block; margin: 0; border: 0;padding-right:24px;padding-left:24px;"=
+>                                         =20
+                                                    <!-- DARK MODE ICON -->
+                                                    <div class=3D"dark-icon=
+Wrapper" style=3D"mso-hide: all; display: none"><img class=3D"logo dark-ico=
+n" alt=3D"N26 - TheMobileBank" src=3D"https://n26-admedia.s3.eu-central-1.a=
+mazonaws.com/DAM/icons/eds_n26_logo_darkmode.png" width=3D"46" border=3D"0"=
+ style=3D"font-size:18px;color:#FAF8F5;display: block; margin: 0; border: 0=
+;padding-right:24px;padding-left:24px;"></div>
+                                                    <!--// DARK MODE ICON -=
+->                                         =20
+                                  </a>
+                                </div>
+                                <!--[if (gte mso 9)|(IE)]>
+                              </td>
+                              <td align=3D"right" width=3D"50" valign=3D"to=
+p" bgcolor=3D"#FAF8F5">
+                                <![endif]-->
+                                <!--[if (gte mso 9)|(IE)]>
+                              </td>
+                            </tr>
+                          </table>
+                          <![endif]-->
+                        </div>
+                        <!-- //start logo -->=20
+                      </div>
+                      <!-- //Central table for content -->
+                      <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                  </tr>
+                </table>
+                <![endif]-->
+              </div>
+              <!--// Inner frame -->
+              <!--//LOGO SECTION END-->=20
+            </div>
+            <!--INTRO SECTION START-->=20
+            <!-- Inner frame -->
+            <div class=3D"wheat-50" style=3D"background-color:#FAF8F5;max-w=
+idth:650px;margin:0 auto;">
+              <!--[if (gte mso 9)|(IE)]>
+              <table cellspacing=3D"0" padding=3D"0" border=3D"0" width=3D"=
+650" bgcolor=3D"#FAF8F5">
+                <tr>
+                  <td align=3D"center" bgcolor=3D"#FAF8F5">
+                    <![endif]-->
+                    <div style=3D"background-color:#FAF8F5;text-align:left;=
+max-width:650px;margin:0 auto;padding-bottom:32px;padding-top:16px" class=
+=3D"des-pb2 des-pt1 wheat-50">
+                      <!-- CENTRAL TABLE CONTENT SECTIONS START -->
+
+                      <!-- INTRO COPY START-->
+                      <div style=3D"vertical-align:middle;text-align:left; =
+background-color:#FAF8F5;" class=3D"des-pl50 des-pr50 wheat-50">
+                        <!--[if (gte mso 9)|(IE)]>
+                        <table role=3D"presentation" cellspacing=3D"0" padd=
+ing=3D"0" border=3D"0" width=3D"650" bgcolor=3D"#FAF8F5">
+                          <tr>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#FAF8F5">&nbsp;</td>
+                            <td align=3D"left" width=3D"550" style=3D"paddi=
+ng: 0px 0px 32px 0px" valign=3D"top" bgcolor=3D"#FAF8F5">
+                              <![endif]-->
+                              <p style=3D"padding-right:24px;padding-left:2=
+4px;margin:0;font-family:Arial;color:#06736A;mso-margin-top-alt:16px;font-s=
+ize:16px;line-height:22px;padding-top: 16px" class=3D"des-pt1">Hola, Aureli=
+o:</p>
+                                                            <p style=3D"pad=
+ding-right:24px;padding-left:24px;margin:0;font-family:Arial;color:#1b1b1b;=
+mso-margin-top-alt:16px;font-size:16px;line-height:22px;padding-top: 16px" =
+class=3D"des-pt1">Has recibido un nuevo mensaje de N26.
+                              <br/><br/>
+                              Puedes verlo en tu app N26 en la pesta=C3=B1a=
+:
+                              <br/>
+                              Ayuda =E2=86=92 Mensajes de N26.
+                              <br/>Tambi=C3=A9n puedes hacer clic aqu=C3=AD=
+ abajo para ir directamente.
+                              </p>
+                              <!--[if (gte mso 9)|(IE)]><br /><br />
+                            </td>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#FAF8F5">&nbsp;</td>
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!--// INTRO COPY END-->
+                      <!-- TOP BUTTON START -->
+                      <div style=3D"padding-top:48px;padding-bottom:16px;ve=
+rtical-align:middle;text-align:center;" class=3D"des-pt3 des-pb1">
+                        <!--[if (gte mso 9)|(IE)]>
+                        <table cellspacing=3D"0" padding=3D"0" border=3D"0"=
+ width=3D"100%" bgcolor=3D"#FAF8F5">
+                          <tr>
+                            <td align=3D"center" width=3D"650" valign=3D"to=
+p" bgcolor=3D"#FAF8F5">
+                              <![endif]-->
+                              <table role=3D"presentation" class=3D"button =
+wheat-50" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"background-color:#FAF8F5; -webkit-border-radius:7px; -moz-border-=
+radius:7px; border-radius:7px;  overflow:hidden;">
+                                <tr>
+                                  <td>
+                                    <table role=3D"presentation" width=3D"1=
+00%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"background-c=
+olor:#06736A; -webkit-border-radius: 4px; -moz-border-radius: 4px; border-r=
+adius: 4px; overflow:hidden; mso-padding-alt:4px 32px 4px 32px;">
+                                      <tr>
+                                        <td>
+                                          <table role=3D"presentation" clas=
+s=3D"button" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+">
+                                            <tr>
+                                              <td width=3D"100%" height=3D"=
+44" align=3D"center" style=3D"font-size:16px;line-height:22px;text-align:ce=
+nter;font-family:Arial;font-weight: 400;color:#ffffff;">
+                                                <a href=3D"https://app.n26.=
+com/wl/secure_inbox?fallback=3Dhttps%3A%2F%2Fsupport.n26.com%2Fes-es%2Fcuen=
+ta-e-informacion-personal%2Finformacion-y-datos-personales%2Fmensajes-de-n2=
+6" class=3D"button" target=3D"_blank" style=3D"color:#FAF8F5;text-decoratio=
+n:none;width:100%;display:block;padding-top:16px;padding-bottom:16px;mso-bo=
+rder-alt: 4px solid #06736A;"> <span style=3D"display:inline-block;padding-=
+right:16px;padding-left:16px;color:#ffffff;"><strong>
+                                                Ir a mis mensajes
+                                                </strong></span></a>
+                                              </td>
+                                            </tr>
+                                          </table>
+                                        </td>
+                                      </tr>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </table>
+                              <!--[if (gte mso 9)|(IE)]>                   =
+   =20
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width=3D"100%" height=3D"35" align=3D"left"=
+>
+                              &nbsp;
+                            </td>
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!-- // TOP BUTTON END -->
+                      <!-- COPY START-->
+                      <div style=3D"padding-top:16px; padding-bottom:16px; =
+vertical-align:middle;text-align:left; background-color:#FAF8F5;" class=3D"=
+des-pl50 des-pr50 des-pt1 des-pb1 wheat-50">
+                        <!--[if (gte mso 9)|(IE)]>
+                        <table cellspacing=3D"0" padding=3D"0" border=3D"0"=
+ width=3D"650" bgcolor=3D"#FAF8F5">
+                          <tr>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#FAF8F5">&nbsp;</td>
+                            <td align=3D"left" width=3D"550" style=3D"paddi=
+ng: 0px 0px 32px 0px" valign=3D"top" bgcolor=3D"#FAF8F5">
+                              <![endif]-->
+                              <p style=3D"padding-right:24px;padding-left:2=
+4px;margin:0;font-family:Arial;mso-margin-bottom-alt:16px;color:#1b1b1b;fon=
+t-size:16px;line-height:22px;mso-margin-right:16px" class=3D"des-pt1">
+                                Para ver tu mensaje aseg=C3=BArate de que t=
+ienes instalada <a href=3D"https://app.adjust.com/q5u9oj_vvsbwm?deep_link=
+=3Dnumber26%3A%2F%2F&ampfallback=3Dhttps%3A%2F%2Fsupport.n26.com%2Fes-es%2F=
+empezar%2Fcuenta%2Fpuedo-descargar-la-app-n26-en-mi-smartphone" style=3D"te=
+xt-decoration:underline;font-family:Arial;color:#1b1b1b;font-size:16px;line=
+-height:22px;">la =C3=BAltima versi=C3=B3n</a> de la app N26. Tambi=C3=A9n =
+puedes acceder desde la web de N26.
+                                  <a href=3D"https://support.n26.com/es-es/=
+cuenta-e-informacion-personal/informacion-y-datos-personales/mensajes-de-n2=
+6" style=3D"text-decoration:underline;font-family:Arial;color:#1b1b1b;font-=
+size:16px;line-height:22px;">Descubre m=C3=A1s en nuestro Support Center</a=
+>.
+                              </p>
+                              <!--[if (gte mso 9)|(IE)]><br /><br />
+                            </td>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#FAF8F5">&nbsp;</td>
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!--// COPY END-->
+                      <!-- //CENTRAL TABLE CONTENT SECTIONS END-->
+                    </div>
+                    <!--[if (gte mso 9)|(IE)]>
+                  </td>
+                </tr>
+              </table>
+              <![endif]-->
+            </div>
+            <!--// Inner frame -->
+            <!--//INTRO SECTION END-->
+            <!-- CS SECTION -->=20
+            <!-- Inner frame -->
+            <div class=3D"w-200" style=3D"background-color:#D9F1EF;max-widt=
+h:650px;margin:0 auto;">
+              <!--[if (gte mso 9)|(IE)]>
+              <table cellspacing=3D"0" padding=3D"0" border=3D"0" width=3D"=
+650" bgcolor=3D"#D9F1EF">
+                <tr>
+                  <td align=3D"center" bgcolor=3D"#D9F1EF">
+                    <![endif]-->
+                    <div style=3D"background-color:#D9F1EF;text-align:left;=
+max-width:650px;margin:0 auto;padding-bottom:16px;padding-top:16px" class=
+=3D"des-pb1 des-pt1 w-200">
+                      <!-- CENTRAL TABLE CONTENT SECTIONS START-->
+                      <!-- HEADER START-->
+                      <div style=3D"padding-top:16px;padding-bottom:16px;ve=
+rtical-align:middle;text-align:left;" class=3D"des-pl50 des-pr50 des-pt1 de=
+s-pb1 w-200">
+                        <!--[if (gte mso 9)|(IE)]>
+                        <table role=3D"presentation" cellspacing=3D"0" padd=
+ing=3D"0" border=3D"0" width=3D"650" bgcolor=3D"#D9F1EF" style=3D"display:i=
+nline-block;mso-margin-top-alt:16px;font-family:Arial">
+                          <tr>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#D9F1EF">&nbsp;</td>
+                            <td align=3D"left" width=3D"550" style=3D"paddi=
+ng: 0px 0px 32px 0px;" valign=3D"top" bgcolor=3D"#D9F1EF">
+                              <![endif]-->
+                              <h1 style=3D"padding-right:24px;padding-left:=
+24px;margin:0;font-size:32px;line-height:40px;color:#06736A;display:inline-=
+block;mso-margin-top-alt:16px;font-family:Arial;" class=3D"h1">
+                                <strong>Este es un mensaje oficial de N26</=
+strong>
+                              </h1>
+                             <!--[if (gte mso 9)|(IE)]>
+                            </td>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#D9F1EF">&nbsp;</td>
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!--// HEADER END-->
+                      <!-- COPY START-->
+                      <div style=3D"padding-top:16px; vertical-align:middle=
+;text-align:left; background-color:#D9F1EF;" class=3D"des-pl50 des-pr50 des=
+-pt1 w-200">
+                        <!--[if (gte mso 9)|(IE)]>
+                        <table role=3D"presentation" cellspacing=3D"0" padd=
+ing=3D"0" border=3D"0" width=3D"650" bgcolor=3D"#D9F1EF">
+                          <tr>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#D9F1EF">&nbsp;</td>
+                            <td align=3D"left" width=3D"550" style=3D"paddi=
+ng: 0px 0px 32px 0px" valign=3D"top" bgcolor=3D"#D9F1EF">
+                              <![endif]-->
+                              <p style=3D"padding-right:24px;padding-left:2=
+4px;margin:0;font-family:Arial;mso-margin-bottom-alt:16px;color:#1b1b1b;fon=
+t-size:16px;line-height:22px;mso-margin-right:16px" class=3D"des-pt1 w-200"=
+>
+                              Recuerda que desde N26 nunca te pediremos que=
+ nos proporciones informaci=C3=B3n personal fuera de la app. Nunca te envia=
+remos enlaces a trav=C3=A9s de SMS, ni te llamaremos para preguntarte datos=
+ personales o informaci=C3=B3n de acceso a tu cuenta.
+                              </p>
+                              <!--[if (gte mso 9)|(IE)]><br /><br />
+                            </td>
+                            <td align=3D"left" width=3D"50" style=3D"paddin=
+g: 0px;" valign=3D"top" bgcolor=3D"#D9F1EF">&nbsp;</td>
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!--// COPY END-->
+                    </div>
+                    <!--// CENTRAL TABLE CONTENT SECTIONS -->
+                    <!--[if (gte mso 9)|(IE)]>
+                  </td>
+                </tr>
+              </table>
+              <![endif]-->
+            </div>
+            <!--// Inner frame -->
+            <!--// CS SECTION -->
+            <!-- INDENTED MODULE -->
+            <div class=3D"w-200" align=3D"center" width=3D"100%" style=3D"m=
+ax-width:650px; background-color:#D9F1EF; padding-bottom:32px;" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0">
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"650" align=3D"center" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" style=3D"max-width:650px;background-color:#D9F1EF=
+;width:650px;">
+                <tr>
+                  <td style=3D"padding:32px 0px 32px;">
+                    <![endif]-->
+                    <div style=3D"padding:16px 32px 16px 32px;">
+                      <div style=3D"width:100%;max-width:500px;display:inli=
+ne-block;vertical-align:top; text-align:center; background-color:#FFFFFF; b=
+order-radius:12px;" class=3D"column bg-w-100">
+                        <div align=3D"center" style=3D"width:100%;max-width=
+:500px;display:inline-block;vertical-align:top; text-align:center;" class=
+=3D"column">
+                          <!--[if (gte mso 9)|(IE)]>
+                          <table role=3D"presentation" cellspacing=3D"0" pa=
+dding=3D"0" border=3D"0" width=3D"500" bgcolor=3D"#FFFFFF" style=3D"display=
+:inline-block;mso-margin-top-alt:16px;font-family:Arial;width:500px;">
+                            <tr>
+                              <td align=3D"left" width=3D"50" style=3D"padd=
+ing: 0px; width:32px;" valign=3D"top" bgcolor=3D"#FFFFFF">&nbsp;</td>
+                              <td align=3D"left" width=3D"436" style=3D"pad=
+ding: 16px 0px 0px 0px;width:436px;" valign=3D"top" bgcolor=3D"#FFFFFF">
+                                <![endif]-->
+                                <div style=3D"font-family:Arial;font-size:2=
+0px; line-height:28px; color:#1B1B1B;text-align:left;vertical-align: bottom=
+;display:table-cell; width:390px;">
+                                  <p style=3D"margin:0px;text-align:left; p=
+adding:16px 22px 0px;mso-margin-top-alt: 16px; vertical-align:bottom;">
+                                =C2=BFNecesitas ayuda? =C2=A1Escr=C3=ADbeno=
+s a trav=C3=A9s del Chat de Ayuda!
+                                </p>
+                                </div>
+                                <div style=3D"font-family:Arial;font-size:1=
+6px; line-height:24px; color:#1B1B1B;text-align:left;padding:16px 24px 16px=
+;mso-margin-bottom-alt: 16px; font-weight:500;">
+                                  <p style=3D"margin:0px;">
+                                Si tienes alguna duda, <b>no</b> respondas =
+a este correo; escr=C3=ADbenos a trav=C3=A9s del chat de tu app N26 y te ay=
+udaremos inmediatamente. Cont=C3=A1cta con nuestro servicio de <a href=3D"h=
+ttps://app.n26.com/wl/supportcenter?fallback=3Dhttps%3A%2F%2Fsupport.n26.co=
+m" style=3D"text-decoration:underline;color:#1b1b1b">Atenci=C3=B3n al Clien=
+te a trav=C3=A9s del Chat en vivo en tu app N26</a>. Estamos aqu=C3=AD para=
+ lo que necesites 7 d=C3=ADas a la semana, de 07 a 23 h.
+                                  </p>
+                                </div>
+                                <!--[if (gte mso 9)|(IE)]>
+                              </td>
+                              <td align=3D"left" width=3D"50" style=3D"padd=
+ing: 0px;width:32px;" valign=3D"top" bgcolor=3D"#FFFFFF">&nbsp;</td>
+                            </tr>
+                          </table>
+                          <![endif]-->=20
+                        </div>
+                      </div>
+                    </div>
+                    <!--[if (gte mso 9)|(IE)]>
+                  </td>
+                </tr>
+              </table>
+              <![endif]-->=20
+            </div>
+            <!--//INDENTED MODULE -->
+            <!--FOOTER START-->
+            <!-- Inner frame -->
+            <div style=3D"background-color:#06736A;max-width:650px;margin:0=
+ auto;">
+              <!--[if (gte mso 9)|(IE)]>
+              <table cellspacing=3D"0" padding=3D"0" border=3D"0" width=3D"=
+650" bgcolor=3D"#06736A">
+                <tr>
+                  <td align=3D"center" width=3D"100%" bgcolor=3D"#06736A">
+                    <![endif]-->
+                    <!-- Central table for content START-->
+                    <div style=3D"background-color:#06736A; text-align:cent=
+er;max-width:650px;padding-top:32px;margin:0 auto;">
+                      <!-- ICONS START -->
+                      <div style=3D"padding-bottom:25px;text-align:center;m=
+ax-width: 100%; margin: 0 auto;" class=3D"footer">
+                        <!--[if (gte mso)]>
+                        <table cellspacing=3D"0" padding=3D"0" border=3D"0"=
+ width=3D"600" cellpadding=3D"15" role=3D"presentation">
+                          <tr>
+                            <td valign=3D"top">
+                              &nbsp;
+                              <table cellspacing=3D"0" padding=3D"0" border=
+=3D"0" width=3D"650" role=3D"presentation">
+                                <tr>
+                                  <td align=3D"center" width=3D"215" valign=
+=3D"top">&nbsp;</td>
+                                  <td align=3D"center" width=3D"40" valign=
+=3D"top">
+                                    <![endif]-->
+                                    <a href=3D"https://www.facebook.com/N26=
+/" style=3D"text-decoration:none; display:inline-block;" target=3D"_blank">
+                                      <img alt=3D"Facebook" border=3D"0" cl=
+ass=3D"social light-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-ce=
+ntral-1.amazonaws.com/DAM/icons/facebook_teal100.png" style=3D"max-width: 4=
+0px; font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; wi=
+dth: 40px; height: 40px;padding-right:15px; mso-margin-left:25px" width=3D"=
+40">
+                                      <!-- DARK MODE ICON -->
+                                      <div class=3D"dark-iconWrapper" style=
+=3D"mso-hide: all; display: none"><img alt=3D"Facebook" border=3D"0" class=
+=3D"social dark-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-centra=
+l-1.amazonaws.com/DAM/icons/facebook_teal850.png" style=3D"max-width: 40px;=
+ font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; width:=
+ 40px; height: 40px;padding-right:15px; mso-margin-left:25px" width=3D"40">=
+</div>
+                                      <!--// DARK MODE ICON -->
+                                    </a>
+                                    <!--[if (gte mso)]>
+                                  </td>
+                                  <td align=3D"center" width=3D"20" valign=
+=3D"top">&nbsp;</td>
+                                  <td align=3D"center" width=3D"40" valign=
+=3D"top">
+                                    <![endif]-->
+                                    <a href=3D"https://twitter.com/n26/" st=
+yle=3D"text-decoration:none; display:inline-block;" target=3D"_blank">
+                                      <img alt=3D"Twitter" border=3D"0" cla=
+ss=3D"social light-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-cen=
+tral-1.amazonaws.com/DAM/icons/x_teal100.png" style=3D"max-width: 40px; fon=
+t-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; width: 40p=
+x; height: 40px;padding-right:15px" width=3D"40">
+                                      <!-- DARK MODE ICON -->
+                                      <div class=3D"dark-iconWrapper" style=
+=3D"mso-hide: all; display: none"><img alt=3D"Twitter" border=3D"0" class=
+=3D"social dark-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-centra=
+l-1.amazonaws.com/DAM/icons/x_teal850.png" style=3D"max-width: 40px; font-f=
+amily:Arial; font-size:10px; line-height:16px; color:#FFFFFF; width: 40px; =
+height: 40px;padding-right:15px" width=3D"40"></div>
+                                      <!--// DARK MODE ICON -->
+                                    </a>
+                                    <!--[if (gte mso)]>=20
+                                  </td>
+                                  <td align=3D"center" width=3D"20" valign=
+=3D"top">&nbsp;</td>
+                                  <td align=3D"center" width=3D"40" valign=
+=3D"top">
+                                    <![endif]--> =20
+                                    <a href=3D"https://www.instagram.com/n2=
+6/" style=3D"text-decoration:none; display:inline-block;" target=3D"_blank"=
+>
+                                      <img alt=3D"Instagram" border=3D"0" c=
+lass=3D"social light-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-c=
+entral-1.amazonaws.com/DAM/icons/instagram_teal100.png" style=3D"max-width:=
+ 40px; font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; =
+width: 40px; height: 40px; padding-right:15px" width=3D"40">
+                                      <!-- DARK MODE ICON -->
+                                      <div class=3D"dark-iconWrapper" style=
+=3D"mso-hide: all; display: none"><img alt=3D"Instagram" border=3D"0" class=
+=3D"social dark-icon" height=3D"40" src=3D"https://n26-admedia.s3.eu-centra=
+l-1.amazonaws.com/DAM/icons/instagram_teal850.png" style=3D"max-width: 40px=
+; font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; width=
+: 40px; height: 40px; padding-right:15px" width=3D"40"></div>
+                                      <!--// DARK MODE ICON -->
+                                    </a>
+                                    <!--[if (gte mso)]>
+                                  </td>
+                                  <td align=3D"center" width=3D"20" valign=
+=3D"top">&nbsp;</td>
+                                  <td align=3D"center" width=3D"40" valign=
+=3D"top">
+                                    <![endif]-->
+                                    <a href=3D"https://www.linkedin.com/com=
+pany/n26" style=3D"text-decoration:none; display:inline-block;" target=3D"_=
+blank">
+                                      <img alt=3D"Linkedin" border=3D"0" he=
+ight=3D"40"  class=3D"social light-icon" src=3D"https://n26-admedia.s3.eu-c=
+entral-1.amazonaws.com/DAM/icons/linkedin_teal100.png" style=3D"max-width: =
+40px; font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; w=
+idth: 40px; height: 40px; padding-right: 0px; mso-margin-right:25px" width=
+=3D"40">
+                                      <!-- DARK MODE ICON -->
+                                      <div class=3D"dark-iconWrapper" style=
+=3D"mso-hide: all; display: none"><img alt=3D"Linkedin" border=3D"0" height=
+=3D"40"  class=3D"social dark-icon" src=3D"https://n26-admedia.s3.eu-centra=
+l-1.amazonaws.com/DAM/icons/linkedin_teal850.png" style=3D"max-width: 40px;=
+ font-family:Arial; font-size:10px; line-height:16px; color:#FFFFFF; width:=
+ 40px; height: 40px; padding-right: 0px; mso-margin-right:25px" width=3D"40=
+"></div>
+                                      <!--// DARK MODE ICON -->
+                                    </a>
+                                    <!--[if (gte mso)]>
+                                  </td>
+                                  <td align=3D"center" width=3D"215" valign=
+=3D"top">&nbsp;</td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                        <![endif]-->        =20
+                      </div>
+                      <!--// ICONS END -->
+                      <!-- ADDRESS START -->
+                      <div style=3D"padding-bottom:25px;text-align:center;c=
+olor:#FFFFFF;max-width: 650px; margin: 0 auto;" class=3D"footer des-pl50 de=
+s-pr50">
+                        <!--[if (gte mso)]>
+                        <table role=3D"presentation" cellspacing=3D"0" padd=
+ing=3D"0" border=3D"0" width=3D"650" role=3D"presentation">
+                          <tr>
+                            <td align=3D"center" width=3D"50" valign=3D"top=
+" bgcolor=3D"#06736A">
+                            <td width=3D"550">
+                              <![endif]-->
+                              <!-- mds START-->
+                              <p class=3D"" style=3D"padding-left:24px;padd=
+ing-right:24px;text-align:center; margin:0;font-size:10px;line-height:16px;=
+font-family:Arial; color:#FFFFFF;"><span class=3D"appleFooter" style=3D"fon=
+t-size:10px; line-height:16px;color:#FFFFFF;font-family:Arial;text-decorati=
+on:none; padding-left:5px;padding-right:5px;">N26 Bank SE, Sucursal en Espa=
+=C3=B1a<br>
+Calle de Don Ram=C3=B3n de la Cruz, 84 | 28006 Madrid | Espa=C3=B1a</span><=
+/p>
+                              <!--// mds END-->
+                              <!-- security START-->=20
+                              <p class=3D"des-pt1" style=3D"padding-left:24=
+px;padding-right:24px;padding-top:16px; text-align:center; margin:0;font-si=
+ze:10px;line-height:16px;font-family:Arial; color:#FFFFFF;text-align:center=
+;"><span class=3D"appleFooter" style=3D"font-size:10px; line-height:16px;co=
+lor:#FFFFFF;font-family:Arial;text-decoration:none;">
+                                Este email va dirigido a Aurelio . M=C3=A1s=
+ informaci=C3=B3n <a href=3D"https://support.n26.com/es-es/seguridad/la-pro=
+teccion-de-tu-cuenta/que-es-un-pie-de-pagina-de-seguridad-por-que-hemos-inc=
+luido-uno" class=3D"appleFooter" style=3D"font-size:10px; line-height:16px;=
+color:#FFFFFF;font-family:Arial; text-decoration:underline;">aqu=C3=AD</a>.
+                                </span></p>
+                              <!--// security END-->
+                              <!--[if gte mso]>
+                            </td>
+                            <td align=3D"center" width=3D"50" valign=3D"top=
+" bgcolor=3D"#06736A">
+                          </tr>
+                        </table>
+                        <![endif]-->
+                      </div>
+                      <!--// ADDRESS END -->
+                    </div>
+                    <!-- //Central table for content END-->
+                    <!--[if (gte mso 9)|(IE)]>
+                  </td>
+                </tr>
+              </table>
+              <![endif]-->
+            </div>
+            <!--// Inner frame -->
+            <!--// FOOTER END--> =20
+            <!--[if (gte mso 9)|(IE)]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    </div>
+    <!-- OUTSIDE FRAME -->
+  </body>
+</html>

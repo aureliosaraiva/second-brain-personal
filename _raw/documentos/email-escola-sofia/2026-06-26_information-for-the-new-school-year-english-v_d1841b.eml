@@ -1,0 +1,860 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:5146:b0:29f:191f:680a with SMTP id 6csp2216529rwj;
+        Fri, 26 Jun 2026 07:50:27 -0700 (PDT)
+X-Forwarded-Encrypted: i=3;
+ AHgh+RpfAdGahKsXEca6IIaRIIBsBVLqoI4g/FUGEL3fwGuBvScDidrYjEuttk6J2daEZvpAV/CG8qLw+A/EAPQKow==@gmail.com
+X-Received: by 2002:a05:690e:1343:b0:664:a6bf:7d35 with SMTP id
+ 956f58d0204a3-664a6bf847emr1088331d50.32.1782485421892;
+        Fri, 26 Jun 2026 07:50:21 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1782485421; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=Iyh6CdcMFwS163FY9aCocnX7MrBQOk53YzhnwCj0GEQY8/gitJiR8DHV7PUfTdXlQE
+         vGUdJ4QT4hCj14KcGxk/dflFuembau3fyFoiHfI14M6UiBopJp3XFrpmTR5EeWvTZzBb
+         vj5tMNoO5v/dDZb976zRd8PK+mLPX6dDKtgdlupc5rDEwIW1g7FYpQUpfrpsY7nes75t
+         nVeRMLw9dCJaW+yKZBNthhrGkO6EEHVeB5CxnzFljTcnWjnfG8840O7k03QsuCGvsEM4
+         5mQNaYumYyWZQ6FMntWE+SPSfFM7fiCqPJsJoF/OfnLVSzVd5Zofbc40wfC1I4rsarK0
+         JnBQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327;
+        h=mime-version:msip_labels:content-language:accept-language
+         :in-reply-to:references:message-id:date:thread-index:thread-topic
+         :subject:from;
+        bh=MCN4octwbi8Qvd7db7iRPJjiYAexMBBLmmjTdnF3DbE=;
+        fh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        b=n9AETnZDRqtrIXwa8ED1ywb0LWu3B8rj6SCgU+xoh+iZYcZSVh4Xea1DWXHik1C5JZ
+         1r7lRmKifkgFMaWmk6I1zoCS2cgFo3dOmuRkS3Wkn48dZRxsFCshYGal2diWsqFJYn+o
+         MZ37aIhf0as7YhYLwLZseDgwBFuXGv0VaV0QC3YGDSD7FqYIFkdxHEptu/NM9brQCFFD
+         NoRVgpwOH+PObbKrPi6/0A/PjNmYBmUu+fhcE3FACOLN9n9TnJRM+qqaegFxYpkyyuAh
+         mVkCwMVn8Bs/xeHSTdUev2pbtI/SNQLZfb5YTjKIfuX/K3c+Nl1bMALz5Uma2D6d0WHV
+         Da/w==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       arc=pass (i=1 spf=pass spfdomain=ei-laaurora.com dkim=pass
+ dkdomain=ei-laaurora.com dmarc=pass fromdomain=ei-laaurora.com);
+       spf=pass (google.com: domain of laaurora-2@ei-laaurora.com designates
+ 2a01:111:f403:c200::3 as permitted sender)
+ smtp.mailfrom=laaurora-2@ei-laaurora.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=ei-laaurora.com
+Return-Path: <laaurora-2@ei-laaurora.com>
+Received: from DU2PR03CU002.outbound.protection.outlook.com
+ (mail-northeuropeazlp170110003.outbound.protection.outlook.com.
+ [2a01:111:f403:c200::3])
+        by mx.google.com with ESMTPS id
+ 956f58d0204a3-6647f74adb6si4721561d50.28.2026.06.26.07.50.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 26 Jun 2026 07:50:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of laaurora-2@ei-laaurora.com
+ designates 2a01:111:f403:c200::3 as permitted sender)
+ client-ip=2a01:111:f403:c200::3;
+Authentication-Results: mx.google.com;
+       arc=pass (i=1 spf=pass spfdomain=ei-laaurora.com dkim=pass
+ dkdomain=ei-laaurora.com dmarc=pass fromdomain=ei-laaurora.com);
+       spf=pass (google.com: domain of laaurora-2@ei-laaurora.com designates
+ 2a01:111:f403:c200::3 as permitted sender)
+ smtp.mailfrom=laaurora-2@ei-laaurora.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=ei-laaurora.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fK5P5eyQ1X8fJx5J0NuO+NDO8reMIj56S2hGzp9XCVe/xja5BU5hj9uAO4SIO2xxRxVZnC7c0yd+yHRQpshB0OK0lx7/2oUWYSSnxf0SjPozldZg/yjHtOFVnVTdL9UhzkCcaL9twJPy2pLAF52OJ3kNMZjldfjZJmCNXJjTXMNbr6XN/JyOixcBPnEnhznyxa/nnyR7n8v1P58/fg2lUP1iULacbhwWesIQvQjQILoXiSvFFeRPPyer8cGNS5QW2eyar6K3OPTsRXXflGXnFgCL3BCfz0Q16yDz+MYmwiQQVKRBZRDViZTD8k0hnvwFd+LXGB2Di4ZdAKH5eK77Ig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MCN4octwbi8Qvd7db7iRPJjiYAexMBBLmmjTdnF3DbE=;
+ b=M9OWY/ze5Z8rTOE2MMFVCFCAVru8/UfH9YeJu2LzimqvitQEXfnAG/t9tT+hDfvmKp9FhoClfDpk9/1DN+pbXk9HMZp3teS4kDEvynToH/PeaTLqDGfTv5akJBkpB8jaIlAdVyHdmEO+TXXEfHETDzcWF7uMMkiycolRZKnxSI4oEp2ZWC9ZS4rmotlXpzawTtoc4qIvczjPtGCoh6AkPSYwqPROZtW4ZntKblj9AxhbdWDg4W/7VgVvfCnEu/lXIQjQdABUOuoFfvEUr+sRmWRZaiDtvYwuVPRbnXvcl/6rxSmC5BCoQBqwV5jISn86DT74jaNxJwsvK8hdzD++yg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ei-laaurora.com; dmarc=pass action=none
+ header.from=ei-laaurora.com; dkim=pass header.d=ei-laaurora.com; arc=none
+Received: from PR3P194MB0874.EURP194.PROD.OUTLOOK.COM (2603:10a6:102:4e::20)
+ by PA2P194MB2243.EURP194.PROD.OUTLOOK.COM (2603:10a6:102:403::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.113.18; Fri, 26 Jun
+ 2026 14:50:12 +0000
+Received: from PR3P194MB0874.EURP194.PROD.OUTLOOK.COM
+ ([fe80::d0b1:c79b:7b78:ac71]) by PR3P194MB0874.EURP194.PROD.OUTLOOK.COM
+ ([fe80::d0b1:c79b:7b78:ac71%6]) with mapi id 15.21.0159.016; Fri, 26 Jun 2026
+ 14:50:11 +0000
+From: La Aurora 2 <laaurora-2@ei-laaurora.com>
+Subject: Information for the new school year (English Version)
+Thread-Topic: Information for the new school year (English Version)
+Thread-Index: AQHdBXsWk5H57Q3Yl0KQkiLVZ1PXgg==
+Date: Fri, 26 Jun 2026 14:50:11 +0000
+Message-ID: 
+ <PR3P194MB08744BEB2F71C12E46B600538BEB2@PR3P194MB0874.EURP194.PROD.OUTLOOK.COM>
+References: 
+ <PR3P194MB08741075FB4AE4C7906943BA8BEB2@PR3P194MB0874.EURP194.PROD.OUTLOOK.COM>
+In-Reply-To: 
+ <PR3P194MB08741075FB4AE4C7906943BA8BEB2@PR3P194MB0874.EURP194.PROD.OUTLOOK.COM>
+Accept-Language: es-ES, en-US
+Content-Language: es-ES
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ei-laaurora.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PR3P194MB0874:EE_|PA2P194MB2243:EE_
+x-ms-office365-filtering-correlation-id: 8446360c-ec4d-45e4-4dd2-08ded3923933
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: 
+ BCL:0;ARA:13230040|366016|42112799006|376014|1800799024|23010399003|6049299003|7416014|4053099003|38070700021|13003099007|18002099003|22082099003|8096899003|56012099006;
+x-microsoft-antispam-message-info: 
+ SxqqsyXKESAodPRmotXP8C9xS+J9iSbnBZ/F37UwIsL6GxQ4EzDE1FvQvEOwAAyYUdJ8GUGGWOaeVSWxWaM7mQvjgD0HaVsjGbUnsBfwMZI2z/r/3jfM5OI/iA7BeF1Tm6L45jvIesWEHQpHafuMU7L+RtwgVEAOGICLtbt+DLwAW4Z0DYZqB8KzTLzqufKgCtrKdU3wNQlutAoxHOis9mdedxmJAeejXlJv1ok0yxjuHaabMXK9HzsY7mCmzWMrPogynCuKV39Bm2ZZK/VvouLy/xxiMjciNfL6widWtD+LpW+PxtAbybFE+h//M6UKBAsqoikD97X34M+oEgGgnfgVS4Au2MwK3FdBB2rzO7XYbpxtzOEHOicIX8FcQsmlglYbk/VWU1vRX0/rFongU5pGsGejE27+i8hDpLhO4ZDkNyA6JKlfFVgp/nJIFHTmU/mgKbOv7RjwE8LzbhuoUQX8mmRZFTgn7Js5qkVQnXZuNoc1VPIomrDFl/ErOeahu4fOr5lhm1t9Ofdb5+/8zOtE9vpwGxOcvKmNiCZxmKPKW349jvnRusoUvAiWhpCuVSAVPECFeNzAqgtpgEbM9sugHmFMfw9bA+4xljKxXLs=
+x-forefront-antispam-report: 
+ CIP:255.255.255.255;CTRY:;LANG:es;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PR3P194MB0874.EURP194.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(42112799006)(376014)(1800799024)(23010399003)(6049299003)(7416014)(4053099003)(38070700021)(13003099007)(18002099003)(22082099003)(8096899003)(56012099006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: 
+ =?iso-8859-1?Q?v7vPD7bifoKF7TSxp/z44p+I3Wkn74ox1kahQeu8YCdILPmCsGI2wBhD6w?=
+ =?iso-8859-1?Q?KRuArjS29c+h5K5CMqvwS3X+KMcvGgc+yoiiZwn8xV5orvtS3eyZ7aJB6b?=
+ =?iso-8859-1?Q?CQIvuuRx1+UYP372JiCqfagDZhB/H2jmOrXInT6FakMi0D9LYMpc15iQzW?=
+ =?iso-8859-1?Q?ttnVhUYtWOPTck4E1BSWsPZ+W8/5PcID/M0vUJszk2tSQPq+8ZW7o9d99q?=
+ =?iso-8859-1?Q?X61EIwzm2QxS5NCC0OHi2/cMPqhp/OpAqqs45S5jenia65wDWGEcY3Oai1?=
+ =?iso-8859-1?Q?RkhNl2/R8vzQ4B80QUFPPEADZEQgfnKqsT+LDdIx7BpNW+cIhmupVJAYKK?=
+ =?iso-8859-1?Q?hy7dFKgttfHLZMUq4RdC6nekcJFEJuAcaZsZV8Zu7p7QY9YZ/9bAREGbMU?=
+ =?iso-8859-1?Q?Zp7Y6EhnpH99xuHEHXqvZ8kRmLrHxddAsWze9C2ly2HQfC75ps006d+JxO?=
+ =?iso-8859-1?Q?Ejh/+qUcXIkf1WDebpnU3KWrADnHUMr/RazknTM6AS832R62obuAS6dq27?=
+ =?iso-8859-1?Q?z/VhSQu/3l8jQneYVpbN1fjoRP9eSWuku7XPB+tEhxmEKPotY0hyDF+Ayy?=
+ =?iso-8859-1?Q?FwvLymgzOz60b3e5T/Gh9UB9sZVncn0eK7Nf/wcspYFRIYW9H225Bu6RwV?=
+ =?iso-8859-1?Q?tXnrF8/H4/aMumP9tS0Jh6Y9Hz3TTwrjeICbA3OiFZks3ClymtUGVViiAf?=
+ =?iso-8859-1?Q?LkPLPWhDEczKrZDqSkm1Paz+pQbjCjutN1bczvtb1f7Qv9pQIZ7EFqQ+ik?=
+ =?iso-8859-1?Q?qgH04wWbbKdJb0h5RpbbOCwbdrNspcFFE1a2WSyOZNNTL3vGFbaybqE84q?=
+ =?iso-8859-1?Q?QKY2iWK/I2Ly2TJT19V0crjKS68doQH0YCK+yaD7MVkCE29Ph2EUT0yiX7?=
+ =?iso-8859-1?Q?c9kHjmvF/3gYH6fLqdNhDQDnfdoBkI4YtNM8BbwgSOLIlAycJ6PQd946jK?=
+ =?iso-8859-1?Q?fIeb5naOU5TwpLMcbYlxXHjEoCKAeobqXXfPSh/PGBMV3jZ5UgprVGc7yf?=
+ =?iso-8859-1?Q?N/aHvuUkBCE89lw7ccOw/FQIssVkZZfRta14Ly9lupRP5eyScdE+OOp0LS?=
+ =?iso-8859-1?Q?8ZOoWGLRcb+anDdnILn8WlPrdy5zAgMyFOkbdAtdZ75NKL5p/6XKTIk6JF?=
+ =?iso-8859-1?Q?ALeJEfZ5m/mWqNy0qRQv7A2qu3A+1rp+x5k/uz3zixhzM1HnDdT8YTujmM?=
+ =?iso-8859-1?Q?kKqm4r8KccjCJUeAFUx6/TDvKHHhmPZYzZSp/SZT107ylqMe611RrwaPv+?=
+ =?iso-8859-1?Q?wd/AbIGB2Os1c3MnKN75oYbgq7dY+k9n67Yx2go0aMPXdFr1pdQVgH6dL6?=
+ =?iso-8859-1?Q?X34wOjkVLTiu1oVAJfOkdGm+VaIpoZR8DV/QSe9YKBB9poxZbsWazkOODV?=
+ =?iso-8859-1?Q?F5SrCFVfIHuQfwLopB3oeLHxJKmnS/6Zk17ovw7YsuHW7tLli052i7/Dcl?=
+ =?iso-8859-1?Q?dwkXH8yKa+5MtKEN877dIrU4Kl2ho38f+ilIKAQk86i72JTX71fHl81v1s?=
+ =?iso-8859-1?Q?/zkuvDxEdIo77BUb2FXyJtue8DEECHoDNAhyDqIvuubvQLt3G8uC2zB8N+?=
+ =?iso-8859-1?Q?1dF38AstqcInOw6q1cbHFdW/Zi+5P44iEcYzjZFxZhZgh4kpy8O5BiSd8r?=
+ =?iso-8859-1?Q?+LjuRlFgL0CJ+Nn2vPTnuAe7CY/bIFDHuZLDXXrqlNCkBjS45EmI4nwn59?=
+ =?iso-8859-1?Q?J+WiVnnXR8x2YJ5fLyW4C30aVWSyQvVrMeq0gTUpZK9pgUeW/ogieG+eaH?=
+ =?iso-8859-1?Q?Qh6rSOzOb1PJ6TYPm5LuaR8Vis4TrxHdYdRUTjtdbj2q42jpj388RjF47e?=
+ =?iso-8859-1?Q?OsEGjLS8og=3D=3D?=
+Content-Type: multipart/mixed;
+	boundary="_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_"
+MIME-Version: 1.0
+X-OriginatorOrg: ei-laaurora.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PR3P194MB0874.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 
+ 8446360c-ec4d-45e4-4dd2-08ded3923933
+X-MS-Exchange-CrossTenant-originalarrivaltime: 26 Jun 2026 14:50:11.1190
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 7e542f3e-9061-4f43-9edb-9fb67ca04bda
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 
+ cmU/VcWn1rVYdOA5A980k2y48lTjPSwa+et1/9BcqT8qAdEvs3x0FnuEd8qYh/Nyu4JL4tUEicjtJOJcS+Q410yLrVs4ZfSxnCbduzw3h7g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2P194MB2243
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: multipart/related;
+	boundary="_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_";
+	type="multipart/alternative"
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: multipart/alternative;
+	boundary="_000_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_"
+
+--_000_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Dear families,
+
+A very warm welcome to La Aurora 2 Nursery School.
+
+Thank you for choosing our school and for trusting us to support your child=
+ throughout this important stage of their early years. We are delighted to =
+welcome you to our school community.
+
+Please find attached our School Calendar and Parent Handbook, which contain=
+ all the essential information to help your family settle into school life.=
+ We recommend reading the handbook carefully and keeping it for future refe=
+rence. It will also be available in the Documents section of the digital ag=
+enda.
+
+To help you prepare for the start of term, here are the key dates:
+
+28 July - Welcome meeting for new families.
+1 & 2 September - Initial meetings with your child's teacher. Your teacher =
+will contact you shortly to arrange a convenient appointment.
+3 September - First day of term for our Nursery groups (ages 0-3).
+9 September - First day of term for our Preschool groups (ages 3-5).
+
+Next week, you will receive information specific to your child's group.
+
+We will also send you everything you need to activate our new digital agend=
+a app and will continue to keep you updated with any further information in=
+ the lead-up to the new school year.
+
+If you have any questions in the meantime, please don't hesitate to get in =
+touch.
+
+We look forward to welcoming you all very soon.
+
+Kind regards,
+
+The team at International School  La Aurora 2
+
+
+Sofia Bardal
+Deputy Head.
+Tel. 963107302
+laaurora-2@ei-laaurora.com<mailto:laaurora-2@ei-laaurora.com>
+[www.cei-laaurora.com]www.cei-laaurora.com
+
+
+[cid:2b50385d-c8a3-4713-a3ff-ed03fff2ecaf][cid:ec0ba5fc-358e-43c0-a4a9-86f7=
+4d5f74a0]
+
+Escuela Infantil "La Aurora 2"
+C/Mascota, 15
+46007 Valencia
+Tel. 963107302
+
+-----------------------------
+-----------------------------
+CONFIDENCIALIDAD:  La   informaci=F3n   de   este   correo   electr=F3nico =
+  es   privada,   confidencial,   y   para   uso exclusivo de su destinatar=
+io. Si no es el destinatario correcto, o lo ha recibido por error, le infor=
+mamos que est=E1 totalmente prohibido su divulgaci=F3n, distribuci=F3n o re=
+producci=F3n por ley. Por favor, inf=F3rmenos y proceda a su destrucci=F3n =
+sin continuar su lectura.
+PROTECCI=D3N DE DATOS:
+Responsable: Ferbala, S.L. La Aurora 2 y 3.
+Finalidades: Gestionar   las   comunicaciones   realizadas   a   trav=E9s  =
+ del  correo   electr=F3nico   de   los   servicios prestados, informaci=F3=
+n comercial o de las actividades realizadas por el Responsable.
+Legitimaci=F3n: Consentimiento del interesado.
+Ejecuci=F3n o desarrollo de un contrato.
+Destinatarios: No se ceder=E1n datos a terceros, salvo obligaci=F3n legal.
+Derechos: Acceso, rectificaci=F3n, supresi=F3n, oposici=F3n, as=ED como otr=
+os derechos desarrollados en informaci=F3n ampliada en: https://cei-laauror=
+a.com
+
+
+Sonia Sobrino
+
+Resp. centro.
+
+Tel. 963107302
+
+laaurora-2@ei-laaurora.com<mailto:laaurora-2@ei-laaurora.com>
+
+[www.cei-laaurora.com]www.cei-laaurora.com
+
+
+
+
+
+[cid:2b50385d-c8a3-4713-a3ff-ed03fff2ecaf][cid:ec0ba5fc-358e-43c0-a4a9-86f7=
+4d5f74a0]
+
+
+
+Escuela Infantil "La Aurora 2"
+
+C/Mascota, 15
+
+46007 Valencia
+
+Tel. 963107302
+
+
+
+-----------------------------
+
+-----------------------------
+
+ADVERTENCIA
+
+La informaci=F3n contenida en este correo electr=F3nico, es de car=E1cter p=
+rivado y confidencial, siendo para uso
+
+exclusivo de su destinatario. Si usted no es el destinatario correcto, o ha=
+ recibido esta comunicaci=F3n por error, le informamos que est=E1 totalment=
+e prohibida cualquier divulgaci=F3n, distribuci=F3n o reproducci=F3n de est=
+a comunicaci=F3n seg=FAn la legislaci=F3n vigente y le rogamos que nos lo n=
+otifique inmediatamente, procediendo a su destrucci=F3n sin continuar su le=
+ctura.
+
+Le informamos que su direcci=F3n de correo electr=F3nico, as=ED como el res=
+to de los datos de car=E1cter personal que nos facilite,
+
+podr=EDan ser objeto de tratamiento automatizado en nuestros ficheros, con =
+la finalidad de gestionar la agenda de contactos de
+
+La Aurora 2 Ferbala, S.L.. Vd. podr=E1 en cualquier momento ejercer sus der=
+echos de acceso, rectificaci=F3n, cancelaci=F3n y oposici=F3n seg=FAn la Le=
+y Org=E1nica 15/1999 mediante notificaci=F3n escrita a la siguiente direcci=
+=F3n: C/ Mascota, 15, 46007 Valencia.
+
+
+
+
+
+--_000_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Comic Sans MS";
+	panose-1:3 15 7 2 3 3 2 2 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+p.elementtoproof, li.elementtoproof, div.elementtoproof
+	{mso-style-name:elementtoproof;
+	margin:0cm;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+p.xmsonormal, li.xmsonormal, div.xmsonormal
+	{mso-style-name:x_msonormal;
+	margin:0cm;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+span.EstiloCorreo22
+	{mso-style-type:personal-compose;
+	font-family:"Times New Roman",serif;
+	color:black;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:70.85pt 3.0cm 70.85pt 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"ES" link=3D"blue" vlink=3D"purple" style=3D"word-wrap:break-w=
+ord">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"color:black">Dear families,</span><span lang=3D"EN-US" style=3D"font-f=
+amily:&quot;Calibri&quot;,sans-serif;color:black;mso-ligatures:standardcont=
+extual"><o:p></o:p></span></p>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">A very wa=
+rm welcome to La Aurora 2 Nursery School.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">Thank you=
+ for choosing our school and for trusting us to support your child througho=
+ut this important stage of their early years. We are delighted to welcome y=
+ou to our school community.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">Please fi=
+nd attached our School Calendar and Parent Handbook, which contain all the =
+essential information to help your family settle into school life. We recom=
+mend reading the handbook carefully and
+ keeping it for future reference. It will also be available in the Document=
+s section of the digital agenda.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">To help y=
+ou prepare for the start of term, here are the key dates:<o:p></o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">28 July &=
+#8211; Welcome meeting for new families.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">1 &amp; 2=
+ September &#8211; Initial meetings with your child's teacher. Your teacher=
+ will contact you shortly to arrange a convenient appointment.<o:p></o:p></=
+span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">3 Septemb=
+er &#8211; First day of term for our Nursery groups (ages 0&#8211;3).<o:p><=
+/o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">9 Septemb=
+er &#8211; First day of term for our Preschool groups (ages 3&#8211;5).<o:p=
+></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">Next week=
+, you will receive information specific to your child's group.<o:p></o:p></=
+span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">We will a=
+lso send you everything you need to activate our new digital agenda app and=
+ will continue to keep you updated with any further information in the lead=
+-up to the new school year.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">If you ha=
+ve any questions in the meantime, please don't hesitate to get in touch.<o:=
+p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">We look f=
+orward to welcoming you all very soon.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black">Kind rega=
+rds,<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-US" style=3D"color:black">The te=
+am at International School&nbsp; La Aurora 2
+<o:p></o:p></span></b></p>
+</div>
+<div id=3D"Signature">
+<div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:black"><o:p>&nbs=
+p;</o:p></span></p>
+</div>
+</div>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Times New Roman&quo=
+t;,serif;color:black"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0=
+A;border:none windowtext 1.0pt;padding:0cm">Sofia Bardal</span><span lang=
+=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-s=
+erif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#365F9=
+1;border:none windowtext 1.0pt;padding:0cm">Deputy Head.</span><span lang=
+=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-s=
+erif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#365F9=
+1;border:none windowtext 1.0pt;padding:0cm">Tel. 963107302</span><span lang=
+=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-s=
+erif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Comic Sans MS&quot;;color:#E36C0A;border:none wind=
+owtext 1.0pt;padding:0cm"><a href=3D"mailto:laaurora-2@ei-laaurora.com" tar=
+get=3D"_blank"><span lang=3D"EN-US">laaurora-2@ei-laaurora.com</span></a></=
+span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Calib=
+ri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-size:11.0pt;font-family:&quot;Comic Sans MS&quot;;color:#1F497D;b=
+order:none windowtext 1.0pt;padding:0cm">[www.cei-laaurora.com]www.cei-laau=
+rora.com</span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&=
+quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-family:&quot;Arial&quot;,sans-serif;color:black;border:none windo=
+wtext 1.0pt;padding:0cm">&nbsp;</span><span lang=3D"EN-US" style=3D"font-si=
+ze:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:=
+p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span lang=3D"EN-US" styl=
+e=3D"font-family:&quot;Arial&quot;,sans-serif;color:#1F497D;border:none win=
+dowtext 1.0pt;padding:0cm">&nbsp;</span><span lang=3D"EN-US" style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></=
+o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><img border=
+=3D"0" width=3D"151" height=3D"109" style=3D"width:1.5729in;height:1.1354in=
+" id=3D"Imagen_x0020_154656182" src=3D"cid:2b50385d-c8a3-4713-a3ff-ed03fff2=
+ecaf"><img border=3D"0" width=3D"78" height=3D"109" style=3D"width:.8125in;=
+height:1.1354in" id=3D"Imagen_x0020_1713549526" src=3D"cid:ec0ba5fc-358e-43=
+c0-a4a9-86f74d5f74a0"></span><span style=3D"font-size:11.0pt;font-family:&q=
+uot;Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-famil=
+y:&quot;Arial&quot;,sans-serif;color:#1F497D;border:none windowtext 1.0pt;p=
+adding:0cm">&nbsp;</span><span style=3D"font-size:11.0pt;font-family:&quot;=
+Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">Escuela Infantil &quot;La Aurora 2&quot;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;</span><span style=3D"font-size:11.0pt;font-family:=
+&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">C/Mascota, 15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style=3D"font-size:11.0pt;fon=
+t-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">46007 Valencia</span><span style=3D"font-size:=
+11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p><=
+/span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">Tel. 963107302</span><span style=3D"font-size:=
+11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p><=
+/span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">&nbsp;</span><span style=3D"font-size:11.0pt;f=
+ont-family:&quot;Calibri&quot;,sans-serif;color:black"><o:p></o:p></span></=
+p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">-----------------------------</span><span styl=
+e=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:blac=
+k"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A;border:none w=
+indowtext 1.0pt;padding:0cm">-----------------------------</span><span styl=
+e=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:blac=
+k"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><b><span style=3D"font-family:&quot;Calibri&quot;,sa=
+ns-serif;color:black;mso-ligatures:standardcontextual">CONFIDENCIALIDAD</sp=
+an></b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif;color:blac=
+k;mso-ligatures:standardcontextual">:&nbsp; La &nbsp; informaci=F3n &nbsp;
+ de &nbsp; este &nbsp; correo &nbsp; electr=F3nico &nbsp; es &nbsp; privada=
+, &nbsp; confidencial, &nbsp; y &nbsp; para &nbsp; uso exclusivo&nbsp;de&nb=
+sp;su&nbsp;destinatario.&nbsp;Si&nbsp;no&nbsp;es&nbsp;el&nbsp;destinatario&=
+nbsp;correcto,&nbsp;o&nbsp;lo&nbsp;ha&nbsp;recibido&nbsp;por&nbsp;error,&nb=
+sp;le&nbsp;informamos&nbsp;que est=E1&nbsp;totalmente&nbsp;prohibido&nbsp;s=
+u&nbsp;divulgaci=F3n,&nbsp;distribuci=F3n&nbsp;o&nbsp;reproducci=F3n&nbsp;p=
+or&nbsp;ley.&nbsp;Por&nbsp;favor,&nbsp;inf=F3rmenos&nbsp;y&nbsp;proceda
+ a&nbsp;su&nbsp;destrucci=F3n&nbsp;sin&nbsp;continuar&nbsp;su&nbsp;lectura.=
+&nbsp;<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><b><span style=3D"font-family:&quot;Calibri&quot;,sa=
+ns-serif;color:black;mso-ligatures:standardcontextual">PROTECCI=D3N&nbsp;DE=
+&nbsp;DATOS:
+<o:p></o:p></span></b></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Responsable:&nbsp;Ferba=
+la,&nbsp;S.L.&nbsp;La&nbsp;Aurora&nbsp;2&nbsp;y&nbsp;3.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Finalidades: Gestionar =
+&nbsp; las &nbsp; comunicaciones &nbsp; realizadas &nbsp; a &nbsp; trav=E9s=
+ &nbsp; del&nbsp; correo &nbsp; electr=F3nico &nbsp; de &nbsp; los &nbsp; s=
+ervicios prestados,&nbsp;informaci=F3n&nbsp;comercial&nbsp;o&nbsp;de&nbsp;l=
+as&nbsp;actividades&nbsp;realizadas&nbsp;por&nbsp;el&nbsp;Responsable.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Legitimaci=F3n: Consent=
+imiento&nbsp;del&nbsp;interesado.&nbsp;<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Ejecuci=F3n&nbsp;o&nbsp=
+;desarrollo&nbsp;de&nbsp;un&nbsp;contrato.&nbsp;
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Destinatarios: No&nbsp;=
+se&nbsp;ceder=E1n&nbsp;datos&nbsp;a&nbsp;terceros,&nbsp;salvo&nbsp;obligaci=
+=F3n&nbsp;legal.&nbsp;<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:black;mso-ligatures:standardcontextual">Derechos: Acceso,&nbsp;=
+rectificaci=F3n,&nbsp;supresi=F3n,&nbsp;oposici=F3n,&nbsp;as=ED&nbsp;como&n=
+bsp;otros&nbsp;derechos&nbsp;desarrollados&nbsp;en&nbsp;informaci=F3n ampli=
+ada&nbsp;en:&nbsp;https://cei-laaurora.com<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Times New Roman&quo=
+t;,serif;color:black"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">Sonia S=
+obrino</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot=
+;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#365F91">Resp. c=
+entro.</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot=
+;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#365F91">Tel. 96=
+3107302</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quo=
+t;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Comic Sans MS&quot;;color:blue"><a href=3D"ma=
+ilto:laaurora-2@ei-laaurora.com" target=3D"_blank">laaurora-2@ei-laaurora.c=
+om</a></span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot=
+;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Comic Sans MS&quot;;color:#1F497D">[www.cei-l=
+aaurora.com]www.cei-laaurora.com</span><span style=3D"font-size:11.0pt;font=
+-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+family:&quot;Arial&quot;,sans-serif;color:black">&nbsp;</span><span style=
+=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p=
+></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+family:&quot;Arial&quot;,sans-serif;color:#1F497D">&nbsp;</span><span style=
+=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p=
+></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"><img bo=
+rder=3D"0" width=3D"151" height=3D"109" style=3D"width:1.5729in;height:1.13=
+54in" id=3D"Imagen_x0020_1" src=3D"cid:2b50385d-c8a3-4713-a3ff-ed03fff2ecaf=
+"><img border=3D"0" width=3D"78" height=3D"109" style=3D"width:.8125in;heig=
+ht:1.1354in" id=3D"Imagen_x0020_2" src=3D"cid:ec0ba5fc-358e-43c0-a4a9-86f74=
+d5f74a0"></span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&q=
+uot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+family:&quot;Arial&quot;,sans-serif;color:#1F497D">&nbsp;</span><span style=
+=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p=
+></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">Escuela=
+ Infantil &quot;La Aurora 2&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span=
+ style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p=
+></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">C/Masco=
+ta, 15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</s=
+pan><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-se=
+rif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">46007 V=
+alencia</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quo=
+t;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">Tel. 96=
+3107302</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quo=
+t;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">&nbsp;<=
+/span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-=
+serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">-------=
+----------------------</span><span style=3D"font-size:11.0pt;font-family:&q=
+uot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">-------=
+----------------------</span><span style=3D"font-size:11.0pt;font-family:&q=
+uot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">ADVERTE=
+NCIA</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,=
+sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">La info=
+rmaci=F3n contenida en este correo electr=F3nico, es de car=E1cter privado =
+y confidencial, siendo para uso</span><span style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">exclusi=
+vo de su destinatario. Si usted no es el destinatario correcto, o ha recibi=
+do esta comunicaci=F3n por error, le informamos que
+ est=E1 totalmente prohibida cualquier divulgaci=F3n, distribuci=F3n o repr=
+oducci=F3n de esta comunicaci=F3n seg=FAn la legislaci=F3n vigente y le rog=
+amos que nos lo notifique inmediatamente, procediendo a su destrucci=F3n si=
+n continuar su lectura.</span><span style=3D"font-size:11.0pt;font-family:&=
+quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">Le info=
+rmamos que su direcci=F3n de correo electr=F3nico, as=ED como el resto de l=
+os datos de car=E1cter personal que nos facilite,</span><span style=3D"font=
+-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span>=
+</p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">podr=ED=
+an ser objeto de tratamiento automatizado en nuestros ficheros, con la fina=
+lidad de gestionar la agenda de contactos de</span><span style=3D"font-size=
+:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><span style=3D"font-=
+size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#E36C0A">La Auro=
+ra 2 Ferbala, S.L.. Vd. podr=E1 en cualquier momento ejercer sus derechos d=
+e acceso, rectificaci=F3n, cancelaci=F3n y oposici=F3n seg=FAn
+ la Ley Org=E1nica 15/1999 mediante notificaci=F3n escrita a la siguiente d=
+irecci=F3n: C/ Mascota, 15, 46007 Valencia.</span><span style=3D"font-size:=
+11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"elementtoproof" style=3D"background:white"><o:p>&nbsp;</o:p></p=
+>
+<div>
+<div>
+<p class=3D"xmsonormal"><o:p>&nbsp;</o:p></p>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+--_000_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_--
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-n133bj5m.png"
+Content-Description: Outlook-n133bj5m.png
+Content-Disposition: inline; filename="Outlook-n133bj5m.png"; size=24523;
+	creation-date="Fri, 26 Jun 2026 14:26:27 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <462d75db-fa1a-4413-bf0c-d3790bbb0327>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-n133bj5m.png (24523 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-w1tkc45d.png"
+Content-Description: Outlook-w1tkc45d.png
+Content-Disposition: inline; filename="Outlook-w1tkc45d.png"; size=22644;
+	creation-date="Fri, 26 Jun 2026 14:26:27 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <77741e4f-c8a0-43ce-804f-5d93b4f6faea>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-w1tkc45d.png (22644 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-ri31x0x0.png"
+Content-Description: Outlook-ri31x0x0.png
+Content-Disposition: inline; filename="Outlook-ri31x0x0.png"; size=24523;
+	creation-date="Fri, 26 Jun 2026 14:28:56 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <d6e07da5-76a1-4c76-87d9-caf7f450373d>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-ri31x0x0.png (24523 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-n4o0vu0f.png"
+Content-Description: Outlook-n4o0vu0f.png
+Content-Disposition: inline; filename="Outlook-n4o0vu0f.png"; size=22644;
+	creation-date="Fri, 26 Jun 2026 14:28:56 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <a819dee0-1fc8-4aa0-94b7-a6dfc2bfda4a>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-n4o0vu0f.png (22644 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-ao5w2fod.png"
+Content-Description: Outlook-ao5w2fod.png
+Content-Disposition: inline; filename="Outlook-ao5w2fod.png"; size=24523;
+	creation-date="Fri, 26 Jun 2026 14:29:26 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <2b50385d-c8a3-4713-a3ff-ed03fff2ecaf>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-ao5w2fod.png (24523 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: image/png; name="Outlook-w10wmbqd.png"
+Content-Description: Outlook-w10wmbqd.png
+Content-Disposition: inline; filename="Outlook-w10wmbqd.png"; size=22644;
+	creation-date="Fri, 26 Jun 2026 14:29:26 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-ID: <ec0ba5fc-358e-43c0-a4a9-86f74d5f74a0>
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: Outlook-w10wmbqd.png (22644 bytes)]
+
+--_013_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_--
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: application/pdf; name="MANUAL CENTRO La Aurora 2 26-27 .pdf"
+Content-Description: MANUAL CENTRO La Aurora 2 26-27 .pdf
+Content-Disposition: attachment;
+	filename="MANUAL CENTRO La Aurora 2 26-27 .pdf"; size=8651399;
+	creation-date="Fri, 26 Jun 2026 14:17:12 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:07 GMT"
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: MANUAL CENTRO La Aurora 2 26-27 .pdf (8651399 bytes)]
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: application/pdf; name="La Aurora 2 Family Handbook 26-27.pdf"
+Content-Description: La Aurora 2 Family Handbook 26-27.pdf
+Content-Disposition: attachment;
+	filename="La Aurora 2 Family Handbook 26-27.pdf"; size=8401968;
+	creation-date="Fri, 26 Jun 2026 12:00:37 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:09 GMT"
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: La Aurora 2 Family Handbook 26-27.pdf (8401968 bytes)]
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: application/pdf;
+	name="=?iso-8859-1?Q?CALENDARIO_CURSO_26-27_1=BA_CICLO_La_Aurora_2.pdf?="
+Content-Description: 
+ =?iso-8859-1?Q?CALENDARIO_CURSO_26-27_1=BA_CICLO_La_Aurora_2.pdf?=
+Content-Disposition: attachment;
+	filename="=?iso-8859-1?Q?CALENDARIO_CURSO_26-27_1=BA_CICLO_La_Aurora_2.pdf?=";
+	size=245611; creation-date="Fri, 26 Jun 2026 12:08:53 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: =?iso-8859-1?Q?CALENDARIO_CURSO_26-27_1=BA_CICLO_La_Aurora_2.pdf?= (245611 bytes)]
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_
+Content-Type: application/pdf;
+	name="=?iso-8859-1?Q?CALENDARIO_CURSO_26-27_2=BA_CICLO_La_Aurora_2_.pdf?="
+Content-Description: 
+ =?iso-8859-1?Q?CALENDARIO_CURSO_26-27_2=BA_CICLO_La_Aurora_2_.pdf?=
+Content-Disposition: attachment;
+	filename="=?iso-8859-1?Q?CALENDARIO_CURSO_26-27_2=BA_CICLO_La_Aurora_2_.pdf?=";
+	size=246406; creation-date="Fri, 26 Jun 2026 12:09:12 GMT";
+	modification-date="Fri, 26 Jun 2026 14:50:10 GMT"
+Content-Transfer-Encoding: 7bit
+
+[anexo removido do arquivo por decisao explicita: =?iso-8859-1?Q?CALENDARIO_CURSO_26-27_2=BA_CICLO_La_Aurora_2_.pdf?= (246406 bytes)]
+
+--_014_PR3P194MB08744BEB2F71C12E46B600538BEB2PR3P194MB0874EURP_--

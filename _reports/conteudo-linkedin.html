@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doze Semanas de Argumento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ===========================================================================
+   Tokens herdados de _reports/financeiro.html — mesma família tipográfica e
+   o mesmo cinza de pedra com viés frio. O que muda é o acento: aqui ele não
+   é país, é pilar, e são quatro. Toda cor sai daqui; nenhuma fica definida
+   só dentro de um @media, que é o bug clássico de artefato ilegível.
+   ======================================================================== */
+:root {
+  color-scheme: light;
+  --plane:    #f2f2ef;
+  --surface:  #fbfbf9;
+  --raised:   #ffffff;
+  --ink:      #16181c;
+  --ink-2:    #4e5159;
+  --muted:    #83868f;
+  --hair:     #e3e3de;
+  --axis:     #c6c6c0;
+  --wash:     rgba(22,24,28,0.045);
+  --ring:     rgba(22,24,28,0.09);
+
+  --p1:       #2a78d6;  --p1-soft: rgba(42,120,214,0.12);
+  --p2:       #eb6834;  --p2-soft: rgba(235,104,52,0.12);
+  --p3:       #10827c;  --p3-soft: rgba(16,130,124,0.12);
+  --p4:       #7857c8;  --p4-soft: rgba(120,87,200,0.12);
+
+  --good:     #006300;  --good-soft: rgba(0,99,0,0.10);
+  --warn:     #9a6b00;  --warn-soft: rgba(154,107,0,0.12);
+  --crit:     #c0392b;  --crit-soft: rgba(192,57,43,0.10);
+
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane:   #0f1014;
+    --surface: #17181d;
+    --raised:  #1e2026;
+    --ink:     #f3f3f0;
+    --ink-2:   #b2b4bb;
+    --muted:   #7e818a;
+    --hair:    #2a2c33;
+    --axis:    #3a3d45;
+    --wash:    rgba(255,255,255,0.055);
+    --ring:    rgba(255,255,255,0.10);
+    --p1: #3987e5; --p1-soft: rgba(57,135,229,0.18);
+    --p2: #e0703f; --p2-soft: rgba(224,112,63,0.18);
+    --p3: #19a49c; --p3-soft: rgba(25,164,156,0.18);
+    --p4: #9a7ff0; --p4-soft: rgba(154,127,240,0.18);
+    --good: #3fae3f; --good-soft: rgba(63,174,63,0.16);
+    --warn: #e0b450; --warn-soft: rgba(224,180,80,0.16);
+    --crit: #e26b5e; --crit-soft: rgba(226,107,94,0.16);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane:   #0f1014;
+  --surface: #17181d;
+  --raised:  #1e2026;
+  --ink:     #f3f3f0;
+  --ink-2:   #b2b4bb;
+  --muted:   #7e818a;
+  --hair:    #2a2c33;
+  --axis:    #3a3d45;
+  --wash:    rgba(255,255,255,0.055);
+  --ring:    rgba(255,255,255,0.10);
+  --p1: #3987e5; --p1-soft: rgba(57,135,229,0.18);
+  --p2: #e0703f; --p2-soft: rgba(224,112,63,0.18);
+  --p3: #19a49c; --p3-soft: rgba(25,164,156,0.18);
+  --p4: #9a7ff0; --p4-soft: rgba(154,127,240,0.18);
+  --good: #3fae3f; --good-soft: rgba(63,174,63,0.16);
+  --warn: #e0b450; --warn-soft: rgba(224,180,80,0.16);
+  --crit: #e26b5e; --crit-soft: rgba(226,107,94,0.16);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 96px; }
+
+/* --- cabeçalho ---------------------------------------------------------- */
+header.top {
+  border-bottom: 1px solid var(--hair);
+  background: var(--surface);
+  margin-bottom: 40px;
+}
+header.top .wrap { padding-top: 42px; padding-bottom: 34px; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 92, "wght" 760;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.tese {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100, "wght" 500;
+  font-size: clamp(17px, 2.4vw, 21px);
+  line-height: 1.42;
+  max-width: 62ch;
+  margin: 0 0 22px;
+  padding-left: 16px;
+  border-left: 3px solid var(--p1);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.meta-linha {
+  display: flex; flex-wrap: wrap; gap: 8px 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.meta-linha b { font-weight: 600; color: var(--ink); }
+
+/* --- seções ------------------------------------------------------------- */
+section { margin: 0 0 54px; }
+h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88, "wght" 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  display: flex; align-items: baseline; gap: 12px;
+  text-wrap: balance;
+}
+h2 .num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.sub {
+  color: var(--ink-2);
+  max-width: 72ch;
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+p { text-wrap: pretty; }
+
+/* --- placar ------------------------------------------------------------- */
+.placar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 1px;
+  background: var(--hair);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kpi { background: var(--raised); padding: 16px 18px 15px; }
+.kpi .v {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88, "wght" 720;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+.kpi .k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kpi .n { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
+.kpi.alerta .v { color: var(--warn); }
+.kpi.ok .v { color: var(--good); }
+
+/* --- pilares ------------------------------------------------------------ */
+.pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.pilar {
+  background: var(--raised);
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--acc);
+  border-radius: 3px;
+  padding: 15px 17px 17px;
+}
+.pilar.p1 { --acc: var(--p1); } .pilar.p2 { --acc: var(--p2); }
+.pilar.p3 { --acc: var(--p3); } .pilar.p4 { --acc: var(--p4); }
+.pilar h3 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin: 0 0 8px;
+}
+.pilar .q { font-size: 14.5px; margin: 0 0 12px; color: var(--ink); }
+.pilar dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12.5px; }
+.pilar dt { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.pilar dd { margin: 0; color: var(--ink-2); }
+
+/* --- tabelas ------------------------------------------------------------ */
+.scroll { overflow-x: auto; border: 1px solid var(--hair); border-radius: 3px; background: var(--raised); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+thead th {
+  position: sticky; top: 0;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--axis);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--wash); }
+td.mono, th.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.tit { font-weight: 600; }
+.artigo-row td { background: var(--wash); }
+.nova-row td { box-shadow: inset 3px 0 0 var(--p2); }
+.tag.nova { background: var(--p2-soft); color: var(--p2); }
+.tag.pub { background: var(--good-soft); color: var(--good); }
+.pub-row td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+
+/* --- etiquetas ---------------------------------------------------------- */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.tag.p1 { background: var(--p1-soft); color: var(--p1); }
+.tag.p2 { background: var(--p2-soft); color: var(--p2); }
+.tag.p3 { background: var(--p3-soft); color: var(--p3); }
+.tag.p4 { background: var(--p4-soft); color: var(--p4); }
+.tag.rp { background: var(--warn-soft); color: var(--warn); }
+.tag.ok { background: var(--good-soft); color: var(--good); }
+.tag.vazio { background: var(--wash); color: var(--muted); }
+.tag.crit { background: var(--crit-soft); color: var(--crit); }
+
+a { color: var(--p1); text-decoration-color: var(--ring); text-underline-offset: 2px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--p1); outline-offset: 2px; border-radius: 2px; }
+a.lnk { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.none { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* --- calendário --------------------------------------------------------- */
+.cal { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 5px; }
+.sem {
+  background: var(--raised);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  padding: 8px 8px 9px;
+  border-left: 3px solid var(--acc, var(--axis));
+  min-height: 78px;
+}
+.sem.p1 { --acc: var(--p1); } .sem.p2 { --acc: var(--p2); }
+.sem.p3 { --acc: var(--p3); } .sem.p4 { --acc: var(--p4); }
+.sem.buraco { --acc: var(--axis); background: var(--wash); border-style: dashed; }
+.sem .d { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.sem .p { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 15px; margin-top: 3px; }
+.sem .a { font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); margin-top: 4px; }
+
+/* --- listas de regra ---------------------------------------------------- */
+ol.regras { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+ol.regras li {
+  counter-increment: r;
+  background: var(--raised);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  padding: 12px 15px 13px 46px;
+  position: relative;
+}
+ol.regras li::before {
+  content: counter(r);
+  position: absolute; left: 15px; top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600;
+  color: var(--muted);
+}
+ol.regras b { font-weight: 640; }
+
+.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.gate { background: var(--raised); border: 1px solid var(--hair); border-radius: 3px; padding: 13px 15px; }
+.gate h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; }
+.gate p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.gate strong { color: var(--ink); }
+
+.nota {
+  border-left: 3px solid var(--warn);
+  background: var(--warn-soft);
+  padding: 13px 16px;
+  border-radius: 0 3px 3px 0;
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.nota b { color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--hair);
+  margin-top: 10px;
+  padding-top: 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+footer code { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .meta-linha { gap: 4px 16px; }
+  th, td { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Plano de conteúdo · LinkedIn e Medium · atualizado em 25/09/2026</p>
+    <h1>Doze Semanas de Argumento</h1>
+    <p class="tese">Agente em engenharia não falha por falta de modelo. Falha por falta de contrato, de prova e de avaliação.</p>
+    <div class="meta-linha">
+      <span><b>22/09 → 22/12/2026</b> · 13 semanas</span>
+      <span>terça, <b>13:00 Madrid / 08:00 BRT</b></span>
+      <span>1 post/semana — <b>teto, não meta</b></span>
+      <span>português brasileiro</span>
+      <span><a href="https://github.com/users/aureliosaraiva/projects/1">Personal TaskList ↗</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2><span class="num">01</span> Onde o plano está hoje</h2>
+  <p class="sub">Dezessete peças previstas, <b>duas publicadas</b>. ART‑1 e o post #1 saíram juntos em 24/09, no LinkedIn — o artigo cinco dias depois do alvo, o post dois, e sem a sexta de antecedência que o plano previa entre um e outro. Nada está vencido agora; o próximo prazo é o post #2, em 29/09.</p>
+  <div class="placar">
+    <div class="kpi"><div class="v">17</div><div class="k">peças</div><div class="n">13 posts + 4 artigos</div></div>
+    <div class="kpi ok"><div class="v">4</div><div class="k">com texto</div><div class="n">ART‑1, #1, #2 e #3 no cofre</div></div>
+    <div class="kpi ok"><div class="v">2</div><div class="k">publicadas</div><div class="n">ART‑1 e #1, em 24/09 no LinkedIn</div></div>
+    <div class="kpi"><div class="v">0</div><div class="k">vencidas</div><div class="n">o próximo prazo é 29/09</div></div>
+    <div class="kpi alerta"><div class="v">6</div><div class="k">pedem aval da RP</div><div class="n">tudo de P2 e P4</div></div>
+    <div class="kpi"><div class="v">17</div><div class="k">issues no board</div><div class="n">#52–#69 · a #68 e a #69 em 24/09</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span> Os quatro pilares</h2>
+  <p class="sub">Cada pilar responde a uma pergunta diferente e puxa de uma fonte diferente. Conteúdo Creditas era P2 + P4 = 4 peças, o mesmo peso do TFM e do ofício. Com a entrada da #13 e do ART‑4 em 24/09, passou a 6 de 17 — o equilíbrio de exposição mudou, e isso é consequência da priorização, não um efeito colateral.</p>
+  <div class="pilares">
+    <div class="pilar p1">
+      <h3>P1 · Evidência</h3>
+      <p class="q">O que a medição controlada diz sobre LLM e conhecimento técnico?</p>
+      <dl><dt>Fonte</dt><dd>TFM — 2.160 respostas</dd><dt>Aval</dt><dd>nenhum</dd><dt>Peças</dt><dd>4 posts + ART‑1</dd></dl>
+    </div>
+    <div class="pilar p2">
+      <h3>P2 · Creditas</h3>
+      <p class="q">Como isso funciona dentro de uma fintech de verdade?</p>
+      <dl><dt>Fonte</dt><dd>trabalho</dd><dt>Aval</dt><dd><span class="tag rp">RP</span></dd><dt>Peças</dt><dd>3 posts + ART‑4</dd></dl>
+    </div>
+    <div class="pilar p3">
+      <h3>P3 · Ofício</h3>
+      <p class="q">O que quebra quando se constrói agente a sério?</p>
+      <dl><dt>Fonte</dt><dd>segundo cérebro</dd><dt>Aval</dt><dd>nenhum</dd><dt>Peças</dt><dd>4 posts + ART‑2 e ART‑3</dd></dl>
+    </div>
+    <div class="pilar p4">
+      <h3>P4 · Decisão</h3>
+      <p class="q">Como se decide arquitetura em escala?</p>
+      <dl><dt>Fonte</dt><dd>trabalho</dd><dt>Aval</dt><dd><span class="tag rp">RP</span></dd><dt>Peças</dt><dd>2 posts</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span> Post e artigo são duas peças, não uma</h2>
+  <p class="sub">Tratar “post + artigo” como um item esconde que são dois entregáveis, com textos diferentes, revisões diferentes e — o que mais importa — ordem obrigatória entre eles. <b>O artigo sai primeiro</b>, na sexta anterior; o link dele vai no primeiro comentário do post. Se não estiver publicado na terça, o post sai sem a prova.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>Post</th><th>Artigo</th></tr></thead>
+      <tbody>
+        <tr><td class="tit">Onde</td><td>LinkedIn</td><td>Medium</td></tr>
+        <tr><td class="tit">Tamanho</td><td>250–450 palavras · teto de 3.000 caracteres</td><td>1.500–2.500 palavras</td></tr>
+        <tr><td class="tit">O que é</td><td><b>O argumento</b></td><td><b>A prova</b></td></tr>
+        <tr><td class="tit">Entrega</td><td>uma afirmação e a consequência prática</td><td>tabela, método, limitação, como reproduzir</td></tr>
+        <tr><td class="tit">Quem lê</td><td>quem passa no feed</td><td>quem clicou porque o post convenceu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota"><b>Nem todo post tem artigo.</b> Três do trimestre têm. Os outros nove se bastam — forçar versão longa onde não há material é como se produz artigo que ninguém termina.</div>
+</section>
+
+<section>
+  <h2><span class="num">04</span> A fila</h2>
+  <p class="sub">Cada linha responde a uma pergunta que nenhuma outra responde. Esse é o critério que separa as peças: se duas respondem à mesma pergunta, são a mesma peça escrita duas vezes. Linha sombreada é artigo.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="mono">#</th><th class="mono">Data</th><th>Pilar</th>
+          <th>A pergunta que só ela responde</th><th>Título de trabalho</th>
+          <th>Aval</th><th class="mono">Issue</th><th class="mono">Doc</th><th class="mono">Texto</th>
+        </tr>
+      </thead>
+            <tbody>
+        <tr class="artigo-row pub-row">
+          <td class="mono">ART‑1</td><td class="mono">19/09 sex</td><td><span class="tag p1">P1</span></td>
+          <td>Como foi o experimento inteiro, e o que exatamente ele mede e não mede?</td>
+          <td class="tit">RAG ou grafo de conhecimento? Depende do modelo, e isso muda a pergunta <span class="tag pub">publicado 24/09</span></td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/52">#52</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1dfmEeA44HN71WFBxPfIMYsTwOJWVuUFzawPwd4zO2Oc/edit">Doc ↗</a></td>
+          <td><a class="lnk" href="https://www.linkedin.com/pulse/rag-ou-grafo-de-conhecimento-depende-do-modelo-e-isso-aur%C3%A9lio-saraiva-iyo3f/">LinkedIn ↗</a><br><a class="lnk" href="https://medium.com/@aureliosaraiva/rag-ou-grafo-de-conhecimento-medi-em-2-160-respostas-e-a-resposta-%C3%A9-desconfort%C3%A1vel-a734ec298777">Medium ↗</a></td>
+        </tr>
+        <tr class="pub-row">
+          <td class="mono">1</td><td class="mono">22/09</td><td><span class="tag p1">P1</span></td>
+          <td>Como sei se o meu benchmark está me enganando?</td>
+          <td class="tit">RAG ou grafo de conhecimento? Depende do modelo que roda por trás <span class="tag pub">publicado 24/09</span></td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/53">#53</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1U7GbLX-gElqLTm6EqtlBLTNuUr9HBpnFt7RU3ifmyok/edit">Doc ↗</a></td>
+          <td><a class="lnk" href="https://www.linkedin.com/feed/update/urn:li:activity:7508957361680797696/">no ar ↗</a></td>
+        </tr>
+        <tr>
+          <td class="mono">2</td><td class="mono">29/09</td><td><span class="tag p3">P3</span></td>
+          <td>Por que o meu agente entrou em loop?</td>
+          <td class="tit">O contrato anti-recursão que meu agente precisou ter no primeiro dia</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/54">#54</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1EpqDGlbLkiWgX5dcyaYSx5l7MeRdrtcOwvNYEYmJPvs/edit">Doc ↗</a></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/blob/main/memory/conteudo/posts/2026-09-29_contrato-anti-recursao.md">cofre ↗</a></td>
+        </tr>
+        <tr class="artigo-row">
+          <td class="mono">ART‑4</td><td class="mono">02/10 sex</td><td><span class="tag p2">P2</span></td>
+          <td>Como o loop é construído, e o que os números do primeiro mês dizem de verdade?</td>
+          <td class="tit">O loop do agente de KTLO: arquitetura, o primeiro mês e o preço do rework <span class="tag nova">nova</span></td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/68">#68</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1WUligkSHQWyL4pFIDFzcPAe573n0AQ_0raijM0HeN48/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr class="nova-row">
+          <td class="mono">13</td><td class="mono">06/10</td><td><span class="tag p2">P2</span></td>
+          <td>Quanto de desenvolvimento dá para entregar de forma autônoma, e o que limita esse teto?</td>
+          <td class="tit">Limitei o que o agente autônomo pode fazer, e o gargalo não era ele <span class="tag nova">nova</span></td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/69">#69</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1DrFmO3ckN6eC3Rf-Vk3fkmtGI8sPMWu6z-tJtV4shPI/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">3</td><td class="mono">13/10</td><td><span class="tag p2">P2</span></td>
+          <td>Como medir AI em engenharia sem inventar número?</td>
+          <td class="tit">Como a gente mede AI em engenharia (e por que medir foi a parte difícil)</td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/55">#55</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1158qVFU9R72VCf0GUTPxUI0QcZNCxHJJFNukFYtG-6Q/edit">Doc ↗</a></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/blob/main/memory/conteudo/posts/2026-10-06_medir-ai-em-engenharia.md">cofre ↗</a></td>
+        </tr>
+        <tr>
+          <td class="mono">4</td><td class="mono">20/10</td><td><span class="tag p1">P1</span></td>
+          <td>Qual decisão vem primeiro: modelo ou estratégia de recuperação?</td>
+          <td class="tit">A escolha do modelo pesa mais que a estratégia de recuperação</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/56">#56</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1TXWF64XI9HMyN1euX-2tQ-7FS5haGycR_GJ6dlGiyYs/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">5</td><td class="mono">27/10</td><td><span class="tag p4">P4</span></td>
+          <td>Quando a minha opinião ainda muda uma decisão de arquitetura?</td>
+          <td class="tit">PR aberto é decisão em validação. Merge é só registro</td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/57">#57</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1ck6_ltBrDc9YgnZ5T60kzyUO5DWwXWsWYB0CSuqe4Pc/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr class="artigo-row">
+          <td class="mono">ART‑2</td><td class="mono">30/10 sex</td><td><span class="tag p3">P3</span></td>
+          <td>O que a auditoria de fidelidade mede que o <code>sha256</code> não mede?</td>
+          <td class="tit">A auditoria da cópia fiel: 223 documentos, cinco diferentes</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/58">#58</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1BnAtiZnO28xlOQkF3N_sWZfBpO056QmEe_94iYwoVAY/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">6</td><td class="mono">03/11</td><td><span class="tag p3">P3</span></td>
+          <td>Como sei que a cópia é fiel ao original?</td>
+          <td class="tit">Pedi ao agente que copiasse 223 documentos. Cinco saíram diferentes</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/59">#59</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1RfHw9uFAk6eCQ5JhTwCVPY9oHPOIC-JbAPka7QWHCYk/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">7</td><td class="mono">10/11</td><td><span class="tag p1">P1</span></td>
+          <td>Como avalio saída de LLM sem me enganar?</td>
+          <td class="tit">O juiz que se autoelogia, e a métrica que reprova quem acertou</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/60">#60</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/11Az3sc_dkIdYvr0LYnp5ZO84RYAk14zUrIjhE8uNtjQ/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">8</td><td class="mono">24/11</td><td><span class="tag p3">P3</span></td>
+          <td>Como dou acesso a e-mail e Slack a um agente sem perder o sono?</td>
+          <td class="tit">Agente que rascunha, humano que envia</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/61">#61</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1vVA5nXhtIDQOujTNR0OWH2zaLwHqnNjQdTncRFR5daI/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">9</td><td class="mono">01/12</td><td><span class="tag p4">P4</span></td>
+          <td>Por que catálogo de serviço deixou de ser documentação?</td>
+          <td class="tit">Catálogo não é documentação. É a fonte que o agente consulta</td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/62">#62</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1Wo6ZbkLGHBjjSUIvhq9gv5eeTmbPGA2ye7kv81R6mE8/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">10</td><td class="mono">08/12</td><td><span class="tag p1">P1</span></td>
+          <td>Grafo ou RAG: qual erra o quê?</td>
+          <td class="tit">Os dois erram, e erram coisas diferentes</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/64">#64</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1ztJRlva1nyhxYQPMD7ItQVBmN0M6Co8FbpGe7znJFOI/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">11</td><td class="mono">15/12</td><td><span class="tag p2">P2</span></td>
+          <td>Até onde vai um agente revisando PR de arquitetura?</td>
+          <td class="tit">O que aprendi colocando agente para revisar PR</td>
+          <td><span class="tag rp">RP</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/65">#65</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1B4Fe4quG9LqpYENGD5KiEdw8qFttpGktMryKEQzrhnA/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr class="artigo-row">
+          <td class="mono">ART‑3</td><td class="mono">18/12 sex</td><td><span class="tag p3">P3</span></td>
+          <td>Que fases de um sistema pessoal sobrevivem, e a que custo?</td>
+          <td class="tit">Um ano de segundo cérebro: o que sobreviveu e o que não</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/66">#66</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1KCCiFARatDzAZjO07p0AL0iLQ971s8xYbuMnEFs5iJQ/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+        <tr>
+          <td class="mono">12</td><td class="mono">22/12</td><td><span class="tag p3">P3</span></td>
+          <td>O que sobra de um sistema pessoal depois que a novidade passa?</td>
+          <td class="tit">Um ano de segundo cérebro</td>
+          <td><span class="tag vazio">—</span></td>
+          <td><a class="lnk" href="https://github.com/aureliosaraiva/second-brain/issues/67">#67</a></td>
+          <td><a class="lnk" href="https://docs.google.com/document/d/1puZLXkB4pcYpZl0cWmZzo9oHYIoFXJGlsw1utdcuVDc/edit">Doc ↗</a></td>
+          <td><span class="none">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota"><b>O ART‑1 saiu nos dois lugares, com títulos diferentes.</b> O <a href="https://www.linkedin.com/pulse/rag-ou-grafo-de-conhecimento-depende-do-modelo-e-isso-aur%C3%A9lio-saraiva-iyo3f/">LinkedIn</a> tem o título atual; o <a href="https://medium.com/@aureliosaraiva/rag-ou-grafo-de-conhecimento-medi-em-2-160-respostas-e-a-resposta-%C3%A9-desconfort%C3%A1vel-a734ec298777">Medium</a> ficou com o anterior, que foi o que ele pediu para trocar em 24/09 — no Medium dá para editar o título sem perder a URL. Publicar nos dois é decisão dele e resolve o alcance, mas cria duas coisas a observar: sem <code>canonical</code> as duas cópias competem na busca, e a métrica de leitura passa a viver em dois painéis que não somam. <b>Vale definir o padrão antes do ART‑4, em 02/10.</b></div>
+
+  <div class="nota"><b>A #13 e o ART‑4 entraram fora da ordem, por decisão dele em 24/09.</b> O Zelador virou prioridade e empurrou a fila: tudo de 06/10 em diante deslocou uma semana, nenhuma peça saiu, e o trimestre passou a fechar em 22/12. O número identifica quando a peça nasceu; quem manda na ordem é a coluna de data.<br><br>A #13 não repete duas vizinhas: a <b>#11</b> é sobre agente que <b>confere</b> (revisão de PR), a #13 é sobre agente que <b>entrega</b>; a <b>#8</b> é o mesmo princípio de autonomia limitada no cérebro pessoal, sem número de organização.</div>
+</section>
+
+<section>
+  <h2><span class="num">05</span> As quatro peças do TFM, e por que não se confundem</h2>
+  <p class="sub">Era o maior risco da fila: quatro posts do mesmo experimento. Resolvido não por recortar achados diferentes, mas por cada uma responder a uma pergunta diferente. Nenhuma delas é “os resultados do meu TFM” — essa peça não existe, porque ninguém lê resultado dos outros.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th class="mono">#</th><th>É sobre</th><th>Responde</th><th><b>Não</b> fala de</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td class="tit">método de medição</td><td>como desenhar o benchmark — o sinal inverte conforme o gerador</td><td>qual enfoque escolher</td></tr>
+        <tr><td class="mono">4</td><td class="tit">ordem de decisão</td><td>em que ordem decidir — modelo antes de enfoque</td><td>como avaliar</td></tr>
+        <tr><td class="mono">7</td><td class="tit">instrumento de avaliação</td><td>autopreferência do juiz, discordância entre métricas</td><td>qual enfoque vence</td></tr>
+        <tr><td class="mono">10</td><td class="tit">modo de falha</td><td>como cada um falha — e por que híbrido é a saída</td><td>estatística</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota"><b>O #7 nasceu de uma fusão.</b> A autopreferência do juiz e a discordância entre métrica léxica e painel eram duas peças; as duas respondiam “como avaliar sem se enganar”. Viraram uma, e a vaga liberada foi para o #10, que é acionável para quem está construindo.</div>
+</section>
+
+<section>
+  <h2><span class="num">06</span> O calendário, e os dois buracos conhecidos</h2>
+  <p class="sub">Terça a terça. A semana de 17/11 continua vazia depois do deslocamento — cruzeiro de 14 a 20/11 —, e quem cairia nela foi para 24/11, que é a peça a agendar antes de embarcar. A defesa do TFM ainda não tem data: quando aparecer, a semana dela não recebe peça de P2 nem P4, que são as que dependem de aval.</p>
+  <div class="cal">
+    <div class="sem p1"><div class="d">22/09</div><div class="p">#1</div><div class="a">ART‑1</div></div>
+    <div class="sem p3"><div class="d">29/09</div><div class="p">#2</div><div class="a">&nbsp;</div></div>
+    <div class="sem p2"><div class="d">06/10</div><div class="p">#13</div><div class="a">ART‑4 · RP</div></div>
+    <div class="sem p2"><div class="d">13/10</div><div class="p">#3</div><div class="a">RP</div></div>
+    <div class="sem p1"><div class="d">20/10</div><div class="p">#4</div><div class="a">&nbsp;</div></div>
+    <div class="sem p4"><div class="d">27/10</div><div class="p">#5</div><div class="a">RP</div></div>
+    <div class="sem p3"><div class="d">03/11</div><div class="p">#6</div><div class="a">ART‑2</div></div>
+    <div class="sem p1"><div class="d">10/11</div><div class="p">#7</div><div class="a">&nbsp;</div></div>
+    <div class="sem buraco"><div class="d">17/11</div><div class="p">—</div><div class="a">cruzeiro</div></div>
+    <div class="sem p3"><div class="d">24/11</div><div class="p">#8</div><div class="a">agendar</div></div>
+    <div class="sem p4"><div class="d">01/12</div><div class="p">#9</div><div class="a">RP</div></div>
+    <div class="sem p1"><div class="d">08/12</div><div class="p">#10</div><div class="a">&nbsp;</div></div>
+    <div class="sem p2"><div class="d">15/12</div><div class="p">#11</div><div class="a">RP</div></div>
+    <div class="sem p3"><div class="d">22/12</div><div class="p">#12</div><div class="a">ART‑3</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">07</span> As regras que evitam o desastre previsível</h2>
+  <p class="sub">Quatro destas seis vieram de uma decisão dele, datada. Elas não são estilo — são o que separa uma série que continua de uma que termina numa conversa desconfortável.</p>
+  <ol class="regras">
+    <li><b>Nada da Creditas sai sem o aval da RP.</b> Alinhado em princípio; o aval é <b>por peça</b>, não por programa. São 6 peças: #13, ART‑4, #3, #5, #9 e #11. O ART‑4 é o caso mais pesado da série — é o texto com mais número interno.</li>
+    <li><b>Número interno só publica se já foi dito publicamente</b>, ou com liberação da RP para aquele número. Em dúvida, publica-se o <b>método</b>, não a cifra.</li>
+    <li><b>Nenhum nome de colega, cliente ou parceiro sem autorização da pessoa.</b> O aval da RP não cobre isso, e ninguém consente pelo outro. É o único impedimento que não é decisão dele.</li>
+    <li><b>Nome de empresa, sistema e modelo vai escrito</b> — decisão dele em 16/09/2026. O revisor sinaliza o custo, não mascara: reduzir o escopo do que se publica é escolha do autor. A consequência a saber é que nomear move o texto de “sobre método” para “comunicação institucional”, e o aval da RP passa a cobrir tudo.</li>
+    <li><b>O TFM pode ser publicado</b> (decisão dele, 15/09/2026). Mas o <b>repositório do dataset é privado</b> — não citar como fonte pública.</li>
+    <li><b>Post com número traz a fonte.</b> É a única coisa que separa este conteúdo do resto do feed.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">08</span> A revisão, em quatro gates e nesta ordem</h2>
+  <p class="sub">Do irreversível ao estético. Publicar um número que não podia sair não se desfaz; um parágrafo morno, sim. A ordem é o que torna a revisão barata.</p>
+  <div class="gates">
+    <div class="gate"><h4>Gate 1 · Conformidade</h4><p><strong>Pode sair?</strong> Aval da RP, nome de terceiro, número interno, dataset privado. O agente marca o que é sensível e explica o custo; <strong>quem corta é ele</strong>.</p></div>
+    <div class="gate"><h4>Gate 2 · Verdade</h4><p><strong>É verdade?</strong> Todo número tem fonte rastreável, e a fonte diz o que o texto afirma. Sem isso o post vira opinião com aparência de dado.</p></div>
+    <div class="gate"><h4>Gate 3 · Voz</h4><p><strong>Soa como ele?</strong> Padrão medido no corpus (<code>voz.md</code>), varredura da <code>humanizer</code> e, na parte pública, o tom de voz Creditas.</p></div>
+    <div class="gate"><h4>Gate 4 · Qualidade</h4><p><strong>Está bom?</strong> Gancho dentro do corte do “ver mais”, estrutura, fecho. E <code>checar_post.py</code>, que pega o que os gates não pegam.</p></div>
+  </div>
+  <div class="nota"><b>Duas regras de plataforma que nenhum gate pega.</b> O LinkedIn não renderiza Markdown, e toda quebra de linha do arquivo é literal no post. Por isso elas estão no cabeçalho do esqueleto de cada Google Doc — skill ninguém lê às 23h no celular, que é quando o post é escrito.</div>
+</section>
+
+<section>
+  <h2><span class="num">09</span> A trilha paralela: o arco “harness”</h2>
+  <p class="sub">Existe um segundo desenho, anterior, feito em 07/09/2026 sobre a adoção do harness na engenharia da Creditas — 8 posts semanais, voz em “nós”, regras próprias de hashtag. Ele não está na fila acima, e os textos originais se perderam junto com <code>~/workspace/cowork-personal/</code>. O que sobreviveu está no dossiê de performance.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th class="mono">#</th><th>Tema</th><th>Dado central</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td class="tit">Adoção do harness como marco zero</td><td>meta de 80% em setembro batida em julho; 46,3% → 89,9%</td><td><span class="tag ok">escrito</span> texto integral perdido</td></tr>
+        <tr><td class="mono">3</td><td class="tit">Cycle time: média e mediana invertidas</td><td>na mediana AI é 6× mais lenta; na média, 4,5× mais rápida</td><td><span class="tag vazio">opcional</span></td></tr>
+        <tr><td class="mono">4</td><td class="tit">Qi / review</td><td>—</td><td><span class="tag vazio">rascunho v1</span></td></tr>
+        <tr><td class="mono">5</td><td class="tit">Custo de contexto</td><td>403k vs 103k tokens por PR — 4× pelo mesmo PR</td><td><span class="tag vazio">planejado</span> “o mais original da série”</td></tr>
+        <tr><td class="mono">6</td><td class="tit">Reusable workflows do <code>dev-experience</code></td><td>adoção por repo</td><td><span class="tag crit">bloqueado</span> sem export <code>gh</code>, é hipótese</td></tr>
+        <tr><td class="mono">7</td><td class="tit">Gap geração × revisão</td><td>80–90% de geração contra 7,5% de revisão via Qi</td><td><span class="tag vazio">planejado</span></td></tr>
+        <tr><td class="mono">2, 8</td><td class="tit">não recuperados</td><td>—</td><td><span class="tag crit">perdidos</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota"><b>A decisão que ninguém tomou ainda:</b> o arco harness pede 8 posts sobre a Creditas; o plano vigente reserva 4 vagas para trabalho (P2 + P4) em 12 semanas. Ou o arco entra como uma segunda temporada, ou canibaliza pilares que existem para equilibrar exposição. Enquanto isso não for decidido, ele não tem issue no board — de propósito.</div>
+</section>
+
+<section>
+  <h2><span class="num">10</span> Onde cada coisa vive</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Peça do sistema</th><th>Onde</th><th>Quem escreve</th></tr></thead>
+      <tbody>
+        <tr><td class="tit">O plano</td><td><a href="https://github.com/aureliosaraiva/second-brain/blob/main/memory/conteudo/plano-linkedin.md"><code>memory/conteudo/plano-linkedin.md</code></a></td><td>ele, com o agente</td></tr>
+        <tr><td class="tit">A fila de trabalho</td><td><a href="https://github.com/users/aureliosaraiva/projects/1">GitHub Projects · Personal TaskList</a></td><td><code>tarefas.py</code>, nunca <code>gh issue</code> direto</td></tr>
+        <tr><td class="tit">O rascunho</td><td>Google Doc da conta pessoal, um por peça</td><td>ele — inclusive do celular</td></tr>
+        <tr><td class="tit">A cópia do publicado</td><td><code>memory/conteudo/{posts,artigos}/</code></td><td>o agente, depois de publicar</td></tr>
+        <tr><td class="tit">A fonte dos números de P2</td><td><a href="https://github.com/aureliosaraiva/second-brain/blob/main/memory/conteudo/fonte-metricas-ai-creditas.md"><code>fonte-metricas-ai-creditas.md</code></a></td><td>consulta ao PR Analyzer</td></tr>
+        <tr><td class="tit">O processo</td><td>skill <code>criacao-de-conteudo</code> — 8 estágios</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:16px">O rascunho mudou de lado em 18/09: antes ele nascia no cofre e subia para o Doc; agora nasce no Doc e o cofre recebe a cópia do publicado. O motivo é um só — é no celular que a maior parte do texto acontece, e o cofre não se escreve do celular. <b>Copiar para o cofre vem antes de fechar a tarefa</b>, e nenhuma conferência pega isso: não há como um script saber que um texto foi publicado.</p>
+</section>
+
+<section>
+  <h2><span class="num">11</span> Depois das doze semanas</h2>
+  <p class="sub">O pilar com pior engajamento perde uma vaga na rotação; o melhor ganha. <b>Sem número, essa decisão vira gosto</b> — por isso as três métricas são preenchidas toda terça seguinte, na issue da peça que saiu.</p>
+</section>
+
+<footer>
+  <p>Gerado em 23/09/2026 e atualizado em 24/09/2026 a partir de <code>memory/conteudo/plano-linkedin.md</code> (15/09/2026), do dossiê <code>memory/trabalho/carreira/performance-pessoal.md</code> e do estado real do projeto <code>users/aureliosaraiva/projects/1</code>. As 15 primeiras issues nasceram em 23/09; a #68 e a #69, do Zelador, em 24/09, quando a fila foi reprogramada. Números de adoção de AI citados na seção 9 têm piso confiável em jul/2026 — antes disso a cobertura de label saiu de 46% para 99,9%, e “sem label” não quer dizer “sem AI”.</p>
+</footer>
+
+</div>
+</body>
+</html>

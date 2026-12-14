@@ -1,0 +1,596 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7301:85c7:b0:328:5411:957a with SMTP id hy7csp2483708dyc;
+        Mon, 31 Aug 2026 02:07:33 -0700 (PDT)
+X-Received: by 2002:a05:6820:2916:b0:6aa:e367:a3e2 with SMTP id 006d021491bc7-6b35e4f4d98mr4543640eaf.19.1788167253061;
+        Mon, 31 Aug 2026 02:07:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1788167253; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G3AnPXTTEl8eGIsfQFOIC49uOxSXqpBBIqVO09nuTomZz49SIztxZrDF94OAPjsgCG
+         Cw2CU2V7eCeuln+V7n9L8BI9V0povcxpSmsKa3mKZkCJGAPbsWFYL6cme+fLQuTwGw29
+         +1Yw+w47+459l8PQGRMMIYnQC3JwmFGrvxesdqsBCrp9lfPx1pHQnUnIjJCz06VJNOSg
+         dSuM4x0XAyiRA6HpPxqQX8k3W4WQ9VBtkR7dUbBprrEa79aZNaevEgapMBexO57imNfb
+         gn0SCXyzhyW0LCqz3swPSibI6tIL8jbrMHXTyMSo9Cfh21hiwvHA+v/LNea1tzii7XTC
+         /oWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:priority:importance:bimi-selector:reply-to:subject:message-id
+         :mime-version:from:date:dkim-signature:dkim-signature;
+        bh=DD22lOsocQ/LnPsceBxpr2kHYm5INAvIEw7IWCVmOig=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=HSdl0Tfx5EH1vEqPVMx0KxrTDJssjgUJ/gZBii2SwusmkkUdzCHvS2MiwyP58qAS4l
+         okdYDaMh3a67LTLhpu4Ilt5mOMVGRLJTe6djQqYDKO7En/mV2H7SfDtz6vjsqFZVzuX0
+         q1Q6PSVSkBLzfRu4zV9AbyOvhCKiQp7gSi1mnn4HYH6fWA1I6BKBS4zsoq89yi2LHlfk
+         NMzv5SEbPVKVISptdrh/li2rjCHXMace+Ef5gsfEFGm7C6wWZ0ZMxM3KFkYxKqEsAQky
+         XiCYjGXmVggIt1+8Su0ArIpW0cyY4dAL6ix/PoCfAWv0LuqpuyRXCZp6je6ifGUo6YWD
+         tnow==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@express.airbnb.com header.s=s1 header.b=QgEOWMUG;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=xXibvYj4;
+       spf=pass (google.com: domain of bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com designates 50.31.32.157 as permitted sender) smtp.mailfrom="bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=airbnb.com
+Return-Path: <bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com>
+Received: from o11.email.airbnb.com (o11.email.airbnb.com. [50.31.32.157])
+        by mx.google.com with ESMTPS id 586e51a60fabf-468a6bc9fe5si12325636fac.377.2026.08.31.02.07.32
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 31 Aug 2026 02:07:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com designates 50.31.32.157 as permitted sender) client-ip=50.31.32.157;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@express.airbnb.com header.s=s1 header.b=QgEOWMUG;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=xXibvYj4;
+       spf=pass (google.com: domain of bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com designates 50.31.32.157 as permitted sender) smtp.mailfrom="bounces+60338058-ab93-aureliosaraiva=gmail.com@em5726.express.airbnb.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=airbnb.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=express.airbnb.com;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1788167251;
+	bh=DD22lOsocQ/LnPsceBxpr2kHYm5INAvIEw7IWCVmOig=;
+	b=QgEOWMUGDbh3xqemwWHtAyDTD9kslzp6biINbsAWD4B/qQgmIl2OcT2o18BUaYyvLaK/
+	6KlDeLJOgLAtkvfBp76sDDo2j19nx1pq9y8ImlGEoLLjllafYCzaqNgPRxhy6FwpiPhtWb
+	av1zSf51NyN6K6vpolVu+Hd4/n01LprAaxfjqJDIc28SoaC1+vgkIT71n+hRieDXZTZmm8
+	G5q21iNccvup9DX/jj1SiACm2Kbc24SCRGxIFlKcI4rO5ZUvub4sOkT1UV6TMG/JOHeJTN
+	s71HBYezW+VOrK8Mu/D91jjNruIVUBHHyb3IPTf1g/gfwyhBrAGT30VL+LKiRr5Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1788167251;
+	bh=DD22lOsocQ/LnPsceBxpr2kHYm5INAvIEw7IWCVmOig=;
+	b=xXibvYj4xQ18d3v9jdjq9p9YQ1FHYtq3bJMXUvSXSea33bQdgbY/JZh5/VyJsOpszPtj
+	WSSIOsA1xjmMV2+JyRvivd+rCQI3KSwtJ7d9X/BU3Uj17ZhC1ACxKnBuiD0xQOiB+KKrmF
+	mF0cZ0wuIS5dSSpiMToyaGnqf9vxU2MRs=
+Received: by recvd-6bbf9f9689-xlqcd with SMTP id recvd-6bbf9f9689-xlqcd-1-6A954453-8C
+	2026-08-31 09:07:31.812108297 +0000 UTC m=+2902510.318913231
+Received: from NjAzMzgwNTg (unknown)
+	by geopod-ismtpd-37 (SG) with HTTP
+	id -Q1nk5ucQL2QoAtbDAIhcg
+	Mon, 31 Aug 2026 09:07:31.797 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=3881d79925a441e5e926d3f404a01b92440e8d4b88113e1c8b38b1bb31be
+Date: Mon, 31 Aug 2026 09:07:31 +0000 (UTC)
+From: Airbnb <express@airbnb.com>
+Mime-Version: 1.0
+Message-ID: <-Q1nk5ucQL2QoAtbDAIhcg@geopod-ismtpd-37>
+Subject: RE: Reserva para Fabuloso apartamento na Vila Mariana, 26 de
+ =?UTF-8?B?YWdvLuKAieKAk+KAiTQ=?= de set.
+Reply-To: 40kz5byvbpw7wsuo4zz73dv2o9t6u07x2b1e@reply.airbnb.com
+BIMI-Selector: v=BIMI1; s=belov2;
+Importance: high
+Priority: Urgent
+Return-Path: mail@express.airbnb.com
+X-Category: message
+X-Locale: pt
+X-MSMail-Priority: High
+X-Message-Package-UUID: 19b6e142-5ed5-a3c1-aa56-59e3e33bfddf
+X-Priority: 1
+X-Strategy: email
+X-Template: MESSAGING_NEW_MESSAGE_EMAIL_DIGEST
+X-User-ID: 54075748
+X-rpcampaign: airbnb20260831110781683774172966742378474595390939304
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E373TPjtMqGbzwgRnUiLO4aQplIiW+Q7azdMrDCU1iICBGcf7GI8fS8Yas?=
+ =?us-ascii?Q?=2FrvZ5sr5CTGDKnz2AGE+ZuL2rs1aw=2Fv42PCiuBr?=
+ =?us-ascii?Q?T6GOOdrNbOY7k=2FqUKatRH0Occ14fKlHZj5R20IU?=
+ =?us-ascii?Q?rjEfy+sz5oIieGh5mZqUacMKIWHg=2F7OI34mF=2FmB?=
+ =?us-ascii?Q?yEjKhlQwhgS8CI7iSbU5Wqwf+gfQ4njPVJz4FgX?=
+ =?us-ascii?Q?Ck0uIvOt62QVnEM3f8T7S0=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BikYRZ7ELDCWMKG2RRa92hQ7HAHcK+l5FQ8AF?=
+ =?us-ascii?Q?rTBUaMlo9tWw5mpygl3NnPEEnK1umYjtTfvOW9r?=
+ =?us-ascii?Q?udDMYp5rWQNkySoE412TCyN++A3VKUKDrIFqWNg?=
+ =?us-ascii?Q?OXsO2RVH9xM0yEidEuW+OO4N=2FQTP2czXWVayJxl?=
+ =?us-ascii?Q?Tm5o8NAQSbDm0dJskQ376K9hxFjDzEHQpEJKrcW?=
+ =?us-ascii?Q?lOzpC+KjlaY5CgJ03bravzXujUvrKWBPDyp6Rnq?=
+ =?us-ascii?Q?6fTpBzaG2ty=2Fn5KBfmL0IfLfAJFa9Sff452aOol?=
+ =?us-ascii?Q?zA0f7jEAY9SvhNP9ig39RrineV=2Fk7CDTjekDlrW?=
+ =?us-ascii?Q?+2qQFgyCYElFXQ6gjzMHSK4c7ArlY7iHVzdmLdn?=
+ =?us-ascii?Q?bhskfFSFWp9twdJxand5D6myE5E0lE3O6faHuiK?=
+ =?us-ascii?Q?VJNf70KoBHPpokUGVuc7dA4unoF8h6r7Ykva1vE?=
+ =?us-ascii?Q?Jb0q216c2Ph66J2y=2Fj9IaZH3qwGXvRTMkmXRZyv?=
+ =?us-ascii?Q?+mgf0+sExI9wYxfJXO9PyCQNRrVdfA70z6Pg15t?=
+ =?us-ascii?Q?EK+CDWdfYxzlKXnjGco2=2FwpUrWLfDM9m3haOhGE?=
+ =?us-ascii?Q?edrzMJiQn7Hmvv9Orfm4VRUguqTsciatqv5lsdF?=
+ =?us-ascii?Q?JAtu2FOPkKYWQAGw=3D?=
+To: aureliosaraiva@gmail.com
+X-Entity-ID: u001.og6lsjKQP6lxNT7qTvBn0A==
+
+--3881d79925a441e5e926d3f404a01b92440e8d4b88113e1c8b38b1bb31be
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+%opentrack%
+https://www.airbnb.com.br/?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlM=
+X0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf
+
+
+RESERVA PARA FABULOSO APARTAMENTO NA VILA MARIANA, 26 DE AGO.=E2=80=89=E2=
+=80=93=E2=80=894 DE SET.
+
+Para sua prote=C3=A7=C3=A3o e seguran=C3=A7a, comunique-se sempre atrav=C3=
+=A9s do Airbnb
+[https://www.airbnb.com.br/help/article/209?c=3D.pi80.pkTUVTU0FHSU5HX05FV19=
+NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfd=
+df].
+
+   CAMILA
+  =20
+   Respons=C3=A1vel pela reserva
+  =20
+   8h30
+
+Responder
+[https://www.airbnb.com.br/messaging/thread/2474296216?thread_type=3Dhome_b=
+ooking&inbox_type=3Dguest&c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX=
+0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf]
+
+Voc=C3=AA tamb=C3=A9m pode responder diretamente a este email.
+
+
+https://www.airbnb.com.br/rooms/1165877971537958770?c=3D.pi80.pkTUVTU0FHSU5=
+HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59=
+e3e33bfddf
+
+FABULOSO APARTAMENTO NA VILA MARIANA                    =20
+
+Apartamento - Casa/apto inteiro=C2=A0=C2=B7=C2=A0Anfitri=C3=A3(o): Rafaela
+
+
+
+Check-in               Checkout
+                      =20
+                      =20
+                      =20
+                      =20
+QUARTA-FEIRA           SEXTA-FEIRA
+                      =20
+26 de agosto de 2026   4 de setembro de 2026
+                      =20
+16:00                  11:00
+
+
+H=C3=93SPEDES
+
+2 adultos, 1 beb=C3=AA
+
+
+
+Baixe o app.
+
+Acesso r=C3=A1pido e f=C3=A1cil ao Airbnb.
+
+   https://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NR=
+VNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf=
+&r=3Dhttps%3A%2F%2Fairbnb.sng.link%2FA6f9up%2Fdvs6%3F_smtype%3D3%26pcid%3D.=
+pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D   https://www.a=
+irbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX=
+0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&r=3Dhttps%3A%2F=
+%2Fairbnb.sng.link%2FA6f9up%2Fqh0lc%3F_dl%3Dairbnb%3A%2F%2Fs%2Fhomes%26_smt=
+ype%3D3%26pcid%3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%=
+3D  =20
+
+Airbnb Ireland UC,
+8 Hanover Quay, Dublin 2, Ireland
+
+Atualize suas prefer=C3=AAncias de email
+[https://www.airbnb.com.br/account-settings/notifications?c=3D.pi80.pkTUVTU=
+0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-a=
+a56-59e3e33bfddf]
+para escolher quais emails voc=C3=AA quer receber ou para cancelar a inscri=
+=C3=A7=C3=A3o
+[https://www.airbnb.com.br/account-settings/email-unsubscribe?mac=3Di7sgpdr=
+fepmVLOY9EyYH5WrRrqI=3D&token=3DeyJ1dWlkIjoiMTliNmUxNDItNWVkNS1hM2MxLWFhNTY=
+tNTllM2UzM2JmZGRmIiwidGVtcGxhdGUiOiJNRVNTQUdJTkdfTkVXX01FU1NBR0VfRU1BSUxfRE=
+lHRVNUIiwiZ3JhbnVsYXJfY2F0ZWdvcnkiOiJNRVNTQUdFUyJ9]
+deste tipo de email.
+
+   https://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NR=
+VNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf=
+&r=3Dhttps%3A%2F%2Fwww.instagram.com%2Fairbnb   https://www.airbnb.com.br/i=
+nterstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3=
+D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&r=3Dhttps%3A%2F%2Fwww.tiktok.=
+com%2F%40airbnb   https://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0=
+FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa=
+56-59e3e33bfddf&r=3Dhttps%3A%2F%2Fwww.youtube.com%2F%40airbnb   https://www=
+.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUl=
+MX0RJR0VTVA%3D%3D&euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&r=3Dhttps%3A%=
+2F%2Ftwitter.com%2FAirbnb  =20
+
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0
+--3881d79925a441e5e926d3f404a01b92440e8d4b88113e1c8b38b1bb31be
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<html lang=3D"en"><head><style data-linaria=3D"true">@media only screen and=
+ (max-width:560px){.atm_vy_i-1tcgj5g__17g5ld3{width:24px!important}.atm_e2_=
+i-1ou6n1d__17g5ld3{height:26px!important}.atm_vy_i-1ylpe5n__17g5ld3{width:4=
+0px!important}.atm_e2_i-1ylpe5n__17g5ld3{height:40px!important}.atm_9s_i-1u=
+lexfb_wwoegj_17g5ld3 br{display:block!important}.atm_9s_i-glywfm_q9cbkm_17g=
+5ld3 span{display:none!important}.dir.atm_3f_i-glywfm__17g5ld3{border:none!=
+important}.dir.atm_5j_i-n7od8j__17g5ld3{border-radius:unset!important}.atm_=
+ks_i-ewfl5b__17g5ld3{overflow:visible!important}.atm_vy_i-fyhuej__17g5ld3{w=
+idth:48px!important}.atm_e2_i-fyhuej__17g5ld3{height:48px!important}.atm_e2=
+_i-19bvopo__17g5ld3{height:10px!important}.atm_vy_i-19bvopo__17g5ld3{width:=
+10px!important}.atm_c8_i-19bvopo__17g5ld3{font-size:10px!important}.atm_g3_=
+i-1fwxnve__17g5ld3{line-height:12px!important}.atm_c8_i-1fwxnve__17g5ld3{fo=
+nt-size:12px!important}.atm_c8_i-dlk8xv__17g5ld3{font-size:14px!important}.=
+atm_g3_i-f6fqlb__17g5ld3{line-height:18px!important}.atm_c8_i-exct8b__17g5l=
+d3{font-size:16px!important}.atm_g3_i-gktfv__17g5ld3{line-height:20px!impor=
+tant}.dir.atm_lo_i-1tcgj5g__17g5ld3{padding-top:24px!important}.dir.atm_le_=
+i-exct8b__17g5ld3{padding-bottom:16px!important}.atm_g3_i-qslrf5__17g5ld3{l=
+ine-height:22px!important}.atm_c8_i-1tcgj5g__17g5ld3{font-size:24px!importa=
+nt}.atm_g3_i-1f4h9lt__17g5ld3{line-height:28px!important}.atm_c8_i-f6fqlb__=
+17g5ld3{font-size:18px!important}.atm_c8_exct8b__17g5ld3{font-size:16px}.at=
+m_g3_gktfv__17g5ld3{line-height:20px}.dir-ltr.atm_lk_i-exct8b__17g5ld3{padd=
+ing-left:16px!important}.dir-ltr.atm_ll_i-exct8b__17g5ld3{padding-right:16p=
+x!important}.dir.atm_lo_i-exct8b__17g5ld3{padding-top:16px!important}}</sty=
+le><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"=
+><meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1=
+"><style type=3D"text/css">@font-face{font-family:Airbnb Cereal;src:url("ht=
+tps://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-web/A=
+irbnbCereal_W_Bk.4ea70e6ea450ad96e13c57aa4e90f8b8.woff2") format("woff2"),u=
+rl("https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal=
+-web/AirbnbCereal_W_Bk.d5933bc735ca9031c13adadc2e16a14b.woff") format('woff=
+');font-weight:400;font-style:normal;font-display:swap}@font-face{font-fami=
+ly:Airbnb Cereal;src:url("https://a0.muscache.com/airbnb/static/airbnb-dls-=
+web/build/fonts/cereal-web/AirbnbCereal_W_Md.84ad4c433dd0e3186136f089058b6e=
+e6.woff2") format("woff2"),url("https://a0.muscache.com/airbnb/static/airbn=
+b-dls-web/build/fonts/cereal-web/AirbnbCereal_W_Md.6c30b9f8c60a0fb0c1df4f4b=
+ade89656.woff") format('woff');font-weight:500;font-style:normal;font-displ=
+ay:swap}@font-face{font-family:Airbnb Cereal;src:url("https://a0.muscache.c=
+om/airbnb/static/airbnb-dls-web/build/fonts/cereal-web/AirbnbCereal_W_SBd.c=
+9ca4ee4d9394ffbc1efe123480071e9.woff2") format("woff2"),url("https://a0.mus=
+cache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-web/AirbnbCereal_=
+W_SBd.6df76d286d3f6387d3fc010c17b60485.woff") format('woff');font-weight:60=
+0;font-style:normal;font-display:swap}@font-face{font-family:Airbnb Cereal;=
+src:url("https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/c=
+ereal-web/AirbnbCereal_W_Bd.609cfacbd842277786b7a83ed816a175.woff2") format=
+("woff2"),url("https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/f=
+onts/cereal-web/AirbnbCereal_W_Bd.de94633934407484fd02223ab2624a06.woff") f=
+ormat('woff');font-weight:700;font-style:normal;font-display:swap}</style><=
+/head><body style=3D"margin:0 auto!important;padding:0" id=3D"body"><div><!=
+--[if (mso)|(IE)]>
+<style type=3D"text/css">a{color:#222222!important}h1,h2,h3,h4,h5,h6,a,p,li=
+,div,span{color:#222222!important}.outlook-row-container{padding-bottom:24p=
+x!important;padding-left:48px!important;padding-right:48px!important;paddin=
+g-top:24px!important}a.base-button{border:1px solid #222222!important;color=
+:#222222!important;display:inline-block!important;font-size:18px!important;=
+font-weight:bold!important;padding-top:16px!important}a.embedded-button{bor=
+der:1px solid #222222!important;color:#222222!important;display:inline-bloc=
+k!important;font-size:18px!important;font-weight:bold!important;padding-top=
+:8px!important}div#brand-header{padding-bottom:24px!important;padding-top:4=
+8px!important}div#brand-header-new-belo{line-height:0px!important;padding-b=
+ottom:24px!important;padding-top:32px!important}.outlook-only{display:block=
+!important}.non-outlook-only{background-color:red;display:none!important;he=
+ight:0!important;max-height:0px!important;mso-hide:all!important;overflow:h=
+idden!important;padding-bottom:0!important;width:0!important}</style>
+<![endif]--></div><div style=3D"color:transparent;display:none!important;fo=
+nt-size:0px;height:0;opacity:0;width:0"><img src=3D"https://u60338058.ct.se=
+ndgrid.net/wf/open?upn=3Du001.FZ2DbDRAvKU1YbpHxHHtvpDvI8pqwngI3LJwBAVZBlY1K=
+oabeZF-2FkCPuU1y-2Fm6bsErR0vQHh14jjWHfq1hiYmgqxidfdCzyN5WBaX19V4luhWI06uGSt=
+UGtk-2FWpE1iUaFxPR401U-2BMzKbkOnLoEZ-2BTuaT6ONE7KKtJ-2BbCfBhhtNBoDX-2F-2BBJ=
+nfBhEwyyCv6516w0UP1uxBnsdN-2BbXLgjW5erfJ-2FKU-2FkXkDxGhwbZqxIjdUSlmH5Ehw3Le=
+8B2zcp4oENoD6tiVjI-2BiOG-2BwHiJl3IAxygfMr2kcIku-2B1xfNv-2FzpI-2BgdEQE3NQmmK=
+HRr0U-2Bf4q-2FAw4z6gCHCBEu2HkIqe9-2B7ruy7Uu1Fniny5GhKD4eaiRwHWmMNbCL6Jqrz96=
+W7dFYLPMgWNK9FXlYeJ02Pj6ky-2F-2BGszTKWPSwSJpKkkZCLojoaLwuzqxxSQPijn03ARX1py=
+r-2B6M4k5ISs61YL9O8FJwk-2BFJxZ-2FDieU2sfXgR15E-2ByNwkpF6ZeAT7Aqx8LjkvF-2BFt=
+QkVUIoqmIUmGrRIOxhIlMqd-2BBL2P1bnT-2BpwOLV1xguIOYXpOsR6o6g2dyr-2BTtocKFmlSm=
+OXVByyjPpWdSDerjNtNPSHjeBuw8QyaixUhquIWOECXMV4m5gapm8Qr8IgZ8EC7KILv18qfBqdr=
+SgOMDzoI1PtNR-2Fs7PJWbF8Qeh0fvbt2gOsO86-2FIUzzgmL6ZMNTJil0qePbGpisFcBbxtEzE=
+nECfQd8ycKavSMBlXokcCKYNSMQ6OK-2Bp-2F1LGXVU1jU3Ewfqf2tRJfxXDjF9MVOIQOXKDoJL=
+s7TbW6P0cfDG5cElBhKT1X8VlqJt" alt=3D"" width=3D"1" height=3D"1" border=3D"0=
+" style=3D"height:1px !important;width:1px !important;border-width:0 !impor=
+tant;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !imp=
+ortant;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !=
+important;padding-right:0 !important;padding-left:0 !important;"/></div><di=
+v id=3D"app" style=3D"font-family:Airbnb Cereal, Helvetica Neue, Helvetica,=
+ sans-serif"><div dir=3D"ltr"><div class=3D"atm_3f_i-glywfm__17g5ld3 atm_5j=
+_i-n7od8j__17g5ld3 atm_ks_i-ewfl5b__17g5ld3 dir dir-ltr" style=3D"position:=
+relative;color:#222222;width:100%;overflow:hidden;vertical-align:top;box-si=
+zing:border-box;border-radius:12px;padding:0;border:1px solid #dddddd;margi=
+n-right:auto;margin-left:auto;max-width:640px"><div class=3D"atm_le_i-exct8=
+b__17g5ld3 dir dir-ltr" style=3D"padding-bottom:24px"><div class=3D"atm_lk_=
+i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 outlook-row-container dir dir-lt=
+r" style=3D"text-align:start;padding-left:48px;padding-right:48px"><div sty=
+le=3D"line-height:0;padding-top:32px;padding-bottom:0px" class=3D"atm_lo_i-=
+1tcgj5g__17g5ld3 atm_le_i-exct8b__17g5ld3 dir dir-ltr"><a target=3D"_self" =
+rel=3D"noreferrer" style=3D"color:#222222;display:inline-block;margin-right=
+:auto;font-weight:700" class=3D"dir dir-ltr" data-eon-role=3D"link" data-eo=
+n-prop=3D"href" href=3D"https://www.airbnb.com.br/?c=3D.pi80.pkTUVTU0FHSU5H=
+X05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56=
+-59e3e33bfddf"><img class=3D"atm_vy_i-1tcgj5g__17g5ld3 atm_e2_i-1ou6n1d__17=
+g5ld3 dir dir-ltr" data-eon-role=3D"image" data-eon-prop=3D"src" alt=3D"Air=
+bnb" src=3D"https://a0.muscache.com/im/pictures/airbnb-platform-assets/Airb=
+nbPlatformAssets-canvas-email/original/088c2933-673e-4ff9-89e8-6215848098eb=
+.png" style=3D"border:0;width:26px;height:28px" width=3D"26" height=3D"28">=
+</a></div></div></div><div style=3D"padding-left:48px;padding-right:48px;pa=
+dding-top:24px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 =
+outlook-row-container dir dir-ltr"><div><h1 class=3D"atm_c8_i-1tcgj5g__17g5=
+ld3 atm_g3_i-1f4h9lt__17g5ld3 dir dir-ltr" style=3D"color:#222222;font-weig=
+ht:700;font-size:32px;line-height:36px;margin:0">Reserva para Fabuloso apar=
+tamento na Vila Mariana, 26 de ago.=E2=80=89=E2=80=93=E2=80=894 de set.</h1=
+></div></div><div style=3D"padding-left:48px;padding-right:48px;padding-top=
+:24px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 outlook-r=
+ow-container dir dir-ltr"><p class=3D"atm_c8_i-dlk8xv__17g5ld3 atm_g3_i-gkt=
+fv__17g5ld3 dir dir-ltr" style=3D"font-size:18px;line-height:28px;margin:0"=
+>Para sua prote=C3=A7=C3=A3o e seguran=C3=A7a, <a target=3D"_self" rel=3D"n=
+oreferrer" style=3D"font-size:18px;line-height:28px;color:#222222;font-weig=
+ht:700;text-decoration:underline!important" class=3D"atm_c8_i-dlk8xv__17g5l=
+d3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" data-eon-role=3D"link" data-eon-pro=
+p=3D"href" href=3D"https://www.airbnb.com.br/help/article/209?c=3D.pi80.pkT=
+UVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed=
+5-a3c1-aa56-59e3e33bfddf">comunique-se sempre atrav=C3=A9s do Airbnb</a>.</=
+p></div><div style=3D"padding-left:48px;padding-right:48px;padding-top:24px=
+" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 outlook-row-co=
+ntainer dir dir-ltr"><div class=3D"atm_le_i-exct8b__17g5ld3 atm_lk_i-exct8b=
+__17g5ld3 atm_ll_i-exct8b__17g5ld3 atm_lo_i-exct8b__17g5ld3 dir dir-ltr" st=
+yle=3D"white-space:pre-line;border:1px solid #DDDDDD;border-radius:12px;pad=
+ding-bottom:24px;padding-left:24px;padding-right:24px;padding-top:24px"><di=
+v style=3D"padding-bottom:0px"><table cellpadding=3D"0" class=3D"dir dir-lt=
+r" role=3D"presentation" style=3D"border-collapse:collapse;width:100%;borde=
+r-spacing:0;font-size:inherit" width=3D"100%"><tbody><tr class=3D"dir dir-l=
+tr" style=3D"margin:0"><td class=3D"dir dir-ltr" valign=3D"top" style=3D"ov=
+erflow-wrap:break-word"><div style=3D"padding-right:16px"><img class=3D"dir=
+ dir-ltr" style=3D"border:0;width:48px;height:48px;border-radius:50%" data-=
+eon-role=3D"image" data-eon-prop=3D"src" alt=3D"Camila" src=3D"https://a0.m=
+uscache.com/im/pictures/user/User/original/f240dedf-da18-452c-ab16-33de86c5=
+2ad0.jpeg?aki_policy=3Dprofile_medium" role=3D"presentation" aria-hidden=3D=
+"true" width=3D"48" height=3D"48"></div></td><td class=3D"dir dir-ltr" widt=
+h=3D"100%" style=3D"overflow-wrap:break-word"><div><h2 class=3D"atm_c8_i-f6=
+fqlb__17g5ld3 atm_g3_i-qslrf5__17g5ld3 dir dir-ltr" style=3D"color:#222222;=
+font-weight:700;font-size:22px;line-height:26px;margin:0">Camila</h2></div>=
+<div style=3D"padding-top:4px"><p class=3D"atm_c8_i-1fwxnve__17g5ld3 atm_g3=
+_i-f6fqlb__17g5ld3 dir dir-ltr" style=3D"font-size:14px;line-height:20px;ma=
+rgin:0">Respons=C3=A1vel pela reserva</p></div><div style=3D"padding-top:8p=
+x"><div class=3D"atm_c8_i-exct8b__17g5ld3 atm_g3_i-qslrf5__17g5ld3 dir dir-=
+ltr" style=3D"font-size:18px;line-height:28px;margin:0"><p class=3D"atm_c8_=
+i-exct8b__17g5ld3 atm_g3_i-qslrf5__17g5ld3 dir dir-ltr" style=3D"font-size:=
+18px;line-height:28px;margin:0">8h30</p></div></div></td></tr></tbody></tab=
+le></div></div></div><div style=3D"padding-left:48px;padding-right:48px;pad=
+ding-top:16px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 o=
+utlook-row-container dir dir-ltr"><div style=3D"padding-top:8px"><table cla=
+ss=3D"dir dir-ltr" cellpadding=3D"0" role=3D"presentation" style=3D"border-=
+collapse:collapse;width:100%" width=3D"100%"><tbody><tr><td><div class=3D"d=
+ir dir-ltr" style=3D"display:block;width:100%;font-weight:500;background:li=
+near-gradient(90deg,#E61E4D 1.83%,#E31C5F 50.07%,#D70466 96.34%);text-align=
+:center;border-radius:12px;background-color:#FF385C"><a class=3D"dir dir-lt=
+r" data-eon-role=3D"button" data-eon-prop=3D"href" href=3D"https://www.airb=
+nb.com.br/messaging/thread/2474296216?thread_type=3Dhome_booking&amp;inbox_=
+type=3Dguest&amp;c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA=
+%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf" style=3D"display:bl=
+ock;color:#FFFFFF;text-decoration:none;font-size:16px;line-height:20px;font=
+-weight:500;text-align:center;padding:14px 24px"><span class=3D"dir dir-ltr=
+" style=3D"color:#FFFFFF">Responder</span></a></div></td></tr></tbody></tab=
+le></div></div><div style=3D"padding-left:48px;padding-right:48px;padding-t=
+op:24px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 outlook=
+-row-container dir dir-ltr"><p class=3D"atm_c8_i-19bvopo__17g5ld3 atm_g3_i-=
+1fwxnve__17g5ld3 dir dir-ltr" aria-hidden=3D"false" style=3D"font-size:12px=
+;line-height:16px;margin:0;color:#6A6A6A">Voc=C3=AA tamb=C3=A9m pode respon=
+der diretamente a este email.</p></div><div style=3D"padding-left:48px;padd=
+ing-right:48px;padding-top:24px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i=
+-exct8b__17g5ld3 outlook-row-container dir dir-ltr"><div><div><a target=3D"=
+_self" rel=3D"noreferrer" style=3D"color:#222222;font-weight:700" class=3D"=
+dir dir-ltr" data-eon-role=3D"link" data-eon-prop=3D"href" href=3D"https://=
+www.airbnb.com.br/rooms/1165877971537958770?c=3D.pi80.pkTUVTU0FHSU5HX05FV19=
+NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e3=
+3bfddf"><div class=3D"non-outlook-only dir dir-ltr" style=3D"margin-right:a=
+uto"><div class=3D"non-outlook-only dir dir-ltr" data-eon-prop=3D"imageUrl"=
+ data-eon-role=3D"image" aria-label=3D"Fabuloso apartamento na Vila Mariana=
+" role=3D"img" style=3D"width:100%;overflow:hidden;max-width:100%;border-ra=
+dius:12px;background-repeat:no-repeat;background-size:cover;background-imag=
+e:url(https://a0.muscache.com/im/pictures/miso/Hosting-1165877971537958770/=
+original/5e73c447-b69a-4452-9a07-5f5c45513162.jpeg);padding-bottom:56.2%;ba=
+ckground-position:center"></div></div><div class=3D"outlook-only dir dir-lt=
+r" style=3D"display:none"><img alt=3D"Fabuloso apartamento na Vila Mariana"=
+ src=3D"https://a0.muscache.com/im/pictures/miso/Hosting-116587797153795877=
+0/original/5e73c447-b69a-4452-9a07-5f5c45513162.jpeg" style=3D"border:0"></=
+div></a></div><div style=3D"padding-bottom:24px;padding-left:0px;padding-ri=
+ght:0px;padding-top:24px"><table cellpadding=3D"0" class=3D"dir dir-ltr" ro=
+le=3D"presentation" style=3D"border-collapse:collapse;width:100%;border-spa=
+cing:0;font-size:inherit" width=3D"100%"><tbody><tr class=3D"dir dir-ltr" s=
+tyle=3D"margin:0"><td class=3D"dir dir-ltr" width=3D"100%" style=3D"overflo=
+w-wrap:break-word"><div><h2 class=3D"atm_c8_i-f6fqlb__17g5ld3 atm_g3_i-qslr=
+f5__17g5ld3 dir dir-ltr" style=3D"color:#222222;font-weight:700;font-size:2=
+2px;line-height:26px;margin:0">Fabuloso apartamento na Vila Mariana</h2></d=
+iv><div style=3D"padding-top:8px"><p class=3D"atm_c8_i-exct8b__17g5ld3 atm_=
+g3_i-qslrf5__17g5ld3 dir dir-ltr" style=3D"font-size:18px;line-height:28px;=
+margin:0">Apartamento - Casa/apto inteiro&nbsp;=C2=B7&nbsp;Anfitri=C3=A3(o)=
+: Rafaela</p></div></td><td class=3D"dir dir-ltr" valign=3D"top" style=3D"o=
+verflow-wrap:break-word"><img class=3D"atm_e2_i-fyhuej__17g5ld3 atm_vy_i-fy=
+huej__17g5ld3 dir dir-ltr" style=3D"border:0;width:64px;height:64px;border-=
+radius:50%" data-eon-role=3D"image" data-eon-prop=3D"src" alt=3D"Rafaela" s=
+rc=3D"https://a0.muscache.com/im/pictures/user/22f1fb51-19ae-4781-9fc5-22b6=
+d3feef8d.jpg?aki_policy=3Dprofile_medium" width=3D"64" height=3D"64"></td><=
+/tr></tbody></table></div></div><div style=3D"padding-bottom:32px"><div cla=
+ss=3D"dir dir-ltr" style=3D"border-top:1px solid #DDDDDD"></div></div><tabl=
+e cellpadding=3D"0" class=3D"dir dir-ltr" role=3D"presentation" style=3D"bo=
+rder-collapse:collapse;width:100%;border-spacing:0;font-size:inherit" width=
+=3D"100%"><tbody><tr class=3D"dir dir-ltr" style=3D"margin:0"><td class=3D"=
+dir dir-ltr" width=3D"50%" valign=3D"top" style=3D"overflow-wrap:break-word=
+"><div style=3D"padding-right:8px"><div style=3D"padding-bottom:16px;paddin=
+g-top:16px;border:1px solid #DDDDDD;border-radius:8px"><div style=3D"paddin=
+g-bottom:16px;padding-left:16px;padding-right:16px"><p class=3D"atm_c8_i-1f=
+wxnve__17g5ld3 atm_g3_i-f6fqlb__17g5ld3 dir dir-ltr" style=3D"font-size:14p=
+x;line-height:20px;font-weight:700;margin:0"><img class=3D"atm_e2_i-19bvopo=
+__17g5ld3 atm_vy_i-19bvopo__17g5ld3 dir dir-ltr" data-eon-role=3D"image" da=
+ta-eon-prop=3D"src" src=3D"https://a0.muscache.com/pictures/44da4fa6-f192-4=
+6ed-a7af-f55174c286f1.jpg" role=3D"presentation" aria-hidden=3D"true" style=
+=3D"border:0;width:12px;height:12px;border-radius:8px;float:left;margin:4px=
+ 8px 4px 0" width=3D"12" height=3D"12">Check-in</p></div><div><div class=3D=
+"dir dir-ltr" style=3D"border-top:1px solid #DDDDDD"></div></div><div style=
+=3D"padding-left:16px;padding-right:16px;padding-top:16px"><div style=3D"pa=
+dding-bottom:4px"><div><h2 class=3D"atm_c8_i-f6fqlb__17g5ld3 atm_g3_i-qslrf=
+5__17g5ld3 dir dir-ltr" style=3D"color:#222222;font-weight:700;font-size:22=
+px;line-height:26px;margin:0">quarta-feira</h2></div></div><p class=3D"atm_=
+c8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" style=3D"font-siz=
+e:18px;line-height:28px;margin:0">26 de agosto de 2026</p><p class=3D"atm_c=
+8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" style=3D"font-size=
+:18px;line-height:28px;margin:0">16:00</p></div></div></div></td><td class=
+=3D"dir dir-ltr" width=3D"50%" valign=3D"top" style=3D"overflow-wrap:break-=
+word"><div style=3D"padding-left:8px"><div style=3D"padding-bottom:16px;pad=
+ding-top:16px;border:1px solid #DDDDDD;border-radius:8px"><div style=3D"pad=
+ding-bottom:16px;padding-left:16px;padding-right:16px"><p class=3D"atm_c8_i=
+-1fwxnve__17g5ld3 atm_g3_i-f6fqlb__17g5ld3 dir dir-ltr" style=3D"font-size:=
+14px;line-height:20px;font-weight:700;margin:0"><img class=3D"atm_e2_i-19bv=
+opo__17g5ld3 atm_vy_i-19bvopo__17g5ld3 dir dir-ltr" data-eon-role=3D"image"=
+ data-eon-prop=3D"src" src=3D"https://a0.muscache.com/pictures/1167b82c-aff=
+b-4cbc-bfdc-efaa1542492f.jpg" role=3D"presentation" aria-hidden=3D"true" st=
+yle=3D"border:0;width:12px;height:12px;border-radius:8px;float:left;margin:=
+4px 8px 4px 0" width=3D"12" height=3D"12">Checkout</p></div><div><div class=
+=3D"dir dir-ltr" style=3D"border-top:1px solid #DDDDDD"></div></div><div st=
+yle=3D"padding-left:16px;padding-right:16px;padding-top:16px"><div style=3D=
+"padding-bottom:4px"><div><h2 class=3D"atm_c8_i-f6fqlb__17g5ld3 atm_g3_i-qs=
+lrf5__17g5ld3 dir dir-ltr" style=3D"color:#222222;font-weight:700;font-size=
+:22px;line-height:26px;margin:0">sexta-feira</h2></div></div><p class=3D"at=
+m_c8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" style=3D"font-s=
+ize:18px;line-height:28px;margin:0">4 de setembro de 2026</p><p class=3D"at=
+m_c8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" style=3D"font-s=
+ize:18px;line-height:28px;margin:0">11:00</p></div></div></div></td></tr></=
+tbody></table><div style=3D"padding-top:32px"><div style=3D"padding-bottom:=
+32px"><div class=3D"dir dir-ltr" style=3D"border-top:1px solid #DDDDDD"></d=
+iv></div><div><div><h2 class=3D"atm_c8_i-f6fqlb__17g5ld3 atm_g3_i-qslrf5__1=
+7g5ld3 dir dir-ltr" style=3D"color:#222222;font-weight:700;font-size:22px;l=
+ine-height:26px;margin:0">H=C3=B3spedes</h2></div><div style=3D"padding-top=
+:8px"><p class=3D"atm_c8_i-exct8b__17g5ld3 atm_g3_i-qslrf5__17g5ld3 dir dir=
+-ltr" style=3D"font-size:18px;line-height:28px;margin:0">2 adultos, 1 beb=
+=C3=AA</p></div></div></div></div><div style=3D"padding-left:48px;padding-r=
+ight:48px;padding-top:24px" class=3D"atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct=
+8b__17g5ld3 outlook-row-container dir dir-ltr"><div><div class=3D"dir dir-l=
+tr" style=3D"border-top:1px solid #DDDDDD"></div></div></div><div style=3D"=
+padding-top:16px"><div style=3D"padding-bottom:24px;padding-left:48px;paddi=
+ng-right:48px;padding-top:24px;text-align:center" class=3D"atm_le_i-exct8b_=
+_17g5ld3 atm_lk_i-exct8b__17g5ld3 atm_ll_i-exct8b__17g5ld3 atm_lo_i-exct8b_=
+_17g5ld3 outlook-row-container dir dir-ltr"><table cellpadding=3D"0" class=
+=3D"dir dir-ltr" role=3D"presentation" style=3D"border-collapse:collapse;wi=
+dth:100%;border-spacing:0;line-height:0;font-size:inherit" width=3D"100%"><=
+tbody><tr class=3D"dir dir-ltr" style=3D"margin:0"><td class=3D"dir dir-ltr=
+" style=3D"width:100%;overflow-wrap:break-word;text-align:center" width=3D"=
+100%" align=3D"center"><img class=3D"atm_vy_i-1ylpe5n__17g5ld3 atm_e2_i-1yl=
+pe5n__17g5ld3 dir dir-ltr" data-eon-role=3D"image" data-eon-prop=3D"src" al=
+t=3D"Airbnb" src=3D"https://a0.muscache.com/im/pictures/airbnb-platform-ass=
+ets/AirbnbPlatformAssets-canvas-email/original/52c01bc6-468a-4193-9213-0074=
+aadb978b.png" style=3D"border:0;width:42px;height:42px" width=3D"42" height=
+=3D"42"></td></tr></tbody></table><div style=3D"padding-top:16px"><p class=
+=3D"atm_c8_exct8b__17g5ld3 atm_g3_gktfv__17g5ld3 dir dir-ltr" style=3D"colo=
+r:#222222;font-size:18px;font-weight:500;line-height:22px;margin:0">Baixe o=
+ app.</p><p class=3D"atm_c8_exct8b__17g5ld3 atm_g3_gktfv__17g5ld3 dir dir-l=
+tr" style=3D"color:#222222;font-size:18px;font-weight:500;line-height:22px;=
+margin:0">Acesso r=C3=A1pido e f=C3=A1cil ao Airbnb.</p><div style=3D"paddi=
+ng-top:16px"><table cellpadding=3D"0" class=3D"dir dir-ltr" role=3D"present=
+ation" style=3D"border-collapse:collapse;width:100%;border-spacing:0;font-s=
+ize:inherit" width=3D"100%"><tbody><tr class=3D"dir dir-ltr" style=3D"margi=
+n:0"><td class=3D"dir dir-ltr" width=3D"25%" style=3D"overflow-wrap:break-w=
+ord"></td><td class=3D"dir dir-ltr" style=3D"overflow-wrap:break-word"><a t=
+arget=3D"_blank" rel=3D"noreferrer" style=3D"color:#222222;font-size:18px;l=
+ine-height:28px;font-weight:700;text-decoration:underline!important" class=
+=3D"atm_c8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" aria-labe=
+l=3D"App Store" data-eon-role=3D"link" data-eon-prop=3D"href" href=3D"https=
+://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX=
+0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&amp=
+;r=3Dhttps%3A%2F%2Fairbnb.sng.link%2FA6f9up%2Fdvs6%3F_smtype%3D3%26pcid%3D.=
+pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D"><img alt=3D"Ap=
+p Store" height=3D"40" src=3D"https://a0.muscache.com/pictures/0bd65cfc-ddd=
+4-4ef1-a4e3-1d5e79b225ca.jpg" width=3D"119.66" style=3D"border:0"></a></td>=
+<td class=3D"dir dir-ltr" style=3D"overflow-wrap:break-word;padding-left:12=
+px"><a target=3D"_blank" rel=3D"noreferrer" style=3D"color:#222222;font-siz=
+e:18px;line-height:28px;font-weight:700;text-decoration:underline!important=
+" class=3D"atm_c8_i-dlk8xv__17g5ld3 atm_g3_i-gktfv__17g5ld3 dir dir-ltr" ar=
+ia-label=3D"Google Play" data-eon-role=3D"link" data-eon-prop=3D"href" href=
+=3D"https://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19N=
+RVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33=
+bfddf&amp;r=3Dhttps%3A%2F%2Fairbnb.sng.link%2FA6f9up%2Fqh0lc%3F_dl%3Dairbnb=
+%3A%2F%2Fs%2Fhomes%26_smtype%3D3%26pcid%3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQ=
+UdFX0VNQUlMX0RJR0VTVA%3D%3D"><img alt=3D"Google Play" height=3D"40" src=3D"=
+https://a0.muscache.com/pictures/12ed8a90-f7ac-439a-99b3-cbc7aedee0a6.jpg" =
+width=3D"130" style=3D"border:0"></a></td><td class=3D"dir dir-ltr" width=
+=3D"25%" style=3D"overflow-wrap:break-word"></td></tr></tbody></table></div=
+></div><div style=3D"padding-top:48px"><div class=3D"atm_c8_i-1fwxnve__17g5=
+ld3 atm_g3_i-f6fqlb__17g5ld3 atm_9s_i-1ulexfb_wwoegj_17g5ld3 atm_9s_i-glywf=
+m_q9cbkm_17g5ld3 dir dir-ltr" style=3D"font-size:14px;line-height:20px;marg=
+in:0"><p class=3D"atm_c8_i-1fwxnve__17g5ld3 atm_g3_i-f6fqlb__17g5ld3 dir di=
+r-ltr" style=3D"font-size:14px;line-height:20px;margin:0">Airbnb Ireland UC=
+<span style=3D"display:inline-block">,</span><br style=3D"display:none"> 8 =
+Hanover Quay, Dublin 2, Ireland</p></div></div><div><div class=3D"atm_c8_i-=
+1fwxnve__17g5ld3 atm_g3_i-f6fqlb__17g5ld3 dir dir-ltr" style=3D"font-size:1=
+4px;line-height:20px;margin:0"><p class=3D"atm_c8_i-1fwxnve__17g5ld3 atm_g3=
+_i-f6fqlb__17g5ld3 dir dir-ltr" style=3D"font-size:14px;line-height:20px;ma=
+rgin:0">Atualize suas <a href=3D"https://www.airbnb.com.br/account-settings=
+/notifications?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3=
+D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf" style=3D"color:#22222=
+2;font-weight:500;text-decoration:underline">prefer=C3=AAncias de email</a>=
+ para escolher quais emails voc=C3=AA quer receber ou para <a href=3D"https=
+://www.airbnb.com.br/account-settings/email-unsubscribe?mac=3Di7sgpdrfepmVL=
+OY9EyYH5WrRrqI=3D&amp;token=3DeyJ1dWlkIjoiMTliNmUxNDItNWVkNS1hM2MxLWFhNTYtN=
+TllM2UzM2JmZGRmIiwidGVtcGxhdGUiOiJNRVNTQUdJTkdfTkVXX01FU1NBR0VfRU1BSUxfRElH=
+RVNUIiwiZ3JhbnVsYXJfY2F0ZWdvcnkiOiJNRVNTQUdFUyJ9" style=3D"color:#222222;fo=
+nt-weight:500;text-decoration:underline">cancelar a inscri=C3=A7=C3=A3o</a>=
+ deste tipo de email.</p></div></div><div style=3D"padding-bottom:24px;padd=
+ing-top:24px"><table cellpadding=3D"0" class=3D"dir dir-ltr" role=3D"presen=
+tation" style=3D"border-collapse:collapse;width:100%;border-spacing:0;font-=
+size:inherit" width=3D"100%"><tbody><tr class=3D"dir dir-ltr" style=3D"marg=
+in:0"><td class=3D"dir dir-ltr" width=3D"45%" style=3D"overflow-wrap:break-=
+word"></td><td style=3D"overflow-wrap:break-word;padding-left:0px" class=3D=
+"dir dir-ltr"><a target=3D"_self" rel=3D"noreferrer" style=3D"color:#222222=
+;font-weight:700;display:block!important" class=3D"dir dir-ltr" data-eon-ro=
+le=3D"link" data-eon-prop=3D"href" href=3D"https://www.airbnb.com.br/inters=
+titial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp=
+;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&amp;r=3Dhttps%3A%2F%2Fwww.inst=
+agram.com%2Fairbnb"><img alt=3D"Instagram" src=3D"https://a0.muscache.com/i=
+m/pictures/mediaverse/canvas-email/original/d98da6f9-52e5-47f8-9f15-134acfb=
+f5e4b.png" class=3D"dir dir-ltr" style=3D"border:0;width:24px" width=3D"24"=
+></a></td><td style=3D"overflow-wrap:break-word;padding-left:12px" class=3D=
+"dir dir-ltr"><a target=3D"_self" rel=3D"noreferrer" style=3D"color:#222222=
+;font-weight:700;display:block!important" class=3D"dir dir-ltr" data-eon-ro=
+le=3D"link" data-eon-prop=3D"href" href=3D"https://www.airbnb.com.br/inters=
+titial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp=
+;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&amp;r=3Dhttps%3A%2F%2Fwww.tikt=
+ok.com%2F%40airbnb"><img alt=3D"TikTok" src=3D"https://a0.muscache.com/im/p=
+ictures/mediaverse/canvas-email/original/e7400c06-00e9-459b-9829-1cc0d4c032=
+6b.png" class=3D"dir dir-ltr" style=3D"border:0;width:24px" width=3D"24"></=
+a></td><td style=3D"overflow-wrap:break-word;padding-left:12px" class=3D"di=
+r dir-ltr"><a target=3D"_self" rel=3D"noreferrer" style=3D"color:#222222;fo=
+nt-weight:700;display:block!important" class=3D"dir dir-ltr" data-eon-role=
+=3D"link" data-eon-prop=3D"href" href=3D"https://www.airbnb.com.br/intersti=
+tial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdFX0VNQUlMX0RJR0VTVA%3D%3D&amp;e=
+uid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&amp;r=3Dhttps%3A%2F%2Fwww.youtub=
+e.com%2F%40airbnb"><img alt=3D"YouTube" src=3D"https://a0.muscache.com/im/p=
+ictures/AirbnbPlatformAssets/AirbnbPlatformAssets-canvas-email/original/c6a=
+fc71f-604b-42eb-b7c5-86a35e8d07af.png" class=3D"dir dir-ltr" style=3D"borde=
+r:0;width:24px" width=3D"24"></a></td><td style=3D"overflow-wrap:break-word=
+;padding-left:12px" class=3D"dir dir-ltr"><a target=3D"_self" rel=3D"norefe=
+rrer" style=3D"color:#222222;font-weight:700;display:block!important" class=
+=3D"dir dir-ltr" data-eon-role=3D"link" data-eon-prop=3D"href" href=3D"http=
+s://www.airbnb.com.br/interstitial?c=3D.pi80.pkTUVTU0FHSU5HX05FV19NRVNTQUdF=
+X0VNQUlMX0RJR0VTVA%3D%3D&amp;euid=3D19b6e142-5ed5-a3c1-aa56-59e3e33bfddf&am=
+p;r=3Dhttps%3A%2F%2Ftwitter.com%2FAirbnb"><img alt=3D"Twitter" src=3D"https=
+://a0.muscache.com/im/pictures/mediaverse/canvas-email/original/126739e6-d2=
+c8-47eb-82d5-c26299302f2f.png" class=3D"dir dir-ltr" style=3D"border:0;widt=
+h:24px" width=3D"24"></a></td><td class=3D"dir dir-ltr" width=3D"45%" style=
+=3D"overflow-wrap:break-word"></td></tr></tbody></table></div></div></div><=
+/div></div></div><div style=3D"color:white;display:none!important;font:15px=
+ courier;line-height:0;white-space:nowrap">&nbsp; &nbsp; &nbsp; &nbsp; &nbs=
+p; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &n=
+bsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; =
+&nbsp; &nbsp; &nbsp; &nbsp;</div></body></html>
+--3881d79925a441e5e926d3f404a01b92440e8d4b88113e1c8b38b1bb31be--

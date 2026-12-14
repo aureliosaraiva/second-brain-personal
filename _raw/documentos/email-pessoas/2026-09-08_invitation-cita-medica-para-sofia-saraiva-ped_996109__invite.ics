@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+X-LIC-LOCATION:Europe/Madrid
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:GMT+2
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:GMT+1
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20260923T091500
+DTEND;TZID=Europe/Madrid:20260923T093000
+DTSTAMP:20260908T135542Z
+ORGANIZER;CN=Camila Ferreira:mailto:pferreiracamila@gmail.com
+UID:cos64e9pchhjeb9j6crjib9k6sq68b9o6sr68b9g60o6ad9n6tij0p33cc@google.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;RSVP=TRUE
+ ;CN=Camila Ferreira;X-NUM-GUESTS=0:mailto:pferreiracamila@gmail.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=
+ TRUE;CN=Aurelio Saraiva;X-NUM-GUESTS=0:mailto:aureliosaraiva@gmail.com
+X-GOOGLE-CONFERENCE:https://meet.google.com/krw-rvnv-cme
+X-MICROSOFT-CDO-OWNERAPPTID:649465401
+CREATED:20260908T135527Z
+DESCRIPTION:-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~::~:~::-\nJoin with Google Meet: https://meet.google.com/kr
+ w-rvnv-cme\n\nLearn more about Meet at: https://support.google.com/a/users/
+ answer/9282720\n\nPlease do not edit this section.\n-::~:~::~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-
+LAST-MODIFIED:20260908T135541Z
+LOCATION:Centro Médico Sanitas Valencia\, Av. de les Balears\, 71. Valencia
+ \, VALENCIA\; https://meet.google.com/krw-rvnv-cme
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Cita médica para SOFIA SARAIVA PEDROSA\, Motivo: Pediatría Y Áreas 
+ Específicas
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

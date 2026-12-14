@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REPLY
+BEGIN:VEVENT
+DTSTART:20260922T090000Z
+DTEND:20260922T100000Z
+DTSTAMP:20260910T184817Z
+ORGANIZER;CN=Aurelio Saraiva:mailto:aureliosaraiva@gmail.com
+UID:74qmad9o6li66b9m74rm4b9k70pm2bb265ij0b9k6tgj8c35chj3id1m74@google.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;CN=Camila
+  Ferreira;X-NUM-GUESTS=0:mailto:pferreiracamila@gmail.com
+X-GOOGLE-CONFERENCE:https://meet.google.com/vvt-ffhr-avo
+CREATED:20260910T153848Z
+DESCRIPTION:-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~::~:~::-\nJoin with Google Meet: https://meet.google.com/vv
+ t-ffhr-avo\n\nLearn more about Meet at: https://support.google.com/a/users/
+ answer/9282720\n\nPlease do not edit this section.\n-::~:~::~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-
+LAST-MODIFIED:20260910T184816Z
+LOCATION:
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Banho lara
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

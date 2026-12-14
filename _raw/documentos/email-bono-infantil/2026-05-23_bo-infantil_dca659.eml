@@ -1,0 +1,299 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:5427:b0:299:bf0a:85a6 with SMTP id u39csp43578rwe;
+        Sat, 23 May 2026 04:51:41 -0700 (PDT)
+X-Received: by 2002:a5d:6f0f:0:b0:453:f951:4e5b with SMTP id ffacd0b85a97d-45eb369c88dmr13920396f8f.13.1779537101380;
+        Sat, 23 May 2026 04:51:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1779537101; cv=none;
+        d=google.com; s=arc-20240605;
+        b=alKJUTBm8hS/b1+d+J5djReL5uI5Zq/H3XxgOM2K5DcDEyDdpykLXlL7iUwDb5qIcE
+         MMMDR4jeXdmCb2lSAL3FvC00MB5OBgbhv6SUerJH0fnmIQPHLsuBVjX3iwaXjf2Ed47R
+         tVAPvs5wefAsG8UwR8Ye/YSpVzup2Q0+sS9xWL2qQwHeK4Qe9cmQ5PSNAEO1EBrkNnG2
+         LntiUP2zCd3BzcfXS9XPxpiYXW4G3aUEQRHHVKJtESIvt2zM83su6/kzeMYtAErqtxRl
+         Z7gk7NS+khx9TqzcGVo4xehPq4xuUWMn3KuPC2uwrMq9CeoSqzW/P7EcTyLvvR/ysbnR
+         iIrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe-post:list-unsubscribe:date:subject:to
+         :reply-to:from:mime-version:message-id:dkim-signature:dkim-signature;
+        bh=n5pEKyl3BKOZQ8VD9+dzHlg1T1AcSsxLnsTL9Gz5bDQ=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=FmNvDzlZmryqzqfyTGlByjDNuq5flBoG3dkliBs+XpGSZ7ngiK9YDFb2RJ7QVWA2Qr
+         K3lBqcD2JZ80/iYoLDL2GN9qD6rFSEcZDyLGj5puvhV5QleZ+5zWpRdifLlLKKZIHnUt
+         Zzu4Xa5YLjM9WtXjO9LhbXNzarLxgDiLD6jX2vevVYZtMxkK/Q07nDvpzAlvO7Jk60Vp
+         FnVb6Imgi9IcLD+AdheSScgog1XNTZuzcZVokVWiRlOWWYza5TtTymtvHNfEOeHPVtOb
+         lPCtZgTrdOk9IOukJ5PXLtDy41VIbbbkZjOLX3TyLL+y6q0DpD7wxlXh3pPeYlqsmTrN
+         YUOA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@memorandum.es header.s=mailjet header.b=CwbeGALx;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet1 header.b=hRKXYU38;
+       spf=pass (google.com: domain of a5baadd5.awwaajzesxaaaaaaaaaaavukjtcaaaaauxuaaaaaabzs3abqeztm@a1895644.bnc3.mailjet.com designates 185.250.237.37 as permitted sender) smtp.mailfrom=a5baadd5.AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTM@a1895644.bnc3.mailjet.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=memorandum.es
+Return-Path: <a5baadd5.AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTM@a1895644.bnc3.mailjet.com>
+Received: from o37.p38.mailjet.com (o37.p38.mailjet.com. [185.250.237.37])
+        by mx.google.com with UTF8SMTPS id ffacd0b85a97d-45eb6dbb9dbsi9158534f8f.283.2026.05.23.04.51.41
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 23 May 2026 04:51:41 -0700 (PDT)
+Received-SPF: pass (google.com: domain of a5baadd5.awwaajzesxaaaaaaaaaaavukjtcaaaaauxuaaaaaabzs3abqeztm@a1895644.bnc3.mailjet.com designates 185.250.237.37 as permitted sender) client-ip=185.250.237.37;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@memorandum.es header.s=mailjet header.b=CwbeGALx;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet1 header.b=hRKXYU38;
+       spf=pass (google.com: domain of a5baadd5.awwaajzesxaaaaaaaaaaavukjtcaaaaauxuaaaaaabzs3abqeztm@a1895644.bnc3.mailjet.com designates 185.250.237.37 as permitted sender) smtp.mailfrom=a5baadd5.AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTM@a1895644.bnc3.mailjet.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=memorandum.es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=memorandum.es; i=bonoinfantil@memorandum.es; s=mailjet; t=1779537101; x=1779544301;
+  h=Message-Id: Mime-Version: From: Reply-To: To: Subject: Date:
+   List-Unsubscribe: List-Unsubscribe-Post: X-Priority:
+   Feedback-Id: X-CSA-Complaints: X-MJ-Mid: X-MJ-SMTPGUID:
+   X-REPORT-ABUSE-TO: X-Sender: Content-Type: To: From:
+   Sender: Subject: Date;
+  bh=n5pEKyl3BKOZQ8VD9+dzHlg1T1AcSsxLnsTL9Gz5bDQ=;
+  b=CwbeGALxk8A0ncuXiuN6t9Y5dWMO7GkOhc5+Z5TnFYaV3T+pteli50//9
+ ggz1FTVpyxTNRYh/cqYv1fTTlLDxVrIxgeK8Uil5p5J9HkNaaQ64j4/vWmg6
+ qWAxDd3RcDYCBeTbr8ZXogQlcFC9wKnBFG3f/7DdUKDVUdPBdCvk/vzFtcpi
+ XO4JHQMZUnc4QsNQYzgOmGbGIzmh2StqDEk4QOsyfvfi8+mT60VmLG3PRIeg
+ FPJjmQOxrT/xRON1BvO/PSA0dPmry5aGU88bC7tquc565y2ZZcT5KgBTMpyp
+ RVeZjl/SW5bYGsgjCwU84f/wrZaplFiz+vLSiZWeDOIrg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=bnc3.mailjet.com; s=mailjet1; t=1779537101; x=1779544301;
+  h=Message-Id: Mime-Version: From: Reply-To: To: Subject: Date:
+   List-Unsubscribe: List-Unsubscribe-Post: X-Priority:
+   Feedback-Id: X-CSA-Complaints: X-MJ-Mid: X-MJ-SMTPGUID:
+   X-REPORT-ABUSE-TO: X-Sender: Content-Type: To: From:
+   Sender: Subject: Date;
+  bh=n5pEKyl3BKOZQ8VD9+dzHlg1T1AcSsxLnsTL9Gz5bDQ=;
+  b=hRKXYU382sDeMx9pmSO1QJiMCtDs6EVZXfrXytR8YOahPBTVpaE1HKrCN
+ D9Bu7OE4UVlAcuxDtnyO6wpML7l7zyFGAG9lQKMQ0IoZkgLGMJL8oIaJs9RB
+ qIFXBsh1Svi/iHJPUZk4bkLqo5uft76XX0hq9cJdk8WGXFDhBdeMak=
+Return-Path:
+	<a5baadd5.AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTM@a1895644.bnc3.mailjet.com>
+Message-Id: <a5baadd5.AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTM@mailjet.com>
+Mime-Version: 1.0
+From: bonoinfantil@memorandum.es
+Reply-To: <bonoinfantil@memorandum.es>
+To: aureliosaraiva@gmail.com
+Subject: =?UTF-8?Q?Bo=20Infantil?=
+Date: Sat, 23 May 2026 13:51:40 +0200
+List-Unsubscribe:
+	<mailto:unsub-a5baadd5.04mp1.lnt4zv5j2gkw@bnc3.mailjet.com>,
+	<https://04mp1.mjt.lu/unsub2?m=AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE&b=a5baadd5&e=70bba535&x=7W7REdrSno_gWRn__G-20MM9I9mgE8-U6VV0EYbz068>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Priority: 3 (Normal)
+Feedback-Id: 42.1895644.1387633:MJ
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE
+X-MJ-SMTPGUID: 76649ec6-c513-431e-8211-31304122156e
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+X-Sender: bonoinfantil@memorandum.es
+Content-Type: multipart/alternative; boundary=B_ALT_6a1194cc551ab
+
+This is a multi-part message in MIME format.
+Your email application may not support this format.
+
+--B_ALT_6a1194cc551ab
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+.tg {border-collapse:collapse;border-spacing:0;width:100%;max-width: 600px;=
+}
+.tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px
+5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;b
+order-color:black;}
+.tg th{font-family:Arial,
+sans-serif;font-size:14px;font-weight:normal;padding:10px
+5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;b
+order-color:black;}
+.tg
+.tg-oe15{background-color:#ffffff;border-color:#ffffff;text-align:left;vert
+ical-align:middle;}
+.tg .tg-oe15 img{width: 100%;max-width:200px;}
+.tg .tg-oe15.footer{font-size:12px;background:#eee;padding:10px;}
+.tg .tg-oe15.cuerpo-email{padding:30px 5px;}
+a {color: #ffb41b;}
+
+
+
+
+
+
+
+
+ Sr/Sra AURELIO,
+ Com a persona benefici=C3=A0ria de l'ajuda a l'escolaritzaci=C3=B3 de 0-3 =
+anys del
+curs 2025/2026 =C3=A9s imprescindible que justifique l'assist=C3=A8ncia de =
+SOFIA
+SARAIVA PEDROSA durant mayo de 2026 al centre CENTRE PRIV. ED. INFANTIL
+VIRGEN DE CORTES.
+
+ Per a aix=C3=B2 ha d'accedir al seg=C3=BCent enlla=C3=A7:
+
+ Justificaci=C3=B3 d'assist=C3=A8ncia
+
+ Moltes gr=C3=A0cies.
+
+ Salutacions cordials.
+
+
+
+ Aquest missatge =C3=A9s personal i intransferible. Si Vost=C3=A9 no =C3=A9=
+s el
+destinatari d'aquest missatge no est=C3=A0 autoritzat a obrir-lo. Li pregue=
+m que
+ens ho comunique i elimine aquest missatge. Informaci=C3=B3 detallada en
+proteccio de dades.
+
+
+
+ Sr/Sra AURELIO,
+ Como persona beneficiaria de la ayuda a la escolarizaci=C3=B3n de 0-3 a=C3=
+=B1os del
+curso 2025/2026 es imprescindible que justifique la asistencia de SOFIA
+SARAIVA PEDROSA durante mayo de 2026 al centro CENTRE PRIV. ED. INFANTIL
+VIRGEN DE CORTES.
+
+ Para ello debe acceder al siguiente enlace:
+
+ Justificaci=C3=B3n de asistencia
+
+ Muchas gracias.
+
+ Saludos cordiales
+
+
+
+ Este mensaje es personal e intransferible. Si Usted no es el destinatario
+de este mensaje no est=C3=A1 autorizado a abrirlo. Le rogamos que nos lo
+comunique y elimine este mensaje. Informaci=C3=B3n detallada en proteccion =
+de
+datos.
+
+=
+
+--B_ALT_6a1194cc551ab
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+ <html>
+  <head>
+
+  </head>
+  <body>
+  <style type=3D"text/css">
+.tg  {border-collapse:collapse;border-spacing:0;width:100%;max-width: 600px=
+;}
+.tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;border=
+-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-colo=
+r:black;}
+.tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padd=
+ing:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break=
+:normal;border-color:black;}
+.tg .tg-oe15{background-color:#ffffff;border-color:#ffffff;text-align:left;=
+vertical-align:middle;}
+.tg .tg-oe15 img{width: 100%;max-width:200px;}
+.tg .tg-oe15.footer{font-size:12px;background:#eee;padding:10px;}
+.tg .tg-oe15.cuerpo-email{padding:30px 5px;}
+a {color: #ffb41b;}
+</style>
+<table class=3D"tg">
+  <tr>
+    <th class=3D"tg-oe15">
+    	<img src=3D"https://boinfantil.premm.es/assets/img/nuevo_logo_conselle=
+ria_2024_2025.jpg"> =20
+    </th>
+  </tr>
+  <tr>
+   <td class=3D"tg-oe15 cuerpo-email" colspan=3D"2">
+      <p>Sr/Sra AURELIO, </p>
+      <p>Com a persona benefici=C3=A0ria de l'ajuda a l'escolaritzaci=C3=B3=
+ de 0-3 anys del curs 2025/2026 =C3=A9s imprescindible que justifique l'ass=
+ist=C3=A8ncia de SOFIA SARAIVA PEDROSA durant mayo de 2026 al centre CENTRE=
+ PRIV. ED. INFANTIL VIRGEN DE CORTES.</p>
+
+      <p>Per a aix=C3=B2 ha d'accedir al seg=C3=BCent enlla=C3=A7: </p>
+
+      <p><a href=3D"https://04mp1.mjt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAA=
+AAuXUAAAAAABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE/1/Feqt_tOaBO9Tni87kDHsgQ/=
+aHR0cHM6Ly9ib2luZmFudGlsLnByZW1tLmVzL2Zvcm0vYXNzaXN0YW5jZV9mb3JtP2xhbmc9dmF=
+sJnM9ZW1haWwmdG9rZW49ZXlKMGIydGxia052Ym5SaFkzUnZJam9pSkRKNUpERXdKRlpOZUdRNF=
+lYQm9OMlI1WVc4d2NqSTNheTVxTkM1eE5rNXpSazV6TjFaWUxsZEZRa2hIZVVwSk0wMXlSVmRQW=
+WxNeGIxd3ZiU0lzSW0xbGN5STZJalVpTENKamIyNTJiMk5oZEc5eWFXRWlPaUl5TURJMVhDOHlN=
+REkySWl3aWFXUkRiMjUwWVdOMGJ5STZJakkwTWpBek5UQTJJaXdpYVdSRFpXNTBjbThpT2lJME5=
+qQXpNREk1TVNKOQ">Justificaci=C3=B3 d'assist=C3=A8ncia</a></p>
+
+      <p>Moltes gr=C3=A0cies.</p>
+
+      <p>Salutacions cordials.</p>
+   </td>
+  </tr>
+  <tr>
+    <td class=3D"tg-oe15 footer" colspan=3D"2" style=3D"font-size: 14px;">A=
+quest missatge =C3=A9s personal i intransferible. Si Vost=C3=A9 no =C3=A9s =
+el destinatari d'aquest missatge no est=C3=A0 autoritzat a obrir-lo. Li pre=
+guem que ens ho comunique i elimine aquest missatge. Informaci=C3=B3 detall=
+ada en <a href=3D"https://04mp1.mjt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAA=
+uXUAAAAAABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE/2/hqJ1gART0Xa7jPP5aQR7uQ/aH=
+R0cDovL3d3dy5jZWljZS5ndmEuZXMvZXMvcmVnaXN0cmUtZGUtdHJhY3RhbWVudC1kZS1kYWRlc=
+w"> proteccio de dades</a>.</td>
+  </tr>
+  <tr>
+   <td class=3D"tg-oe15 cuerpo-email" colspan=3D"2">
+      <p>Sr/Sra AURELIO, </p>
+      <p>Como persona beneficiaria de la ayuda a la escolarizaci=C3=B3n de =
+0-3 a=C3=B1os del curso 2025/2026 es imprescindible que justifique la asist=
+encia de SOFIA SARAIVA PEDROSA durante mayo de 2026 al centro CENTRE PRIV. =
+ED. INFANTIL VIRGEN DE CORTES.</p>
+
+      <p> Para ello debe acceder al siguiente enlace: </p>
+
+      <p><a href=3D"https://04mp1.mjt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAA=
+AAuXUAAAAAABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE/3/JQ3kuN7E968hMqqTf4WE8w/=
+aHR0cHM6Ly9ib2luZmFudGlsLnByZW1tLmVzL2Zvcm0vYXNzaXN0YW5jZV9mb3JtP2xhbmc9ZXM=
+mcz1lbWFpbCZ0b2tlbj1leUowYjJ0bGJrTnZiblJoWTNSdklqb2lKREo1SkRFd0pGWk5lR1E0WV=
+hCb04yUjVZVzh3Y2pJM2F5NXFOQzV4Tms1elJrNXpOMVpZTGxkRlFraEhlVXBKTTAxeVJWZFBZb=
+E14YjF3dmJTSXNJbTFsY3lJNklqVWlMQ0pqYjI1MmIyTmhkRzl5YVdFaU9pSXlNREkxWEM4eU1E=
+STJJaXdpYVdSRGIyNTBZV04wYnlJNklqSTBNakF6TlRBMklpd2lhV1JEWlc1MGNtOGlPaUkwTmp=
+Bek1ESTVNU0o5">Justificaci=C3=B3n de asistencia</a></p>
+
+      <p>Muchas gracias.</p>
+
+      <p>Saludos cordiales</p>
+   </td>
+  </tr>
+  <tr>
+    <td class=3D"tg-oe15 footer" colspan=3D"2" style=3D"font-size: 14px;">E=
+ste mensaje es personal e intransferible. Si Usted no es el destinatario de=
+ este mensaje no est=C3=A1 autorizado a abrirlo. Le rogamos que nos lo comu=
+nique y elimine este mensaje. Informaci=C3=B3n detallada en <a href=3D"http=
+s://04mp1.mjt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTMdm=
+SexsUTQx6CETEwQSIVbgAVLHE/4/akn45Ep2Mgo0HhPrQRSzqg/aHR0cDovL3d3dy5jZWljZS5n=
+dmEuZXMvZXMvcmVnaXN0cmUtZGUtdHJhY3RhbWVudC1kZS1kYWRlcw"> proteccion de dato=
+s</a>.</td>
+  </tr>
+</table>
+  <br/><a style=3D"font-family: Arial, sans-serif;" href=3D"https://04mp1.m=
+jt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTMdmSexsUTQx6CE=
+TEwQSIVbgAVLHE/0/qXnSGJmiM3PcJcbwzWLY4A/aHR0cHM6Ly9ib2luZmFudGlsLnByZW1tLmV=
+zL2Zvcm0vYXNzaXN0YW5jZV9mb3JtP2xhbmc9dmFsJnM9ZW1haWwmdG9rZW49ZXlKMGIydGxia0=
+52Ym5SaFkzUnZJam9pSkRKNUpERXdKRlpOZUdRNFlYQm9OMlI1WVc4d2NqSTNheTVxTkM1eE5rN=
+XpSazV6TjFaWUxsZEZRa2hIZVVwSk0wMXlSVmRQWWxNeGIxd3ZiU0lzSW0xbGN5STZJalVpTENK=
+amIyNTJiMk5oZEc5eWFXRWlPaUl5TURJMVhDOHlNREkySWl3aWFXUkRiMjUwWVdOMGJ5STZJakk=
+wTWpBek5UQTJJaXdpYVdSRFpXNTBjbThpT2lJME5qQXpNREk1TVNKOQ?b=3D1">&#8203;</a><=
+a style=3D"text-decoration: none; display: inline-block;" href=3D"https://0=
+4mp1.mjt.lu/lnk/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAAAABzs3ABqEZTMdmSexsU=
+TQx6CETEwQSIVbgAVLHE/0/qXnSGJmiM3PcJcbwzWLY4A/aHR0cHM6Ly9ib2luZmFudGlsLnByZ=
+W1tLmVzL2Zvcm0vYXNzaXN0YW5jZV9mb3JtP2xhbmc9dmFsJnM9ZW1haWwmdG9rZW49ZXlKMGIy=
+dGxia052Ym5SaFkzUnZJam9pSkRKNUpERXdKRlpOZUdRNFlYQm9OMlI1WVc4d2NqSTNheTVxTkM=
+1eE5rNXpSazV6TjFaWUxsZEZRa2hIZVVwSk0wMXlSVmRQWWxNeGIxd3ZiU0lzSW0xbGN5STZJal=
+VpTENKamIyNTJiMk5oZEc5eWFXRWlPaUl5TURJMVhDOHlNREkySWl3aWFXUkRiMjUwWVdOMGJ5S=
+TZJakkwTWpBek5UQTJJaXdpYVdSRFpXNTBjbThpT2lJME5qQXpNREk1TVNKOQ?b=3D3">
+<img src=3D"https://04mp1.mjt.lu/oo/AWwAAJzEsXAAAAAAAAAAAvUkJtcAAAAAuXUAAAA=
+AABzs3ABqEZTMdmSexsUTQx6CETEwQSIVbgAVLHE/ae12fce5/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+</a></body>
+</html>
+=
+
+--B_ALT_6a1194cc551ab--

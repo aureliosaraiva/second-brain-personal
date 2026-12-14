@@ -1,0 +1,1240 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6359:5eaa:b0:29a:d4a1:3b28 with SMTP id px42csp1181060rwb;
+        Tue, 2 Jun 2026 08:51:10 -0700 (PDT)
+X-Received: by 2002:a05:622a:313:b0:516:e1a0:e28a with SMTP id d75a77b69052e-5173a87cab7mr229015941cf.45.1780415469833;
+        Tue, 02 Jun 2026 08:51:09 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780415469; cv=none;
+        d=google.com; s=arc-20240605;
+        b=io55xP0iwsdCJtB0LMMC/3NRTRiy9ldV/iNAzY9ViSxkx1qN83aq8alpwJhn3Uoa9r
+         UXi/SP4n8n/zVe3yKEMKdem/rvQSUjwxqxtCbdNSzNpr2M7/exwsM9AEBYMZZsJG1l1J
+         M3s0hGNOfPAugYATxqhRn6dG3FuVVicQGIGuPqEbeYtz+82Bc+V8R4Qf5U5t8/jQ4Rg7
+         XoafjTEYQz0z5C6xCFuc9o55WfNi/EKXe+SfCO+RhgpUdeMg4lRztWs93qbzFC3fpKVJ
+         f5VH4jLKsSa/seKkVavA8nzjTlQQ/c46X/6zRqQmlqXpnfeqbAKn5F2n4XBNln/EDc/w
+         IMqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:subject:message-id:to:reply-to:from:date
+         :dkim-signature:dkim-signature;
+        bh=xrjhN+CIm2bUoYtnzU1PvQnVCDcYIELF4JGAv1EInIA=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=jUsBuPvfMF9LzK1Q/wX+2dzewUfpULW8ZEITQbx+EEWCIodT6c//4axsh6OXq4igsW
+         92xKwgaagaeyGSDg/QYftph2QVD6swGoGgkA2Ky/+JeZk8a++w9ix4aItVWoxYFOqg6k
+         6IzYumncUAavN/nFS1DscEUGRCGnlPzGZ7Vvzi/6xd11b4idrhknha1VXIe76i4pTGqG
+         WYGgJ5j3zaloUOHfRIh4njC6JfctKmuNTs6w28UnXWKfm5oK1VXXSmouSLIhMxtaDbf4
+         8caSEf4U3F7Mt0p00hkC7AHBBXOOZKlrsa+L1AgEel8uKpgen4KfAp1k8MKUCHXkEjFi
+         m0CA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@transactional.hubspotemail.net header.s=hs2 header.b=Do1h9yBB;
+       dkim=pass header.i=@myinvestor.es header.s=hs1 header.b=Wmv9SsS8;
+       spf=pass (google.com: domain of 1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.210 as permitted sender) smtp.mailfrom="1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Return-Path: <1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net>
+Received: from 4f2o2c.transactional.hubspotemail.net (4f2o2c.transactional.hubspotemail.net. [108.179.150.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-51775bd46d4si3150671cf.29.2026.06.02.08.51.09
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 02 Jun 2026 08:51:09 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.210 as permitted sender) client-ip=108.179.150.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@transactional.hubspotemail.net header.s=hs2 header.b=Do1h9yBB;
+       dkim=pass header.i=@myinvestor.es header.s=hs1 header.b=Wmv9SsS8;
+       spf=pass (google.com: domain of 1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net designates 108.179.150.210 as permitted sender) smtp.mailfrom="1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Received: by 172.16.240.69 with SMTP id a0h5nnp5ez4m1ulj099gvq5c84xukg7skajl1u9yu7;
+        Tue, 2 Jun 2026 15:50:51 GMT
+DKIM-Signature: v=1; s=hs2; d=transactional.hubspotemail.net; 
+        i=@transactional.hubspotemail.net; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=xrjhN+CIm2bUoYtnzU1PvQnVCDcYIELF4JGAv1EInIA=; 
+        b=Do1h9yBB6zm/1hbzPxGhRdWS1/QusCC/l8nihJ+M9mGKbBIKV3uLVU3rEqjNJX
+         j1Z6DKqIo+oekPfBw7G8jSlAwdH6rYFqrj1dOln36cvZVEv91cnBM/jgAqJRzB9
+         Jblfff0GJj3dib68wxqUt+JQniHFZpD/Vu4yNHjTEHhRe1q07/ljj572peyjzY1
+         KPp3erfSlik6gCTa+LYmgwyCl1bae4Zep58w0160WZF4ok+VczoCWDsNvy9aUEG
+         bSOEq3N7sCi/QyfurcAUkbLOZv1QnfTySLHwGTnTzMHO19dQ7VrUEnh1OlPWOhv
+         pN1q/hybOMYHoV4R19+783YjSpDg==; q=dns/txt; t=1780415451; 
+        x=1780678251;
+DKIM-Signature: v=1; s=hs1; d=myinvestor.es; i=@myinvestor.es; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=xrjhN+CIm2bUoYtnzU1PvQnVCDcYIELF4JGAv1EInIA=; 
+        b=Wmv9SsS8dq8OEQ7rn2QlLiRoXEk6GzF/SgG5JB+ygJCQehrdd3tjJ3SE7WuEID
+         F/nUfWQ8g0fPS/I2YXSnOPNLPktkdnblt52TjFk+DqFI0o28iKRtlyeGnELoyK1
+         L3+t7dwFGyduibTM0cuwPHGdlUaNaA4oT8AYDr9lh/MCM0B+eq1eiA8U1uQEzAR
+         jm68+d8wEzA1HQwoE7jkg28i+NteEmegD2r6GpZCPae8hystxjZ441Jb1M3V+Hu
+         kHF2veTmkHxMeC2F28tTlXmxVDW5ntrszB3+Rt9wzJ5OYWbLDlC0JOqatVL9kvd
+         hWWEHLm4tsCcQzgRG6DbegAYdTGg==; q=dns/txt; t=1780415451; 
+        x=1780678251;
+Return-Path: <1axbqyzc3ld4yxnk2ioej42u10pc01seis1zre-aureliosaraiva=gmail.com@transactional.hubspotemail.net>
+X-HS-Cid: 1axey0kbn2jyn6c8m4x1yj0stjbdb27ng4pxze
+Date: Tue, 2 Jun 2026 17:50:51 +0200
+From: MyInvestor <comunicaciones@myinvestor.es>
+Reply-To: no-reply@myinvestor.es
+To: aureliosaraiva@gmail.com
+Message-ID: <1780415449129.a2d82161-4297-43f1-8ed5-f6ed30135493@transactional.hubspotemail.net>
+Subject: Rentabilidad de tu cartera en mayo 2026
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_682494_1629592597.1780415451538"
+X-Report-Abuse-To: abuse@hubspot.com (see
+ https://policy.hubspot.com/abuse-complaints)
+Feedback-ID: aectrsv:aig9fhmw:aidf:HubSpot
+
+------=_Part_682494_1629592597.1780415451538
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+As=C3=AD ha sido la rentabilidad de tu cartera en mayo 2026
+
+Aqu=C3=AD tienes los datos de tu cartera BLUE
+
+Te remitimos los datos de tu cartera a 31 de mayo de 2026.
+
+Plantilla
+
+VALOR DE TU CARTERA
+
+1.305 =E2=82=AC
+
+Plantilla
+
+APORTACIONES
+
+0 =E2=82=AC
+
+En mayo
+
+0 =E2=82=AC en 2026
+
+Cu=C3=A1nto dinero has invertido.
+
+Aportaciones (=E2=82=AC) menos Reembolsos (=E2=82=AC).
+
+Plantilla
+
+GANANCIAS
+
+43 =E2=82=AC
+
+En mayo
+
+90 =E2=82=AC en 2026
+
+151 =E2=82=AC desde inicio
+
+Cu=C3=A1nto se ha revalorizado tu dinero.
+
+Valor de tu cartera (=E2=82=AC) menos Aportaciones (=E2=82=AC).
+
+Plantilla
+
+RENTABILIDAD
+
+3,3 %
+
+En mayo
+
+7,2 % en 2026
+
+15,7 % desde inicio
+
+Cu=C3=A1nto dinero has ganado o perdido por cada 100 =E2=82=AC invertidos. =
+Beneficio (=E2=82=AC) entre
+
+Saldo medio (=E2=82=AC).
+
+Aviso Legal
+
+Los datos de rentabilidades, aportaciones netas y beneficios de abril se re=
+fieren al periodo desde 01/05/2026 a 31/05/2026. Los datos de rentabilidade=
+s, aportaciones netas y beneficios de 2026 se refieren al periodo desde 31/=
+12/2025 a 31/05/2026. Ten en cuenta que la valoraci=C3=B3n de tu cartera to=
+ma como referencia los valores liquidativos de los fondos de inversi=C3=B3n=
+ del 28 de mayo de 2026. Contabilizamos como aportaci=C3=B3n el dinero que =
+se ha invertido en fondos. La parte que se queda en efectivo en tu cuenta p=
+endiente de invertirse o para el pago de comisiones no se contabiliza en el=
+ dato de la aportaci=C3=B3n, pero s=C3=AD se tiene en consideraci=C3=B3n pa=
+ra remunerar el saldo en cuenta al 0,75 % TAE, si has invertido 300 euros e=
+n productos seleccionados.
+
+Las carteras de MyInvestor son un servicio de gesti=C3=B3n discrecional de =
+carteras prestado por MyInvestor Banco, S.A. y delegado en Andbank Wealth M=
+anagement, SGIIC, S.A.U., inscrita en el Registro de la CNMV con el n=C3=BA=
+mero 237. La entidad depositaria de los fondos gestionados por Andbank Weal=
+th Management, SGIIC, S.A.U. en que invierten las carteras es Inversis Banc=
+o, S.A., entidad bancaria sujeta a la supervisi=C3=B3n del Banco de Espa=C3=
+=B1a y de la Comisi=C3=B3n Nacional del Mercado de Valores e inscrita en el=
+ Registro Oficial de Bancos con el n=C3=BAmero 0232. C=C3=B3digo BIC: INVLE=
+SMM. Para contratar el servicio, el cliente deber=C3=A1 realizar en todo ca=
+so el correspondiente Test de Idoneidad y firmar el contrato de gesti=C3=B3=
+n discrecional con MyInvestor Banco, S.A.
+
+Toda inversi=C3=B3n en mercados financieros conlleva un riesgo, incluido el=
+ potencial riesgo de p=C3=A9rdida del capital invertido o el de ausencia de=
+ rentabilidad. El nivel de riesgo y la informaci=C3=B3n de cada uno de los =
+Fondos de Inversi=C3=B3n comercializados por MyInvestor est=C3=A1 detallado=
+ en el Folleto Informativo o Documento de Datos Fundamentales para el Inver=
+sor (DFI) de cada uno de los Fondos de Inversi=C3=B3n, disponible en la p=
+=C3=A1gina web de MyInvestor y en la p=C3=A1gina web de la Comisi=C3=B3n Na=
+cional del Mercado de Valores (www.cnmv.es (https://cnmv.es/ ) ). Rentabili=
+dades pasadas no garantizan rentabilidades futuras.
+
+Sobre MyInvestor
+
+MyInvestor es un neobanco experto en inversi=C3=B3n. Est=C3=A1 supervisado =
+por el Banco de Espa=C3=B1a y la Comisi=C3=B3n Nacional del Mercado de Valo=
+res. Tus ahorros est=C3=A1n garantizados por el Fondo de Garant=C3=ADa de D=
+ep=C3=B3sitos Espa=C3=B1ol.
+
+Puedes consultar todos los detalles de nuestros productos en myinvestor.es =
+(https://myinvestor.es )
+
+En MyInvestor nos tomamos muy en serio el tratamiento de los datos personal=
+es de nuestros clientes o de quienes se interesan por nuestros productos y =
+servicios. Por eso queremos que puedas consultar en cualquier momento la in=
+formaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica co=
+mo cliente de Andbank/MyInvestor en este enlace. (https://myinvestor.es/leg=
+al/politica-privacidad/ )
+
+https://hs-4268397.s.hubspotemail.net/hs/preferences-center/es/page?data=3D=
+W2nXS-N30h-zCW2vw7GV2vZlQFW1Y-nbF2FztfqW2Wv_Mv1BHCsJW2zP8BZ1BFxfCW3P8LcM2CN=
+7DVW2MMP3S3zdWp2W4hdVyJ213HQdW47R6rs2FHMnDW2zPZlw1BfJzHW211CJn1Sjsh_W4psH-m=
+3GYyb2W3SSKQJ4hrjjqW1L6fkP34HrqkW45VHb54pjPB2W4tD55J1ZtmrZW3ZsGh22WyTN_W1Xr=
+6_X32s2m0W3M5Cqm34fyn-W3XMh761Z6cl0W3R5BJN4ry331W21s6K521nk8YW2MNC3w4kcp6LW=
+34wC4v3bg-8JW1Bg8dP2zYY_YW3g02MD3QCyLmW3bCqVc2nSkvjW38c0d22KQntJW3j0b1Q1Qlh=
+YYW4tnzqJ3S__wNW2qPDG42YfwMCW4fsk0y3R41flW219brf32mBFFW2zxWXl4fK06BW2MlDFX3=
+_w1CWW2zXKnx3d2d7kW1V8h_t1QgWndW2Ws-Pp2RxDcFW1QkpjZ3GM2SjW3SHBm13BMW88W2szJ=
+Nr3ST6wwW49KTHv2zWqSwW2CHxQr3QPy1vW3gvbP22KWPXsW34gldr3C90t9W24SDWV2Tghq4W3=
+dfZzv3ghQ14W2z-F7T3yQ8RbW217vpQ3bfMMMW4mj9Np3Vz-KpW2TKXVg3Z_VJ0W2qXGP1345_f=
+tW43PT8y3DKBRnW3SByDV367rQrW34zZyt3g8Kq7W3byx-v2Tt6bcW3gs47h34kC-2W3jct6J2t=
+2YWbW1XqHqy2p3Mtp0
+
+MyInvestor Banco S.A., C/ Columela, 8, Madrid, Espa=C3=B1a 28001, Espa=C3=
+=B1a
+------=_Part_682494_1629592597.1780415451538
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www=
+.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3=
+.org/1999/xhtml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:=
+v=3D"urn:schemas-microsoft-com:vml" lang=3D"es"><head>
+    <title>Rentabilidad de tu cartera en mayo 2026</title>
+    <meta property=3D"og:title" content=3D"Rentabilidad de tu cartera en ma=
+yo 2026">
+    <meta name=3D"twitter:title" content=3D"Rentabilidad de tu cartera en m=
+ayo 2026">
+   =20
+   =20
+   =20
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:cont=
+ent-box !important;box-sizing:content-box !important;vertical-align:middle}=
+.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px=
+ 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px=
+}.hs-breadcrumb-menu-divider:before{content:'=E2=80=BA';padding-left:10px}.=
+hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 2=
+0px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:n=
+one;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1p=
+x, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;w=
+idth:1px}
+</style>
+<!-- $$__SECOND_PASS_CSS_HEAD__$$ -->
+    <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    <w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+      <w:DontUseAdvancedTypographyReadingMail/>
+    </w:WordDocument>
+  </xml>
+ =20
+  <style>
+    ul > li {
+      text-indent: -1em;
+    }
+  </style>
+<![endif]-->
+<!--[if mso]>
+<style type=3D"text/css">
+ body, td {font-family: Arial, Helvetica, sans-serif;}
+ .hse-body-wrapper-table {background-color: #EAF0F6;}
+</style>
+<![endif]-->
+<!--[if mso | IE]>
+  <style type=3D"text/css">
+    .hse-column-container { border: none !important; padding: 0 !important;=
+ }
+  </style>
+<![endif]-->
+   =20
+     =20
+ =20
+ =20
+   =20
+  <meta name=3D"generator" content=3D"HubSpot"><meta property=3D"og:url" co=
+ntent=3D"https://myinvestor-4268397.hs-sites.com/-temporary-slug-46d9b732-b=
+745-4e47-a9ed-a689b670c550"><meta name=3D"robots" content=3D"noindex,follow=
+"><!--[if !((mso)|(IE))]><!-- --><style type=3D"text/css">@media only scree=
+n and (max-width:639px){img.stretch-on-mobile,.hs_rss_email_entries_table i=
+mg,.hs-stretch-cta .hs-cta-img{height:auto !important;width:100% !important=
+}
+.display_block_on_small_screens{display:block}.hs_padded{padding-left:20px =
+!important;padding-right:20px !important}
+.hs-hm,table.hs-hm{display:none}.hs-hd{display:block !important}table.hs-hd=
+{display:table !important}
+}@media only screen and (max-width:639px){.hse-border-m{border-left:1px sol=
+id #eaf0f6 !important;border-right:1px solid #eaf0f6 !important;box-sizing:=
+border-box}
+.hse-border-bottom-m{border-bottom:1px solid #eaf0f6 !important}.hse-border=
+-top-m{border-top:1px solid #eaf0f6 !important}
+.hse-border-top-hm{border-top:none !important}.hse-border-bottom-hm{border-=
+bottom:none !important}
+}.moz-text-html .hse-column-container{max-width:600px !important;width:600p=
+x !important}
+.moz-text-html .hse-column{display:table-cell;vertical-align:top}.moz-text-=
+html .hse-section .hse-size-4{max-width:200px !important;width:200px !impor=
+tant}
+.moz-text-html .hse-section .hse-size-12{max-width:600px !important;width:6=
+00px !important}
+@media only screen and (min-width:640px){.hse-column-container{max-width:60=
+0px !important;width:600px !important}
+.hse-column{display:table-cell;vertical-align:top}.hse-section .hse-size-4{=
+max-width:200px !important;width:200px !important}
+.hse-section .hse-size-12{max-width:600px !important;width:600px !important=
+} }@media only screen and (max-width:639px){.hse-body-wrapper-td{padding-to=
+p:20px !important}
+#section-0 .hse-column-container{padding-top:0px !important;padding-bottom:=
+0px !important}
+#section-0 .hse-column-container{background-color:#fff !important} }@media =
+only screen and (max-width:639px){ #section-1 .hse-column-container{padding=
+-top:0px !important;padding-bottom:20px !important}
+#section-1 .hse-column-container{background-color:#fff !important} }@media =
+only screen and (max-width:639px){ #section-5 .hse-column-container{padding=
+-top:0px !important;padding-bottom:0px !important}
+#section-5 .hse-column-container{background-color:#f5f5f5 !important} }@med=
+ia only screen and (max-width:639px){.hse-body-wrapper-td{padding-bottom:20=
+px !important}
+#section-6 .hse-column-container{padding-top:20px !important;padding-bottom=
+:20px !important;background-color:transparent !important}
+#section-6 .hse-column-container{background-color:transparent !important} }=
+</style><!--<![endif]--><style type=3D"text/css">#hs_body #hs_cos_wrapper_m=
+ain a[x-apple-data-detectors]{color:inherit !important;text-decoration:none=
+ !important;font-size:inherit !important;font-family:inherit !important;fon=
+t-weight:inherit !important;line-height:inherit !important}
+a{text-decoration:underline}p{margin:0}body{-ms-text-size-adjust:100%;-webk=
+it-text-size-adjust:100%;-webkit-font-smoothing:antialiased;moz-osx-font-sm=
+oothing:grayscale}
+table{border-spacing:0;mso-table-lspace:0;mso-table-rspace:0}table,td{borde=
+r-collapse:collapse}
+img{-ms-interpolation-mode:bicubic}p,a,li,td,blockquote{mso-line-height-rul=
+e:exactly}
+.ShadowHTML p,.sh-modified-inline p{margin:0}</style></head>
+  <body id=3D"hs_body" bgcolor=3D"#ffffff" style=3D"font-family:Arial, sans=
+-serif; font-size:15px; color:#23496d; word-break:break-word; width:100% !i=
+mportant; -webkit-text-size-adjust:100%!important; -ms-text-size-adjust:100=
+%!important; margin:0; padding:0; background-color:#ffffff">
+    <div id=3D"preview_text" style=3D"display:none;font-size:1px;color:#EAF=
+0F6;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;=
+" lang=3D"es">As=C3=AD ha sido la rentabilidad de tu cartera en mayo 2026=
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD &nbsp;
+</div>
+   =20
+<!--[if gte mso 9]>
+<v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fill=3D"t">
+    <v:fill type=3D"tile" size=3D"100%,100%" color=3D"#ffffff"/>
+</v:background>
+<![endif]-->
+    <div class=3D"hse-body-background" lang=3D"es" style=3D"background-colo=
+r:#eaf0f6" bgcolor=3D"#eaf0f6">
+      <table role=3D"presentation" class=3D"hse-body-wrapper-table" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"margin:0; padding:0; width:100% !impo=
+rtant; min-width:320px !important; height:100% !important" width=3D"100%" h=
+eight=3D"100%">
+        <tbody><tr>
+          <td class=3D"hse-body-wrapper-td" valign=3D"top" style=3D"font-fa=
+mily:Arial, sans-serif; font-size:15px; color:#23496d; word-break:break-wor=
+d; padding-top:20px; padding-bottom:20px">
+            <div id=3D"hs_cos_wrapper_main" class=3D"hs_cos_wrapper hs_cos_=
+wrapper_widget hs_cos_wrapper_type_dnd_area" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"dnd_area">  <div id=3D"section-0" class=3D"hse-section h=
+se-section-first" style=3D"padding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#ffffff" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-0-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module-0-0-0" class=3D"hs_cos_wrapper hs_cos_wr=
+apper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size=
+: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-=
+hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"presentat=
+ion" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Arial, sans-serif; color:#23496d; word-break:break-word; text-align=
+:center; padding:24px; font-size:0px">
+        <img alt=3D"Frame 1055-1" src=3D"https://hs-4268397.f.hubspotemail.=
+net/hub/4268397/hubfs/Frame%201055-1.png?width=3D370&amp;upscale=3Dtrue&amp=
+;name=3DFrame%201055-1.png" style=3D"outline:none; text-decoration:none; ma=
+x-width:100%; font-size:16px" width=3D"185" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:20px"><div id=3D"hs_cos_wrapper_module-0-0-2" class=3D"hs_c=
+os_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color=
+: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-general-t=
+ype=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapper_module=
+-0-0-2_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_=
+rich_text" style=3D"color: inherit; font-size: inherit; line-height: inheri=
+t;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_text"><p s=
+tyle=3D"line-height:175%; text-align:left; font-weight:bold" align=3D"left"=
+><span style=3D"color: #000000;"><span style=3D"font-size: 30px;">Aqu=C3=AD=
+ tienes los datos de tu <span style=3D"color: #ce28a3;">cartera</span></spa=
+n><span style=3D"color: #ce28a3;"> <span style=3D"font-size: 30px;">BLUE</s=
+pan></span></span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-1" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#ffffff; padding-bottom:20px" bgc=
+olor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;padding-bottom:20px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-1-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:b=
+reak-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module-1-0-0" class=
+=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=
+=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-=
+general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapp=
+er_module-1-0-0_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrap=
+per_type_rich_text" style=3D"color: inherit; font-size: inherit; line-heigh=
+t: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_t=
+ext"><p style=3D"line-height:175%"><span style=3D"color: #000000;">Te remit=
+imos los datos de tu cartera a<span style=3D"font-weight: bold;"> 31 de may=
+o de 2026</span>.</span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1780045621395" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#ffffff" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column_1780045621395_0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module_17800456540591" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module">
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-U=
+TF-8">
+    <title>Plantilla</title>
+    <style type=3D"text/css">
+        /*OUTLOOK*/
+        .ExternalClass {
+            width: 100%;
+        }
+        .ExternalClass,
+        .ExternalClass p,
+        .ExternalClass span,
+        .ExternalClass font,
+        .ExternalClass td,
+        .ExternalClass div {
+            line-height: 100%;
+        }
+        #outlook a {
+            padding: 0;
+        }
+        table {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+        }
+        /*OSX / iOS*/
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+        body {
+            width: 100% !important;
+            -webkit-text-size-adjust: 100% !important;
+            /*OSX / iOS*/
+            -ms-text-size-adjust: 100% !important;
+            /*Windows Mobile*/
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+        }
+        a,
+        a:link,
+        a:visited,
+        a:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+        .ocultar-en-escritorio {
+            display: none !important;
+        }
+        /*WORD BREAK*/
+        td {
+            word-break: normal !important;
+            border-collapse: collapse !important;
+            white-space: normal !important;
+        }
+        td span {
+            word-break: normal !important;
+            white-space: normal !important;
+        }
+        .table-responsive {
+            display: inline-block;
+        }
+        /*MEDIA QUERIES*/
+        @media only screen and (max-width: 580px) {
+            .ocultar-en-escritorio {
+                display: inline !important;
+                width: auto !important;
+                max-height: inherit !important;
+                overflow: visible !important;
+                float: none !important;
+                height: 0px !important;
+            }
+            table {
+                width: 100% !important;
+            }
+            .btn {
+                width: auto !important;
+            }
+            .tabla-left {
+                display: inline-block;
+                width: 100% !important;
+            }
+            .tabla-left img {
+                display: inline-block;
+                width: 100% !important;
+                height: auto !important;
+            }
+            .tabla-left2 {
+                display: inline-block;
+                width: 100% !important;
+            }
+            .tabla-left2 img {
+                display: inline-block;
+                width: auto !important;
+                text-align: center !important;
+                height: auto !important;
+            }
+            .ocultar-en-movil {
+                display: none !important;
+            }
+            .center {
+                text-align: center !important;
+            }
+            .padding {
+                padding: 0 !important;
+            }
+            .col-padding {
+                padding: 0 0 24px 0 !important;
+            }
+            .tabla-left .img-logo {
+                width: 100px !important;
+            }
+            .th-center {
+                text-align: center !important;
+            }
+        }
+    </style>
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1, maximum-scale=3D1">
+    <!--tabla contenedora-->
+    <table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"background-color: #FFFFFF">
+        <!-- 1COL -->
+       =20
+        <tbody><tr>
+            <td style=3D"font-family:Arial, sans-serif; font-size:15px; col=
+or:#23496d; word-break:break-word; padding:24px">
+                <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" style=3D"background-color: #F1F1F1;border-radius: 16px;">
+                    <tbody><tr>
+                        <td width=3D"100%" style=3D"font-family:Arial, sans=
+-serif; font-size:15px; color:#23496d; word-break:break-word">
+                            <table width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0">
+                                <tbody><tr>
+                                    <!--columna 1-->
+                                    <th width=3D"100%" class=3D"tabla-left"=
+ align=3D"center" style=3D"text-align: center;">
+                                        <table border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" role=3D"none" width=3D"100%">
+                                           =20
+                                            <tbody><tr align=3D"left">
+                                                <td align=3D"left" style=3D=
+"font-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:b=
+reak-word">
+                                                   =20
+                                                </td>
+                                            </tr>
+                                           =20
+                                        </tbody></table>
+                                        <table border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" role=3D"none" width=3D"100%">
+                                            <tbody><tr>
+                                                <td style=3D"font-family:Ar=
+ial, sans-serif; font-size:15px; color:#23496d; word-break:break-word; padd=
+ing:16px">
+                                                    <span style=3D"margin: =
+0; text-align: center"><div id=3D"hs_cos_wrapper_module_17800456540591_" cl=
+ass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_rich_text" =
+style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs=
+-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_text"><h1 style=3D"ma=
+rgin:0; line-height:175%; font-size:28px"><span style=3D"font-size: 16px; f=
+ont-family: Arial, sans-serif; font-weight: bold; color: #282828; line-heig=
+ht: 150%;">VALOR DE TU CARTERA&nbsp;</span></h1>
+<h1 style=3D"margin:0; line-height:175%; font-size:28px"><span style=3D"fon=
+t-family: Arial, sans-serif; font-weight: bold; color: #282828; line-height=
+: 150%;"><span style=3D"font-size: 48px; font-family: 'Open Sans', Arial, s=
+ans-serif;"><span style=3D"color: #ce28a3;">1.305 </span></span></span><spa=
+n style=3D"font-size: 16px; font-family: Arial, sans-serif; font-weight: bo=
+ld; color: #282828; line-height: 150%;"><span style=3D"font-size: 48px; fon=
+t-family: Open Sans, Arial, sans-serif; font-weight: bold; color: #ce28a3; =
+line-height: 133%;">=E2=82=AC</span></span></h1></div></span>
+                                                </td>
+                                            </tr>
+                                           =20
+                                        </tbody></table>
+                                    </th>
+                                    <!--Fin columna 1-->
+                                </tr>
+                            </tbody></table>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </td>
+        </tr>
+        <!-- 2COL -->
+       =20
+    </tbody></table>
+    <!--Fin tabla contenedora-->
+</div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1780045738896" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#ffffff" bgcolor=3D"#ffffff">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:200px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"200" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:200px">
+<![endif]-->
+<div id=3D"column_1780045738896_0" class=3D"hse-column hse-size-4">
+  <div id=3D"hs_cos_wrapper_module_17800457388566" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-UTF=
+-8">
+  <title>Plantilla</title>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1, maximum-scale=3D1">
+  <!--tabla contenedora-->
+  <table width=3D"100%" align=3D"center" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" style=3D"background: ; background-color: ; width: 100%;max-w=
+idth: 600px">
+    <tbody><tr>
+      <td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23=
+496d; word-break:break-word; padding:16px">
+        <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0">
+          <tbody><tr>
+            <td width=3D"100%" style=3D"font-family:Arial, sans-serif; font=
+-size:15px; color:#23496d; word-break:break-word; border-collapse:separate;=
+ border-spacing:0; background-color:#f1f1f1; border:none; border-radius:8px=
+; vertical-align:top; padding:16px" bgcolor=3D"#f1f1f1" valign=3D"top">
+              <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0">
+                <tbody><tr>
+                  <td width=3D"100%" class=3D"tabla-left2" align=3D"center"=
+ style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; wor=
+d-break:break-word; text-align:center">
+                    <p style=3D"margin: 0; text-align: center"></p><div id=
+=3D"hs_cos_wrapper_module_17800457388566_" class=3D"hs_cos_wrapper hs_cos_w=
+rapper_widget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"rich_text"><h1 style=3D"margin:0; font-size:16px; line-h=
+eight:125%; text-align:center" align=3D"center"><span style=3D"font-family:=
+ Arial, sans-serif; color: #000000;">APORTACIONES </span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:20px; line-height:125%; text-align:center"=
+ align=3D"center"><span style=3D"color: #ce28a3;">0 =E2=82=AC</span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 14px;">En mayo<=
+/span></span></span></span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 12px;"><span st=
+yle=3D"font-weight: bold;">0&nbsp;=E2=82=AC</span> en 2026</span></span></s=
+pan></span></h1>
+<p style=3D"line-height:175%">&nbsp;</p>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:12px; line-height:133%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"color: #000000;">Cu=C3=A1nto dine=
+ro has invertido.</span></span></h1>
+<h1 style=3D"margin:0; font-size:12px; line-height:133%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"color: #000000;"> Aportaciones (=
+=E2=82=AC) menos Reembolsos (=E2=82=AC).</span></span></h1></div><p></p>
+                  </td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+        </tbody></table>
+      </td>
+    </tr>
+  </tbody></table>
+</div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+<!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:200px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"200" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:200px">
+<![endif]-->
+<div id=3D"column_1780045744276_0" class=3D"hse-column hse-size-4">
+  <div id=3D"hs_cos_wrapper_module_17800457468497" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-UTF=
+-8">
+  <title>Plantilla</title>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1, maximum-scale=3D1">
+  <!--tabla contenedora-->
+  <table width=3D"100%" align=3D"center" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" style=3D"background: ; background-color: ; width: 100%;max-w=
+idth: 600px">
+    <tbody><tr>
+      <td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23=
+496d; word-break:break-word; padding:16px">
+        <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0">
+          <tbody><tr>
+            <td width=3D"100%" style=3D"font-family:Arial, sans-serif; font=
+-size:15px; color:#23496d; word-break:break-word; border-collapse:separate;=
+ border-spacing:0; background-color:#f1f1f1; border:none; border-radius:8px=
+; vertical-align:top; padding:16px" bgcolor=3D"#f1f1f1" valign=3D"top">
+              <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0">
+                <tbody><tr>
+                  <td width=3D"100%" class=3D"tabla-left2" align=3D"center"=
+ style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; wor=
+d-break:break-word; text-align:center">
+                    <p style=3D"margin: 0; text-align: center"></p><div id=
+=3D"hs_cos_wrapper_module_17800457468497_" class=3D"hs_cos_wrapper hs_cos_w=
+rapper_widget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"rich_text"><p style=3D"font-size:16px; line-height:125%;=
+ text-align:center; font-weight:bold" align=3D"center"><span style=3D"font-=
+family: Arial, sans-serif; color: #000000;">GANANCIAS</span></p>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:20px; line-height:125%; text-align:center"=
+ align=3D"center"><span style=3D"color: #ce28a3;">43 =E2=82=AC</span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 14px;">En mayo<=
+/span></span></span></span></h1>
+<p style=3D"font-size:16px; line-height:125%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-family: Arial, sans-serif; c=
+olor: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"font-size: =
+16px; color: #000000;"><span style=3D"font-size: 12px;"><span style=3D"font=
+-weight: bold;">90&nbsp;=E2=82=AC</span> en 2026</span></span></span></span=
+></p>
+<p style=3D"font-size:16px; line-height:125%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-family: Arial, sans-serif; c=
+olor: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"font-size: =
+16px; color: #000000;"><span style=3D"font-size: 12px;"><span style=3D"font=
+-weight: bold;">151&nbsp;=E2=82=AC</span> desde inicio</span></span></span>=
+</span></p>
+<p style=3D"font-size:16px; line-height:125%; font-weight:normal; text-alig=
+n:center" align=3D"center">&nbsp;</p>
+<p style=3D"font-size:16px; line-height:100%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-size: 12px; color: #000000;"=
+>Cu=C3=A1nto se ha revalorizado tu dinero. </span></p>
+<p style=3D"font-size:16px; line-height:100%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-family: Arial, sans-serif; c=
+olor: #ce28a3;"><span style=3D"font-size: 12px; color: #000000;">Valor de t=
+u cartera (=E2=82=AC) menos Aportaciones (=E2=82=AC).</span></span></p></di=
+v><p></p>
+                  </td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+        </tbody></table>
+      </td>
+    </tr>
+  </tbody></table>
+</div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+<!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:200px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"200" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:200px">
+<![endif]-->
+<div id=3D"column_1780045744276_1" class=3D"hse-column hse-size-4">
+  <div id=3D"hs_cos_wrapper_module_17800457502078" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-UTF=
+-8">
+  <title>Plantilla</title>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1, maximum-scale=3D1">
+  <!--tabla contenedora-->
+  <table width=3D"100%" align=3D"center" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" style=3D"background: ; background-color: ; width: 100%;max-w=
+idth: 600px">
+    <tbody><tr>
+      <td style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23=
+496d; word-break:break-word; padding:16px">
+        <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0">
+          <tbody><tr>
+            <td width=3D"100%" style=3D"font-family:Arial, sans-serif; font=
+-size:15px; color:#23496d; word-break:break-word; border-collapse:separate;=
+ border-spacing:0; background-color:#f1f1f1; border:none; border-radius:8px=
+; vertical-align:top; padding:16px" bgcolor=3D"#f1f1f1" valign=3D"top">
+              <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0">
+                <tbody><tr>
+                  <td width=3D"100%" class=3D"tabla-left2" align=3D"center"=
+ style=3D"font-family:Arial, sans-serif; font-size:15px; color:#23496d; wor=
+d-break:break-word; text-align:center">
+                    <p style=3D"margin: 0; text-align: center"></p><div id=
+=3D"hs_cos_wrapper_module_17800457502078_" class=3D"hs_cos_wrapper hs_cos_w=
+rapper_widget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"rich_text"><h1 style=3D"margin:0; font-size:16px; line-h=
+eight:125%; text-align:center" align=3D"center"><span style=3D"font-family:=
+ Arial, sans-serif; color: #000000;">RENTABILIDAD</span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:20px; line-height:125%; text-align:center"=
+ align=3D"center"><span style=3D"color: #ce28a3;">3,3 %</span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; text-align:center"=
+ align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 14px;">En mayo<=
+/span></span></span></span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center">&nbsp;</h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 12px;"><span st=
+yle=3D"font-weight: bold;">7,2&nbsp;%</span> en 2026</span></span></span></=
+span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center"><span style=3D"font-family: Arial, sa=
+ns-serif; color: #ce28a3;"><span style=3D"font-size: 30px;"><span style=3D"=
+font-size: 16px; color: #000000;"><span style=3D"font-size: 12px;"><span st=
+yle=3D"font-weight: bold;">15,7&nbsp;%</span>&nbsp;desde inicio</span></spa=
+n></span></span></h1>
+<h1 style=3D"margin:0; font-size:16px; line-height:125%; font-weight:normal=
+; text-align:center" align=3D"center">&nbsp;</h1>
+<p style=3D"font-size:16px; line-height:100%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-size: 12px; color: #000000;"=
+>Cu=C3=A1nto dinero has ganado o perdido por cada 100 =E2=82=AC invertidos.=
+ Beneficio (=E2=82=AC) entre </span></p>
+<p style=3D"font-size:12px; line-height:100%; font-weight:normal; text-alig=
+n:center" align=3D"center"><span style=3D"font-size: 16px; color: #000000;"=
+><span style=3D"font-size: 12px;">Saldo medio (=E2=82=AC).</span></span></p=
+></div><p></p>
+                  </td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+        </tbody></table>
+      </td>
+    </tr>
+  </tbody></table>
+</div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-5" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#f5f5f5" bgcolor=3D"#f5f5f5">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#f5f5f5">
+      <tr style=3D"background-color:#f5f5f5;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-5-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td style=3D"font-family:Arial, =
+sans-serif; font-size:15px; color:#23496d; word-break:break-word; padding:0=
+px 0px 32px"><div id=3D"hs_cos_wrapper_module-5-0-0" class=3D"hs_cos_wrappe=
+r hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit=
+; font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"wi=
+dget" data-hs-cos-type=3D"module"><table role=3D"none" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"vertical-align:top" width=3D"100%">
+  <tbody><tr>
+    <td align=3D"center" style=3D"font-family:Arial, sans-serif; color:#234=
+96d; font-size:0; word-break:break-word">
+      <p style=3D"font-size:1px;border-top:2px solid #ce28a3;width:100%;mar=
+gin:0 auto;"></p>
+      <!--[if mso]>
+        <table role=3D"none" align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"font-size:1px;border-top:2px solid #ce28a3;wid=
+th:600px;">
+          <tr>
+            <td style=3D"height:0;line-height:0">&nbsp;</td>
+          </tr>
+        </table>
+      <![endif]-->
+    </td>
+  </tr>
+</tbody></table></div></td></tr></tbody></table>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Arial, sans-serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module-5-0-1" class=3D=
+"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"=
+color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-gene=
+ral-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapper_m=
+odule-5-0-1_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_=
+type_rich_text" style=3D"color: inherit; font-size: inherit; line-height: i=
+nherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_text"=
+><h2 style=3D"margin:0; font-size:13px; line-height:150%"><span style=3D"co=
+lor: #000000;">Aviso Legal</span></h2>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #000000=
+;">Los datos de rentabilidades, aportaciones netas y beneficios de abril se=
+ refieren al periodo desde 01/05/2026 a 31/05/2026. Los datos de rentabilid=
+ades, aportaciones netas y beneficios de 2026 se refieren al periodo desde =
+31/12/2025 a 31/05/2026. Ten en cuenta que la valoraci=C3=B3n de tu cartera=
+ toma como referencia los valores liquidativos de los fondos de inversi=C3=
+=B3n del 28 de mayo de 2026. Contabilizamos como aportaci=C3=B3n el dinero =
+que se ha invertido en fondos. La parte que se queda en efectivo en tu cuen=
+ta pendiente de invertirse o para el pago de comisiones no se contabiliza e=
+n el dato de la aportaci=C3=B3n, pero s=C3=AD se tiene en consideraci=C3=B3=
+n para remunerar el saldo en cuenta al 0,75 % TAE, si has invertido 300 eur=
+os en productos seleccionados.</span></p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #000000=
+;">Las carteras de MyInvestor son un servicio de gesti=C3=B3n discrecional =
+de carteras prestado por MyInvestor Banco, S.A. y delegado en Andbank Wealt=
+h Management, SGIIC, S.A.U., inscrita en el Registro de la CNMV con el n=C3=
+=BAmero 237. La entidad depositaria de los fondos gestionados por Andbank W=
+ealth Management, SGIIC, S.A.U. en que invierten las carteras es Inversis B=
+anco, S.A., entidad bancaria sujeta a la supervisi=C3=B3n del Banco de Espa=
+=C3=B1a y de la Comisi=C3=B3n Nacional del Mercado de Valores e inscrita en=
+ el Registro Oficial de Bancos con el n=C3=BAmero 0232. C=C3=B3digo BIC: IN=
+VLESMM. Para contratar el servicio, el cliente deber=C3=A1 realizar en todo=
+ caso el correspondiente Test de Idoneidad y firmar el contrato de gesti=C3=
+=B3n discrecional con MyInvestor Banco, S.A.</span></p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #000000=
+;">Toda inversi=C3=B3n en mercados financieros conlleva un riesgo, incluido=
+ el potencial riesgo de p=C3=A9rdida del capital invertido o el de ausencia=
+ de rentabilidad. El nivel de riesgo y la informaci=C3=B3n de cada uno de l=
+os Fondos de Inversi=C3=B3n comercializados por MyInvestor est=C3=A1 detall=
+ado en el Folleto Informativo o Documento de Datos Fundamentales para el In=
+versor (DFI) de cada uno de los Fondos de Inversi=C3=B3n, disponible en la =
+p=C3=A1gina web de MyInvestor y en la p=C3=A1gina web de la Comisi=C3=B3n N=
+acional del Mercado de Valores (<span style=3D"color: #1c6fc9;"><a href=3D"=
+https://cnmv.es/" target=3D"_blank" style=3D"color:#1c6fc9" rel=3D"noopener=
+" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"cQKX2HG3">www.cnmv.es</a></sp=
+an>). Rentabilidades pasadas no garantizan rentabilidades futuras.</span></=
+p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"font-weight: b=
+old; color: #000000;">Sobre MyInvestor</span></p>
+<p style=3D"font-size:12px; line-height:125%"><br><span style=3D"color: #28=
+2828;"><span style=3D"font-weight: bold;">MyInvestor es un neobanco experto=
+ en inversi=C3=B3n.</span> Est=C3=A1 supervisado por el Banco de Espa=C3=B1=
+a y la Comisi=C3=B3n Nacional del Mercado de Valores. Tus ahorros est=C3=A1=
+n garantizados por el Fondo de Garant=C3=ADa de Dep=C3=B3sitos Espa=C3=B1ol=
+.</span></p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #282828=
+;">Puedes consultar todos los detalles de nuestros productos en <a href=3D"=
+https://myinvestor.es" rel=3D"noopener" style=3D"color:#00a4bd" data-hs-lin=
+k-id=3D"0" data-hs-link-id-v2=3D"jAaziEAF" target=3D"_blank">myinvestor.es<=
+/a></span></p>
+<p style=3D"font-size:12px; line-height:125%">&nbsp;</p>
+<p style=3D"font-size:12px; line-height:125%"><span style=3D"color: #282828=
+;">En MyInvestor nos tomamos muy en serio el tratamiento de los datos perso=
+nales de nuestros clientes o de quienes se interesan por nuestros productos=
+ y servicios. Por eso queremos que puedas consultar en cualquier momento la=
+ informaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que le aplica=
+ como cliente de Andbank/MyInvestor <a href=3D"https://myinvestor.es/legal/=
+politica-privacidad/" rel=3D"noopener" style=3D"color:#00a4bd" data-hs-link=
+-id=3D"0" data-hs-link-id-v2=3D"dnw/g0gv" target=3D"_blank">en este enlace.=
+</a></span></p>
+<p style=3D"font-size:12px; line-height:175%">&nbsp;</p></div></div></td></=
+tr></tbody></table>
+<div id=3D"hs_cos_wrapper_module-5-0-2" class=3D"hs_cos_wrapper hs_cos_wrap=
+per_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size: =
+inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs=
+-cos-type=3D"module"><div style=3D"display:none;opacity:0;color:#f5f5f5;vis=
+ibility:hidden;font-size:0">
+https://hs-4268397.s.hubspotemail.net/hs/preferences-center/es/page?data=3D=
+W2nXS-N30h-zCW2vw7GV2vZlQFW1Y-nbF2FztfqW2Wv_Mv1BHCsJW2zP8BZ1BFxfCW3P8LcM2CN=
+7DVW2MMP3S3zdWp2W4hdVyJ213HQdW47R6rs2FHMnDW2zPZlw1BfJzHW211CJn1Sjsh_W4psH-m=
+3GYyb2W3SSKQJ4hrjjqW1L6fkP34HrqkW45VHb54pjPB2W4tD55J1ZtmrZW3ZsGh22WyTN_W1Xr=
+6_X32s2m0W3M5Cqm34fyn-W3XMh761Z6cl0W3R5BJN4ry331W21s6K521nk8YW2MNC3w4kcp6LW=
+34wC4v3bg-8JW1Bg8dP2zYY_YW3g02MD3QCyLmW3bCqVc2nSkvjW38c0d22KQntJW3j0b1Q1Qlh=
+YYW4tnzqJ3S__wNW2qPDG42YfwMCW4fsk0y3R41flW219brf32mBFFW2zxWXl4fK06BW2MlDFX3=
+_w1CWW2zXKnx3d2d7kW1V8h_t1QgWndW2Ws-Pp2RxDcFW1QkpjZ3GM2SjW3SHBm13BMW88W2szJ=
+Nr3ST6wwW49KTHv2zWqSwW2CHxQr3QPy1vW3gvbP22KWPXsW34gldr3C90t9W24SDWV2Tghq4W3=
+dfZzv3ghQ14W2z-F7T3yQ8RbW217vpQ3bfMMMW4mj9Np3Vz-KpW2TKXVg3Z_VJ0W2qXGP1345_f=
+tW43PT8y3DKBRnW3SByDV367rQrW34zZyt3g8Kq7W3byx-v2Tt6bcW3gs47h34kC-2W3jct6J2t=
+2YWbW1XqHqy2p3Mtp0
+</div></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-6" class=3D"hse-section hse-section-last" style=3D"pad=
+ding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; padding-bottom:20px; padding-top:20px">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation">
+      <tr>
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;padding-bottom:20px; padding-top:=
+20px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-6-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module-6-0-0" class=3D"hs_cos_wrapper hs_cos_wr=
+apper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size=
+: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-=
+hs-cos-type=3D"module"><table role=3D"presentation" class=3D"hse-footer hse=
+-secondary" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"fon=
+t-family:Arial, sans-serif; font-size:12px; line-height:135%; color:#23496d=
+; margin-bottom:0; padding:0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; font-size:15px; color:#23496d; word-break:break-word; text-align:cen=
+ter; margin-bottom:0; line-height:135%; padding:10px 20px">
+        <p style=3D"font-family:Arial, sans-serif;font-size:12px;font-weigh=
+t:normal;text-decoration:none;font-style:normal;color:#23496d">
+          MyInvestor Banco S.A., C/ Columela, 8, Madrid, Espa=C3=B1a 28001,=
+ Espa=C3=B1a
+        </p>
+       =20
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div></div>
+          </td>
+        </tr>
+      </tbody></table>
+    </div>
+ =20
+<img src=3D"https://cw5Pp04.na1.hubspotlinks.com/Cto/S+113/cw5Pp04/VWCVZ33y=
+WKrDW8RD6wn8G_vPMW5n2k0f5PQmfqW1vWRc48fYJCg2cY1" alt=3D"" width=3D"1" heigh=
+t=3D"1" border=3D"0" style=3D"display:none!important;min-height:1px!importa=
+nt;width:1px!important;border-width:0!important;margin-top:0!important;marg=
+in-bottom:0!important;margin-right:0!important;margin-left:0!important;padd=
+ing-top:0!important;padding-bottom:0!important;padding-right:0!important;pa=
+dding-left:0!important"></body></html>
+------=_Part_682494_1629592597.1780415451538--
+

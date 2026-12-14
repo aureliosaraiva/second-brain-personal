@@ -1,0 +1,261 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:5146:b0:29f:191f:680a with SMTP id 6csp2733292rwj;
+        Sat, 27 Jun 2026 02:06:43 -0700 (PDT)
+X-Received: by 2002:a05:6402:268d:b0:691:2ef1:354c with SMTP id 4fb4d7f45d1cf-698368427a6mr1805707a12.27.1782551203618;
+        Sat, 27 Jun 2026 02:06:43 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782551203; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZK1wmKlEMLf5xhcD7g4NH7ETowJtr+L0OzBCNqFsCd15V1GoKnREHVYpQgF4Gn6y4F
+         lnrhPPLb6ZPR85UerVpx1Cx+pOI/F2qhmEZU278vIRrUdsL9Zxi+AuYx5WRuUqGb6YKj
+         1B/2z+HyZL9v3zXXqeXCceaquyj8uQD1992W3N26oG/OwXv+ypoRnqQmjTsuQ9I4Mscr
+         5KuGUiguljKCBs/pXcM2r5jH85wzmwz1YyQbSMr+RaJbagVSgQev/z3PZF3WTf/wKab6
+         2YCJHcaBzMd+MTUWtvD7By/d0L0E/9Kl4rpsGGUrBakITSFiAlLERlbdVrb6qp9QsDF1
+         Ndzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:auto-submitted:content-transfer-encoding:mime-version
+         :subject:message-id:to:reply-to:from:date:dkim-signature
+         :dkim-signature;
+        bh=7l6b+uV4lgmPEa9LDqfeY++HByfVgH5SMFJli+1HKjU=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=n4Bw4fMHndoW5EQ7tx7f7Qo9oHjUtBs82Mcd7W2zw9ruB1Cyby50eAD4r8H8GvSb+p
+         Uu3o94Tp5kU8hWf0y6mq8nxDPgNgjCtf79xvZUe/cwTUZTgH1goAjAWMvnFcEXBw2jv2
+         oCr3ap6v90K6bjldhs5YygYDv1XDLjDz65LjwrZfSgGPghqaQvjiBWEOBu3fxN1TvjvH
+         K1qttaSimxEmg/TS5Mjc8uuGVfC6pLbESQFDPMwXRQxYhVXopllJhdlzc18DaFmj7JEF
+         VS4o3cX1hqaa6dNiYjd+Wim+3IPoddgkvImbUFdz/MDQte3JIYCEZHoW9f/zJWWton85
+         cQmQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7 header.b="EAW/nNzY";
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=rpq9bqa6;
+       spf=pass (google.com: domain of 0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+Return-Path: <0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com>
+Received: from a89-130.smtp-out.eu-west-1.amazonses.com (a89-130.smtp-out.eu-west-1.amazonses.com. [54.240.89.130])
+        by mx.google.com with ESMTPS id 4fb4d7f45d1cf-6983ed2284bsi1261066a12.101.2026.06.27.02.06.43
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 27 Jun 2026 02:06:43 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) client-ip=54.240.89.130;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7 header.b="EAW/nNzY";
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=rpq9bqa6;
+       spf=pass (google.com: domain of 0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7; d=instructure.com;
+	t=1782551202;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EHxXKaqCsytHFQoDIKzF7UgrAMGyhCOJh3oVqc35yd4=;
+	b=EAW/nNzYQKSz67MW3wbo4Cwuc/lGZuQSCdBcfcKB+f9PdQHKoQ9OQRwREps1uPOM
+	+CTBa77eA1ynCR5Pg2u7wiMJ5xlYmzBsNHOdgpbOqdvxw4bboDoJNSjcWfB6bJ+VOQm
+	iCI8PsWW+OOJn0fELtA8A2e11oNZxB5puS06Eg9o=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1782551202;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=EHxXKaqCsytHFQoDIKzF7UgrAMGyhCOJh3oVqc35yd4=;
+	b=rpq9bqa6IK/MO8HC1wKVzRRs7J9NbVcvSZteagBmNlVWzlwrqBDyKZ0BzHR2R0oS
+	jCnnWTPIZxb6yPhpQ8YCX9zkUyHyGOE1vNxZOoSZtU+z/pz12hB0zexyXx6VGI796cJ
+	bOA5J0g37xZpiQWa5SOShrI8DjNbLTGmM3DWFuKY=
+X-On-bounce-route-to: notification-service-failures-dub-prod
+Date: Sat, 27 Jun 2026 09:06:42 +0000
+From: =?UTF-8?B?SUEgRkFMTCAyNSBNw7NkdWxvIDEwOiBURk0gRWRpY2nDs24gMDQ=?= <notifications@instructure.com>
+Reply-To: 
+	reply+46524d1aa123f8dd-17424~133097246-1782547552@eu.notifications.canvaslms.com
+To: aureliosaraiva@gmail.com
+Message-ID: <0102019f0854cc15-b99579a6-81d7-4354-9a79-40279867e9e7-000000@eu-west-1.amazonses.com>
+Subject: =?UTF-8?Q?Tarea_calificada:_Seguimiento_y_entrega_intermedia,_IA?=
+ =?UTF-8?Q?_FALL_25_M=C3=B3dulo_10:_TFM_Edici=C3=B3n_04?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_6a3f92a2bdc22_50116fb8443b9";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Auto-Submitted: auto-generated
+Feedback-ID: ::1.eu-west-1.CDFBpfQ07SahGQPZB7Ir4JqPGHM3SOPZFkMN2i69bek=:AmazonSES
+X-SES-Outgoing: 2026.06.27-54.240.89.130
+
+
+----==_mimepart_6a3f92a2bdc22_50116fb8443b9
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Su tarea Seguimiento y entrega intermedia ha sido calificada.
+
+calificado: 27 de Jun en 10:05
+
+
+Puede revisar la tarea aqu=C3=AD:
+https://campus.europaeducationgroup.es/courses/100702/assignments/913093/=
+submissions/94136
+
+
+
+
+
+
+________________________________________
+
+Ha recibido este mensaje de correo electr=C3=B3nico porque est=C3=A1 part=
+icipando en una o m=C3=A1s clases utilizando Canvas.  Para cambiar o desa=
+ctivar las notificaciones de correo electr=C3=B3nico, visite: =
+
+https://campus.europaeducationgroup.es/profile/communication
+
+
+----==_mimepart_6a3f92a2bdc22_50116fb8443b9
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html dir=3D"ltr" lang=3D"es">
+<head>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+  <style type=3D"text/css">
+/*
+Changes to font size (14->16) for smaller screens
+table[class=3Dbody] is the only selector that works for all vendors
+*/
+@media only screen and (max-width: 620px) {
+  table[class=3Dbody] p,
+  table[class=3Dbody] ul,
+  table[class=3Dbody] ol,
+  table[class=3Dbody] td,
+  table[class=3Dbody] span,
+  table[class=3Dbody] a {
+    font-size: 16px !important;
+  }
+  /* remove padding for mobile so no gray shows */
+  table[class=3Dbody] .bodycell {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  /* reduce padding from 20->10 for mobile */
+  table[class=3Dbody] .maincell {
+    padding: 10px !important;
+  }
+}
+/*
+ExternalClass fixes Outlook.com / Hotmail emails
+*/
+@media all {
+  .ExternalClass {
+    width: 100%;
+  }
+  .ExternalClass,
+  .ExternalClass p,
+  .ExternalClass span,
+  .ExternalClass font,
+  .ExternalClass td,
+  .ExternalClass div {
+    line-height: 100%;
+  }
+}
+  </style>
+</head>
+<!--
+background: white (could be gray)
+default sans serif fonts, 14px, 1.3, #444444
+vendor prefixes for Outlook (-ms) and iOS (-webkit)
+Margin is capitalized to fix Outlook.com
+-->
+<body class=3D"" style=3D"background-color:#ffffff; font-family:'Open San=
+s', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida Sans Unicode', T=
+ahoma, 'Sans Serif'; font-size:14px; color: #444444; line-height:1.3; Mar=
+gin:0; padding:0; -ms-text-size-adjust:100%; -webkit-font-smoothing:antia=
+liased; -webkit-text-size-adjust:100%;">
+
+  <!-- body: background table (if body has a color, this should match) --=
+>
+  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"body" =
+style=3D"border-collapse:separate; background-color:#ffffff; width:100%; =
+box-sizing:border-box; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+    <tr>
+      <!-- width and max-width so it can scale for mobile -->
+      <td class=3D"bodycell" style=3D"max-width:600px; width:100%; font-f=
+amily:'Open Sans', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida S=
+ans Unicode', Tahoma, 'Sans Serif'; font-size:14px; vertical-align:top; d=
+isplay:block; box-sizing:border-box; padding:10px; Margin:0 auto !importa=
+nt;">
+
+<!-- for older versions of Outlook that don't support max-width -->
+<!--[if (gte mso 9)|(IE)]>
+<table width=3D"600" align=3D"center" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0"><tr><td>
+<![endif]-->
+
+        <!-- main: white box for content -->
+        <table class=3D"main" style=3D"background:#fff; width:100%; borde=
+r-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">
+          <tr>
+            <td class=3D"maincell" style=3D"font-family:sans-serif; font-=
+size:14px; vertical-align:top; box-sizing:border-box; padding:20px;">
+
+                    =
+
+Su tarea Seguimiento y entrega intermedia ha sido calificada.
+
+<p>calificado: 27 de Jun en 10:05</p>
+
+
+<p></p>
+
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.main -->
+
+        <!-- logo: branding -->
+        <table class=3D"logo" style=3D"width:100%; box-sizing:border-box;=
+ border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">=
+
+          <tr>
+            <td class=3D"logocell" style=3D"text-align:center; vertical-a=
+lign:top; box-sizing:border-box; padding:10px;">
+              <img src=3D"https://du11hjcvx0uqb.cloudfront.net/dist/image=
+s/email_signature-d2c5880612.png" alt=3D"">
+            </td>
+          </tr>
+        </table>
+        <!-- /.logo -->
+
+        <!-- footer: gray text below main -->
+        <table class=3D"footer" style=3D"width:100%; box-sizing:border-bo=
+x; border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; =
+">
+          <tr>
+            <td class=3D"footercell" style=3D"font-family:sans-serif; fon=
+t-size:14px; vertical-align:top; color:#a8b9c6; font-size:12px; text-alig=
+n:center; padding:10px; box-sizing:border-box; ">
+
+                <a href=3D"https://campus.europaeducationgroup.es/courses=
+/100702/assignments/913093/submissions/94136">
+    Haga clic aqu=C3=AD para revisar la tarea
+  </a> &nbsp;|&nbsp;
+
+                <a href=3D"https://campus.europaeducationgroup.es/profile=
+/communication" style=3D"white-space: nowrap;">Actualice las configuracio=
+nes de sus notificaciones</a>
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.footer -->
+
+<!--[if (gte mso 9)|(IE)]>
+</td></tr></table>
+<![endif]-->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /.body -->
+
+</body>
+</html>
+
+----==_mimepart_6a3f92a2bdc22_50116fb8443b9--

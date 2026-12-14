@@ -1,0 +1,1067 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:1a97:b0:29f:191f:680a with SMTP id gm23csp112315rwb;
+        Thu, 18 Jun 2026 13:09:16 -0700 (PDT)
+X-Received: by 2002:a05:6000:1885:b0:457:ff13:b2a4 with SMTP id ffacd0b85a97d-4651bc7c10dmr779047f8f.3.1781813356308;
+        Thu, 18 Jun 2026 13:09:16 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781813356; cv=none;
+        d=google.com; s=arc-20240605;
+        b=dA1j8JMrcgyzs9yPftQ2Mj+J2vDgW93qoMvjqr0bWSCGgF8rhr0Zpd6RWbt1uwkQ9v
+         EPjKIgmpJxyv8F5mdT2JQQSzK+GcvaggtMo8iRSriHHQdnprSkc6haH/ocOkItQP2ORU
+         Ku6YHZ5BhxocWSF0fdUmBl0SUQr47kd4xEIGFMl0JEdCtL+JnMQgoyjzs+QGPZYb17vB
+         fHMifaaU3wObQmXSu12HIVSnqiWq4G7ol6QZ4mHBCfWGA2MNkseVewPYVMdDayifKBV7
+         5YkvdSEE6SbLSxygtrIjJsj4lOaS4JjT15EmkmIC/eOy1mucX+fPG5u7eUsJTODmCmno
+         qkYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:date:message-id:content-transfer-encoding:mime-version
+         :subject:to:from:dkim-signature:dkim-signature;
+        bh=kuxuoCCKpUaZYVpb/UbRSFpbmYtq9nkDN7kLoyYJ3SA=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=JuVrs0pOrJFXD7iNGHpfloF6fH0pA7q7/QWMcGQ9qudV6xs8sBEhmyIFf/PuPxKF9k
+         Urh2LdOqMreEmaaMzxp/mbfn7ykTXCtXq3nqCVK44uSVqV+Qgr/92OdzNZwwvmqAexae
+         1OWluzgT7wDiEEG/CCmAb4Sp5brUxaArYwL3poCDAbwE1TBB+eRn3sp/6ZI84iC8aX2J
+         0ETWcQN1Yi/oyzGdBxloFbP2af+/wtgthxQGNiUFm7BVta+KdstYcmCjjIUn/21jcy1i
+         3qzU38r9L/x2wekby2idXRNdqxxQosJc7g0qG2U/5Pq2M3tMJ3sNd79oQN9dbdkJ7DVj
+         Nhyg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@wise.com header.s=mriizrjk76ccxll4j6ckckpevf5xpb2j header.b=mKQ57w+n;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=KVxjK0Yw;
+       spf=pass (google.com: domain of 0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com designates 54.240.6.61 as permitted sender) smtp.mailfrom=0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wise.com
+Return-Path: <0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com>
+Received: from a6-61.smtp-out.eu-west-1.amazonses.com (a6-61.smtp-out.eu-west-1.amazonses.com. [54.240.6.61])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-4650d18bcd0si1032603f8f.222.2026.06.18.13.09.16
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 18 Jun 2026 13:09:16 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com designates 54.240.6.61 as permitted sender) client-ip=54.240.6.61;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wise.com header.s=mriizrjk76ccxll4j6ckckpevf5xpb2j header.b=mKQ57w+n;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=KVxjK0Yw;
+       spf=pass (google.com: domain of 0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com designates 54.240.6.61 as permitted sender) smtp.mailfrom=0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@mail.wise.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wise.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=mriizrjk76ccxll4j6ckckpevf5xpb2j; d=wise.com; t=1781813355;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=rLmzi2G/UchYrD2zh83j8hjdMIx9WPWPFlem0Csuwf4=;
+	b=mKQ57w+nCzTB5j155AbiAf9VWTSMLgyWVl/LrIXn86GRiEFSUDjE3NdMDzsQdv5X
+	tYXA6WbdgJ8+yVlp2c3gnFW17j+3swC5vDU4MyUlAtWMKFtHXqbbE/w11QqnlWoVERA
+	i3/gAIyZCXFPF66r3vjpU6HtSAFIyjNrUvUAgYFo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1781813355;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=rLmzi2G/UchYrD2zh83j8hjdMIx9WPWPFlem0Csuwf4=;
+	b=KVxjK0YwVxZkYX8ZOECrvijVgLkMPdAbjL8Z5h7MJ60YyXUDqf6Rhh4RsGFVHF3e
+	Y/3YSJAapAlXHqJKoMLDFwcCmYfvqv6E0eQJjfxUzM7dDQXpbqN0uaigkdf27yAv6eA
+	/AbmvuNXeLjvk5+Xoz1EBqHqWWlbhM55DhGsWc5c=
+From: Wise <noreply@wise.com>
+To: aureliosaraiva@gmail.com
+Subject: =?UTF-8?Q?We=E2=80=99ve_confirmed_your_information?=
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <0102019edc5a2579-10d19cc4-bc64-4309-affb-811e3fb5bde4-000000@eu-west-1.amazonses.com>
+Date: Thu, 18 Jun 2026 20:09:15 +0000
+Feedback-ID: ::1.eu-west-1.mm5NPSHhtqGV8xmTc+H48ekbFiBo7YChlSZtE09syLc=:AmazonSES
+X-SES-Outgoing: 2026.06.18-54.240.6.61
+
+<!doctype html>
+<html lang=3D"und" dir=3D"auto" xmlns=3D"http://www.w3.org/1999/xhtml" xmln=
+s:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:=
+office:office" style=3D"font-family: Inter, Averta, Helvetica, Arial; font-=
+weight: 400; color: #454745; font-size: 16px;">
+
+<head>
+  <title></title>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+
+  </style>
+  <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+  <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+  <!--[if !mso]><!-->
+  <link href=3D"https://wise.com/public-resources/assets/notification-servi=
+ce/fonts/inter-latin.css" rel=3D"stylesheet" type=3D"text/css">
+  <style type=3D"text/css">
+    @import url(https://wise.com/public-resources/assets/notification-servi=
+ce/fonts/inter-latin.css);
+
+  </style>
+  <!--<![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+  </style>
+  <style type=3D"text/css">
+    @media only screen and (max-width:479px) {
+      table.mj-full-width-mobile {
+        width: 100% !important;
+      }
+
+      td.mj-full-width-mobile {
+        width: auto !important;
+      }
+    }
+
+  </style>
+  <style type=3D"text/css">
+    body,
+    html {
+      font-family: Inter, Averta, Helvetica, Arial !important;
+      font-weight: 400;
+      font-size: 14px !important;
+      color: #454745;
+    }
+
+    a {
+      color: #163300 !important;
+      font-weight: 600;
+    }
+
+    a.text-slimmer {
+      font-weight: 400;
+    }
+
+    a:hover,
+    a:focus {
+      color: #0d1f00;
+    }
+
+    a:active {
+      color: #0e0f0c;
+    }
+
+    span.text-underline {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    span.text-body-bold {
+      font-size: 16px !important;
+      line-height: 24px !important;
+      color: #454745 !important;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: #80e142 !important;
+      border-color: #80e142 !important;
+      color: #0d1f00 !important;
+    }
+
+    .btn-primary:focus {
+      background-color: #80e142 !important;
+      border-color: #80e142 !important;
+      color: #0d1f00 !important;
+    }
+
+    .btn-primary:active {
+      background-color: #65cf21 !important;
+      border-color: #65cf21 !important;
+      color: #0e0f0c !important;
+    }
+
+    .btn-accent:hover {
+      background-color: #80e142 !important;
+      color: #0d1f00 !important;
+    }
+
+    .btn-accent:focus {
+      background-color: #80e142 !important;
+      border-color: #80e142 !important;
+      color: #0d1f00 !important;
+    }
+
+    .btn-accent:active {
+      background-color: #65cf21 !important;
+      border-color: #9fe870 !important;
+      color: #0e0f0c !important;
+    }
+
+    .btn-negative {
+      background-color: #a8200d !important;
+      border-color: #a8200d !important;
+      color: #fff !important;
+      transition: all .15s ease-in-out;
+    }
+
+    .btn-negative:active {
+      background-color: #761709 !important;
+      border-color: #761709 !important;
+      color: #fff !important;
+    }
+
+    .btn-negative:focus {
+      background-color: #8e1b0b !important;
+      border-color: #8e1b0b !important;
+      color: #fff !important;
+    }
+
+    .btn-negative:hover {
+      background-color: #8e1b0b !important;
+      border-color: #8e1b0b !important;
+      color: #fff !important;
+    }
+
+    .btn-secondary-negative {
+      background-color: #fff !important;
+      border-color: #a8200d !important;
+      color: #a8200d !important;
+      transition: all .15s ease-in-out;
+    }
+
+    .btn-secondary-negative:active {
+      background-color: #761709 !important;
+      border-color: #761709 !important;
+      color: #fff !important;
+    }
+
+    .btn-secondary-negative:focus {
+      background-color: #8e1b0b !important;
+      border-color: #8e1b0b !important;
+      color: #fff !important;
+    }
+
+    .btn-secondary-negative:hover {
+      background-color: #8e1b0b !important;
+      border-color: #8e1b0b !important;
+      color: #fff !important;
+    }
+
+    .text-body a {
+      color: #163300 !important;
+      text-decoration: underline !important;
+      font-weight: 600 !important;
+    }
+
+    .text-body a.btn {
+      text-decoration: none !important;
+    }
+
+    .btn-neutral:hover {
+      background-color: #16330037 !important;
+    }
+
+    .btn:active,
+    .btn:focus {
+      outline: 3px solid #163300;
+      outline-offset: 2px;
+    }
+
+    a[x-apple-data-detectors],
+    a[href^=3D"tel"],
+    a[href^=3D"sms"],
+    a[href^=3D"mailto"] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+
+      .logo-light-mode,
+      .logo-light-mode table,
+      .logo-light-mode img {
+        display: none !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .logo-dark-mode,
+      .logo-dark-mode table,
+      .logo-dark-mode img {
+        display: table !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+
+    @media only screen and (max-width: 576px) {
+      .logo-img>table {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .logo-img {
+        text-align: center;
+        text-align: -webkit-center;
+      }
+
+      .nav-image {
+        padding-top: 48px !important;
+        padding-bottom: 0px !important;
+      }
+
+      .code-text {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+
+      .code-text div {
+        font-size: 36px !important;
+        letter-spacing: 5px;
+      }
+
+      .text-footer div {
+        font-size: 12px !important;
+        line-height: 20px !important;
+      }
+
+      .hidden-xs {
+        display: none !important;
+      }
+
+      .location-image img {
+        width: 150px !important;
+        height: 150px !important;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .center-xs>div {
+        text-align: center !important;
+      }
+
+      .text-subheading>div {
+        font-size: 18px !important;
+      }
+
+      .left-edge.max221 img {
+        width: 111px !important;
+        height: 63px !important;
+      }
+
+      .icon-img>table {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .icon-img img {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body style=3D"font-family: Inter, Averta, Helvetica, Arial; font-weight: 4=
+00; color: #454745; word-spacing: normal; font-size: 16px;">
+  <div class=3D"body-wrapper" style lang=3D"und" dir=3D"auto"><div style=3D=
+"display:none!important;visibility:hidden;opacity:0;color:transparent;heigh=
+t:0;width:0;max-height:0;max-width:0;overflow:hidden;mso-hide:all;font-size=
+:1px;line-height:1px;">
+      Wise. Your account for the world's money
+    </div>
+    <div style=3D"display:none!important;visibility:hidden;opacity:0;color:=
+transparent;height:0;width:0;max-height:0;max-width:0;overflow:hidden;mso-h=
+ide:all;font-size:1px;line-height:1px;"> &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj; </div>
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" class=3D"main-container-outlook" role=3D"presentation" =
+style=3D"width:600px;" width=3D"600" bgcolor=3D"#F2F2F2" ><tr><td style=3D"=
+line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div class=3D"main-container" style=3D"background:#F2F2F2;background-co=
+lor:#F2F2F2;margin:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"background: #F2F2F2; background-color: #=
+F2F2F2; width: 100%; font-family: Inter, Averta, Helvetica, Arial;" width=
+=3D"100%" bgcolor=3D"#F2F2F2">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:0;text-align:c=
+enter;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><![endif]--> <!--[if mso | IE]><tr><td c=
+lass=3D"section-container-light-outlook nav-header-emails-outlook" width=3D=
+"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"section-container-light-outlook nav-header-emails-outlook" =
+role=3D"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffff=
+ff" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:ex=
+actly;"><![endif]-->
+              <div class=3D"section-container-light nav-header-emails" styl=
+e=3D"background: #ffffff; background-color: #ffffff; margin: 0px auto; max-=
+width: 600px; padding-top: 0px; font-family: Inter, Averta, Helvetica, Aria=
+l; font-size: 16px;">
+                <table align=3D"center" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"height: 70px; background: #fff=
+fff; background-color: #ffffff; width: 100%; font-family: Inter, Averta, He=
+lvetica, Arial;" width=3D"100%" height=3D"70" bgcolor=3D"#ffffff">
+                  <tbody>
+                    <tr>
+                      <td style=3D"direction:ltr;font-size:0px;padding:0;te=
+xt-align:center;">
+                        <!--[if mso | IE]><table role=3D"presentation" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"ve=
+rtical-align:middle;width:600px;" ><![endif]-->
+                        <div class=3D"mj-column-per-100 mj-outlook-group-fi=
+x" style=3D"text-align: left; direction: ltr; display: inline-block; vertic=
+al-align: middle; width: 100%; font-family: Inter, Averta, Helvetica, Arial=
+; font-size: 16px;">
+                          <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%" style=3D"font-family: Inter, Av=
+erta, Helvetica, Arial;">
+                            <tbody>
+                              <tr>
+                                <td style=3D"background-color:#ffffff;verti=
+cal-align:middle;padding:0;">
+                                  <table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"font-family: Inter, Averta, H=
+elvetica, Arial;" width=3D"100%">
+                                    <tbody>
+                                      <tr>
+                                        <td align=3D"middle" style=3D"font-=
+size:0px;padding:0px 0px 0px 0px;word-break:break-word;">
+                                          <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border-collapse: co=
+llapse; border-spacing: 0px; font-family: Inter, Averta, Helvetica, Arial;"=
+>
+                                            <tbody>
+                                              <tr>
+                                                <td style=3D"width:93px;">
+                                                  <img alt src=3D"https://w=
+ise.com/public-resources/assets/logos/wise-personal/logo.png" style=3D"bord=
+er:0;display:block;outline:none;text-decoration:none;height:21px;width:100%=
+;font-size:13px;" width=3D"93" height=3D"21">
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <!--[if mso | IE]></td></tr></table><![endif]-->
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table></td></tr><![endif]--> <m=
+j-section css-class=3D"p-y-0">
+                <mj-column>
+                  <mj-spacer height=3D"48px">
+                  </mj-spacer></mj-column>
+              </mj-section> <!--[if mso | IE]></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-container-light-outl=
+ook section-container-content-outlook" role=3D"presentation" style=3D"width=
+:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-=
+line-height-rule:exactly;"><![endif]-->
+    <div class=3D"section-container-light section-container-content" style=
+=3D"background-color: #ffffff; margin: 0px auto; max-width: 600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction: ltr; font-size: 0px; text-align: center=
+; padding: 0px 40px;" align=3D"center">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"left" class=3D"text-body" style=
+=3D"font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; =
+padding-right: 0px;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-=
+height: 24px; color: #454745;">
+                                  <p style=3D"margin: 0; font-size: 16px; f=
+ont-weight: 400; line-height: 22px;">
+                                    <mj-raw></mj-raw>
+                                    Hello Aurelio,
+                                    <mj-raw></mj-raw>
+                                  </p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+    <!-- <mj-section css-class=3D"section-container-light section-container=
+-content">
+  <mj-column>
+    <mj-text
+      css-class=3D"text-body"
+      font-size=3D"16px"
+      line-height=3D"24px"
+      font-family=3D"Inter, Averta, Helvetica, Arial"
+      padding=3D"0"
+    >
+      <p style=3D"-webkit-text-size-adjust:100%; text-size-adjust:100%; mar=
+gin:0;">
+        <mj-raw></mj-raw>
+        Hello Aurelio,
+        <mj-raw></mj-raw>
+      </p>
+    </mj-text>
+  </mj-column>
+</mj-section>
+
+
+<mj-section css-class=3D"section-container-light section-container-content"=
+>
+  <mj-column>
+    <mj-text css-class=3D"text-body" padding=3D"0">
+      <p style=3D"margin:0;">
+        <span style=3D"font-size:16px !important; line-height:24px !importa=
+nt; mso-line-height-rule:exactly;">
+          <mj-raw></mj-raw>
+          Hello Aurelio,
+          <mj-raw></mj-raw>
+        </span>
+      </p>
+    </mj-text>
+  </mj-column>
+</mj-section> -->
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" class=3D"section-container-light-outlook section-contai=
+ner-content-outlook p-b-4-outlook" role=3D"presentation" style=3D"width:600=
+px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line=
+-height-rule:exactly;"><![endif]-->
+    <div class=3D"section-container-light section-container-content p-b-4" =
+style=3D"background-color: #ffffff; margin: 0px auto; max-width: 600px; pad=
+ding-bottom: 32px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction: ltr; font-size: 0px; text-align: center=
+; padding: 0px 40px;" align=3D"center">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"left" class=3D"text-title p-t-3 =
+p-b-1" style=3D"font-size: 0px; padding: 0; word-break: break-word; padding=
+-left: 0px; padding-right: 0px; padding-bottom: 8px; padding-top: 24px;">
+                                <div style=3D"font-weight: 600; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 30px; line-=
+height: 34px; color: #0E0F0C;">
+                                  <h1 style=3D"margin: 0; line-height: 34px=
+; font-size: 26px; font-weight: 600;">We=E2=80=99ve confirmed a personal do=
+cument you sent us.</h1>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td align=3D"left" class=3D"text-body p-t-2 p=
+-b-0" style=3D"font-size: 0px; padding: 0; word-break: break-word; padding-=
+left: 0px; padding-right: 0px; padding-top: 16px; padding-bottom: 0px;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-=
+height: 24px; color: #454745;">
+                                  <p style=3D"margin: 0; font-size: 16px; f=
+ont-weight: 400; line-height: 22px;">Thanks for providing the information w=
+e requested.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td align=3D"left" class=3D"text-body p-t-2" =
+style=3D"font-size: 0px; padding: 0; word-break: break-word; padding-left: =
+0px; padding-right: 0px; padding-top: 16px;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-=
+height: 24px; color: #454745;">
+                                  <p style=3D"margin: 0; font-size: 16px; f=
+ont-weight: 400; line-height: 22px;">Uploaded more than one document? Keep =
+an eye on your inbox, we=E2=80=99ll let you know when the rest are confirme=
+d.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-container-content-ou=
+tlook section-container-light-outlook p-t-0-outlook" role=3D"presentation" =
+style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font=
+-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div class=3D"section-container-content section-container-light p-t-0" =
+style=3D"background-color: #ffffff; margin: 0px auto; max-width: 600px; pad=
+ding-top: 0px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction: ltr; font-size: 0px; text-align: center=
+; padding: 0px 40px;" align=3D"center">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"left" class=3D"text-body p-b-0" =
+style=3D"font-size: 0px; padding: 0; word-break: break-word; padding-left: =
+0px; padding-right: 0px; padding-bottom: 0px;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-=
+height: 24px; color: #454745;">Thanks,</div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td align=3D"left" class=3D"text-body p-t-3-p=
+x p-b-4" style=3D"font-size: 0px; padding: 0; word-break: break-word; paddi=
+ng-left: 0px; padding-right: 0px; padding-bottom: 32px; padding-top: 3px;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-=
+height: 24px; color: #454745;">The Wise team</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+    <!-- Inline background-colour to fix Outlook issues -->
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" class=3D"section-container-outlook section-container-co=
+ntent-outlook p-t-4-outlook p-b-4-outlook" role=3D"presentation" style=3D"w=
+idth:600px;" width=3D"600" bgcolor=3D"#163300" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div class=3D"section-container section-container-content p-t-4 p-b-4" =
+style=3D"background: #163300; background-color: #163300; margin: 0px auto; =
+max-width: 600px; padding-top: 32px; padding-bottom: 32px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"background:#163300;background-color:#163=
+300;width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction: ltr; font-size: 0px; text-align: center=
+; padding: 0px 40px;" align=3D"center">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"p-y-0-outlook" style=3D=
+"vertical-align:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix p-y-0" s=
+tyle=3D"font-size: 0px; text-align: left; direction: ltr; display: inline-b=
+lock; vertical-align: top; width: 100%; padding-top: 0px; padding-bottom: 0=
+px;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"background-color:#163300;vertical-align:=
+top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"center" class=3D"text-footer foo=
+ter text-white p-b-2" style=3D"font-size: 0px; padding: 0; word-break: brea=
+k-word; padding-left: 0px; padding-right: 0px; text-decoration: none; paddi=
+ng-bottom: 16px; color: #ffffff;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; lin=
+e-height: 20px; text-decoration: none; color: #ffffff;">
+                                  <p style=3D"margin: 0; text-decoration: n=
+one; color: #ffffff;"> <mj-raw></mj-raw>
+                                    Want to change what we get in touch abo=
+ut? Go to your <a class=3D'text-inverse text-slimmer' href=3D'https://api.w=
+ise.com/v1/notification-flow/messages/3cf69f86-62ce-4f69-8457-90c894688ab0/=
+deliveries/566b683a-7d69-4b13-a534-068cf9039724/linkClicks?name=3Dnotificat=
+ionPreferences&link=3DaHR0cHM6Ly93aXNlLmNvbS95b3VyLWFjY291bnQvZW1haWwjcHJlZ=
+mVyZW5jZXMtdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5Smxa=
+R2wwWVdKc1pVTmhkR1ZuYjNKcFpYTWlPbHNpVkZKQlRsTkdSVkpUSWl3aVFrRk1RVTVEUlZOZlF=
+VNUVYME5CVWtSVElpd2lVRkpQVFU5VVNVOU9RVXdpTENKVFZWSldSVmxUSWl3aVEwRk5VRUZKUj=
+A1VElsMHNJbWx6Y3lJNkluZHBjMlV0Ym05MGFXWnBZMkYwYVc5dUlpd2laWGh3SWpveE56ZzBOR=
+EExTXpVMUxDSjFjMlZ5U1dRaU9pSlVWem82TlRNM05EWTVOallpZlEuZUJibEZpd2g1bVJnbF9M=
+Z0RCMjdHbTRWdWg5aENRdXB0UmVCRkVXaFlodw&hash=3DB1077D2A685599EAEC80C086D5C81=
+860FC4C46F07611234C3B487B13F00210EF' style=3D'color:#9FE870 !important;text=
+-decoration:underline !important;font-weight:400;'>Notification Settings</a=
+>.
+                                    We can=E2=80=99t receive replies to thi=
+s email address. But if you=E2=80=99d like some support, please visit our <=
+a class=3D'text-inverse text-slimmer' href=3D'https://api.wise.com/v1/notif=
+ication-flow/messages/3cf69f86-62ce-4f69-8457-90c894688ab0/deliveries/566b6=
+83a-7d69-4b13-a534-068cf9039724/linkClicks?name=3DhelpCentre&link=3DaHR0cHM=
+6Ly93aXNlLmNvbS9oZWxw&hash=3D1C3F2BEBC1E9D48237868C103B8EA16F7C400EDE8D2D21=
+0E7B4DB16AFF19ECA2' style=3D'color:#9FE870 !important;text-decoration:under=
+line !important;font-weight:400;'>Help Centre</a>. <mj-raw></mj-raw>
+                                  </p>
+                                </div>
+                              </td>
+                            </tr>
+                            <!-- Brazil specific --> <tr>
+                              <td align=3D"center" class=3D"text-footer tex=
+t-white p-b-2" style=3D"font-size: 0px; padding: 0; word-break: break-word;=
+ padding-left: 0px; padding-right: 0px; padding-bottom: 16px; color: #fffff=
+f;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; lin=
+e-height: 20px; color: #ffffff;">
+                                  <p style=3D"margin: 0; color: #ffffff;">O=
+mbudsman: <a class=3D'text-inverse text-slimmer' href=3D'tel:08008782802' s=
+tyle=3D'color:#9FE870 !important;text-decoration:underline;font-weight:400;=
+'>0800 878 2802</a> | <a class=3D'text-inverse text-slimmer' href=3D'mailto=
+:ouvidoria@wise.com' style=3D'color:#9FE870 !important;text-decoration:unde=
+rline;font-weight:400;'>ouvidoria@wise.com</a>. Service from <span>Monday t=
+o Friday</span>, from 9am to 12pm (Bras=C3=ADlia time), except holidays.</p=
+>
+                                </div>
+                              </td>
+                            </tr> <tr>
+                              <td align=3D"center" class=3D"text-footer tex=
+t-white p-b-2" style=3D"font-size: 0px; padding: 0; word-break: break-word;=
+ padding-left: 0px; padding-right: 0px; padding-bottom: 16px; color: #fffff=
+f;">
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; lin=
+e-height: 20px; color: #ffffff;">
+                                  <p style=3D"margin: 0; color: #ffffff;">
+                                    <mj-raw></mj-raw>
+                                    <mj-raw></mj-raw>
+                                    By using our services, you agree to our=
+ <a href=3D'https://api.wise.com/v1/notification-flow/messages/3cf69f86-62c=
+e-4f69-8457-90c894688ab0/deliveries/566b683a-7d69-4b13-a534-068cf9039724/li=
+nkClicks?name=3DcustomerAgreements&link=3DaHR0cHM6Ly93aXNlLmNvbS90ZXJtcy1hb=
+mQtY29uZGl0aW9ucw&hash=3DAB58DE416EE19934A0E1221E5B82B56E65BF651A39E955A4F1=
+9C244EA3D770EF' class=3D'text-inverse text-slimmer' style=3D'color: #9FE870=
+ !important; text-decoration: underline; font-weight:400;'>customer agreeme=
+nts</a>.
+                                    <mj-raw></mj-raw> <mj-raw></mj-raw>
+                                  </p>
+                                </div>
+                              </td>
+                            </tr>
+                            <!-- India specific --><!-- Singapore specific =
+--><!-- Assets specific -->
+                            <tr>
+                              <td align=3D"center" class=3D"text-footer tex=
+t-white p-t-2" style=3D"font-size: 0px; padding: 0; word-break: break-word;=
+ padding-left: 0px; padding-right: 0px; padding-top: 16px; color: #ffffff;"=
+>
+                                <div style=3D"font-weight: 400; font-family=
+: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; lin=
+e-height: 20px; color: #ffffff;">
+                                  <p style=3D"margin: 0; color: #ffffff;">=
+=C2=A9 Wise 2026. All rights reserved.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" styl=
+e=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-siz=
+e:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div style=3D"margin:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:0;text-align:c=
+enter;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td style=3D"font-size:0px;padding:0;word-bre=
+ak:break-word;">
+                                <div style=3D"height:24px;line-height:24px;=
+">&#8202;</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" styl=
+e=3D"width:600px;" width=3D"600" bgcolor=3D"transparent" ><tr><td style=3D"=
+line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div style=3D"background:transparent;background-color:transparent;margi=
+n:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"background:transparent;background-color:=
+transparent;width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:0;text-align:c=
+enter;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"left" class=3D"zendesk-tag" styl=
+e=3D"font-size:0px;padding:0;word-break:break-word;">
+                                <div style=3D"font-family:Inter, Averta, He=
+lvetica, Arial;font-size:0px;line-height:24px;text-align:left;color:#fff0;"=
+>zdtag-nr-contact-form-sent</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" styl=
+e=3D"width:600px;" width=3D"600" bgcolor=3D"transparent" ><tr><td style=3D"=
+line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div style=3D"background:transparent;background-color:transparent;margi=
+n:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"background:transparent;background-color:=
+transparent;width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:0;text-align:c=
+enter;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td style=3D"vertical-align:top;padding:0;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style width=3D"100%">
+                          <tbody>
+                            <tr>
+                              <td align=3D"center" style=3D"font-size:0px;p=
+adding:0;word-break:break-word;">
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border=
+-spacing:0px;">
+                                  <tbody>
+                                    <tr>
+                                      <td style=3D"width:1px;">
+                                        <img alt src=3D"https://api.transfe=
+rwise.com/v1/notification-flow/messages/3cf69f86-62ce-4f69-8457-90c894688ab=
+0/deliveries/566b683a-7d69-4b13-a534-068cf9039724/open.gif" style=3D"border=
+:0;display:block;outline:none;text-decoration:none;height:1;width:100%;font=
+-size:13px;" width=3D"1" height=3D"1">
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </div>
+</body>
+
+</html>

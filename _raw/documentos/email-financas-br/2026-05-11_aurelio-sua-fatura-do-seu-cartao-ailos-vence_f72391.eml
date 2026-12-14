@@ -1,0 +1,893 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:7f96:b0:28d:14fb:3a23 with SMTP id c22csp1840670rwo;
+        Mon, 11 May 2026 06:24:23 -0700 (PDT)
+X-Received: by 2002:a05:7022:221f:b0:12a:71ab:8235 with SMTP id a92af1059eb24-131852d96fcmr10505242c88.6.1778505863263;
+        Mon, 11 May 2026 06:24:23 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778505863; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Ooa+4gmzoPexkrooMcvhZlRSQBYyQnhU9zc5gKUkAlQkMeVDap+5QUAnilu2clNumv
+         pmxTFyBT7QaLTifRXieop2Irv1jyJqog8cVo+4escF6a74Eq+OhtS7cSIw+gkJj/qJAF
+         wxqM71Okmizjz14F9OwJkk6AtswZZFjUtt2DZveBaWdhMcIAZoN+PkbwGU1m7VDP94Le
+         dcnBOLiqW7LMbF678BsIeEUpjb0Sd97vkA6hk9kvPlUlZJkm0XmrX+TdT6u78DKyC8H6
+         m00FxTpTM7FXAvNU2WF3yx+Vi/nl02dwJrhOC/oD+BNLfavifN8N/+zuQv0tdhavg2x8
+         O83A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:recipientaddressheader:recipientaddresshash
+         :list-unsubscribe-post:list-unsubscribe:to:reply-to:message-id
+         :subject:date:from:dkim-signature:dkim-signature;
+        bh=31+2GjM8E5mYp4EgUDvhbKvVGLfck3HXLIOZGNRRUew=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=LC1e1EibKhAGUxj+7XjetGFidFsvA2uHu0MRD59ZEN0EURBH1wgBJfunl93/DvRbiq
+         +ewPXqcckt0yYXna54mpDYuhIGPar44B5+h1J+tw76BavlMTes+1rk36+BH6wTTJpcc6
+         DZAHjJ9rO/uSUzJHNAiuh06AOS3TNlhH3bwC0X8h2bGwnBfsTiK//bVV3gxy4LVl9qUM
+         vmzAjokvE2qjsQeTqF15GPSkPhNastq6TGY4N22TjrTVSqCCeGKKxaNf5WXKnll4HokG
+         hYVbmYyBDkp1i4V1PfphYIQ9N2u8y9j8Av6bW7BXsG+H5CqVw2+f+1pWZFkCebcxyIPG
+         q+pg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@sistemaailos.coop.br header.s=samkey1 header.b=M9M3BgZc;
+       dkim=pass header.i=@sam.pb-dynmktg.com header.s=key1 header.b="LoIeeZv/";
+       spf=pass (google.com: domain of b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br designates 191.233.202.6 as permitted sender) smtp.mailfrom=b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=sistemaailos.coop.br
+Return-Path: <b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br>
+Received: from mail07.sam.pb-dynmktg.com (mail07.sam.pb-dynmktg.com. [191.233.202.6])
+        by mx.google.com with ESMTPS id a92af1059eb24-13278217257si37530845c88.22.2026.05.11.06.24.22
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 11 May 2026 06:24:23 -0700 (PDT)
+Received-SPF: pass (google.com: domain of b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br designates 191.233.202.6 as permitted sender) client-ip=191.233.202.6;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@sistemaailos.coop.br header.s=samkey1 header.b=M9M3BgZc;
+       dkim=pass header.i=@sam.pb-dynmktg.com header.s=key1 header.b="LoIeeZv/";
+       spf=pass (google.com: domain of b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br designates 191.233.202.6 as permitted sender) smtp.mailfrom=b-1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o@bouncing.sam.sistemaailos.coop.br;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=sistemaailos.coop.br
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=samkey1; d=sistemaailos.coop.br;
+ h=From:Date:Subject:Message-Id:Reply-To:To:List-Unsubscribe:
+ List-Unsubscribe-Post:MIME-Version:Content-Type;
+ bh=31+2GjM8E5mYp4EgUDvhbKvVGLfck3HXLIOZGNRRUew=;
+ b=M9M3BgZcwbFvzBWhKxjg+MXf4i0hMph2ZwqE3PqPcICZ445Rx4v3nJz/0Sh/Nd4RXWquWVirgnuL
+   KL4RmRks7Mg4AbtEZXBWwB43gXH4WCUs5TuIFhzxZlj0SrtCgm7mwtY/futtSEN4mQOrWoTQaAL7
+   TcpjHroIu024FKNfcOYV1rIOaSrrbJJQaJuK2Za0Hb7ZccW8AAIp96GgdU2QNv/Ae9oRW5U9UQBW
+   OTaYzB0uDvzU0BMbQ5EeLhej71tTGLyMV0M4hlA/Zn3SydEgi/0c0g44Pbpo4lv3PjVfqOdwBbAL
+   86l/hX6zgnIzrAt5LEcUpHlaCJyIaPtnOaSM1Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=key1; d=sam.pb-dynmktg.com;
+ h=From:Date:Subject:Message-Id:Reply-To:To:List-Unsubscribe:
+ List-Unsubscribe-Post:MIME-Version:Content-Type;
+ bh=31+2GjM8E5mYp4EgUDvhbKvVGLfck3HXLIOZGNRRUew=;
+ b=LoIeeZv/yE4X7UckVLNakc9OeeaG8vxP4/zw9EtOCcoAqSlMDxpdzyzMbGtgub4MRuRo95Hf8RTN
+   CLtbTaGNxylyZSXnLYY9M6gkHuGOOoesssQtmJ7bdnpIf4FdwzNmAyYf1nHkGCsbK1zXo7ftGSMo
+   ypXSAfiIqVgHJA8pvs0=
+From: =?utf-8?b?w5puaWxvcw==?= <UNILOS@sistemaailos.coop.br>
+Date: Mon, 11 May 2026 13:24:21 +0000
+Subject: AURELIO, sua fatura do seu
+ =?utf-8?q?Cart=C3=A3o_Ailos_vence_dia_=E2=80=8B11=2F05=2F2026?=
+Message-Id: <95EIX62L8TU4.SVOD6WLS7T4A1@bouncing.sam.sistemaailos.coop.br>
+Reply-To: noreply@sistemaailos.coop.br
+To: aureliosaraiva@gmail.com
+List-Unsubscribe: <https://public-sam.mkt.dynamics.com/api/v2.0/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/consent/preferences?contextId=5e982857-34ce-43ac-b442-e75686e70000>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-MS-Dynamics-Message-ID: 1_x7clupgu27ielcznby5advgy5u-w4cxckpyunsjmp61o
+X-MS-Dynamics-Instance: 6c2fsrrflarqa522hee8qqmfz0hfr2fhgj727a7azha2
+RecipientAddressHash: SNZ866VEAfNGfIcV4XvEWf6Od7E0GNtOXP2qZsk5tZk2_lV9B8wmyaPuerfmJhDfA1KHybPznBJ2WkKLembDfgMY2
+RecipientAddressHeader: YXVyZWxpb3NhcmFpdmFAZ21haWwuY29t
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=-C0vBA8rzwIt1DTTnjm359g=="
+
+--=-C0vBA8rzwIt1DTTnjm359g==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+
+--=-C0vBA8rzwIt1DTTnjm359g==
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3.=
+org/1999/xhtml" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:sc=
+hemas-microsoft-com:office:office"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<title>AURELIO, sua fatura do seu Cart=C3=A3o Ailos vence dia =E2=80=8B11/0=
+5/2026</title>
+<meta name=3D"referrer" content=3D"never">
+<meta name=3D"format-detection" content=3D"telephone=3Dno,date=3Dno,address=
+=3Dno,email=3Dno">
+<meta name=3D"x-apple-disable-message-reformatting">
+<style>p{margin:0;padding:0;line-height:125%;line-height:1.25;mso-line-heig=
+ht-rule:at-least}[dir=3Drtl],[dir=3Drtl] [align=3Dright] *{text-align:right=
+}[dir=3Drtl] [align=3Dleft] *{text-align:left}s span{text-decoration:line-t=
+hrough}u span{text-decoration:underline}.dividerWrapper p span{line-height:=
+0}ol,ul{margin-top:15px;margin-bottom:15px;line-height:125%;line-height:1.2=
+5;mso-line-height-rule:at-least;padding-inline-end:0;padding-inline-start:4=
+0px}p img{max-width:100%}a{text-decoration:none}u a{text-decoration:underli=
+ne}h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}h1,h2,h3,h4{margin=
+:0;line-height:125%;line-height:1.25}.imageWrapper a img{text-decoration:no=
+ne;border:0}th.columnContainer,th.inner{font-weight:400;text-align:left}[di=
+r=3Drtl] th.columnContainer,[dir=3Drtl] th.inner{font-weight:400;text-align=
+:right}img{max-width:100%!important}.hide-on-desktop-class{display:none}@me=
+dia only screen and (max-width:768px){.tbContainer{display:block!important}=
+a span{line-height:inherit!important}.multi table{table-layout:fixed;height=
+:auto!important}.multi td{width:auto!important;min-height:0!important}.mult=
+i tbody,.multi tbody tr,.multi tbody tr td,.multi tbody tr th,.outer tbody,=
+.outer tbody tr,.outer tbody tr td,.outer tbody tr th{display:block!importa=
+nt;box-sizing:border-box;height:auto!important;min-height:0!important}.wrap=
+-section .multi tbody,.wrap-section .multi tbody tr,.wrap-section .multi tb=
+ody tr td,.wrap-section .multi tbody tr th,.wrap-section .outer tbody,.wrap=
+-section .outer tbody tr,.wrap-section .outer tbody tr td,.wrap-section .ou=
+ter tbody tr th{width:100%!important}.wrap-section .outer{display:table}.wr=
+ap-section .multi tbody,.wrap-section .outer tbody{display:table-row-group}=
+.wrap-section .multi tbody tr,.wrap-section .outer tbody tr{display:table-r=
+ow}.wrap-section .multi tbody tr td,.wrap-section .multi tbody tr th,.wrap-=
+section .outer tbody tr td,.wrap-section .outer tbody tr th{display:table-c=
+ell}.wrap-section .multi tbody tr td .columnContainer,.wrap-section .multi =
+tbody tr th .columnContainer,.wrap-section .outer tbody tr td .columnContai=
+ner,.wrap-section .outer tbody tr th .columnContainer{display:inline}.wrap-=
+section .multi tbody tr td .inner,.wrap-section .multi tbody tr th .inner,.=
+wrap-section .outer tbody tr td .inner,.wrap-section .outer tbody tr th .in=
+ner{display:table-cell}.multi .inner{height:auto!important;min-height:0!imp=
+ortant}.tbContainer .inner{box-sizing:border-box}.outer{width:100%!importan=
+t}.tbContainer .columnContainer table{table-layout:fixed!important}.tbConta=
+iner .columnContainer>table{height:auto!important}.innerTable{min-height:0!=
+important}.no-wrap-section .outer{display:table!important;border-collapse:s=
+eparate!important}.no-wrap-section .multi table{height:100%!important}.no-w=
+rap-section .multi tbody,.no-wrap-section .outer tbody{display:table-row-gr=
+oup!important;width:100%!important}.no-wrap-section .multi tbody tr,.no-wra=
+p-section .outer tbody tr{display:table-row!important;width:100%!important}=
+.no-wrap-section .multi tbody tr td,.no-wrap-section .multi tbody tr th,.no=
+-wrap-section .outer tbody tr td,.no-wrap-section .outer tbody tr th{displa=
+y:table-cell!important}.no-wrap-section.columns-equal-class .outer tbody tr=
+ td,.no-wrap-section.columns-equal-class .outer tbody tr th{height:0!import=
+ant}.no-wrap-section .outer tbody tr td.inner,.no-wrap-section .outer tbody=
+ tr th.inner{width:100%!important;height:auto!important}a[x-apple-data-dete=
+ctors]{color:inherit!important;text-decoration:none!important;font-size:inh=
+erit!important;font-family:inherit!important;font-weight:inherit!important;=
+line-height:inherit!important}.hide-on-mobile-class{display:none!important}=
+.hide-on-desktop-class{display:block!important}.hide-on-desktop-class.hide-=
+on-mobile-class{display:none!important}}body{font-family:Arial,Verdana,sans=
+-serif;font-size:14px;color:#000;background-color:#fff}h1{color:#000;font-s=
+ize:34px;font-weight:400;font-family:Verdana,Arial,sans-serif;line-height:i=
+nherit;text-align:left;margin:0}h2{color:#333;font-size:24px;font-weight:40=
+0;font-family:sans-serif;line-height:inherit;text-align:left;margin:0}h3{co=
+lor:#000;font-size:16px;font-weight:400;font-family:Verdana,Arial,sans-seri=
+f;line-height:inherit;text-align:left;margin:0}p{font-family:Arial,Verdana,=
+sans-serif;font-size:14px;color:#000;line-height:inherit;font-weight:400;te=
+xt-align:left}a{font-family:Arial,Verdana,sans-serif;font-size:inherit;font=
+-weight:400;color:#0082dd;text-decoration:none}.buttonWrapper{margin:10px 0=
+}.buttonClass{font-family:Arial,Verdana,sans-serif;font-size:16px;font-weig=
+ht:400;border-radius:4px;color:#fff;border:none;background-color:#0742ab;pa=
+dding:10px 20px;text-decoration:none}.buttonClass span{font-family:inherit;=
+text-decoration:inherit}.divider{border-top:2px solid silver;margin:10px 0;=
+width:100%}div div{background-color:transparent}[data-layout=3Dtrue]{border=
+:none;margin:0 auto;background-color:#fff;max-width:600px}:root{--brand-col=
+or1:#FFF}</style><!--[if gte mso 9]>
+<xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPe=
+rInch></o:OfficeDocumentSettings></xml>
+<![endif]--><!--[if gte mso 9]>
+<xml><w:WordDocument>
+<w:DontUseAdvancedTypographyReadingMail xmlns:w=3D"urn:schemas-microsoft-co=
+m:office:word"/>
+</w:WordDocument></xml>
+<![endif]-->
+</head>
+<body dir=3D"ltr" style=3D"font-family:Arial,Verdana,sans-serif;font-size:1=
+4px;color:#000;background-color:#fff;background:#fff"><!--[if !mso]><!--><d=
+iv id=3D"preheader" style=3D"display: none; max-height: 0px; overflow: hidd=
+en;">Lembre-se de efetuar o pagamento e evite atrasos<br>&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp; &nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;<br>&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp; &n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&n=
+bsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp; &nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;</div><!----><!--[endif]----><!--[if gte mso 9]> <t=
+able cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center" styl=
+e=3D"border-collapse: collapse;"><tr><th style=3D"margin-bottom:0; margin-t=
+op:0; padding:0; background-color: rgb(255, 255, 255); border-width: ; bord=
+er-style: ; border-color: ; border-collapse: collapse;"> <![endif]--><div s=
+tyle=3D"border:none;background-color:#fff;max-width:600px;margin:auto" data=
+-layout-width=3D"600px"><!--[if gte mso 9]> </div><div style=3D"background-=
+color: transparent; border:none;"> <![endif]-->
+<div class=3D"emptyContainer columns-equal-class wrap-section" style=3D"bac=
+kground-color:transparent"><!--[if gte mso 9]> </div><div style=3D"backgrou=
+nd-color: transparent; border:none;"> <![endif]--><table class=3D"outer" al=
+ign=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D"display:block" =
+role=3D"presentation">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:580px;height:0" role=3D"presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"inner" style=3D"text-align:left;min-width:5px;padding:10px;ver=
+tical-align:top;word-wrap:break-word;word-break:break-word;font-weight:400"=
+ role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAAAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.ailos.coop.br%252F%22%2C%22RedirectOptions%22%=
+3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&msdynmkt_digest=3DfXd2pq7EPmQz%2=
+BV32huMI31L0mhAadIH01VrBhQZYWpc%3D&msdynmkt_secretVersion=3D66e0eab861b14ed=
+79183e36602b7d8ae" data-msdyn-tracking-id=3D"bee062ab87e561773146322835" st=
+yle=3D"font-family:Arial,Verdana,sans-serif;font-size:inherit;font-weight:4=
+00;color:#0082dd;text-decoration:none"><img src=3D" https://image.sistemaai=
+los.coop.br/lib/fe3c15717564047b701773/m/1/5a4a7306-3bf1-4b3c-a4cb-9762f1ff=
+581d.png" style=3D"text-decoration:none;border:0;max-height:100%;box-sizing=
+:border-box;display:block;max-width:100%!important"></a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer columns-equal-class wrap-section=
+" style=3D"background-color:transparent;margin-top:0;margin-bottom:0;border=
+-radius:0"><!--[if gte mso 9]> </div><div style=3D"background-color: transp=
+arent; border:none;"> <![endif]--><table class=3D"outer" align=3D"center" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"display:block" role=3D"presenta=
+tion">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px;border-radius:0" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:580px;height:0;background-color:rgba(0,0=
+,0,0)" role=3D"presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"inner" style=3D"text-align:left;min-width:5px;vertical-align:t=
+op;word-wrap:break-word;word-break:break-word;background-color:rgba(0,0,0,0=
+);font-weight:400" role=3D"presentation">
+<div style=3D"background-color:transparent;padding:0"><div align=3D"Center"=
+ class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D"=
+https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a01=
+d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAEAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%3=
+A%22https%253A%252F%252Fplay.google.com%252Fstore%252Fapps%252Fdetails%253F=
+id%253Dbr.coop.cecred.cecredcartoes%2526hl%253Dpt_BR%2526gl%253DUS%22%2C%22=
+RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&msdynmkt_dige=
+st=3Di5r6xWY9cwTMGA2H4ArfQWi81qjC9w95BPlhmujfe3s%3D&msdynmkt_secretVersion=3D=
+66e0eab861b14ed79183e36602b7d8ae" data-msdyn-tracking-id=3D"26a64224b7c8981=
+765991902619" style=3D"text-decoration:none;font-family:Arial,Verdana,sans-=
+serif;font-size:inherit;font-weight:400;color:#0082dd"><!--[if gte mso 9]> =
+<img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-45d0-8b2d-0e3=
+a01d4d8ed/digitalassets/images/95aad586-f110-f111-8342-002248ded024?ts=3D63=
+9074733071006606" style=3D"text-decoration: none; border: 0px; max-height: =
+100%; box-sizing: border-box; display: block; border-radius: 0px; width: 90=
+0px !important; max-width: 100% !important;" width=3D"580"> <![endif]--> <!=
+--[if !mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4b=
+f-d7d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/95aad586-f110-f111-8342-=
+002248ded024?ts=3D639074733071006606" style=3D"text-decoration:none;border:=
+0;max-height:100%;box-sizing:border-box;display:block;border-radius:0;width=
+:900px!important;max-width:100%!important" width=3D"900"><!--[endif]----></=
+a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer columns-equal-class wrap-section=
+" style=3D"background-color:transparent;margin:0;border-radius:0"><!--[if g=
+te mso 9]> </div><div style=3D"background-color: transparent; border:none;"=
+> <![endif]--><table class=3D"outer" align=3D"center" cellpadding=3D"0" cel=
+lspacing=3D"0" style=3D"display:block" role=3D"presentation">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px;border-radius:0" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+<!--[if gte mso 9]> <th data-container=3D"true" class=3D"columnContainer" d=
+ata-container-width=3D"100" style=3D"font-weight: normal; text-align: left;=
+ vertical-align: top; min-width: 5px; width: 580px; height: 0px; padding: 1=
+0px; padding-left: 0px; padding-right: 0px; padding-top: 10px; padding-bott=
+om: 10px;" role=3D"presentation"> <![endif]--><!--[if !mso]> <!----><th cla=
+ss=3D"columnContainer" style=3D"font-weight:400;text-align:left;vertical-al=
+ign:top;min-width:5px;width:560px;height:0;padding:10px" role=3D"presentati=
+on"><!--<![endif]-->
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<!--[if gte mso 9]> <th style=3D"padding: 0px;width:10px;" width=3D"10"></t=
+h> <![endif]--><th class=3D"inner" style=3D"text-align:left;min-width:5px;p=
+adding:10px;vertical-align:top;word-wrap:break-word;word-break:break-word;b=
+ackground-color:rgba(0,0,0,0);border-radius:0;font-weight:400" role=3D"pres=
+entation">
+<div style=3D"background-color:transparent;margin:0"><div class=3D"OutlineE=
+lement Ltr SCXW38634387 BCX8" style=3D"-webkit-user-drag:none;-webkit-tap-h=
+ighlight-color:transparent;margin:0;padding:0;user-select:text;clear:both;c=
+ursor:text;overflow:visible;position:relative;direction:ltr;background-colo=
+r:#fff"><p class=3D"Paragraph SCXW38634387 BCX8" style=3D"margin:0;padding:=
+0;mso-line-height-rule:at-least;font-family:Arial,Verdana,sans-serif;font-s=
+ize:14px;color:#000;font-weight:400;text-align:left;-webkit-user-drag:none;=
+-webkit-tap-highlight-color:transparent;user-select:text;word-wrap:break-wo=
+rd;word-break:break-word;vertical-align:baseline;font-kerning:none;backgrou=
+nd-color:transparent;line-height:1.75;mso-line-height-alt:175%"><span style=
+=3D"font-family:Verdana,Arial,sans-serif;font-size:13px;font-variant-ligatu=
+res:none;white-space-collapse:preserve;background-color:transparent;font-we=
+ight:700;color:#165c7d">Ol=C3=A1, AURELIO</span></p><p class=3D"Paragraph S=
+CXW38634387 BCX8" style=3D"margin:0;padding:0;mso-line-height-rule:at-least=
+;font-family:Arial,Verdana,sans-serif;font-size:14px;color:#000;font-weight=
+:400;text-align:left;-webkit-user-drag:none;-webkit-tap-highlight-color:tra=
+nsparent;user-select:text;word-wrap:break-word;word-break:break-word;vertic=
+al-align:baseline;font-kerning:none;background-color:transparent;line-heigh=
+t:1.75;mso-line-height-alt:175%"><span style=3D"font-family:Verdana,Arial,s=
+ans-serif;font-size:13px;font-variant-ligatures:none;white-space-collapse:p=
+reserve;color:#5f5f5f"><br>A fatura do seu Cart=C3=A3o </span><span style=3D=
+"background-color:transparent;font-family:Verdana,Arial,sans-serif;font-siz=
+e:13px;font-variant-ligatures:none;white-space-collapse:preserve;color:#5f5=
+f5f"><span style=3D"background-color:#fdf6d7;border:1.11px solid #dab50f;bo=
+rder-radius:2px;color:#000;cursor:pointer;font-variant:none;border-block:1.=
+11px solid #dab50f;border-end-end-radius:2px;border-end-start-radius:2px;bo=
+rder-inline:1.11px solid #dab50f;border-start-end-radius:2px;border-start-s=
+tart-radius:2px">Ailos MasterCard Platinum </span>vence no dia 11/05/2026</=
+span><span style=3D"background-color:transparent;font-family:Verdana,Arial,=
+sans-serif;font-size:13px;font-variant-ligatures:none;white-space-collapse:=
+preserve;color:#165c7d;font-weight:700">. </span><span style=3D"background-=
+color:transparent;font-family:Verdana,Arial,sans-serif;font-size:13px;font-=
+variant-ligatures:none;white-space-collapse:preserve;color:#5f5f5f">Lembre-=
+se de efetuar o pagamento e evite atrasos.</span></p><p class=3D"Paragraph =
+SCXW38634387 BCX8" style=3D"margin:0;padding:0;mso-line-height-rule:at-leas=
+t;font-family:Arial,Verdana,sans-serif;font-size:14px;color:#000;font-weigh=
+t:400;text-align:left;-webkit-user-drag:none;-webkit-tap-highlight-color:tr=
+ansparent;user-select:text;word-wrap:break-word;word-break:break-word;verti=
+cal-align:baseline;font-kerning:none;background-color:transparent;line-heig=
+ht:1.75;mso-line-height-alt:175%"><span style=3D"font-family:Verdana,Arial,=
+sans-serif;font-size:13px;font-variant-ligatures:none;white-space-collapse:=
+preserve;color:#5f5f5f"><br>Caso precise parcelar a fatura ou negociar o va=
+lor, entre em contato com a sua cooperativa.<br><br>Caso j=C3=A1 tenha efet=
+uado o pagamento, desconsidere esta mensagem e aproveite todos os benef=C3=AD=
+cios do seu Cart=C3=A3o Ailos.</span></p><p class=3D"Paragraph SCXW38634387=
+ BCX8" style=3D"margin:0;padding:0;mso-line-height-rule:at-least;font-famil=
+y:Arial,Verdana,sans-serif;font-size:14px;color:#000;font-weight:400;text-a=
+lign:left;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;us=
+er-select:text;word-wrap:break-word;word-break:break-word;vertical-align:ba=
+seline;font-kerning:none;background-color:transparent;line-height:1.75;mso-=
+line-height-alt:175%"><span style=3D"font-family:Verdana,Arial,sans-serif;f=
+ont-size:13px;font-variant-ligatures:none;white-space-collapse:preserve;col=
+or:#ffa300"><br></span></p><p class=3D"Paragraph SCXW38634387 BCX8" style=3D=
+"margin:0;padding:0;mso-line-height-rule:at-least;font-family:Arial,Verdana=
+,sans-serif;font-size:14px;color:#000;font-weight:400;text-align:left;-webk=
+it-user-drag:none;-webkit-tap-highlight-color:transparent;user-select:text;=
+word-wrap:break-word;word-break:break-word;vertical-align:baseline;font-ker=
+ning:none;background-color:transparent;line-height:1.75;mso-line-height-alt=
+:175%"><span style=3D"font-family:Verdana,Arial,sans-serif;font-size:13px;f=
+ont-variant-ligatures:none;white-space-collapse:preserve;color:#ffa300">Est=
+e informativo =C3=A9 referente ao seu cart=C3=A3o final:<span style=3D"back=
+ground-color:#fdf6d7">5296</span></span></p></div></div></th>
+<!--[if gte mso 9]> <th style=3D"padding: 0px;width:10px;" width=3D"10"></t=
+h> <![endif]--></tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer columns-equal-class wrap-section=
+" style=3D"background-color:transparent"><!--[if gte mso 9]> </div><div sty=
+le=3D"background-color: transparent; border:none;"> <![endif]--><table clas=
+s=3D"outer" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D"d=
+isplay:block" role=3D"presentation">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:580px;height:0" role=3D"presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"inner" style=3D"text-align:left;min-width:5px;padding:10px;ver=
+tical-align:top;word-wrap:break-word;word-break:break-word;font-weight:400"=
+ role=3D"presentation">
+<div style=3D"background-color:transparent">
+<div class=3D"contentBlockWrapper" style=3D"background-color:transparent"><=
+div style=3D"background-color:transparent;margin:10px"><div align=3D"Center=
+" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAIAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fads.ailos.coop.br%252FFJmc%252Fra99pbmo%22%2C%22Re=
+directOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&msdynmkt_digest=
+=3DuTrSrn9IRzFdZAvfebkdOBFyBADk7rf22giepXzx3V8%3D&msdynmkt_secretVersion=3D=
+66e0eab861b14ed79183e36602b7d8ae" data-msdyn-tracking-id=3D"5d327ac35c93e81=
+776713066733" style=3D"text-decoration:none;font-family:Arial,Verdana,sans-=
+serif;font-size:inherit;font-weight:400;color:#0082dd"><!--[if gte mso 9]> =
+<img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-45d0-8b2d-0e3=
+a01d4d8ed/digitalassets/images/925d5efe-ec3c-f111-88b3-002248e00d31?ts=3D63=
+9123092049469432" style=3D"text-decoration: none; border: 0px; max-height: =
+100%; box-sizing: border-box; display: block; max-width: 100% !important;" =
+alt=3D"Cadastrar agora" width=3D"540" height=3D"249"> <![endif]--> <!--[if =
+!mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4=
+-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/925d5efe-ec3c-f111-88b3-002248=
+e00d31?ts=3D639123092049469432" style=3D"text-decoration:none;border:0;max-=
+height:100%;box-sizing:border-box;display:block;max-width:100%!important" a=
+lt=3D"Cadastrar agora"><!--[endif]----></a></div></div></div>
+</div></th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer no-wrap-section columns-equal-cl=
+ass" style=3D"background-color:transparent"><!--[if gte mso 9]> </div><div =
+style=3D"background-color: transparent; border:none;"> <![endif]--><table c=
+lass=3D"outer" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D=
+"display:block" role=3D"presentation">
+<tbody>
+<!--[if gte mso 9]> <tr><td  style=3D"font-size: 0px; line-height:0px;mso-l=
+ine-height-rule: exactly; display: none !important; mso-hide:all;"><p style=
+=3D"font-size: 0px;height:0px; margin: 0px; padding:0;line-height: 0px; mso=
+-line-height-rule: exactly; background-color: transparent;"><br/></p></td><=
+/tr> <![endif]--><tr>
+<th style=3D"" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer multi" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:234px;max-width:39%;height:0;background-=
+color:rgba(0,0,0,0)" role=3D"presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner" style=3D"text-align:left;min-width:5px;=
+vertical-align:top;word-wrap:break-word;word-break:break-word;background-co=
+lor:rgba(0,0,0,0);font-weight:400" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAMAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.ailos.coop.br%252F%22%2C%22RedirectOptions%22%=
+3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&msdynmkt_digest=3DfXd2pq7EPmQz%2=
+BV32huMI31L0mhAadIH01VrBhQZYWpc%3D&msdynmkt_secretVersion=3D66e0eab861b14ed=
+79183e36602b7d8ae" data-msdyn-tracking-id=3D"0cbbb2d5f0a8d81773146431073" s=
+tyle=3D"font-family:Arial,Verdana,sans-serif;font-size:inherit;font-weight:=
+400;color:#0082dd;text-decoration:none"><img src=3D"https://image.sistemaai=
+los.coop.br/lib/fe3c15717564047b701773/m/1/6430112d-2c45-43e2-a3e4-cb3a63bf=
+00a0.png" style=3D"text-decoration:none;border:0;max-height:100%;box-sizing=
+:border-box;display:block;max-width:100%!important"></a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+<th class=3D"columnContainer columnContainerWrapper" style=3D"font-weight:4=
+00;text-align:left;vertical-align:middle;min-width:5px;width:72px;max-width=
+:12%;height:120px;min-height:120px;background-color:rgba(0,0,0,0)" role=3D"=
+presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%;min-height:120px" role=3D"presentation" class=3D"innerTable">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner narrowContainer" style=3D"text-align:lef=
+t;min-width:5px;vertical-align:middle;word-wrap:break-word;word-break:break=
+-word;background-color:rgba(0,0,0,0);font-weight:400;height:120px;min-heigh=
+t:120px" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://www.unilos.coop.br " data-msdyn-tracking-id=3D"beaafe20ef593177298=
+4983730" style=3D"font-family:Arial,Verdana,sans-serif;font-size:inherit;fo=
+nt-weight:400;color:#0082dd;text-decoration:none"><!--[if gte mso 9]> <img =
+src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4=
+d8ed/digitalassets/images/ba2f9896-7ced-f011-8406-002248e000a2?ts=3D6390357=
+47905409054" style=3D"text-decoration: none; border: 0px; max-height: 100%;=
+ box-sizing: border-box; display: block; max-width: 100% !important;" width=
+=3D"26"> <![endif]--> <!--[if !mso]> <!----><img src=3D"https://assets-sam.=
+mkt.dynamics.com/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/=
+ba2f9896-7ced-f011-8406-002248e000a2?ts=3D639035747905409054" style=3D"text=
+-decoration:none;border:0;max-height:100%;box-sizing:border-box;display:blo=
+ck;max-width:100%!important"><!--[endif]----></a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+<th class=3D"columnContainer columnContainerWrapper" style=3D"font-weight:4=
+00;text-align:left;vertical-align:middle;min-width:5px;width:72px;max-width=
+:12%;height:120px;min-height:120px;background-color:rgba(0,0,0,0)" role=3D"=
+presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%;min-height:120px" role=3D"presentation" class=3D"innerTable">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner narrowContainer" style=3D"text-align:lef=
+t;min-width:5px;vertical-align:middle;word-wrap:break-word;word-break:break=
+-word;background-color:rgba(0,0,0,0);font-weight:400;height:120px;min-heigh=
+t:120px" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAQAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.instagram.com%252Failos.unilos%252520%252520%2=
+52520%22%2C%22RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D=
+&msdynmkt_digest=3Dnz48d63KBGIblwSuZxFo5bni2eUtVITCCDuPMKLbZ7U%3D&msdynmkt_=
+secretVersion=3D66e0eab861b14ed79183e36602b7d8ae" data-msdyn-tracking-id=3D=
+"e8b9da96a2e2d81768843815133" style=3D"font-family:Arial,Verdana,sans-serif=
+;font-size:inherit;font-weight:400;color:#0082dd;text-decoration:none"><!--=
+[if gte mso 9]> <img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7=
+d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/ad2f9896-7ced-f011-8406-0022=
+48e000a2?ts=3D639035747905565292" style=3D"text-decoration: none; border: 0=
+px; max-height: 100%; box-sizing: border-box; display: block; max-width: 10=
+0% !important;" alt=3D"instagram-ailos" width=3D"26"> <![endif]--> <!--[if =
+!mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4=
+-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/ad2f9896-7ced-f011-8406-002248=
+e000a2?ts=3D639035747905565292" style=3D"text-decoration:none;border:0;max-=
+height:100%;box-sizing:border-box;display:block;max-width:100%!important" a=
+lt=3D"instagram-ailos"><!--[endif]----></a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+<th class=3D"columnContainer columnContainerWrapper" style=3D"font-weight:4=
+00;text-align:left;vertical-align:middle;min-width:5px;width:72px;max-width=
+:12%;height:120px;min-height:120px;background-color:rgba(0,0,0,0)" role=3D"=
+presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%;min-height:120px" role=3D"presentation" class=3D"innerTable">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner narrowContainer" style=3D"text-align:lef=
+t;min-width:5px;vertical-align:middle;word-wrap:break-word;word-break:break=
+-word;background-color:rgba(0,0,0,0);font-weight:400;height:120px;min-heigh=
+t:120px" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAUAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.facebook.com%252Funilos.ailos%252520%252520%25=
+2520%22%2C%22RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&=
+msdynmkt_digest=3D3lMzpiBGhBHiDpfpSJXF3SO2cP1%2BbraFQGQijWPj1C8%3D&msdynmkt=
+_secretVersion=3D66e0eab861b14ed79183e36602b7d8ae" data-msdyn-tracking-id=3D=
+"6242cd68158ca81772597051751" style=3D"font-family:Arial,Verdana,sans-serif=
+;font-size:inherit;font-weight:400;color:#0082dd;text-decoration:none"><!--=
+[if gte mso 9]> <img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7=
+d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/b02f9896-7ced-f011-8406-0022=
+48e000a2?ts=3D639035747905721601" style=3D"text-decoration: none; border: 0=
+px; max-height: 100%; box-sizing: border-box; display: block; max-width: 10=
+0% !important;" alt=3D"facebook-ailos" width=3D"24"> <![endif]--> <!--[if !=
+mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-=
+45d0-8b2d-0e3a01d4d8ed/digitalassets/images/b02f9896-7ced-f011-8406-002248e=
+000a2?ts=3D639035747905721601" style=3D"text-decoration:none;border:0;max-h=
+eight:100%;box-sizing:border-box;display:block;max-width:100%!important" al=
+t=3D"facebook-ailos"><!--[endif]----></a></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+<th class=3D"columnContainer columnContainerWrapper" style=3D"font-weight:4=
+00;text-align:left;vertical-align:middle;min-width:5px;width:72px;max-width=
+:12%;height:120px;min-height:120px;background-color:rgba(0,0,0,0)" role=3D"=
+presentation"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" sty=
+le=3D"height:100%;min-height:120px" role=3D"presentation" class=3D"innerTab=
+le">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner narrowContainer" style=3D"text-align:lef=
+t;min-width:5px;vertical-align:middle;word-wrap:break-word;word-break:break=
+-word;background-color:rgba(0,0,0,0);font-weight:400;height:120px;min-heigh=
+t:120px" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAYAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.linkedin.com%252Fcompany%252Funilos-ailos%2525=
+20%252520%252520%22%2C%22RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3=
+Anull%7D%7D&msdynmkt_digest=3DICVs9BPWzDn2K%2Bv%2Fju4BGSqESqlLFl0g5zSyqBivK=
+0E%3D&msdynmkt_secretVersion=3D66e0eab861b14ed79183e36602b7d8ae" data-msdyn=
+-tracking-id=3D"34e8b0ac9a7e31772597107575" style=3D"font-family:Arial,Verd=
+ana,sans-serif;font-size:inherit;font-weight:400;color:#0082dd;text-decorat=
+ion:none"><!--[if gte mso 9]> <img src=3D"https://assets-sam.mkt.dynamics.c=
+om/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/c52f9896-7ced-=
+f011-8406-002248e000a2?ts=3D639035747910873770" style=3D"text-decoration: n=
+one; border: 0px; max-height: 100%; box-sizing: border-box; display: block;=
+ max-width: 100% !important;" alt=3D"linkedin-ailos" width=3D"26"> <![endif=
+]--> <!--[if !mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/=
+3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/c52f9896-7ced-f01=
+1-8406-002248e000a2?ts=3D639035747910873770" style=3D"text-decoration:none;=
+border:0;max-height:100%;box-sizing:border-box;display:block;max-width:100%=
+!important" alt=3D"linkedin-ailos"><!--[endif]----></a></div></div></th>
+</tr>
+</tbody>
+</table></th><th class=3D"columnContainer columnContainerWrapper" style=3D"=
+font-weight:400;text-align:left;vertical-align:middle;min-width:5px;width:7=
+8px;max-width:13%;height:120px;min-height:120px;background-color:rgba(0,0,0=
+,0)" role=3D"presentation"><table width=3D"100%" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"height:100%;min-height:120px" role=3D"presentation" clas=
+s=3D"innerTable">
+<tbody>
+<tr>
+<th class=3D"columnContainer inner narrowContainer" style=3D"text-align:lef=
+t;min-width:5px;vertical-align:middle;word-wrap:break-word;word-break:break=
+-word;background-color:rgba(0,0,0,0);font-weight:400;height:120px;min-heigh=
+t:120px" role=3D"presentation">
+<div style=3D"background-color:transparent;margin:10px"><div align=3D"Cente=
+r" class=3D"imageWrapper" style=3D"background-color:transparent;"><a href=3D=
+"https://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a0=
+1d4d8ed/r/KOEbFg-IS0G-mOhcBYcCAAcAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%=
+3A%22https%253A%252F%252Fwww.youtube.com%252Fsistemaailos%252520%252520%252=
+520%22%2C%22RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&m=
+sdynmkt_digest=3DACsA3AjiAt2K535GwyZz8nst2Ef1RR9JIkvammkt1h8%3D&msdynmkt_se=
+cretVersion=3D66e0eab861b14ed79183e36602b7d8ae" data-msdyn-tracking-id=3D"b=
+dd8074646791772597177083" style=3D"font-family:Arial,Verdana,sans-serif;fon=
+t-size:inherit;font-weight:400;color:#0082dd;text-decoration:none"><!--[if =
+gte mso 9]> <img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-4=
+5d0-8b2d-0e3a01d4d8ed/digitalassets/images/f52f9896-7ced-f011-8406-002248e0=
+00a2?ts=3D639035747921967541" style=3D"text-decoration: none; border: 0px; =
+max-height: 100%; box-sizing: border-box; display: block; max-width: 100% !=
+important;" alt=3D"youtube-ailos" width=3D"26"> <![endif]--> <!--[if !mso]>=
+ <!----><img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-45d0-=
+8b2d-0e3a01d4d8ed/digitalassets/images/f52f9896-7ced-f011-8406-002248e000a2=
+?ts=3D639035747921967541" style=3D"text-decoration:none;border:0;max-height=
+:100%;box-sizing:border-box;display:block;max-width:100%!important" alt=3D"=
+youtube-ailos"><!--[endif]----></a></div></div></th>
+</tr>
+</tbody>
+</table></th></tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr><td  style=3D"font-size: 0px; line-height:0px;mso-l=
+ine-height-rule: exactly; display: none !important; mso-hide:all;"><p style=
+=3D"font-size: 0px;height:0px; margin: 0px; padding:0;line-height: 0px; mso=
+-line-height-rule: exactly; background-color: transparent;"><br/></p></td><=
+/tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer columns-equal-class wrap-section=
+" style=3D"background-color:transparent"><!--[if gte mso 9]> </div><div sty=
+le=3D"background-color: transparent; border:none;"> <![endif]--><table clas=
+s=3D"outer" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D"d=
+isplay:block" role=3D"presentation">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:580px;height:0" role=3D"presentation">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%" role=3D"presentation">
+<tbody>
+<tr>
+<th class=3D"inner" style=3D"text-align:left;min-width:5px;padding:10px;ver=
+tical-align:top;word-wrap:break-word;word-break:break-word;font-weight:400"=
+ role=3D"presentation">
+<div style=3D"background-color:transparent"><div align=3D"Center" class=3D"=
+imageWrapper" style=3D"background-color:transparent;"><!--[if gte mso 9]> <=
+img src=3D"https://assets-sam.mkt.dynamics.com/3cbac4bf-d7d4-45d0-8b2d-0e3a=
+01d4d8ed/digitalassets/images/c2969977-f0ef-f011-8406-6045bd38a6ba?ts=3D639=
+038444570757099" style=3D"max-height: 100%; box-sizing: border-box; display=
+: block; max-width: 100% !important;" width=3D"560" height=3D"18"> <![endif=
+]--> <!--[if !mso]> <!----><img src=3D"https://assets-sam.mkt.dynamics.com/=
+3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/digitalassets/images/c2969977-f0ef-f01=
+1-8406-6045bd38a6ba?ts=3D639038444570757099" style=3D"max-height:100%;box-s=
+izing:border-box;display:block;max-width:100%!important"><!--[endif]----></=
+div></div><div style=3D"background-color:transparent;margin:10px"><p style=3D=
+"line-height:inherit;font-family:Arial,Verdana,sans-serif;font-size:14px;co=
+lor:#000;font-weight:400;text-align:left;margin:0;padding:0;mso-line-height=
+-rule:at-least"><span style=3D"font-family:Verdana,Arial,sans-serif;font-si=
+ze:12px;color:#5f5f5f">Se tiver d=C3=BAvidas relacionadas aos produtos e se=
+rvi=C3=A7os da cooperativa, ligue para o SAC 0800 647 2200, todos os dias (=
+incluindo domingos e feriados), das 6h =C3=A0s 22h. Caso sua d=C3=BAvida n=C3=
+=A3o tenha sido solucionada no SAC ou no Posto de Atendimento, registre uma=
+ reclama=C3=A7=C3=A3o na Ouvidoria ligando para 0800 644 1100 em dias =C3=BA=
+teis, das 8h =C3=A0s 17h.<br><br></span></p><p style=3D"line-height:inherit=
+;font-family:Arial,Verdana,sans-serif;font-size:14px;color:#000;font-weight=
+:400;text-align:left;margin:0;padding:0;mso-line-height-rule:at-least"><spa=
+n style=3D"font-family:Verdana,Arial,sans-serif;font-size:12px;color:#5f5f5=
+f">A Cooperativa informa que n=C3=A3o telefona ou envia mensagens ou links =
+solicitando senhas, e tamb=C3=A9m orienta a n=C3=A3o informar ou digitar as=
+ senhas em liga=C3=A7=C3=B5es ou links recebidos.<br><br>Se voc=C3=AA tiver=
+ d=C3=BAvidas sobre o recebimento deste e-mail e/ou identificou informa=C3=A7=
+=C3=B5es suspeitas, verifique as dicas de seguran=C3=A7a no</span><span sty=
+le=3D"font-family:Verdana,Arial,sans-serif;font-size:12px"> <a href=3D"http=
+s://public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8=
+ed/r/KOEbFg-IS0G-mOhcBYcCAAgAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%3A%22=
+https%253A%252F%252Fwww.ailos.coop.br%252Fprivacidade-e-seguranca%22%2C%22R=
+edirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anull%7D%7D&msdynmkt_diges=
+t=3Diser31CS%2B5eGiFC8ZDb5zklXQtgQdBOeELgk%2BY9ysnc%3D&msdynmkt_secretVersi=
+on=3D66e0eab861b14ed79183e36602b7d8ae" style=3D"font-family:Arial,Verdana,s=
+ans-serif;font-size:inherit;font-weight:400;color:#0082dd;text-decoration:n=
+one"><span style=3D"text-decoration:underline;color:#0859fc">site da cooper=
+ativa.</span></a></span></p></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div><div class=3D"emptyContainer columns-equal-class wrap-section=
+" style=3D"background-color:transparent"><!--[if gte mso 9]> </div><div sty=
+le=3D"background-color: transparent; border:none;"> <![endif]--><table clas=
+s=3D"outer" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D"d=
+isplay:block">
+<tbody>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--><tr>
+<th style=3D"padding:10px">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0">
+<tbody>
+<tr>
+<th class=3D"columnContainer" style=3D"font-weight:400;text-align:left;vert=
+ical-align:top;min-width:5px;width:580px;height:0">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"height:1=
+00%">
+<tbody>
+<tr>
+<th class=3D"inner" style=3D"text-align:left;min-width:5px;padding:10px;ver=
+tical-align:top;word-wrap:break-word;word-break:break-word;font-weight:400"=
+>
+<div style=3D"background-color:transparent;font-family:Arial,Verdana,sans-s=
+erif;font-size:14px;color:#000"><div class=3D"contentBlockWrapper" style=3D=
+"background-color:transparent;max-width:600px;margin:auto" data-layout-widt=
+h=3D"600px">
+<div style=3D"background-color:transparent;margin:10px"><p style=3D"line-he=
+ight:inherit;font-family:Arial,Verdana,sans-serif;font-size:14px;color:#000=
+;font-weight:400;margin:0;padding:0;mso-line-height-rule:at-least;text-alig=
+n:center"><span style=3D"font-family:Verdana,Arial,sans-serif;font-size:11p=
+x"><br>A sede da Cooperativa =C3=9Anilos esta localizada na Rua Professor A=
+yrton Roberto de Oliveira, 32, Florianopolis - SC<br></span><br></p><p styl=
+e=3D"line-height:inherit;font-family:Arial,Verdana,sans-serif;font-size:14p=
+x;color:#000;font-weight:400;text-align:left;margin:0;padding:0;mso-line-he=
+ight-rule:at-least">
+</p><p style=3D"mso-line-height-rule:at-least;margin:0;padding:0;line-heigh=
+t:inherit;font-family:Arial,Verdana,sans-serif;font-size:14px;color:#000;fo=
+nt-weight:400;text-align:center;font-style:normal;font-variant-ligatures:no=
+rmal;font-variant-caps:normal;letter-spacing:normal;orphans:2;text-indent:0=
+;text-transform:none;widows:2;word-spacing:0;-webkit-text-stroke-width:0;wh=
+ite-space:normal;background-color:#fff;text-decoration-thickness:initial;te=
+xt-decoration-style:initial;text-decoration-color:initial"><br></p><p style=
+=3D"mso-line-height-rule:at-least;margin:0;padding:0;line-height:inherit;fo=
+nt-family:Arial,Verdana,sans-serif;font-size:14px;color:#000;font-weight:40=
+0;text-align:center;font-style:normal;font-variant-ligatures:normal;font-va=
+riant-caps:normal;letter-spacing:normal;orphans:2;text-indent:0;text-transf=
+orm:none;widows:2;word-spacing:0;-webkit-text-stroke-width:0;white-space:no=
+rmal;background-color:#fff;text-decoration-thickness:initial;text-decoratio=
+n-style:initial;text-decoration-color:initial"><span style=3D"font-family:V=
+erdana,Arial,sans-serif;font-size:9px;text-align:center">Caso n=C3=A3o quei=
+ra mais receber estes e-mails:&nbsp;</span>&nbsp;<a href=3D"https://public-=
+sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed/r/KOEbFg=
+-IS0G-mOhcBYcCAAkAAAA?msdynmkt_target=3D%7B%22TargetUrl%22%3A%22https%253A%=
+252F%252Failoscrm-prd.crm2.dynamics.com%252F%25257B%25257BPreferenceCenter%=
+25257D%25257D%22%2C%22RedirectOptions%22%3A%7B%225%22%3Anull%2C%221%22%3Anu=
+ll%7D%7D&msdynmkt_digest=3DOGYDkKuSbv7z%2FR9m6MwGAzoAXtY8FPjDcki6QzGrg8w%3D=
+&msdynmkt_secretVersion=3D66e0eab861b14ed79183e36602b7d8ae" style=3D"text-d=
+ecoration:#0082dd;font-family:Arial,Verdana,sans-serif;font-size:inherit;fo=
+nt-weight:400;color:#0082dd;border-block-color:#0082dd;border-color:#0082dd=
+;border-inline-color:#0082dd;caret-color:#0082dd;column-rule-color:#0082dd;=
+cursor:pointer;outline-color:#0082dd;text-align:center;text-emphasis-color:=
+#0082dd;-webkit-text-fill-color:#0082dd;-webkit-text-stroke-color:#0082dd">=
+<span style=3D"font-size:11px;border-block-color:#0082dd;border-color:#0082=
+dd;border-inline-color:#0082dd;caret-color:#0082dd;color:#0082dd;column-rul=
+e-color:#0082dd;cursor:pointer;font-family:Arial,Verdana,sans-serif;outline=
+-color:#0082dd;text-align:center;text-decoration-color:#0082dd;text-emphasi=
+s-color:#0082dd;-webkit-text-fill-color:#0082dd;-webkit-text-stroke-color:#=
+0082dd">Cancelar assinatura</span></a></p></div></div></div></th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<!--[if gte mso 9]> <tr style=3D"padding: 0px;mso-line-height-rule: exactly=
+;line-height: 1px; " height=3D"0"><td>&nbsp;</td></tr> <![endif]--></tbody>
+</table></div>
+<!--[if gte mso 9]> <table align=3D"center" width=3D"0" style=3D"width: 0px=
+; table-layout: fixed; border-collapse: collapse; background-color: transpa=
+rent; " cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tr><td><table align=3D"center" width=3D"0" style=3D"width: 0px; table-layo=
+ut: fixed; border-collapse: collapse;  background-color: transparent; " cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tr> <![endif]--><div class=3D"emptyContainer columns-equal-class wrap-sect=
+ion" style=3D"background-color:transparent"><!--[if gte mso 9]> </div><div =
+style=3D"background-color: transparent; border:none;"> <![endif]--><table c=
+lass=3D"outer" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D=
+"width:600px;display:block" role=3D"presentation">
+<tbody>
+<tr>
+<th style=3D"" role=3D"presentation">
+<table style=3D"width:100%;border-collapse:collapse" class=3D"containerWrap=
+per tbContainer" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation">
+<tbody>
+<tr>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+</tbody>
+</table></div><!--[if gte mso 9]> </tr></table></td></tr> </table> <![endif=
+]-->
+</div><!--[if gte mso 9]> </th></tr></table><p style=3D"height:0px; margin-=
+bottom:0; margin-top:0; padding:0;line-height: 0px; mso-line-height-rule: e=
+xactly; background-color: transparent;"></p> <![endif]--><img src=3D"https:=
+//public-sam.mkt.dynamics.com/api/orgs/3cbac4bf-d7d4-45d0-8b2d-0e3a01d4d8ed=
+/i/KOEbFg-IS0G-mOhcBYcCAAoAAAA" width=3D"0" height=3D"0" data-tracking /></=
+body></html>=
+
+--=-C0vBA8rzwIt1DTTnjm359g==--

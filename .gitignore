@@ -4,12 +4,6 @@
 .claude/models/
 .claude/context.json
 
-# Dados brutos, normalizados e relatórios vivem no volume privado do workspace
-# (ADR-0002) e aparecem aqui como links locais.
-/_raw
-/_normalized
-/_reports
-/state/embeddings
 
 __pycache__/
 *.db

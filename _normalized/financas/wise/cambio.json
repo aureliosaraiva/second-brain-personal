@@ -1,0 +1,66 @@
+{
+  "par": "EUR/BRL",
+  "fonte": "Wise — coluna 'Taxa de câmbio' das conversões concluídas",
+  "conversoes": [
+    {
+      "data": "2026-07-03",
+      "de": "EUR",
+      "para": "BRL",
+      "taxa": 5.96376,
+      "taxa_efetiva": 5.90353,
+      "origem": 989.9,
+      "destino": 5903.53,
+      "tarifa": 10.1,
+      "debitado": 1000.0,
+      "id": "BALANCE_TRANSACTION-5598412364"
+    },
+    {
+      "data": "2026-07-31",
+      "de": "EUR",
+      "para": "BRL",
+      "taxa": 5.80895,
+      "taxa_efetiva": 5.75031,
+      "origem": 1979.81,
+      "destino": 11500.62,
+      "tarifa": 20.19,
+      "debitado": 2000.0,
+      "id": "BALANCE_TRANSACTION-5779324505"
+    },
+    {
+      "data": "2026-08-06",
+      "de": "EUR",
+      "para": "BRL",
+      "taxa": 5.90058,
+      "taxa_efetiva": 5.84098,
+      "origem": 989.9,
+      "destino": 5840.98,
+      "tarifa": 10.1,
+      "debitado": 1000.0,
+      "id": "BALANCE_TRANSACTION-5822426115"
+    },
+    {
+      "data": "2026-09-03",
+      "de": "EUR",
+      "para": "BRL",
+      "taxa": 5.93584,
+      "taxa_efetiva": 5.87592,
+      "origem": 1979.81,
+      "destino": 11751.84,
+      "tarifa": 20.19,
+      "debitado": 2000.0,
+      "id": "BALANCE_TRANSACTION-6002197627"
+    },
+    {
+      "data": "2026-09-09",
+      "de": "EUR",
+      "para": "BRL",
+      "taxa": 5.93317,
+      "taxa_efetiva": 5.873257,
+      "origem": 9899.02,
+      "destino": 58732.57,
+      "tarifa": 100.98,
+      "debitado": 10000.0,
+      "id": "BALANCE_TRANSACTION-6042011076"
+    }
+  ]
+}

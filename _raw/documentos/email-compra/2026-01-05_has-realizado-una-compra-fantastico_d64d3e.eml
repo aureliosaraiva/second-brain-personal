@@ -1,0 +1,885 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6359:4298:b0:26b:9ce0:a0c7 with SMTP id kp24csp849659rwb;
+        Mon, 5 Jan 2026 09:31:48 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IE7ByLAOUSeNRrGtYUzDeTtbftRvjSY0rjn9cKp8z+pAsKKXDDj5zhCrwsLcLd9V1e6ZMkA
+X-Received: by 2002:a05:600c:4704:b0:477:5897:a0c4 with SMTP id 5b1f17b1804b1-47d7f0630f2mr1646245e9.4.1767634307735;
+        Mon, 05 Jan 2026 09:31:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1767634307; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ZAP7RqyUsfVAoi0H4T0/AonQOfiepiXAG5WF/ZJKywRaxvbJqWE14ilandH9BvxIph
+         ipngjH+hKi2MysS00F3KZ399wyGpKNBzrzPBGqx5xq+AtBCYCPlaKdfBt3sXvNjyUE9g
+         YoJSox9iz+TQNdk8L2a0QfWU/DTgFFNlyqBdP1zO5Ug2lff+CgNMaQQnUipeNtSWa4Y3
+         K2lWd7KI5WZxL0g4MY1amDKIcxklqfFzxnN+RGhQ1AbNrgn9hGtMUcHGMzr2qso4yT7M
+         tKGwgHmn+wJJGE2Wt5wdBD36jbPi31r7D/BcOXBNXbiZtL0lGCo6Y+astFBm5ETRAED+
+         6SHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:subject:message-id:to:from:date
+         :dkim-signature:dkim-signature;
+        bh=Rt/2UTpQAxd77ojDD6P/60beqT8Zqvkwc/E3pN2aICw=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=Y9w3LnNIy2mrLe3lj+m2gKfq/+7lWMtjuuVYMVcEVmUhSNkyY1v5TMa9XXlPBvBer1
+         p1jdBiv1vAN2UI2OPyYpj5r/oXMnXyKeHNBO55N4vvP5cIfkp2nWmP3fnt7qSBxSVYsc
+         hoSn0KbjBNn5xFSB5X/ephWlwO3qQ9LmU3O665b/nFdP6YjGp+IfT4VeLrV8Rjwd8Rw6
+         O3hiTq3Z7YSoXALh5uxdlrVSObuqDu5S/xUlTk0SjZSYQz9L12/JX1I9Q8M89UpwYDOf
+         CMraPmZWtxuVE1Z0hL0jjlzrs391H3Jp+KzNkcLkh4ew0rIwSaH1qfIgYPABBLbT7umJ
+         guIg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@wallapop.com header.s=zi3opi7r6i43kyfadoh7d25qrykahqfx header.b=tnZh3YSv;
+       dkim=pass header.i=@amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=CMDHUPQc;
+       spf=pass (google.com: domain of 0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com designates 54.240.3.29 as permitted sender) smtp.mailfrom=0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=wallapop.com
+Return-Path: <0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com>
+Received: from a3-29.smtp-out.eu-west-1.amazonses.com (a3-29.smtp-out.eu-west-1.amazonses.com. [54.240.3.29])
+        by mx.google.com with ESMTPS id 5b1f17b1804b1-47d6d467c2fsi28557255e9.38.2026.01.05.09.31.47
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 05 Jan 2026 09:31:47 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com designates 54.240.3.29 as permitted sender) client-ip=54.240.3.29;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wallapop.com header.s=zi3opi7r6i43kyfadoh7d25qrykahqfx header.b=tnZh3YSv;
+       dkim=pass header.i=@amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=CMDHUPQc;
+       spf=pass (google.com: domain of 0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com designates 54.240.3.29 as permitted sender) smtp.mailfrom=0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@bounce.wallapop.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=wallapop.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zi3opi7r6i43kyfadoh7d25qrykahqfx; d=wallapop.com; t=1767634307;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=lzsDZ8XuMK6isu7HPbMOe2xksOv9ofUi8ri8QQiH53M=;
+	b=tnZh3YSvF04KNVwzA5d8g5etEXFgN49RnSy5bhgEYwm1b94nMjrbHU9+oKlGh7Ph
+	SggtH2NPAuzSpqxbiQKKjxL3Uab5SYZmu86OVXSrYK6its2HgO1LmWLtTLAFR5AcviG
+	0NpqPe+fbRndpmDTYQA5oKOTCccqZ2CbzM1ALFYY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn; d=amazonses.com; t=1767634307;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=lzsDZ8XuMK6isu7HPbMOe2xksOv9ofUi8ri8QQiH53M=;
+	b=CMDHUPQcM5GKEPBT6o7NvDNn3anMpSzNcKDLR4Sr8K8MgCipPFur2DhZ9wMiLMZY
+	vlkaL6/f4r3H/dgV3bFbYTN2GkvXr+aDK6wBZt7Y/4xbIeiV7o2xRI/HliO+3GzmFaz
+	TwTMS6T71dCHc9vRQ2w8WOt6GAWzzFDVUrqI+zU4=
+Date: Mon, 5 Jan 2026 17:31:47 +0000
+From: Wallapop <info@wallapop.com>
+To: aureliosaraiva@gmail.com
+Message-ID: <0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000@eu-west-1.amazonses.com>
+Subject: =?UTF-8?Q?Has_realizado_una_compra._=C2=A1Fant=C3=A1stico!?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_2319454_1503058331.1767634307161"
+Feedback-ID: ::1.eu-west-1.qXXVEpbhNkAYQP28pIJeeVsnCCCPjwQMaFw5Lh84dgI=:AmazonSES
+X-SES-Outgoing: 2026.01.05-54.240.3.29
+
+------=_Part_2319454_1503058331.1767634307161
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir=3D"ltr" lang=3D"en">
+<head>
+    <meta content=3D"text/html; charset=3DUTF-8" http-equiv=3D"Content-Type=
+"/>
+    <meta name=3D"x-apple-disable-message-reformatting"/>
+    <!--$-->
+    <style>
+        @font-face {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 400;
+            mso-font-alt: 'Verdana';
+            src: url(https://fonts.gstatic.com/s/raleway/v34/1Ptug8zYS_SKgg=
+PNyC0IT4ttDfA.woff2) format('woff2');
+        }
+
+        * {
+            font-family: 'Raleway', Verdana;
+        }
+    </style>
+    <style>
+        @font-face {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 700;
+            mso-font-alt: 'Verdana';
+            src: url(https://fonts.gstatic.com/s/raleway/v34/1Ptug8zYS_SKgg=
+PNyC0IT4ttDfA.woff2) format('woff2');
+        }
+
+        * {
+            font-family: 'Raleway', Verdana;
+        }
+    </style>
+    <style>
+        @font-face {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 800;
+            mso-font-alt: 'Verdana';
+            src: url(https://fonts.gstatic.com/s/raleway/v34/1Ptug8zYS_SKgg=
+PNyC0IT4ttDfA.woff2) format('woff2');
+        }
+
+        * {
+            font-family: 'Raleway', Verdana;
+        }
+    </style>
+</head>
+<body style=3D"background-color:#f3f3f3;color:#29363D">
+<table
+        align=3D"center"
+        width=3D"100%"
+        border=3D"0"
+        cellpadding=3D"0"
+        cellspacing=3D"0"
+        role=3D"presentation"
+        style=3D"max-width:550px;border-bottom:7px solid #13c1ac;border-top=
+:7px solid #13c1ac;margin:0 auto">
+    <tbody>
+    <tr style=3D"width:100%">
+        <td>
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation"
+                    style=3D"height:100px">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <td width=3D"50%" align=3D"left" data-id=3D"__react-ema=
+il-column">
+                        <img
+                                height=3D"30"
+                                src=3D"https://email-resources.wallapop.com=
+/wallapop_h60px.png"
+                                style=3D"display:block;outline:none;border:=
+none;text-decoration:none"
+                                width=3D"160"/>
+                    </td>
+                    <td width=3D"50%" align=3D"right" data-id=3D"__react-em=
+ail-column">
+                        <img
+                                height=3D"40"
+                                src=3D"https://email-resources.wallapop.com=
+/ShippingLogo.png"
+                                style=3D"display:block;outline:none;border:=
+none;text-decoration:none"
+                                width=3D"40"/>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation"
+                    style=3D"border-radius:16px;background-color:white;widt=
+h:100%;height:100%;padding:24px;margin:0 0 32px">
+                <tbody>
+                <tr>
+                    <td>
+                        <h3 style=3D"color:#29363D;margin:0 0 20px;line-hei=
+ght:28px">
+                            Hola, Aurelio S., has hecho una compra a Albert=
+o A.
+                        </h3>
+                        <table
+                                align=3D"center"
+                                width=3D"100%"
+                                border=3D"0"
+                                cellpadding=3D"0"
+                                cellspacing=3D"0"
+                                role=3D"presentation">
+                            <tbody style=3D"width:100%">
+                            <tr style=3D"width:100%">
+                                <p style=3D"font-size:14px;line-height:24px=
+;margin-bottom:16px;margin-top:16px">
+                                    Alberto A. tiene 5 d=C3=ADas para entre=
+gar el paquete al transportista. Recibir=C3=A1s una notificaci=C3=B3n cuand=
+o est=C3=A9 en camino.
+                                </p>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <hr style=3D"width:100%;border:none;border-top:1px =
+solid #eaeaea;border-color:#F0F1F3;margin-bottom:24px" />
+                        <table width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"font-weight:700;margin-bottom:24px;">
+    <tr>
+        <td style=3D"color:#5C7A89; font-size:14px; vertical-align:middle;"=
+>
+            <div style=3D"margin-bottom:8px;">
+                Vendido por:
+            </div>
+            <div style=3D"color:#000000;">Alberto A.</div>
+        </td>
+        <td width=3D"48" align=3D"right" valign=3D"middle">
+            <img
+                    src=3D"http://cdn.wallapop.com/images/01/cs/c001p001/i0=
+00000.jpg?pictureSize&#61;W640"
+                    width=3D"48"
+                    height=3D"48"
+                    style=3D"display:block; border-radius:50%; border:none;=
+ outline:none; text-decoration:none;" />
+        </td>
+    </tr>
+</table>
+
+                        <table
+        align=3D"center"
+        width=3D"100%"
+        border=3D"0"
+        cellpadding=3D"0"
+        cellspacing=3D"0"
+        role=3D"presentation"
+        style=3D"background-color:#F0F3F5;border-radius:8px;padding:16px">
+    <tbody>
+    <tr>
+        <td>
+                <table
+                        align=3D"center"
+                        width=3D"100%"
+                        border=3D"0"
+                        cellpadding=3D"0"
+                        cellspacing=3D"0"
+                        role=3D"presentation">
+                    <tbody style=3D"width:100%">
+                    <tr style=3D"width:100%">
+                        <td width=3D"48px" height=3D"48px" data-id=3D"__rea=
+ct-email-column">
+                            <img
+                                    height=3D"48"
+                                    src=3D"http://cdn.wallapop.com/images/1=
+0420/je/ri/__/c10420p1173655393/i5924286039.jpg?pictureSize&#61;W640"
+                                    style=3D"display:block;outline:none;bor=
+der:none;text-decoration:none;width:48px;height:48px;object-fit:contain;bor=
+der-radius:8px"
+                                    width=3D"48" />
+                        </td>
+                        <td data-id=3D"__react-email-column">
+                            <p style=3D"font-size:14px;line-height:24px;mar=
+gin:0 8px">Hub Hogar Inteligente Aeotec SmartThings</p>
+                        </td>
+                        <td align=3D"right" data-id=3D"__react-email-column=
+">
+                            <p style=3D"font-size:14px;line-height:24px;mar=
+gin:16px 0;margin-right:8px;font-weight:700">27.00=E2=82=AC</p>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <hr style=3D"width:100%;border:none;border-top:1px solid #e=
+aeaea;border-color:#D3DBDF"/>
+
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <td data-id=3D"__react-email-column">
+                        <p style=3D"font-size:14px;line-height:24px;margin:=
+4px">
+                            Env=C3=ADo
+                        </p>
+                    </td>
+                        <td align=3D"right" data-id=3D"__react-email-column=
+">
+                            <span style=3D"font-weight:700">2.79=E2=82=AC</=
+span>
+                        </td>
+                </tr>
+                </tbody>
+            </table>
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation"
+                    margin=3D"0">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <td data-id=3D"__react-email-column">
+                        <p style=3D"font-size:14px;line-height:24px;margin:=
+4px">
+                            Protecci=C3=B3n Wallapop
+                        </p>
+                    </td>
+                        <td align=3D"right" data-id=3D"__react-email-column=
+">
+                            <span style=3D"font-weight:700;margin:4px">2.71=
+=E2=82=AC</span>
+                        </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <hr style=3D"width:100%;border:none;border-top:1px solid #eaeae=
+a;border-color:#D3DBDF"/>
+
+            <table
+                    align=3D"right"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <td data-id=3D"__react-email-column">
+                        <p align=3D"right" style=3D"font-size:14px;line-hei=
+ght:24px;margin:16px 0">
+                            <span style=3D"font-weight:700;font-size:20px;m=
+argin-right:10px">Total</span>
+                            <span style=3D"font-weight:700;color:#038673;fo=
+nt-size:32px">32.50=E2=82=AC</span>
+                        </p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
+<table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"margin:0 0 40px;">
+    <tr>
+        <td style=3D"font-size:14px;line-height:24px;color:#5C7A89;text-ali=
+gn:left;">
+            Fecha de compra:
+            <span style=3D"font-weight:700;">5/1/26</span>
+        </td>
+    </tr>
+</table>
+
+                        <a style=3D"line-height:100%;text-decoration:none;d=
+isplay:inline-block;max-width:100%;mso-padding-alt:0px;background-color:#3d=
+d2ba;border-radius:100px;color:#29363D;font-size:16px;font-weight:bold;text=
+-align:center;width:100%;padding:12px 0px 12px 0px;margin:0px" href=3D"http=
+://2qgnksph.r.eu-west-1.awstrack.me/L0/http:%2F%2Fwww.wallapop.com%2Fdelive=
+ry%2Ftimeline%3Fb=3Dnz0my8ngk3jo%26i=3D3zlm9n5l14jx%26r=3D123315de-fb00-4dd=
+8-9a1c-d332be24dc44/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391=
+-000000/7a-mUIAM7cD0katPHbVLa28vwMM=3D459" target=3D"_blank">
+    <span><!--[if mso]><i style=3D"mso-font-width:0%;mso-text-raise:18" hid=
+den></i><![endif]--></span>
+    <span style=3D"max-width:100%;display:inline-block;line-height:120%;mso=
+-padding-alt:0px;mso-text-raise:9px">Ir al chat</span>
+    <span><!--[if mso]><i style=3D"mso-font-width:0%" hidden>&#8203;</i><![=
+endif]--></span>
+</a>
+
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+                <link rel=3D"preload" as=3D"image" href=3D"https://placehol=
+d.co/150" /><!--$-->
+    <table
+            align=3D"center"
+            width=3D"100%"
+            border=3D"0"
+            cellpadding=3D"0"
+            cellspacing=3D"0"
+            role=3D"presentation"
+            style=3D"border-radius:16px;background-color:white;width:100%;h=
+eight:100%;padding:24px;margin:32px 0;text-align:center">
+        <tbody>
+        <tr>
+            <td>
+                <style>
+                    @media (max-width: 600px) {
+                        .recommendation-column {
+                            display: block !important;
+                            width: 100% !important;
+                            max-width: 100% !important;
+                            padding: 0 0 20px 0 !important;
+                            box-sizing: border-box !important;
+                        }
+                    }
+                </style>
+
+                <p style=3D"font-size:18px;line-height:24px;font-weight:700=
+;margin:0 0 16px;text-align:left;">
+                    Tambi=C3=A9n te puede interesar
+                </p>
+
+                <table
+                        align=3D"center"
+                        width=3D"100%"
+                        border=3D"0"
+                        cellpadding=3D"0"
+                        cellspacing=3D"0"
+                        role=3D"presentation">
+                    <tbody>
+                    <tr>
+                            <td
+                                    class=3D"recommendation-column"
+                                    data-id=3D"__react-email-column"
+                                    style=3D"text-align:center;vertical-ali=
+gn:top; width: 33%;">
+                                <img
+                                        src=3D"http://cdn.wallapop.com/imag=
+es/10420/k3/c4/__/c10420p1214927909/i6193219477.jpg?pictureSize&#61;W320"
+                                        alt=3D"- Detector de Radiaci=C3=B3n=
+ de Campos Electromagn=C3=A9ti"
+                                        height=3D"150"
+                                        width=3D"150"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none;height:auto;border-radius:12px;margin-bot=
+tom:8px;margin-left:auto;margin-right:auto;" />
+
+                                <p style=3D"font-size:14px;line-height:24px=
+;font-weight:700;margin:8px 0 4px;text-align:center;">
+                                    10 EUR
+                                </p>
+
+                                <p style=3D"font-size:12px;line-height:1.4;=
+color:#29363D;margin:0 0 12px;text-align:center;height:30px;overflow:hidden=
+;">
+                                    - Detector de Radiaci=C3=B3n de Campos =
+Electromagn=C3=A9ti
+                                </p>
+
+                                <a
+                                        href=3D"https://2qgnksph.r.eu-west-=
+1.awstrack.me/L0/https:%2F%2Fwww.wallapop.com%2Fitem%2Fdetector-de-radiacio=
+n-de-campos-electromagneti-1214927909%3Fsource=3Dcomplementary_items_in_pos=
+t_purchase_by_email/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391=
+-000000/GKwRbW1G_anw2QSI7te94cDDJFQ=3D459"
+                                style=3D"color:#29363D;text-decoration:none=
+;display:inline-block;box-sizing:border-box;padding:8px 16px;background-col=
+or:white;border:2px solid #3dd2ba;border-radius:100px;font-size:12px;max-wi=
+dth:170px;width:80%;font-weight:700"
+                                target=3D"_blank">
+                                Dale un vistazo
+                                </a>
+                            </td>
+                            <td
+                                    class=3D"recommendation-column"
+                                    data-id=3D"__react-email-column"
+                                    style=3D"text-align:center;vertical-ali=
+gn:top; width: 33%;">
+                                <img
+                                        src=3D"http://cdn.wallapop.com/imag=
+es/10420/k3/b4/__/c10420p1214881736/i6192858065.jpg?pictureSize&#61;W320"
+                                        alt=3D"Hama I Estaci=C3=B3n meterol=
+=C3=B3gica con pantalla digital"
+                                        height=3D"150"
+                                        width=3D"150"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none;height:auto;border-radius:12px;margin-bot=
+tom:8px;margin-left:auto;margin-right:auto;" />
+
+                                <p style=3D"font-size:14px;line-height:24px=
+;font-weight:700;margin:8px 0 4px;text-align:center;">
+                                    26.4 EUR
+                                </p>
+
+                                <p style=3D"font-size:12px;line-height:1.4;=
+color:#29363D;margin:0 0 12px;text-align:center;height:30px;overflow:hidden=
+;">
+                                    Hama I Estaci=C3=B3n meterol=C3=B3gica =
+con pantalla digital
+                                </p>
+
+                                <a
+                                        href=3D"https://2qgnksph.r.eu-west-=
+1.awstrack.me/L0/https:%2F%2Fwww.wallapop.com%2Fitem%2Fhama-i-estacion-mete=
+rologica-con-pantalla-digital-1214881736%3Fsource=3Dcomplementary_items_in_=
+post_purchase_by_email/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014=
+391-000000/eK_P2jWvPRZjTt13GJRxcpQYbTo=3D459"
+                                style=3D"color:#29363D;text-decoration:none=
+;display:inline-block;box-sizing:border-box;padding:8px 16px;background-col=
+or:white;border:2px solid #3dd2ba;border-radius:100px;font-size:12px;max-wi=
+dth:170px;width:80%;font-weight:700"
+                                target=3D"_blank">
+                                Dale un vistazo
+                                </a>
+                            </td>
+                            <td
+                                    class=3D"recommendation-column"
+                                    data-id=3D"__react-email-column"
+                                    style=3D"text-align:center;vertical-ali=
+gn:top; width: 33%;">
+                                <img
+                                        src=3D"http://cdn.wallapop.com/imag=
+es/10420/k3/aq/__/c10420p1214863640/i6192681899.jpg?pictureSize&#61;W320"
+                                        alt=3D"VEVOR Estaci=C3=B3n Meteorol=
+=C3=B3gica Inal=C3=A1mbrica 7 en 1 Pa"
+                                        height=3D"150"
+                                        width=3D"150"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none;height:auto;border-radius:12px;margin-bot=
+tom:8px;margin-left:auto;margin-right:auto;" />
+
+                                <p style=3D"font-size:14px;line-height:24px=
+;font-weight:700;margin:8px 0 4px;text-align:center;">
+                                    55.9 EUR
+                                </p>
+
+                                <p style=3D"font-size:12px;line-height:1.4;=
+color:#29363D;margin:0 0 12px;text-align:center;height:30px;overflow:hidden=
+;">
+                                    VEVOR Estaci=C3=B3n Meteorol=C3=B3gica =
+Inal=C3=A1mbrica 7 en 1 Pa
+                                </p>
+
+                                <a
+                                        href=3D"https://2qgnksph.r.eu-west-=
+1.awstrack.me/L0/https:%2F%2Fwww.wallapop.com%2Fitem%2Fvevor-estacion-meteo=
+rologica-inalambrica-7-en-1-pa-1214863640%3Fsource=3Dcomplementary_items_in=
+_post_purchase_by_email/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff9801=
+4391-000000/F0YEfsoik7RCzgcv-8pfZXER6ZM=3D459"
+                                style=3D"color:#29363D;text-decoration:none=
+;display:inline-block;box-sizing:border-box;padding:8px 16px;background-col=
+or:white;border:2px solid #3dd2ba;border-radius:100px;font-size:12px;max-wi=
+dth:170px;width:80%;font-weight:700"
+                                target=3D"_blank">
+                                Dale un vistazo
+                                </a>
+                            </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <table
+                        align=3D"center"
+                        width=3D"100%"
+                        border=3D"0"
+                        cellpadding=3D"0"
+                        cellspacing=3D"0"
+                        role=3D"presentation"
+                        style=3D"margin-top:18px">
+                    <tbody>
+                    <tr>
+                        <td data-id=3D"__react-email-column">
+                            <!--[if mso]>
+                  <table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" width=3D"100%">
+                    <tr>
+                      <td align=3D"center" bgcolor=3D"#3dd2ba" style=3D"bor=
+der-radius:100px;">
+                        <a href=3D"https://2qgnksph.r.eu-west-1.awstrack.me=
+/L0/https:%2F%2Fes.wallapop.com%2Fsearch%3Fsubcategory_ids=3D24135%252C1013=
+7%26category_id=3D24200%26keywords=3DHogar%26initiative=3Dcomplementary_ite=
+ms_in_post_purchase_by_email%26source=3Dcollections_complementary_items_in_=
+post_purchase_by_email%26latitude=3D39.4621551%26longitude=3D-0.3809748/1/0=
+102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/sn_AgiokgF5D-Tp=
+pVFNefNXdK6k=3D459" target=3D"_blank"
+                          style=3D"font-size:16px; font-weight:bold; color:=
+#29363D; text-decoration:none; display:inline-block; padding:12px 0px; widt=
+h:100%;">
+                          Ver todo
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                  <![endif]-->
+                            <a
+                                    href=3D"https://2qgnksph.r.eu-west-1.aw=
+strack.me/L0/https:%2F%2Fes.wallapop.com%2Fsearch%3Fsubcategory_ids=3D24135=
+%252C10137%26category_id=3D24200%26keywords=3DHogar%26initiative=3Dcompleme=
+ntary_items_in_post_purchase_by_email%26source=3Dcollections_complementary_=
+items_in_post_purchase_by_email%26latitude=3D39.4621551%26longitude=3D-0.38=
+09748/2/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/9W6Ij-=
+-sE3uY6l08Vjq4ZNxb8WI=3D459"
+                                    style=3D"line-height:100%;text-decorati=
+on:none;display:inline-block;max-width:100%;background-color:#3dd2ba;border=
+-radius:100px;color:#29363D;font-size:16px;font-weight:bold;text-align:cent=
+er;width:100%;padding:12px 0px;margin:0px"
+                                    target=3D"_blank">
+                    <span style=3D"display:inline-block;line-height:120%;">
+                        Ver todo
+                    </span>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <!--/$-->
+
+              <table
+        align=3D"center"
+        width=3D"100%"
+        border=3D"0"
+        cellpadding=3D"0"
+        cellspacing=3D"0"
+        role=3D"presentation"
+        style=3D"border-radius:16px;background-color:white;width:100%;heigh=
+t:100%;padding:24px">
+    <tbody>
+    <tr>
+        <td>
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <p style=3D"font-size:16px;line-height:24px;margin:0;co=
+lor:#038673;font-weight:bold">
+                        Recuerda
+                    </p>
+                </tr>
+                </tbody>
+            </table>
+            <table
+                    align=3D"center"
+                    width=3D"100%"
+                    border=3D"0"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    role=3D"presentation">
+                <tbody style=3D"width:100%">
+                <tr style=3D"width:100%">
+                    <p style=3D"font-size:14px;line-height:24px;margin:16px=
+ 0">
+                        El dinero est=C3=A1 seguro en Wallapop, el vendedor=
+ no recibir=C3=A1 tu pago hasta que no tengas el producto en tus manos.
+                    </p>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+                        <table
+              align=3D"center"
+              width=3D"100%"
+              border=3D"0"
+              cellpadding=3D"0"
+              cellspacing=3D"0"
+              role=3D"presentation"
+              style=3D"margin-top:21px">
+              <tbody>
+                <tr>
+                  <td>
+                    <table
+                      align=3D"center"
+                      width=3D"100%"
+                      border=3D"0"
+                      cellpadding=3D"0"
+                      cellspacing=3D"0"
+                      role=3D"presentation">
+                      <tbody style=3D"width:100%">
+                        <tr style=3D"width:100%">
+                          <td data-id=3D"__react-email-column">
+                            <p
+                              style=3D"font-size:14px;line-height:24px;marg=
+in:16px 0;padding:24px 8px">
+                              S=C3=ADguenos la pista
+                            </p>
+                          </td>
+                          <td width=3D"100" data-id=3D"__react-email-column=
+">
+                            <table
+                              align=3D"center"
+                              width=3D"100%"
+                              border=3D"0"
+                              cellpadding=3D"0"
+                              cellspacing=3D"0"
+                              role=3D"presentation">
+                              <tbody style=3D"width:100%">
+                                <tr style=3D"width:100%">
+                                  <td
+                                    width=3D"32"
+                                    align=3D"right"
+                                    data-id=3D"__react-email-column">
+                                    <a
+                                      href=3D"https://2qgnksph.r.eu-west-1.=
+awstrack.me/L0/https:%2F%2Fes-es.facebook.com%2Fwallapop.es%2F/1/0102019b8f=
+370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/60-r2O6WgGAMvF2TLKFzCO7Z=
+l4c=3D459"
+                                      style=3D"color:#067df7;text-decoratio=
+n-line:none"
+                                      target=3D"_blank"
+                                      ><img
+                                        height=3D"24"
+                                        src=3D"https://email-resources.wall=
+apop.com/Welcome_Email_New/new_email_facebook.png"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none"
+                                        width=3D"24"
+                                    /></a>
+                                  </td>
+                                  <td
+                                    width=3D"32"
+                                    align=3D"right"
+                                    data-id=3D"__react-email-column">
+                                    <a
+                                      href=3D"https://2qgnksph.r.eu-west-1.=
+awstrack.me/L0/https:%2F%2Fx.com%2Fwallapop/1/0102019b8f370861-21c5d76e-c22=
+2-4e39-97fd-4eff98014391-000000/u_jHISWUyKPHjIPacpRArAecuWA=3D459"
+                                      style=3D"color:#067df7;text-decoratio=
+n-line:none"
+                                      target=3D"_blank"
+                                      ><img
+                                        height=3D"24"
+                                        src=3D"https://email-resources.wall=
+apop.com/Welcome_Email_New/new_email_twitter.png"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none"
+                                        width=3D"24"
+                                    /></a>
+                                  </td>
+                                  <td
+                                    width=3D"32"
+                                    align=3D"right"
+                                    data-id=3D"__react-email-column">
+                                    <a
+                                      href=3D"https://2qgnksph.r.eu-west-1.=
+awstrack.me/L0/https:%2F%2Fwww.instagram.com%2Fwallapop%2F/1/0102019b8f3708=
+61-21c5d76e-c222-4e39-97fd-4eff98014391-000000/3N7t9y7_5aLqi90hi97wd3RUCyI=
+=3D459"
+                                      style=3D"color:#067df7;text-decoratio=
+n-line:none"
+                                      target=3D"_blank"
+                                      ><img
+                                        height=3D"24"
+                                        src=3D"https://email-resources.wall=
+apop.com/Welcome_Email_New/new_email_instagram.png"
+                                        style=3D"display:block;outline:none=
+;border:none;text-decoration:none"
+                                        width=3D"24"
+                                    /></a>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <hr
+                      style=3D"width:100%;border:none;border-top:1px solid =
+#eaeaea;margin:0" />
+                    <table
+                      align=3D"center"
+                      width=3D"100%"
+                      border=3D"0"
+                      cellpadding=3D"0"
+                      cellspacing=3D"0"
+                      role=3D"presentation">
+                      <tbody style=3D"width:100%">
+                        <tr style=3D"width:100%">
+                          <p style=3D"font-size:14px;line-height:24px;margi=
+n:0;text-align:center;padding:24px 8px">
+                            =C2=BFDudas? Visita nuestro <a style=3D"text-de=
+coration: none; color: #90A4AE;"
+                                                                           =
+       href=3D"https://2qgnksph.r.eu-west-1.awstrack.me/L0/https:%2F%2Fayud=
+a.wallapop.com%2Fhc%2Fes-es/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff=
+98014391-000000/6enlW1pFdzUyNGwHKJ-QOHG6bs8=3D459">Centro de Ayuda</a> | <a
+                                                            style=3D"text-d=
+ecoration: none; color: #aeaeae;"
+                                                            href=3D"https:/=
+/2qgnksph.r.eu-west-1.awstrack.me/L0/https:%2F%2Fayuda.wallapop.com%2Fhc%2F=
+es-es/2/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/0Qi72Z=
+8EpD4DjAW33sH3bIrAHAQ=3D459" target=3D"_blank">FAQ</a> | <a
+                                                            style=3D"text-d=
+ecoration: none; color: #aeaeae;" href=3D"https://2qgnksph.r.eu-west-1.awst=
+rack.me/L0/https:%2F%2Fes.wallapop.com/1/0102019b8f370861-21c5d76e-c222-4e3=
+9-97fd-4eff98014391-000000/qK40KoaI3giECrHsbWYyB1ZnU7Y=3D459"
+                                                            target=3D"_blan=
+k">www.es.wallapop.com</a>
+                          </p>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <hr
+                      style=3D"width:100%;border:none;border-top:1px solid =
+#eaeaea;margin:0" />
+                    <table
+                      align=3D"center"
+                      width=3D"100%"
+                      border=3D"0"
+                      cellpadding=3D"0"
+                      cellspacing=3D"0"
+                      role=3D"presentation">
+                      <tbody style=3D"width:100%">
+                        <tr style=3D"width:100%">
+                          <div
+                            style=3D"font-size:8px;line-height:12px;margin:=
+24px 0;color:#29363D">
+                              <p>
+<b>Confidencialidad</b>: El contenido de este correo es confidencial y est=
+=C3=A1 destinado =C3=BAnicamente a la persona a la que ha sido enviado.Si n=
+o eres el destinatario correcto, rogamos te abstengas de copiar, distribuir=
+ ni usar la informaci=C3=B3n que aqu=C3=AD se disponga. Si crees que lo ha =
+recibido por error, por favor, notif=C3=ADcalo al remitente y elim=C3=ADnal=
+o inmediatamente.=20
+</p>
+<p>
+<b>Protecci=C3=B3n de datos personales</b>: Wallapop, S.L., con CIF n=C2=BA=
+ B-66.04.9057, ubicado en la Avenida Meridiana 89 Planta 6=C2=BA, 08026, Ba=
+rcelona (Espa=C3=B1a), es el Responsable del tratamiento de tus datos perso=
+nales. Trataremos tus datos personales para poder atender y gestionar tus c=
+onsultas, siendo eliminados una vez tu solicitud haya quedado resuelta, sal=
+vo que de la misma se derivara alg=C3=BAn tipo de responsabilidad,  en cuyo=
+ caso, se deber=C3=A1 guardar durante el tiempo legalmente establecido.
+</p>
+<p>
+Cuando sea necesario para responder a tu consulta, tus datos podr=C3=A1n se=
+r comunicados a terceros. Nuestros proveedores a este respecto pueden estar=
+ sitos dentro y fuera de la UE; en este sentido, Wallapop cumple con los re=
+quisitos establecidos en la normativa para realizar las transferencias inte=
+rnacionales con todas las garant=C3=ADas de privacidad posibles.
+</p>
+<p>
+Para ejercer tus derechos de acceso, rectificaci=C3=B3n, supresi=C3=B3n, li=
+mitaci=C3=B3n del tratamiento, oposici=C3=B3n y portabilidad de datos consu=
+lta <a style=3D"color: #13c1ac" href=3D"https://2qgnksph.r.eu-west-1.awstra=
+ck.me/L0/https:%2F%2Fayuda.wallapop.com%2Fhc%2Fes-es%2Farticles%2F360004664=
+858-Tratamiento-de-datos-/1/0102019b8f370861-21c5d76e-c222-4e39-97fd-4eff98=
+014391-000000/dTFO0XeXNEd1RRJDYBaqt0x_TqQ=3D459">este art=C3=ADculo</a>. As=
+imismo, cuando lo consideres oportuno, podr=C3=A1s presentar una reclamaci=
+=C3=B3n ante la autoridad de control (<a style=3D"color: #13c1ac" href=3D"h=
+ttp://2qgnksph.r.eu-west-1.awstrack.me/L0/http:%2F%2Fwww.aepd.es/1/0102019b=
+8f370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/R7xwD8u-G-cl5NnGD5PP_T=
+dEYFk=3D459">www.aepd.es</a>).
+</p>
+<p>
+Para m=C3=A1s informaci=C3=B3n, puedes ponerte en contacto con nuestro Dele=
+gado de Protecci=C3=B3n de Datos a trav=C3=A9s del formulario mencionado an=
+teriormente o consultando nuestra pol=C3=ADtica de privacidad en nuestra <a=
+ style=3D"color: #13c1ac" href=3D"https://2qgnksph.r.eu-west-1.awstrack.me/=
+L0/https:%2F%2Fes.wallapop.com%2Fpriv/1/0102019b8f370861-21c5d76e-c222-4e39=
+-97fd-4eff98014391-000000/AGMz8B8P93fm00cw4mo-XG4ZRRA=3D459">p=C3=A1gina we=
+b</a>.
+</p>
+                          </div>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<!--/$-->
+<img alt=3D"" src=3D"https://2qgnksph.r.eu-west-1.awstrack.me/I0/0102019b8f=
+370861-21c5d76e-c222-4e39-97fd-4eff98014391-000000/G01D_1dnLSnI_eA6jC_aTZS-=
+ly0=3D459" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+
+------=_Part_2319454_1503058331.1767634307161--

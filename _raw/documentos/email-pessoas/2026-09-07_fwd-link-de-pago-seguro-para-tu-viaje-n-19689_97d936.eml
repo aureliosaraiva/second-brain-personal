@@ -1,0 +1,432 @@
+Delivered-To: aurelio.saraiva@gmail.com
+Received: by 2002:a05:7301:85c7:b0:328:5411:957a with SMTP id hy7csp10769242dyc;
+        Mon, 7 Sep 2026 05:46:56 -0700 (PDT)
+X-Received: by 2002:a05:6830:3709:b0:7fa:ac4f:799 with SMTP id 46e09a7af769-7faac4f0efbmr12886137a34.21.1788785215796;
+        Mon, 07 Sep 2026 05:46:55 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1788785215; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=k93Zwp4HK7TNsbF7jJ2B5fGUsSCfLCbTr8vZHuBRDB53EdXRQlJ6MbMUqUnnxguhzp
+         GHfen5yDCEjmoqcnyEtKoP+2ZwUMDKhcXvHDvsys4uiC+KEK28yPHeM5xCI1mrrHxWZd
+         YwZ1jFgB+5BhwJGBfCD6HY1Wktvs3dD0XUn58jzpp6sJ64nuoO6spHuGxgh+HAufrTnh
+         AMvkxdKvFgAxD+NG5Ts11+0Vpwu/tRq5ZDk3ZSkNXqqHl1e8caWw53G5eWXO14+G0qRW
+         Fo4eLWyj7KZL465Z2HZE52psCPK1Rs09hXaPhQyct3ni05/GOVThiRp8Prb+3dvK6/BU
+         cstw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=3iG/v2CdZ+1NplryLcA8SCfZI4WUV4nDGgXNdXe44+k=;
+        fh=XuLemJP5Ng39NRI7pVmwpDC+x1VGCh1EJcPkvDkDf6c=;
+        b=VxL42StWZaIHgiKLrVsiLT1PdFlmGKRbYBGkgl0wURMzRkxNVKhF4OBXOWIoQQ6H/B
+         XewSeiyPibLxofFMC/f6LRBxAv2YSE1W5bUQd+t2Av89VQNv27GLZMasMwU3u3Mq2Gqz
+         TrV85GTplZ2oDtZak2854rJS9v3Ugat4qp2TJ+Qn2a5HHXJNv/wtu3YKJYddvAsRHLql
+         bH9uvGV3omKfJ4CbRPeTHR5INgg8RG5k0ES/SqA/f9osPcp2HgDVX6YBYeQvluPfImwO
+         Gl3IORQ4d09YM0chtLZq5e6wNDwkM6gnxRMjsv64p9Q7CVyYwa1UmpY3b6bF6IkWskkh
+         fxkw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=aONn9dF6;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of pferreiracamila@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=pferreiracamila@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <pferreiracamila@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 46e09a7af769-7f9f6db9139sor4310539a34.6.2026.09.07.05.46.55
+        for <aurelio.saraiva@gmail.com>
+        (Google Transport Security);
+        Mon, 07 Sep 2026 05:46:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pferreiracamila@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=aONn9dF6;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of pferreiracamila@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=pferreiracamila@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1788785215; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tz/RQyH2tTau5GLUQkgllGAc7iFykTwMlpO+IcGYOucwkJDUboHanqPARxZPuHuJrn
+         GszHR6Dbdsck4lm5hd28dRoEuGDPCoe6oe/DzpEtmxUu+fYNB17fFBGBYWApbSBXv6AB
+         i2OgyNeF+8DIrkMQwq/OF9UyPNeDDmRn8sfWb+xPdZTxvclq1aZiHfKoP6N/4dOD9Zu9
+         R0dD74wej5drDT408P9epPkVkIuwaLuJejdulisteF6vuLPEItSRC9BG4m5xHYB5YG49
+         iCxEymb+IKggg3JyDXWER/uN157UD99ZdWJpORX0hY5uEs1ksQurNSyYFYUrMvBDtz2b
+         N0ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=3iG/v2CdZ+1NplryLcA8SCfZI4WUV4nDGgXNdXe44+k=;
+        fh=XuLemJP5Ng39NRI7pVmwpDC+x1VGCh1EJcPkvDkDf6c=;
+        b=kGRNu9YyrYa7IbSKFgghzdjBg3xidBiRxB0IneGGcUweKcHW9Vi2nNRxktW1QAho+L
+         8DPQxFQxe/MEFZ4lQqf5KdJ1DWAMhXM6yCqu1V5nrSiVgog3PVmdihKn2nRhX7l9p9BK
+         jMt1mtEbC/sazbjKcYywDSlpjtCGdisudRZWNu9MkDNzmPmBt/Q3WKwnQkbsWZ3wZzbo
+         HE2QQohXFsaJBE3w6EPdPr7RVyhkLEOvutt8WECL6MPrT/Ctu5aCVdGNO+KvKQM8hRYY
+         Jt4WbJWkZqvjXTQU2kMPIQxWKwLKkTcqadoBTExmx2S2Yvcvqt2MOAM633Cn4XtWw7JC
+         wDqw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1788785215; x=1789390015; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3iG/v2CdZ+1NplryLcA8SCfZI4WUV4nDGgXNdXe44+k=;
+        b=aONn9dF6X+dj8Q+g6TC1Byf0K2hMfzmCSsz2lqXC8OO4D7fcFXz5KHrkkBkDjkVA3Z
+         7qdD619Mk3W963M7z40zTHs65gJ5ACQwq1RvyWYkma3UqAgA29LDvkh0cWTh+YIDtlj5
+         nySJSAk/4LG85iR+b+qYert+Q9oC3ntDQz2ziv/n45DnN/HQ0VTBZrZ9Ya4AjPK8a7mg
+         Vf57bL/T66GWx6BGnGac9obZ969x2lkbISkqZkRFuIeDL+Z74dw3ynSgOLwt7IdYMnsc
+         2afi7IGoQtiKpGfHe7JdySn2bsrZw5Q5fCPEIRfHRr5FOPdT2oAOY4o41MQokPCctrre
+         at3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1788785215; x=1789390015;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3iG/v2CdZ+1NplryLcA8SCfZI4WUV4nDGgXNdXe44+k=;
+        b=EZaRQE4ow4A6O76ruoeJtoMTt5d2l0nK/LM9gpG1tSA/sf2Ne0Y6lO28NCAaXp+Bh1
+         6Y+knrLnIdCV9yKDzOstIYROJK8V4DWY59QNQ+QiBIkkUGIx0RykIi8bzMXr6GMH0gRw
+         3kKavk4/i1OlSy6CWkEP4Oq/i8BZ1oXLOT2dHt5JAop3MePvnlx/Pd2DaMEC4KMLlW87
+         tZ3Lg1nFCaZ0wnQtCAZudLt3CmM+Kf2Il3FYMm7RVGE/tCnOkJ82qFFptXhOIQQWGruU
+         Mzt+1eAEjidrxHSxZusb9Id2/sHAY1sKPXQWGEKQfTa91d0Jf7909Yd/RKMy3bMFFqYV
+         o6ug==
+X-Gm-Message-State: AFuF++nf+UCjOEFT4xrmeRgYQ8ziDqujqdbdAPGxHKYstVqmGHMXpRON
+	FCYbV9MmW3fKgv0rSpLHxs1mcSfgHQIDFRzicp8xnv01WH6DcxDF0tZm5vXq+NIA4xILesOv/Sc
+	3wFisgy/do97dkKIKzNPuEP3Pxvs1WBYWh1v4
+X-Gm-Gg: AYBFou0ZwJMfov6Fr1T4CdtK9/gG6dGLesYZBdSdZLpUGGunkgz4OTXnzbc10blPvMk
+	PflHv6u+bLMP4blyuSkJ9FtkL02OC8oK+aF3ie/UE9RX/vR/MNuU4Fl4X23Qtb/H54Wf7uJuYMJ
+	zfXzzdmMSCd/8yxM5N1UVTA7HAMBmmhcV/96iTC03XN/3S4C+P+xiT9b1ay8+/IpTDgI52JFU8W
+	UirO3GLirEizmD+jvA/ohVAvW9dXl0Ba39tj+p0ZVL6uRCY3kVEBEilwP/8V8SjU6ciil7HPmfJ
+	UpswCHEDRkEUUQS6NndMSc1v3VSN2AyuMdz4n5Rufinl7A==
+X-Received: by 2002:a05:6820:179b:b0:6b6:b5c8:7432 with SMTP id
+ 006d021491bc7-6b6fd1cab2amr14920144eaf.33.1788785215150; Mon, 07 Sep 2026
+ 05:46:55 -0700 (PDT)
+MIME-Version: 1.0
+References: <011301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000@eu-west-3.amazonses.com>
+In-Reply-To: <011301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000@eu-west-3.amazonses.com>
+From: Camila Ferreira <pferreiracamila@gmail.com>
+Date: Mon, 7 Sep 2026 14:46:41 +0200
+X-Gm-Features: AcwNN1Whms2k5EKoHowz8F2AdG7r2zKTF4f0KFzwE8tsGqYwDZegz6hOuMCYM2E
+Message-ID: <CAHZHf=S-qmffuDMvUoE8yqtUmtwSi3Ye8gotTuF+vnFtFAcV4w@mail.gmail.com>
+Subject: Fwd: Link de pago seguro para tu viaje n. 196894438
+To: Aurelio Saraiva <aurelio.saraiva@gmail.com>
+Content-Type: multipart/alternative; boundary="000000000000541e2f065ae4035e"
+
+--000000000000541e2f065ae4035e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+De: David cruceros.es <david@cruceros.es>
+Date: seg., 7 de set. de 2026, 14:22
+Subject: Link de pago seguro para tu viaje n. 196894438
+To: Camila Ferreira <pferreiracamila@gmail.com>
+
+
+[image: www.cruceros.es]
+<http://nd0782qh.r.eu-west-3.awstrack.me/L0/http:%2F%2Fwww.cruceros.es/1/01=
+1301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/FPKrgbD4RU-MD-Rs=
+iJ9_yjS0mGM=3D258>
++34912691088 930 474 347 [image: WhatsApp]
+<https://nd0782qh.r.eu-west-3.awstrack.me/L0/https:%2F%2Fwa.me%2F%2B3462662=
+0672/1/011301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/V_0A2pH=
+526z2mLvycT1sSzvB_8c=3D258>
+Lun. Vie. 09:00/21:00 =C2=B7 S=C3=A1b. 11:00/21:00 =C2=B7 Dom. 11:00/20:00
+
+Hola Se=C3=B1ora, se=C3=B1or Camila Ferreira,
+
+Aqu=C3=AD tienes tu enlace para realizar un pago de tu crucero, de forma se=
+gura.
+Pago
+
+Importe a pagar
+
+1=E2=80=AF248,00 =E2=82=AC
+Pagar de forma segura =E2=86=92
+<https://nd0782qh.r.eu-west-3.awstrack.me/L0/https:%2F%2Fwww.cruisesecuriti=
+es.com%2Fpaiement%2Fcr%2F1%2Fm124800%2Fee76884a80a3812e552b19f2fb208a89%2Ff=
+4b923b28a12e2adc38eaa0b2a908a3b%3Fpt=3Dlien_paiement/1/011301a07bd1e5c0-3c8=
+f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/QVPN2KMyLJJTiJo5kn7mUixz45E=3D258>
+
+=F0=9F=94=92 Pago seguro =C2=B7 VISA, CB, MASTERCARD
+
+=C2=BFEl bot=C3=B3n no funciona? Copie y pegue este enlace en su navegador =
+:
+https://www.cruisesecurities.com/paiement/cr/1/m124800/ee76884a80a3812e552b=
+19f2fb208a89/f4b923b28a12e2adc38eaa0b2a908a3b?pt=3Dlien_paiement
+<https://nd0782qh.r.eu-west-3.awstrack.me/L0/https:%2F%2Fwww.cruisesecuriti=
+es.com%2Fpaiement%2Fcr%2F1%2Fm124800%2Fee76884a80a3812e552b19f2fb208a89%2Ff=
+4b923b28a12e2adc38eaa0b2a908a3b%3Fpt=3Dlien_paiement/2/011301a07bd1e5c0-3c8=
+f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/RXURRZfPvywks8Z6eaS1ZpDS6AM=3D258>
+
+Resumen de tu crucero
+Crucero MSC Euribia =E2=80=94 Francia, Italia, T=C3=BAnez, Espa=C3=B1a
+Fechas 14 Nov 2026 =E2=86=92 21 Nov 2026 (8d/7n)
+Salida desde Barcelona
+Pasajeros =C2=B7
+Cabina 2 adultos / 1 ni=C3=B1os =C2=B7
+OR1
+Importe total del crucero 1=E2=80=AF606,00 =E2=82=AC
+Importe ya abonado antes de este pago 322,00 =E2=82=AC
+Este pago 1=E2=80=AF248,00 =E2=82=AC
+Saldo restante despu=C3=A9s de este pago 36,00 =E2=82=AC
+
+=C2=BFUna pregunta sobre este pago?
+
+Contacte a david, su agente de cruceros =E2=80=94 david@cruceros.es =C2=B7 =
++34912691088
+
+Expediente N=C2=B0 196894438 =C2=B7 www.cruceros.es
+
+--000000000000541e2f065ae4035e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"></div><br><div class=3D"gmail_quote gmail_quote_container=
+"><div dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ------=
+---<br>De: <strong class=3D"gmail_sendername" dir=3D"auto">David <a href=3D=
+"http://cruceros.es">cruceros.es</a></strong> <span dir=3D"auto">&lt;<a hre=
+f=3D"mailto:david@cruceros.es">david@cruceros.es</a>&gt;</span><br>Date: se=
+g., 7 de set. de 2026, 14:22<br>Subject: Link de pago seguro para tu viaje =
+n. 196894438<br>To: Camila Ferreira &lt;<a href=3D"mailto:pferreiracamila@g=
+mail.com">pferreiracamila@gmail.com</a>&gt;<br></div><br><br><u></u>
+
+
+
+
+
+
+
+
+
+<div>
+<div class=3D"m_-5463657181669459318wrapper">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0"><tr><td align=3D"center">
+<table role=3D"presentation" class=3D"m_-5463657181669459318container" widt=
+h=3D"600" cellpadding=3D"0" cellspacing=3D"0">
+
+  <tr><td class=3D"m_-5463657181669459318px m_-5463657181669459318header" s=
+tyle=3D"padding-top:24px;padding-bottom:20px;border-bottom:1px solid #e3e6e=
+c">
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tr>
+      <td class=3D"m_-5463657181669459318header-col-logo" valign=3D"middle"=
+ align=3D"left" width=3D"150">
+        <a href=3D"http://nd0782qh.r.eu-west-3.awstrack.me/L0/http:%2F%2Fww=
+w.cruceros.es/1/011301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-00000=
+0/FPKrgbD4RU-MD-RsiJ9_yjS0mGM=3D258" target=3D"_blank" rel=3D"noreferrer">
+             <img src=3D"https://static.cruiseline.eu/images/logosite/v7_es=
+.png" width=3D"150" alt=3D"www.cruceros.es" style=3D"border:0;height:auto">
+         </a>
+      </td>
+      <td class=3D"m_-5463657181669459318header-col-phone" valign=3D"middle=
+" align=3D"right">
+           <table role=3D"presentation" class=3D"m_-5463657181669459318head=
+er-tels" cellpadding=3D"0" cellspacing=3D"0" align=3D"right" style=3D"margi=
+n:0 0 0 auto">
+            <tr>
+              <td class=3D"m_-5463657181669459318header-tels-wrap" align=3D=
+"right" style=3D"padding:0;text-align:right">
+                <table role=3D"presentation" class=3D"m_-546365718166945931=
+8header-tels-inner" cellpadding=3D"0" cellspacing=3D"0" align=3D"right">
+                  <tr>
+                    <td valign=3D"middle" align=3D"right" style=3D"font-siz=
+e:15px;font-weight:800;color:#061566;line-height:1.4">
+                            <a href=3D"tel:+34912691088" style=3D"color:#06=
+1566;text-decoration:none;display:block;line-height:1.4;white-space:nowrap"=
+ target=3D"_blank" rel=3D"noreferrer">+34912691088</a>
+                             <a href=3D"tel:930%20474%20347" style=3D"color=
+:#061566;text-decoration:none;display:block;line-height:1.4;white-space:now=
+rap" target=3D"_blank" rel=3D"noreferrer">930 474 347</a>
+                        </td>
+                              <td valign=3D"middle" align=3D"center" width=
+=3D"28" style=3D"padding-left:8px;width:28px">
+                          <a href=3D"https://nd0782qh.r.eu-west-3.awstrack.=
+me/L0/https:%2F%2Fwa.me%2F%2B34626620672/1/011301a07bd1e5c0-3c8f0c29-04ba-4=
+c43-85dd-89f5bcdfae75-000000/V_0A2pH526z2mLvycT1sSzvB_8c=3D258" style=3D"te=
+xt-decoration:none" target=3D"_blank" rel=3D"noreferrer">
+                            <img src=3D"https://static.cruiseline.eu/images=
+/icon-what.png" width=3D"22" height=3D"22" alt=3D"WhatsApp" style=3D"displa=
+y:block;border:0">
+                          </a>
+                        </td>
+                    </tr>
+                </table>
+              </td>
+            </tr>
+                <tr>
+                <td class=3D"m_-5463657181669459318header-hours" align=3D"r=
+ight" style=3D"padding-top:4px;font-size:11px;line-height:1.4;color:#5b6472=
+;text-align:right">Lun. Vie. 09:00/21:00 =C2=B7 S=C3=A1b. 11:00/21:00 =C2=
+=B7 Dom. 11:00/20:00</td>
+              </tr>
+            </table>
+       </td>
+    </tr></table>
+  </td></tr>
+
+  <tr><td class=3D"m_-5463657181669459318px" style=3D"padding-top:28px">
+    <p class=3D"m_-5463657181669459318h1" style=3D"margin:0 0 6px;font-size=
+:21px;font-weight:700;color:#1f2430">
+ Hola Se=C3=B1ora, se=C3=B1or  Camila  Ferreira,
+    </p>
+     <p style=3D"margin:0;font-size:15px;line-height:22px;color:#3a4150">Aq=
+u=C3=AD tienes tu enlace para realizar un pago de tu crucero, de forma segu=
+ra.</p>
+   </td></tr>
+
+  <tr><td class=3D"m_-5463657181669459318px" style=3D"padding-top:24px">
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"background-color:#f5f7fa;border:1px solid #e3e6ec;border-=
+radius:12px">
+      <tr><td align=3D"center" style=3D"padding:28px 24px 24px">
+         <span style=3D"display:inline-block;margin:0 0 10px;font-size:12px=
+;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;color:#06156=
+6;background-color:#eaf2fb;border-radius:20px;padding:6px 14px">Pago</span>
+         <p style=3D"margin:0 0 4px;font-size:12px;font-weight:700;letter-s=
+pacing:0.6px;text-transform:uppercase;color:#5b6472">Importe a pagar</p>
+        <p class=3D"m_-5463657181669459318amount" style=3D"margin:0 0 20px"=
+>1=E2=80=AF248,00=C2=A0=E2=82=AC</p>
+
+        <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"m_-5463657181669459318btn-full"><tr>
+          <td align=3D"center" style=3D"border-radius:8px;background-color:=
+#fed100">
+            <a href=3D"https://nd0782qh.r.eu-west-3.awstrack.me/L0/https:%2=
+F%2Fwww.cruisesecurities.com%2Fpaiement%2Fcr%2F1%2Fm124800%2Fee76884a80a381=
+2e552b19f2fb208a89%2Ff4b923b28a12e2adc38eaa0b2a908a3b%3Fpt=3Dlien_paiement/=
+1/011301a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/QVPN2KMyLJJT=
+iJo5kn7mUixz45E=3D258" style=3D"display:inline-block;padding:16px 40px;font=
+-size:16px;font-weight:800;color:#061566;text-decoration:none;border-radius=
+:8px;font-family:&#39;Helvetica Neue&#39;,Helvetica,Arial,sans-serif" targe=
+t=3D"_blank" rel=3D"noreferrer">Pagar de forma segura=C2=A0=E2=86=92</a>
+          </td>
+        </tr></table>
+
+        <p style=3D"margin:16px 0 0;font-size:12px;color:#5b6472">=F0=9F=94=
+=92 Pago seguro =C2=B7 VISA, CB, MASTERCARD</p>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td class=3D"m_-5463657181669459318px" align=3D"center" style=3D"padd=
+ing-top:10px">
+    <p style=3D"margin:0;font-size:12px;line-height:18px;color:#8a93a3">=C2=
+=BFEl bot=C3=B3n no funciona? Copie y pegue este enlace en su navegador :<b=
+r>
+    <a href=3D"https://nd0782qh.r.eu-west-3.awstrack.me/L0/https:%2F%2Fwww.=
+cruisesecurities.com%2Fpaiement%2Fcr%2F1%2Fm124800%2Fee76884a80a3812e552b19=
+f2fb208a89%2Ff4b923b28a12e2adc38eaa0b2a908a3b%3Fpt=3Dlien_paiement/2/011301=
+a07bd1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/RXURRZfPvywks8Z6eaS1=
+ZpDS6AM=3D258" style=3D"color:#2576b9;word-break:break-all" target=3D"_blan=
+k" rel=3D"noreferrer">https://www.cruisesecurities.com/paiement/cr/1/m12480=
+0/ee76884a80a3812e552b19f2fb208a89/f4b923b28a12e2adc38eaa0b2a908a3b?pt=3Dli=
+en_paiement</a></p>
+  </td></tr>
+
+=20
+  <tr><td class=3D"m_-5463657181669459318px" style=3D"padding-top:24px;padd=
+ing-bottom:8px">
+    <p style=3D"margin:0 0 12px;font-size:13px;font-weight:700;letter-spaci=
+ng:0.4px;text-transform:uppercase;color:#061566">Resumen de tu crucero</p>
+  </td></tr>
+  <tr><td class=3D"m_-5463657181669459318px">
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"border-top:1px solid #edeff3">
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Crucero</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+MSC Euribia =E2=80=94 Francia, Italia, T=C3=BAnez, Espa=C3=B1a</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Fechas</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+14 Nov 2026 =E2=86=92 21 Nov 2026 (8d/7n)</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Salida desde</=
+td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+Barcelona</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Pasajeros<span=
+ class=3D"m_-5463657181669459318sep-desktop"> =C2=B7 </span><br class=3D"m_=
+-5463657181669459318br-mobile">Cabina</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+2 adultos / 1 ni=C3=B1os<span class=3D"m_-5463657181669459318sep-desktop"> =
+=C2=B7 </span><br class=3D"m_-5463657181669459318br-mobile">OR1</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Importe total =
+del crucero</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+1=E2=80=AF606,00=C2=A0=E2=82=AC</td>
+      </tr>
+       <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Importe ya abo=
+nado antes de este pago</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1d9a6c;font-weigh=
+t:700;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+322,00=C2=A0=E2=82=AC</td>
+      </tr>
+       <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#5b6472;b=
+order-bottom:1px solid #edeff3;width:38%;vertical-align:top">Este pago</td>
+        <td style=3D"padding:10px 0;font-size:13px;color:#1f2430;font-weigh=
+t:600;text-align:right;border-bottom:1px solid #edeff3;vertical-align:top">=
+1=E2=80=AF248,00=C2=A0=E2=82=AC</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:10px 8px 10px 0;font-size:13px;color:#061566;f=
+ont-weight:700;width:38%;vertical-align:top">Saldo restante despu=C3=A9s de=
+ este pago</td>
+        <td style=3D"padding:10px 0;font-size:14px;color:#061566;font-weigh=
+t:800;text-align:right;vertical-align:top">36,00=C2=A0=E2=82=AC</td>
+      </tr>
+    </table>
+  </td></tr>
+
+  <tr><td class=3D"m_-5463657181669459318px" style=3D"padding-top:32px;padd=
+ing-bottom:8px">
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"background-color:#061566;border-radius:10px">
+      <tr><td align=3D"center" style=3D"padding:18px 20px">
+        <p style=3D"margin:0;font-size:13px;color:#ffffff">=C2=BFUna pregun=
+ta sobre este pago?</p>
+        <p style=3D"margin:4px 0 0;font-size:13px;color:#ffffff">
+ Contacte a david, su agente de cruceros          =E2=80=94 <a href=3D"mail=
+to:david@cruceros.es" style=3D"color:#fed100" target=3D"_blank" rel=3D"nore=
+ferrer">david@cruceros.es</a>
+          =C2=B7 +34912691088        </p>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td class=3D"m_-5463657181669459318px" style=3D"padding-top:20px;padd=
+ing-bottom:28px" align=3D"center">
+    <p style=3D"margin:0;font-size:11px;color:#aeb4bf">Expediente N=C2=B0 1=
+96894438 =C2=B7 <a href=3D"http://www.cruceros.es" target=3D"_blank" rel=3D=
+"noreferrer">www.cruceros.es</a></p>
+  </td></tr>
+
+</table>
+</td></tr></table>
+</div>
+<img alt=3D"" src=3D"https://nd0782qh.r.eu-west-3.awstrack.me/I0/011301a07b=
+d1e5c0-3c8f0c29-04ba-4c43-85dd-89f5bcdfae75-000000/HgQDWn-lgfMpPtU4YDUh57CY=
+Lg8=3D258" style=3D"display:none;width:1px;height:1px">
+</div>
+
+</div>
+
+--000000000000541e2f065ae4035e--

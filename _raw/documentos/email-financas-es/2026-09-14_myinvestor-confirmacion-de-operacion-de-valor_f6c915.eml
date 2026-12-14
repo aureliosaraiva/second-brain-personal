@@ -1,0 +1,548 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7300:229d:b0:33b:ac77:77d7 with SMTP id x29csp3238064dyd;
+        Sun, 13 Sep 2026 22:49:37 -0700 (PDT)
+X-Received: by 2002:a05:6000:2213:b0:486:f469:e8be with SMTP id ffacd0b85a97d-48702b2ec60mr747632f8f.49.1789364977431;
+        Sun, 13 Sep 2026 22:49:37 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1789364977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oeKIVjCZpXe5yh2D2+JfdwzcXReQIN9TfltWSNiyveBhSK1hPLSa33VKJBGAL5k/VN
+         MJD+SrJhpgQgl0uUYA1d17tZKEuX3Rdhx/67UJW8Ac3u8U12R0CaMPazvCiYvOvmYOIH
+         +x6dWMYbAoRfZVPPzav3HJe59L0/wCtrpwCwCwkg2GU/YyzET0VcDoYYVz2nWQu7Dxhm
+         kJy3sbBVsGBtuEYyPoszLOSlq9j/yeUpHr6DwcIRqhcsKeAO6rOCNu0zwOiAOSClpiM5
+         yeZYouzvbPberCgd/8X5wpro/lDc1B9W5+EC/RDcpertDTuo17z/7pM0138UeXHAMbKB
+         JYYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:mime-version:subject:to:from:date
+         :message-id:dkim-signature;
+        bh=vocx/4M2jm9AWDw5U6hHqw9c0zBsBAoo7qb3g/7cMYs=;
+        fh=c4Cq5xmv+pEy8HCI9C2gORvcvDRSrGVAvRiGET45XY8=;
+        b=s5HojfUD4GjU4ClMF3qcViUaYO/1bHI4Pci/osusPvHuhHpVxJzYwWT/CaJ1MOTtP3
+         BzPKISej3Cob/yuq45Ipwr06gE4pobpTy2TeBmTp5XeNUH4h4AmCRUZDWfymcDZXzVBe
+         7goZB6kiRSwb8A/VTuz0Yp95589fOvUzQauNO701UHvkHWaEfk+JONXptHjB4JJdYCGN
+         XoR4+LTZuJi3wQiwc2mS/k3XNnvtj1YTn3LGYxfXarK6tNaWH9IAqLTZmBzgndmgBp8H
+         M1hiaeie985DFhhVGwoRQN1GqEPPq2NjYmIw6BCc73/CEKvPKk/EmveboY5xdPS5hwXr
+         Jw8w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@myinvestor.es header.s=sEdge header.b=FBT0dAbz;
+       spf=pass (google.com: domain of notificaciones@myinvestor.es designates 193.41.43.251 as permitted sender) smtp.mailfrom=notificaciones@myinvestor.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Return-Path: <notificaciones@myinvestor.es>
+Received: from cartero.inversis.com (cartero01.inversis.com. [193.41.43.251])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-486eb94d0besi21614270f8f.220.2026.09.13.22.49.37
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 13 Sep 2026 22:49:37 -0700 (PDT)
+Received-SPF: pass (google.com: domain of notificaciones@myinvestor.es designates 193.41.43.251 as permitted sender) client-ip=193.41.43.251;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@myinvestor.es header.s=sEdge header.b=FBT0dAbz;
+       spf=pass (google.com: domain of notificaciones@myinvestor.es designates 193.41.43.251 as permitted sender) smtp.mailfrom=notificaciones@myinvestor.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+    s=sEdge; d=myinvestor.es;
+    h=message-id:date:from:to:subject;
+    bh=vocx/4M2jm9AWDw5U6hHqw9c0zBsBAoo7qb3g/7cMYs=;
+    b=FBT0dAbz8CvwnrfgkdrmZ5CzYzMofBCrzWmhP7menM55SPG/1/yQo6n2EmVg2G
+      fwqMI5eYp/mELFfcL8dOtj6KHBZ49JcyoOY1Ogwm2QM6Cg4HI3AnCRwD8rhrqc
+      ODzxf8TpV95SK9VYm5MvWC2KkAlov/6vBS4LU8ceM92uOdQ=
+Received: from adaptadores (192.168.21.119) by MTA-Mail02P.inversis.com
+ (192.168.21.91) with Microsoft SMTP Server id 15.2.2562.17; Mon, 14 Sep 2026
+ 07:49:36 +0200
+Message-ID: <75683900.1789364976499.JavaMail.ets@adaptadores>
+Date: Mon, 14 Sep 2026 07:49:36 +0200
+From: <notificaciones@myinvestor.es>
+To: <aureliosaraiva@gmail.com>
+Subject: =?iso-8859-1?Q?**_MYINVESTOR_**CONFIRMACI=D3N_DE_OPERAC?=
+ =?iso-8859-1?Q?I=D3N_DE_VALORES_:_XXXXXX6468_#_14/09/202?=
+ =?iso-8859-1?Q?6_#_REEMBOLSO_#_INDEX_MSCI_EMERG_MKTS_A?=
+ =?iso-8859-1?Q?E_#_TIT:_36_#_PRE:_253.87_#_8691.86_EUR?=
+MIME-Version: 1.0
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Return-Path: notificaciones@myinvestor.es
+Received-SPF: Fail (MTA-Mail02P.inversis.com: domain of
+ notificaciones@myinvestor.es does not designate 192.168.21.119 as permitted
+ sender) receiver=MTA-Mail02P.inversis.com; client-ip=192.168.21.119;
+ helo=adaptadores;
+
+<html xmlns:fo="http://www.w3.org/1999/XSL/Format">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>CONFIRMACI&Oacute;N DE OPERACI&Oacute;N DE VALORES</title>
+<meta charset="iso-8859-1" content="text/html" http-equiv="Content-Type">
+<style type="text/css">
+					.encabezado {font-family: Myriadpro, Verdana, Arial; font-size: 12px; font-weight: bold; color: #E80812}
+					.subrayadoTitulo {border-bottom: solid; border-width: 0px 0px 1px 0px; border-color:#E80812; background-color: #FFFFFF; font-family: Myriadpro, Verdana, Arial; font-size: 12px; font-weight: bold; color: #E80812}
+					.encabezadoInversis {font-family: Myriadpro, Verdana, Arial; font-size: 18px; font-weight: bold; color: #E80812}
+					.texto {font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #666666}
+					.textoLegal {font-family: Myriadpro, Verdana, Arial; font-size: 9px; color: #8E8C8F}
+					.subtitulo {font-family: Myriadpro, Verdana, Arial; font-size: 9px; color: #666666}
+					.supertitulo {font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #000000}
+					.textoNegro {font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #000000}
+					.textoBlanco {color: #FFFFFF}
+					.textoGris {color: #8E8C8F}
+					.textoGrisNegrita {font-size:12px; font-weight:bold; color: #8E8C8F;letter-spacing:1px;}
+					.textoTitulo {font-family: Myriadpro, Verdana, Arial; font-size: 18px; color: #000000}
+					.textoTitulo2 {font-family: Myriadpro, Verdana, Arial; font-size: 18px; color: #666666}
+					.textoCP {font-family: Myriadpro, Verdana, Arial; font-size: 9px; color: #666666}
+					.textoCourier {font-family: "Courier New", Courier, monospace; font-size: 9px; color: #666666}
+					.textoNegroMini  {font-family: Myriadpro, Verdana, Arial; font-size: 9px; color: #000000}
+					.contacto {color: #000000}
+					a, a:visited {color: #4A4833; text-decoration:none}
+					a:hover {color: #4A4833; text-decoration:underline}
+					a.linkBlanco, a.linkBlanco:visited {color: #FFFFFF; text-decoration:none}
+					a.linkBlanco:hover {color: #FFFFFF; text-decoration:underline}
+					.punto {font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorInversisFondo {background-color: #E80812;}
+					.colorInversisFondoPunto {background-color: #E80812; font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorInversisFondo2 {background-color: #E80812}
+					.colorInversisFondo2Punto {background-color: #E80812; font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorTitulo {background-color: #FFFFFF}
+					.colorTituloPunto {background-color: #FFFFFF; font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorInversis {color: #5f504e}
+					.descCortInstitucion {color: #5f504e; font-size: 12.5px;}
+					.colorFirmaDirector {color: #333333;}
+					.colorFondoNombreInstituc {background-color: #FFFFFF; font-size:13px; padding-top:2px; font-family: Myriadpro, Verdana, Arial; font-size: 18px; font-weight: bold; color: #E80812}
+					.colorFondoDatosDomicilio {background-color: #E3E3E3}
+					.colorFondoDatosDomicilioTexto {background-color: #E3E3E3; font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #666666}
+					.colorFondoPieIzquierda {background-color: #999999; font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorFondoPieDerecha {background-color: #E3E3E3; font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #344552}
+					.colorFondoCuadro {background-color: #FFFFFF; }					
+					.colorUrlFondoPunto {border-bottom: solid; border-top: solid; border-width: 1px 0px 1px 0px; border-color:#E80812; font-family: Myriadpro, Verdana, Arial; font-size: 2px; color: gray}
+					.colorUrlFondoTexto {border-bottom: solid; border-top: solid; border-width: 1px 0px 1px 0px; border-color:#E80812; font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #666666}
+					a.visitedColorUrlFondoTexto, a.visitedColorUrlFondoTexto:visited, a.visitedColorUrlFondoTexto:hover {color: #666666}
+					.colorBody {background-color: #FFFFFF; color: #000000}
+					.subtituloInicial {color: #5f504e}					
+					.tituloComunicadosHechos {margin-bottom:20px;display:block;border:1px solid #CCC;padding:10px;width:90%;border-radius:0 0 10px 0;box-shadow: 4px 4px 0 0 #DDDDDD;}
+					.tituloComunicadosHechosSpan {line-height: 15px;font-family: Monospace;color:#E80812;font-weight: bold;letter-spacing: -4px;font-size:18px;}
+					.tituloComunicadosHechosSpan2 {color:#5f6062;font-weight: bold;letter-spacing: 1.5px;font-size: 16px;text-shadow: 0 0 1px #CCCCCC;}
+					.datosPersonalesComunicadosHechosTable {clear:both;font-family: Myriadpro, Verdana, Arial;font-size: 11px;line-height: 20px;color:#777}
+					.datosPersonalesComunicadosHechosTd {border-bottom:1px solid #E80812}
+					.datosPersonalesComunicadosHechosSpan {color: #666666;font-family: Tahoma;font-size:15px;line-height: 25px;    line-height: 25px;}
+					.bloqueGrisClaroComunicadosHechos {border-top:8px solid #E80812;; width:20px}
+					.bloqueGrisOscuroComunicadosHechos {border-top:8px solid #E80812; width:20px}					
+					.lineaSombreadaComunicadosHechosTd {border-top:1px solid #e5e5e5}
+					.lineaSombreadaComunicadosHechos {border-top:4px solid #dadbdd; width:5px}
+					.lineaSombreadaComunicadosHechos2 {border-top:4px solid #fff; width:5px}
+					.lineaSombreadaComunicadosHechos3 {border-top:4px solid #959698; width:10px}
+					.fontSize11 {font-size:11px;}
+					.fontSize2 {font-size:2px;}		
+					.recuadroTitulo {border-top: 20px solid #777777;border-right: 25px solid #777777;border-left: 25px solid #777777;border-bottom: 20px solid #777777;line-height:0px;padding:0 15px 0 15px; }
+					.recuadroLogo {font-family: Myriadpro, Verdana, Arial;padding:15px 10px 0 0}
+					.colorLetra {color: #344552}
+					.tituloEspecificoComunicadosHechos {border: 1px solid #CCCCCC;box-shadow: 6px 6px 2px 0 #CCCCCC;border-radius: 0 10px 0 0;color: #FFFFFF;padding:10px 15px;display: block;font-family: Myriadpro, Verdana, Arial;font-size: 11px;}
+					.tituloEspecificoComunicadosHechosTabla {width: 99%; font-family: Myriadpro, Verdana, Arial; font-size: 11px;line-height: 20px;color:#777;}
+					.tituloEspecificoComunicadosHechosTd {border-bottom:1px solid #E80812}
+					.tituloEspecificoComunicadosHechosTdSpan {color: #666666;font-family: Tahoma;font-size:15px;line-height: 25px;   line-height: 25px;}
+					.textoNegroTablaVerde {font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #000000; background-color: #f4e5e3}
+					.textoTablaVerde {font-family: Myriadpro, Verdana, Arial; font-size: 11px; color: #666666; background-color: #f4e5e3}
+					.tablaContorno {background-color: #E80812}
+					.resaltadoContactoHechos {color: #000000;padding:0px 0px 0px 20px;}					
+					.fondoPieHechosSignificativos {background-color: #E3E3E3; border: 1px solid #CCCCCC;border-radius: 10px 0 0 0; color: #FFFFFF; font-family: Myriadpro, Verdana, Arial; font-size: 11px; display:block;}
+					.fondoPieHechosSignificativosTabla {width: 99%; font-family: Myriadpro, Verdana, Arial;font-size: 11px;line-height: 20px;color:#777}
+					.fondoPieHechosSignifitvativosTextoIzq {padding:15px 0px 5px 0px;font-size:9px;}
+					.fondoPieHechosSigniTextIzqContinuacion {padding:0px 20px 0px 0px;width:50%;border-right:2px solid #AAA;font-size:9px;}
+					.fondoPieHechosSigniTextIzqContinuacion2 {padding:0px 20px 0px 0px;border-right:2px solid #AAA;font-size:9px;}
+					.textoDisclaimerHechos {width:100%;color: #aaa;display: block;font-family: Myriadpro, Verdana, Arial;font-size: 9px;margin: 10px 0 5px 0;line-height: 12px;}
+					.tablaContactoHechos {font-family: Myriadpro, Verdana, Arial;font-size:11px;color:#ffffff;clear:both;margin-bottom: 10px;}
+					.tablaTextoJuntaAcc {clear:both;font-family: Myriadpro, Verdana, Arial;font-size: 11px;line-height: 20px;color:#777}
+					.colorColumnaDerecha {background-color:#FFFFFF}
+					.colorColumnaDerechaAlter {background-color:#FFFFFF}
+					.total {font-family: Arial; font-size: 11px; color: #666666; font-weight: bold;}					
+				</style>
+</head>
+<body>
+<div>
+<table class="recuadroTitulo" border="0" cellpadding="0" cellspacing="0" align="center" width="650">
+<tr>
+<td>
+<table class="recuadroLogo" align="center" border="0" cellpadding="0" cellspacing="0" width="650">
+<tbody>
+<tr>
+<td height="15" width="15%"><img src="https://www.inversis.com/images/logo_myinvestor.gif"></td><td width="70%"></td><td height="15" width="15%"></td>
+</tr>
+<tr>
+<td colspan="3">
+<div class="tituloComunicadosHechos">
+<span class="tituloComunicadosHechosSpan">&gt;&gt;&gt;</span>&nbsp;
+							<span class="tituloComunicadosHechosSpan2">
+								&nbsp;CONFIRMACI&Oacute;N DE OPERACI&Oacute;N DE VALORES</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="datosPersonalesComunicadosHechosTable" align="center" border="0" cellpadding="0" cellspacing="0" width="650">
+<tbody>
+<tr>
+<td height="8px" class="datosPersonalesComunicadosHechosTd" colspan="6" align="left" valign="top"><span class="datosPersonalesComunicadosHechosSpan">DATOS PERSONALES</span></td>
+</tr>
+<tr>
+<td colspan="6" style="" align="left" height="2px" valign="top">
+<table border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="bloqueGrisClaroComunicadosHechos">&nbsp;</td><td class="bloqueGrisOscuroComunicadosHechos">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="font-size:11px;" width="20%">
+						&nbsp; </td><td>&nbsp;</td><td style="font-size:11px;" align="left" valign="top" colspan="3"><strong>Titular</strong>
+						&nbsp; AURELIO SARAIVA </td>
+</tr>
+<tr>
+<td colspan="2" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="30px">&nbsp; </td><td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="font-size:11px;" width="40%">
+						&nbsp; 
+						</td><td style="font-size:11px;" width="5%">&nbsp;</td><td>&nbsp;</td><td style="font-size:11px;" align="left" valign="top"><strong>Cta. asociada</strong>
+								&nbsp; XXXX XXXX XXXX XXXX XXXX 6467</td><td>&nbsp;</td><td style="font-size:11px;" align="left" valign="top"><strong>Divisa</strong>
+						&nbsp; EUR</td>
+</tr>
+<tr>
+<td colspan="2" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="30px">&nbsp; </td><td style="border-top:1px solid #e5e5e5" colspan="2" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="10px">&nbsp;	</td><td colspan="2" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="font-size:11px;" width="20%"><strong>Pa&iacute;s</strong>
+						&nbsp; </td><td>&nbsp;</td><td style="font-size:11px;" align="left" valign="top" colspan="3"><strong>Cuenta</strong>
+						&nbsp; 
+						
+						
+						XXXX-XXXX-XX-XXXXXX6468</td>
+</tr>
+<tr>
+<td colspan="2" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="30px">&nbsp; </td><td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="line-height:0px" colspan="7" align="left" valign="top">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<p style="mso-line-height-alt:0pt" class="Mso Normal"></p>
+<table style="clear:both;margin-top:7px" align="left" border="0" cellpadding="0" cellspacing="0" width="670">
+<tbody>
+<tr>
+<td class="tituloEspecificoComunicadosHechos" align="left" valign="top">
+<table class="fondoPieHechosSignificativosTabla" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td height="8px" class="tituloEspecificoComunicadosHechosTd" colspan="7" align="left" valign="top"><span class="tituloEspecificoComunicadosHechosTdSpan">DETALLE OPERACI&Oacute;N</span></td>
+</tr>
+<tr>
+<td colspan="7" style="" align="left" height="2px" valign="top">
+<table border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="bloqueGrisClaroComunicadosHechos">&nbsp;</td><td class="bloqueGrisOscuroComunicadosHechos">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="3" style="font-size:11px;" width="47%"><strong>Mercado</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top" colspan="3" width="47%"><strong>Valor</strong></td>
+</tr>
+<tr>
+<td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="3" style="font-size:11px;" valign="top">FONDOS EXTR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top" colspan="3">AMUNDI INDEX MSCI EMERG MARKETS AE - <br>
+<font size="1">C&oacute;digo ISIN: LU0996177134</font>
+<br>
+<font size="1">Sociedad Gestora: AMUNDI ASSET MANAGEMENT</font>
+<br>
+<font size="1">Entidad Depositaria:CACEIS BANK LUXEMBOURG S.A.</font></td>
+</tr>
+<tr>
+<td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td colspan="3" style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td>
+</tr>
+<tr>
+<td valign="bottom" style="font-size:11px;" width="23%"><strong>Operaci&oacute;n</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Referencia Operaci&oacute;n</strong></td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td height="4px"></td><td width="3%"></td><td height="4px"></td>
+</tr>
+<tr>
+<td style="font-size:11px;" valign="top">REEMBOLSO I.I.C.</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">156596525/2</td><td width="3%">&nbsp;</td><td>&nbsp;</td><td width="3%">&nbsp;</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td>
+</tr>
+<tr>
+<td valign="bottom" style="font-size:11px;" width="23%"><strong>Fecha Operaci&oacute;n</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Fecha Valor</strong></td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td height="4px"></td><td width="3%"></td><td height="4px"></td>
+</tr>
+<tr>
+<td style="font-size:11px;" valign="top">14/09/2026</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">15/09/2026</td><td width="3%">&nbsp;</td><td>&nbsp;</td><td width="3%">&nbsp;</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td>
+</tr>
+<tr>
+<td valign="bottom" style="font-size:11px;" width="23%"><strong>N&uacute;mero de t&iacute;tulos/Participaciones</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Precio Bruto</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Importe Bruto</strong></td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td height="4px"></td>
+</tr>
+<tr>
+<td style="font-size:11px;" valign="top">36.00000</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">253.87&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">9,139.32&nbsp;EUR</td><td width="3%">&nbsp;</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td>
+</tr>
+<tr>
+<td valign="bottom" style="font-size:11px;" width="23%"><strong>Comisiones</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Gastos</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="bottom" width="23%"><strong>Tasas e Impuestos</strong></td><td width="3%">&nbsp;</td><td width="23%">&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td height="4px"></td>
+</tr>
+<tr>
+<td style="font-size:11px;" valign="top">0.00&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">0.00&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">0.00&nbsp;EUR</td><td width="3%">&nbsp;</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td height="4px">&nbsp;</td>
+</tr>
+<tr>
+<td style="font-size:11px;" width="100%"><strong>Spread Aplicado Cambio Divisa</strong></td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="font-size:11px;" align="left" valign="top">0.00&nbsp;EUR</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td>
+</tr>
+<tr>
+<td style="font-size:11px;" width="23%"><strong>Retenci&oacute;n Origen</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top" width="23%"><strong>Retenci&oacute;n Destino</strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top" width="23%"><strong>Importe Efectivo Neto<sup> (1)</sup></strong></td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top" width="23%"><strong>Tipo de Cambio</strong></td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td><td width="3%"></td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">
+<table style="font-size:2px" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td class="lineaSombreadaComunicadosHechos">&nbsp;</td><td class="lineaSombreadaComunicadosHechos2">&nbsp;</td><td class="lineaSombreadaComunicadosHechos3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="font-size:11px;" valign="top">0.00&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">447.46&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">8,691.86&nbsp;EUR</td><td width="3%">&nbsp;</td><td style="font-size:11px;" align="left" valign="top">1.00&nbsp;EUR</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td><td width="3%">&nbsp;</td><td style="border-top:1px solid #e5e5e5" align="left" height="4px" valign="top">&nbsp;</td>
+</tr>
+<tr>
+<td colspan="7" class="texto"><sup>(1)</sup> El Importe Neto ha sido anotado en su cuenta corriente en la fecha indicada.
+															</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="clear:both;" width="670">
+<tr>
+<td height="15"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>
+

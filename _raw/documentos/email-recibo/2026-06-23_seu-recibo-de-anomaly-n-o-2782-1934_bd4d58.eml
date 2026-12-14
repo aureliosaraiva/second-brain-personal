@@ -1,0 +1,4577 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:1a97:b0:29f:191f:680a with SMTP id gm23csp2499900rwb;
+        Mon, 22 Jun 2026 19:57:31 -0700 (PDT)
+X-Received: by 2002:a05:6214:400d:b0:8cc:edd2:6a59 with SMTP id 6a1803df08f44-8df8ffd2658mr220696436d6.18.1782183450510;
+        Mon, 22 Jun 2026 19:57:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782183450; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gSUkTZbxxZKhtgVMy0rS4wJfyupfOGZ1SUH0m5+JZXb3aRX5N36U+P2KPv3vNas5Oj
+         sCO9Bhhc2Y7aDwdvxiSmLWyckCJvQXdsdUmh2Ch+Kv2Uj7dQ1mOA1gGu7109nJ8IHc94
+         CBuBoxQ+GoIpySzM0GSVEEjRVN1pHUER3XZrfS/8BDQZsW0DSjFk15/K68OEitfkALeR
+         zbWcqgCtJfuOQ12M4n4UcRiWnGQcOKRe4kNsuhle+fGykBD2gGMq97f5eH+arW2mGnus
+         c2dguFtIvTXcdMHfK0LlXQV8ub9E3///TPbM76DqilSRnjm7d5c8kJpvdfVvgRCUgkWS
+         odJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:mime-version:subject:message-id:to:reply-to:from:date
+         :dkim-signature:dkim-signature;
+        bh=L6S4kN/Rx6XkGjHoq98JobKy27ERQ39BwbBEMltrklw=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=LIby3SeI2WsEeS8XKhbFDse/QVLXs9t6MMWPkZ4gyUfOGIbKVev7Hh+7aroFr8aLih
+         hvdbd2q05g71zW4UhjHl/Jy+UCeIhfkqwn4fH3yVNJuC+f4/ZOXr6988kpOvTTjjBYme
+         qu3VSY3e50hdyUo57www8A251aY0ncLa1C2fvRjY0ObhPiNfF81UIQP/4bepn8VeTIko
+         6H/E8bOFgbgcgl6HPubvtdNdystK1JDUCf4qYH67NWoAfi5HfozuW8Sx5KSRB2Yek+sU
+         Zeg1j2PsWQzTwSQsgrSPfVUOwLDNUvFwDUNBRgk7ZmceBXHLV5MLCNV+oUKllPxhudxJ
+         zaTA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@anoma.ly header.s=rsbnp4aalf24samrg6km24vlsr5jwmw4 header.b=fBraaIz4;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=s9jh9Oyk;
+       spf=pass (google.com: domain of 0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly designates 54.240.42.184 as permitted sender) smtp.mailfrom=0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=anoma.ly
+Return-Path: <0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly>
+Received: from a42-184.smtp-out.amazonses.com (a42-184.smtp-out.amazonses.com. [54.240.42.184])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8df7f6fd457si126329136d6.161.2026.06.22.19.57.30
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 22 Jun 2026 19:57:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly designates 54.240.42.184 as permitted sender) client-ip=54.240.42.184;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@anoma.ly header.s=rsbnp4aalf24samrg6km24vlsr5jwmw4 header.b=fBraaIz4;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=s9jh9Oyk;
+       spf=pass (google.com: domain of 0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly designates 54.240.42.184 as permitted sender) smtp.mailfrom=0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@bounce.anoma.ly;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=anoma.ly
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=rsbnp4aalf24samrg6km24vlsr5jwmw4; d=anoma.ly; t=1782183450;
+	h=Date:From:Reply-To:To:Message-ID:Subject:Mime-Version:Content-Type;
+	bh=nlbKuY/Zw7u0CLPkI/882+0M1WPrMScs/aW/A+vJpAk=;
+	b=fBraaIz4FfDy5iKUH6sflcEIVVZPNZY6anAUwUFZjHLnJ9CIDBJi3A4/Jn4/jIvP
+	F2l/wRvc702aOGwrb42fKuKp7d4C+neRULULkyapt8Q/K4B0E2MRjuBd6Aq+kbW4+DR
+	kFvw+zy/quVPIrVH9SRVgY0gVyQptMfezCXw9HCCOPVDKuVM24C/EaMO4Tm0C6P6P4h
+	kOdlHjZlfi+t3njzzwA7/GNZAeoXEz+2Q166lt68bnre9rqmkTWx+bS7QWye1+FLDIe
+	XbT4CM44uGUlKonFTpSTQvS9YcwyePreeIQyseYTV5uwwa0yGanY6ND86yE0omf/eGl
+	pft+aBFWxw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1782183450;
+	h=Date:From:Reply-To:To:Message-ID:Subject:Mime-Version:Content-Type:Feedback-ID;
+	bh=nlbKuY/Zw7u0CLPkI/882+0M1WPrMScs/aW/A+vJpAk=;
+	b=s9jh9Oyk3f+PCaQ43RGNAVElc42gZYWTUo+WfAVFj2PpMD8hiX0mP7F5Kc/5eeMJ
+	3Kjdr65+1uGQVyUOdhE7yiE9kM6wScFpXsOqYRn2YXELtjLDUPqqN0b/GHosxjw0R/8
+	mSTD87x7lgkCS3sbucteGyrxtdLK4Xd0CY782vL4=
+Date: Tue, 23 Jun 2026 02:57:29 +0000
+From: Anomaly <invoice+statements@anoma.ly>
+Reply-To: Anomaly <help@anoma.ly>
+To: aureliosaraiva@gmail.com
+Message-ID: <0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000000@email.amazonses.com>
+Subject: =?UTF-8?Q?Seu_recibo_de_Anomaly_n.=C2=BA_2782-1934?=
+Mime-Version: 1.0
+Content-Type: multipart/mixed;
+ boundary="--==_mimepart_6a39f61945543_18d8e08c377831074"
+X-Stripe-EID: em_ndq44vskliidrusaftltuqondsvami
+Feedback-ID: ::1.us-east-1.GBRUB/8gqFsZi/M999fYMv84KiPK9zDcE6pl1KlJDFs=:AmazonSES
+X-SES-Outgoing: 2026.06.23-54.240.42.184
+
+----==_mimepart_6a39f61945543_18d8e08c377831074
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_6a39f61942019_18d8e08c377830991"
+
+----==_mimepart_6a39f61942019_18d8e08c377830991
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Anomaly (https://anoma.ly/)
+
+Anomaly
+
+Recibo de Anomaly US$=C2=A010,77 Paga em 22 de junho de 2026 (ilustra=C3=A7=
+=C3=A3o de fatura [https://stripe-images.s3.amazonaws.com/emails/invoices=
+_invoice_illustration.png]) Baixar fatura (https://pay.stripe.com/invoice=
+/acct_1RszBH2StuRr0lbX/live_YWNjdF8xUnN6QkgyU3R1UnIwbGJYLF9Va3FDNVExdU1nV=
+Vk3SG41WTNEaVNsa2ZvWlRNMng1LDE3MjcyNDI0NA0200RmMCYoV3/pdf?s=3Dem) Baixar =
+recibo (https://dashboard.stripe.com/receipts/invoices/CAcQARoXChVhY2N0Xz=
+FSc3pCSDJTdHVScjBsYlgolOzn0QYyBmPwLT8qUjovFlI5dkhH8NoMKUV1YDeFHC58pu7Asmu=
+bHGugS6JQVVxTOXpPZy_lv6vJwu75dxA/pdf?s=3Dem) N=C3=BAmero do recibo 2782-1=
+934 N=C3=BAmero da fatura EYX61N5J-0012 Forma de pagamento Link
+
+Recibo 2782-1934 opencode credits Qtd. 1 US$=C2=A010,00 processing fee Qt=
+d. 1 US$=C2=A00,77 Total US$=C2=A010,77 Valor pago US$=C2=A010,77 D=C3=BA=
+vidas? Fale conosco pelo help@anoma.ly (help@anoma.ly) ou ligue para +1 4=
+15-712-4747 (tel:14157124747).
+
+Powered by    stripe logo (https://stripe.com)=C2=A0=C2=A0|=C2=A0=C2=A0 S=
+aiba mais sobre o Stripe Invoicing (https://stripe.com/invoicing)=
+
+----==_mimepart_6a39f61942019_18d8e08c377830991
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" lang=3D"en" xml:lang=3D"en">
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+  <title>Seu recibo de Anomaly n.=C2=BA 2782-1934</title><style>/**
+ * These initial styles are copied from lib/letter/private/email/component/=
+stripe_email_layout/style.css
+**/
+
+html, body, td,
+a, span, div[style*=3D"margin: 16px 0"] {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  text-decoration: none !important;
+}
+
+a, span,
+td, th {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/**
+ * main content
+ **/
+.st-Wrapper {
+  margin: 0 auto;
+  min-width: 480px;
+  width: 480px;
+}
+</style></head>
+  <body class=3D"st-Email" style=3D"border: 0; margin: 0; padding: 0; -webk=
+it-text-size-adjust: 100%; -ms-text-size-adjust: 100%; min-width: 100%; wid=
+th: 100%;" override=3D"fix">
+
+
+    <!-- Background -->
+    <table class=3D"st-Background" bgcolor=3D"#000000" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border: 0; margin: 0; =
+padding: 0;">
+      <tbody>
+        <tr>
+          <td style=3D"font-size: 16px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td=
+>
+          <td>
+
+            <!-- Wrapper -->
+            <table
+              class=3D"st-Wrapper"
+              align=3D"center"
+              border=3D"0"
+              cellpadding=3D"0"
+              cellspacing=3D"0"
+              style=3D"width: 480px; min-width: 480px; max-width: 480px;"
+            >
+              <tbody>
+                <tr>
+                  <td>
+                   =20
+
+ =20
+
+  <!-- STRIPE_PREHEADER_START_TAG -->
+<table class=3D"st-Preheader st-Width st-Width--mobile" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"480" style=3D"min-width: 480px;">
+  <tbody>
+    <tr>
+      <td align=3D"center" height=3D"0" style=3D"border: 0; margin: 0; padd=
+ing: 0; color: #ffffff; display: none !important; font-size: 1px; line-heig=
+ht: 1px; max-height: 0; max-width: 0; mso-hide: all !important; opacity: 0;=
+ overflow: hidden; visibility: hidden;">
+        <span class=3D"st-Delink st-Delink--preheader" style=3D"color: #fff=
+fff; text-decoration: none;">
+
+         =20
+      Seu recibo de Anomaly n.=C2=BA 2782-1934
+ =20
+
+          <!-- Prevents elements showing up in email client preheader text,=
+ fyi https://parcel.io/blog/preheader-spacing -->
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=A0
+
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- STRIPE_PREHEADER_END_TAG -->
+
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"58" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+    ">
+    <tbody>
+     =20
+        <tr>
+   =20
+          <td valign=3D"middle" height=3D"32" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 32px;
+
+
+
+
+
+
+
+
+    ">
+   =20
+            <a style=3D"border: 0; margin: 0; padding: 0; text-decoration: =
+none; outline: 0; ; " href=3D"https://anoma.ly/" target=3D"_self">
+       =20
+              <!--[if mso]>
+  <v:roundrect
+    xmlns:v=3D"urn:schemas-microsoft-com:vml"
+    xmlns:w=3D"urn:schemas-microsoft-com:office:word"
+    style=3D"height:32; width:32;"
+    arcsize=3D"100%"
+    strokecolor=3D"white"
+    fillcolor=3D"white"
+  >
+    <v:fill
+      src=3D"https://files.stripe.com/files/MDB8YWNjdF8xUnN6QkgyU3R1UnIwbGJ=
+YfGZfbGl2ZV9QS3NvSGpJWUZuejBhYTNsOGM0NGNLSmI00lDdIJq7S"
+      type=3D"frame"
+      size=3D"32px,32px"
+    >
+    </v:fill>
+  </v:roundrect>
+  <![endif]-->
+  <!--[if !mso]> <!---->
+  <div style=3D"
+      width: 32px;
+      height: 32px;
+      background-color: white;
+      border-radius: 100%; box-shadow: 0 2px 5px 0 rgb(50 50 93 / 10%), 0 1=
+px 1px 0 rgb(0 0 0 / 7%);
+      ">
+    <div style=3D"
+        border-radius: 100%;
+        width: 32px;
+        height: 32px;
+        text-align: center;
+        background-color: white;
+        background-position: center;
+        background: url('https://files.stripe.com/files/MDB8YWNjdF8xUnN6Qkg=
+yU3R1UnIwbGJYfGZfbGl2ZV9QS3NvSGpJWUZuejBhYTNsOGM0NGNLSmI00lDdIJq7S');
+        background-origin: border-box;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        line-height: 100%;
+        ">
+    <div>
+  <div>
+   <!-- <![endif]-->
+</div>
+</div>
+</div>
+</div>
+           =20
+      </a>
+
+         =20
+  </td>
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 12px;
+
+    ">
+   =20
+            <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+    ">
+              =C2=A0
+            </span>
+         =20
+  </td>
+          <td valign=3D"middle" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+            <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+                  font-weight: 500;
+                  color: rgb(255, 255, 255);
+                  font-size: 16px;
+               =20
+    ">
+              Anomaly
+            </span>
+         =20
+  </td>
+       =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; width: 482px; border-radius: 12px;  box-shadow: 0 2px =
+5px 0 rgb(50 50 93 / 10%), 0 1px 1px 0 rgb(0 0 0 / 7%);
+
+    ">
+   =20
+       =20
+    <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; width: 482px; border-radius: 12px; background-color: #=
+e3e8ee; padding: 1px;
+
+    ">
+   =20
+       =20
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%; background-color: #ffffff; border-radius: 12px;
+    ">
+    <tbody>
+     =20
+        <tr>
+   =20
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+
+            <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Wid=
+th--mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+>
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+              <tr>
+   =20
+
+                  <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+                <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+                 =20
+
+    <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;
+
+    ">
+   =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; padding-bottom: 2px;
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 20px;
+
+        font-weight: 500;
+
+   =20
+    ">
+            Recibo de Anomaly
+         =20
+        </span>
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; padding-bottom: 2px;
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 36px;
+        line-height: 40px;
+
+        font-weight: 600;
+
+   =20
+    ">
+            US$=C2=A010,77
+         =20
+        </span>
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+         =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 24px;
+
+        font-weight: 500;
+
+   =20
+    ">
+          Paga em 22 de junho de 2026
+        </span>
+
+   =20
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+      <tr>
+   =20
+    <td colspan=3D"1" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+
+      <td height=3D"1" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 1px;
+
+
+
+
+
+
+
+        font-size: 1px; background-color: #ebebeb; line-height: 1px;
+
+    ">
+   =20
+        =C2=A0
+     =20
+  </td>
+
+   =20
+  </tr>
+
+      <tr>
+   =20
+    <td colspan=3D"1" height=3D"12" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 12px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+     =20
+  </td>
+
+      <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 76px; max-width: 76px;
+
+    ">
+   =20
+        <img src=3D"https://stripe-images.s3.amazonaws.com/emails/invoices_=
+invoice_illustration.png" width=3D"94" height=3D"91" style=3D"border: 0; ma=
+rgin: 0 auto; padding: 0; display: block; border-radius: 8px; margin: 0 aut=
+o;" alt=3D"ilustra=C3=A7=C3=A3o de fatura">
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+    ">
+    <tbody>
+     =20
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+            <a style=3D"border: 0; margin: 0; padding: 0; text-decoration: =
+none; outline: 0; ; " href=3D"https://58.email.stripe.com/CL0/https:%2F%2Fp=
+ay.stripe.com%2Finvoice%2Facct_1RszBH2StuRr0lbX%2Flive_YWNjdF8xUnN6QkgyU3R1=
+UnIwbGJYLF9Va3FDNVExdU1nVVk3SG41WTNEaVNsa2ZvWlRNMng1LDE3MjcyNDI0NQ0200EGMEF=
+n35%2Fpdf%3Fs=3Dem/1/0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-=
+000000/HHxRdI3GHmJjXZuUiF7QrGCDz72hrFjUDW84rC1VMUs=3D452" target=3D"_self">
+    <img src=3D"https://stripe-images.s3.amazonaws.com/emails/invoices_arro=
+w_down.png" height=3D"12" width=3D"12" style=3D"
+      border: 0;
+      line-height: 100%;
+        margin-right: 4px; position: relative; top: 1px;
+    ">
+    <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+   =20
+    ">
+      Baixar fatura
+    </span>
+  </a>
+         =20
+  </td>
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 16px; width: 16px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+            <a style=3D"border: 0; margin: 0; padding: 0; text-decoration: =
+none; outline: 0; ; " href=3D"https://58.email.stripe.com/CL0/https:%2F%2Fd=
+ashboard.stripe.com%2Freceipts%2Finvoices%2FCAcQARoXChVhY2N0XzFSc3pCSDJTdHV=
+ScjBsYlgolezn0QYyBnptTZ_QijovFpbc6DgHzXfIXmOQdDmUK5L6Sq2O0smJ5lOpwZYbKMS3Cw=
+cz9xFeZTAV5R3dauk%2Fpdf%3Fs=3Dem/1/0100019ef26954dd-f08a5720-c074-4588-977b=
+-a60e5f869957-000000/gPt_BkZ51IEuNMLg-v_oUsxKMqdXYrcdkvsC_xqTia8=3D452" tar=
+get=3D"_self">
+    <img src=3D"https://stripe-images.s3.amazonaws.com/emails/invoices_arro=
+w_down.png" height=3D"12" width=3D"12" style=3D"
+      border: 0;
+      line-height: 100%;
+        margin-right: 4px; position: relative; top: 1px;
+    ">
+    <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+   =20
+    ">
+      Baixar recibo
+    </span>
+  </a>
+         =20
+  </td>
+     =20
+    </tbody>
+  </table>
+
+    <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobi=
+le" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%
+    ">
+    <tbody>
+     =20
+        <tr>
+   =20
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+        vertical-align: top;
+
+
+
+
+
+
+        white-space: nowrap;
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+        N=C3=BAmero do recibo
+      </span>
+   =20
+  </td>
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 24px;
+
+    ">
+    =C2=A0
+  </td>
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+          2782-1934
+        </span>
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+    <td colspan=3D"2" height=3D"8" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 8px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+      <tr>
+   =20
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+        vertical-align: top;
+
+
+
+
+
+
+        white-space: nowrap;
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+        N=C3=BAmero da fatura
+      </span>
+   =20
+  </td>
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 24px;
+
+    ">
+    =C2=A0
+  </td>
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+        EYX61N5J-0012
+      </span>
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+    <td colspan=3D"2" height=3D"8" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 8px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+        <tr>
+   =20
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+        vertical-align: top;
+
+
+
+
+
+
+        white-space: nowrap;
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #7A7A7A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+        Forma de pagamento
+      </span>
+   =20
+  </td>
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 24px;
+
+    ">
+    =C2=A0
+  </td>
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+      <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+
+   =20
+    ">
+          <span>
+      <img alt=3D"Link" height=3D"16" src=3D"https://stripe-images.stripecd=
+n.com/emails/receipt_assets/card/link-dark@2x.png" style=3D"border: 0; marg=
+in: 0; padding: 0; vertical-align: text-bottom;" width=3D"22">
+    </span>
+  <span>
+    Link
+  </span>
+        </span>
+   =20
+  </td>
+ =20
+  </tr>
+   =20
+    </tbody>
+  </table>
+
+
+ =20
+               =20
+  </td>
+
+
+                  <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+             =20
+  </tr>
+           =20
+    </tbody>
+  </table>
+
+
+            <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Wid=
+th--mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+>
+  <tbody>
+    <tr>
+      <td height=3D"24" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+         =20
+  </td>
+       =20
+  </tr>
+     =20
+    </tbody>
+  </table>
+   =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+ =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"20" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; width: 482px; border-radius: 12px;  box-shadow: 0 2px =
+5px 0 rgb(50 50 93 / 10%), 0 1px 1px 0 rgb(0 0 0 / 7%);
+
+    ">
+   =20
+       =20
+    <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; width: 482px; border-radius: 12px; background-color: #=
+e3e8ee; padding: 1px;
+
+    ">
+   =20
+       =20
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%; background-color: #ffffff; border-radius: 12px;
+    ">
+    <tbody>
+     =20
+        <tr>
+   =20
+          <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+
+            <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Wid=
+th--mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+>
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+              <tr>
+   =20
+
+
+                <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+
+    ">
+   =20
+                 =20
+
+    <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+      <tr>
+   =20
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+        <td nowrap style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;
+
+    ">
+   =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 16px;
+        line-height: 20px;
+
+        font-weight: 500;
+
+        white-space: nowrap;
+   =20
+    ">
+            Recibo 2782-1934
+          </span>
+       =20
+  </td>
+     =20
+  </tr>
+   =20
+    </tbody>
+  </table>
+
+    <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobi=
+le" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"26" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+          <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+  <tr>
+   =20
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+        padding-left: 0px;
+
+
+
+
+    ">
+   =20
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        word-break: break-word;
+   =20
+    ">
+         =20
+    opencode credits
+ =20
+        </span>
+     =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+        <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--=
+mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"3" style=3D"border: 0; margin: 0; padding: 0; font-size=
+: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #999999;
+        font-size: 12px;
+        line-height: 14px;
+
+
+   =20
+    ">
+            Qtd. 1
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 16px; width: 16px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        text-align: right; vertical-align: top;
+
+    ">
+   =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"right" nowrap style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        white-space: nowrap;
+   =20
+    ">
+              US$=C2=A010,00
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+ =20
+  </tr>
+
+  <tr>
+   =20
+    <td colspan=3D"5" height=3D"24" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 24px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    </tbody>
+  </table>
+
+
+          <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+  <tr>
+   =20
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+        padding-left: 0px;
+
+
+
+
+    ">
+   =20
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        word-break: break-word;
+   =20
+    ">
+         =20
+    processing fee
+ =20
+        </span>
+     =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+        <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--=
+mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"3" style=3D"border: 0; margin: 0; padding: 0; font-size=
+: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #999999;
+        font-size: 12px;
+        line-height: 14px;
+
+
+   =20
+    ">
+            Qtd. 1
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 16px; width: 16px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        text-align: right; vertical-align: top;
+
+    ">
+   =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"right" nowrap style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        white-space: nowrap;
+   =20
+    ">
+              US$=C2=A00,77
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+ =20
+  </tr>
+
+  <tr>
+   =20
+    <td colspan=3D"5" height=3D"0" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 0px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+      <td height=3D"1" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 1px;
+
+
+
+
+
+
+
+        font-size: 1px; background-color: #ebebeb; line-height: 1px;
+
+    ">
+   =20
+        =C2=A0
+     =20
+  </td>
+
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+   =20
+  </tr>
+
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+  <tr>
+   =20
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+        padding-left: 0px;
+
+
+
+
+    ">
+   =20
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        word-break: break-word;
+   =20
+    ">
+         =20
+      Total
+     =20
+        </span>
+     =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 16px; width: 16px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        text-align: right; vertical-align: top;
+
+    ">
+   =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"right" nowrap style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        white-space: nowrap;
+   =20
+    ">
+              US$=C2=A010,77
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+ =20
+  </tr>
+
+  <tr>
+   =20
+    <td colspan=3D"5" height=3D"0" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 0px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    </tbody>
+  </table>
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+      <td height=3D"1" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 1px;
+
+
+
+
+
+
+
+        font-size: 1px; background-color: #ebebeb; line-height: 1px;
+
+    ">
+   =20
+        =C2=A0
+     =20
+  </td>
+
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+   =20
+  </tr>
+
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+     =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+  <tr>
+   =20
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+        padding-left: 0px;
+
+
+
+
+    ">
+   =20
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        word-break: break-word;
+   =20
+    ">
+         =20
+          Valor pago
+       =20
+        </span>
+     =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 16px; width: 16px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+    <td align=3D"right" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        text-align: right; vertical-align: top;
+
+    ">
+   =20
+
+        <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td align=3D"right" nowrap style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%;=20
+
+    ">
+   =20
+       =20
+          <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+       =20
+        color: #1A1A1A;
+        font-size: 14px;
+        line-height: 16px;
+
+        font-weight: 500;
+
+        white-space: nowrap;
+   =20
+    ">
+              US$=C2=A010,77
+          </span>
+       =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+   =20
+  </td>
+
+    <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+ =20
+  </tr>
+
+  <tr>
+   =20
+    <td colspan=3D"5" height=3D"0" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 0px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    </tbody>
+  </table>
+
+       =20
+
+
+
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"16" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 16px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+
+    <tr>
+   =20
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+      <td height=3D"1" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 1px;
+
+
+
+
+
+
+
+        font-size: 1px; background-color: #ebebeb; line-height: 1px;
+
+    ">
+   =20
+        =C2=A0
+     =20
+  </td>
+
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+   =20
+  </tr>
+
+      <tr>
+   =20
+    <td colspan=3D"3" height=3D"20" style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+        height: 20px;
+
+
+        font-size: 1px;
+
+        line-height: 1px;
+
+          mso-line-height-rule: exactly;
+
+
+
+
+
+
+    ">
+   =20
+      =C2=A0
+   =20
+  </td>
+ =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+      <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+
+      <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+       =20
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot=
+o, 'Helvetica Neue', Ubuntu, sans-serif;
+          font-size: 14px;
+          line-height: 16px;
+          color: #999999;
+       =20
+
+    ">
+   =20
+
+          D=C3=BAvidas? Fale conosco pelo <a style=3D"border: 0; margin: 0;=
+ padding: 0; color: #625afa !important; font-weight: bold; text-decoration:=
+ none; white-space: nowrap; " href=3D"mailto:help@anoma.ly">help@anoma.ly</=
+a> ou ligue para <a style=3D"border: 0; margin: 0; padding: 0; color: #625a=
+fa !important; font-weight: bold; text-decoration: none; white-space: nowra=
+p; " href=3D"tel:14157124747">+1 415-712-4747</a>.
+     =20
+  </td>
+
+        <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        min-width: 32px; width: 32px; font-size: 1px;
+
+    ">
+   =20
+    =C2=A0
+ =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+ =20
+               =20
+  </td>
+
+
+             =20
+  </tr>
+           =20
+    </tbody>
+  </table>
+
+
+            <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Wid=
+th--mobile" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+>
+  <tbody>
+    <tr>
+      <td height=3D"24" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+         =20
+  </td>
+       =20
+  </tr>
+     =20
+    </tbody>
+  </table>
+   =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+ =20
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table cellpadding=3D"0" cellspacing=3D"0" style=3D"
+
+        width: 100%;
+    ">
+    <tbody>
+     =20
+    <tr>
+   =20
+      <td style=3D"
+      border: 0;
+      border-collapse: collapse;
+      margin: 0;
+      padding: 0;
+
+
+
+
+
+
+
+
+        width: 100%; text-align: center; color: rgb(255, 255, 255); opacity=
+: 0.5;
+
+    ">
+   =20
+        <span style=3D"
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, '=
+Helvetica Neue', Ubuntu, sans-serif;
+      text-decoration: none;
+        font-size: 12px; line-height: 20px;
+    ">
+            <p style=3D"border: 0; margin: 0; padding: 0; font-family: -app=
+le-system, 'SF Pro Display', 'SF Pro Text', 'Helvetica', sans-serif;">Power=
+ed by=20
+                  <a style=3D"border: 0; margin: 0; padding: 0; text-decora=
+tion: none; outline: 0; ; " href=3D"https://58.email.stripe.com/CL0/https:%=
+2F%2Fstripe.com/1/0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-000=
+000/-6-K6W_g5e7M0IlShV-b--5lYIg_MKg2Wqo-ejrNnSU=3D452" target=3D"_self">
+                    <img src=3D"https://stripe-images.s3.amazonaws.com/emai=
+ls/invoices_stripe_logo_light.png" height=3D"24" width=3D"51" align=3D"midd=
+le" style=3D"
+      border: 0;
+      line-height: 100%;
+        vertical-align: middle;
+    " alt=3D"stripe logo"></a>=C2=A0=C2=A0|=C2=A0=C2=A0 <a style=3D"border:=
+ 0; margin: 0; padding: 0; text-decoration: none; outline: 0; color: rgb(25=
+5, 255, 255);; " href=3D"https://58.email.stripe.com/CL0/https:%2F%2Fstripe=
+.com%2Finvoicing/1/0100019ef26954dd-f08a5720-c074-4588-977b-a60e5f869957-00=
+0000/6AfDW8Ne9-rMPJNJELAMzgXVY53pZ1ru1sf8XHy8X6U=3D452" target=3D"_self">Sa=
+iba mais sobre o Stripe Invoicing</a></p>
+        </span>
+     =20
+  </td>
+   =20
+  </tr>
+ =20
+    </tbody>
+  </table>
+
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+
+          </td>
+          <td style=3D"font-size: 16px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td=
+>
+        </tr>
+        <tr>
+          <td class=3D"st-Spacer st-Spacer--emailEnd" height=3D"64" colspan=
+=3D"3" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-heig=
+ht: 1px; mso-line-height-rule: exactly;">
+            <div class=3D"st-Spacer st-Spacer--filler">&nbsp;</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- /Background -->
+
+</body></html>
+----==_mimepart_6a39f61942019_18d8e08c377830991--
+
+----==_mimepart_6a39f61945543_18d8e08c377831074
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename=Invoice-EYX61N5J-0012.pdf
+
+JVBERi0xLjQKJfbk/N8KMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFn
+ZXMgMiAwIFIKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NyZWF0b3IgKCkKL1By
+b2R1Y2VyICgpCi9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA2MjMwMjU3MjcrMDAn
+MDAnKQovTW9kRGF0ZSAoRDoyMDI2MDYyMzAyNTcyNyswMCcwMCcpCj4+CmVu
+ZG9iagoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBb
+NCAwIFJdCj4+CmVuZG9iago0IDAgb2JqCjw8Ci9UeXBlIC9QYWdlCi9SZXNv
+dXJjZXMgPDwKL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VD
+IC9JbWFnZUldCi9FeHRHU3RhdGUgPDwKL0czIDUgMCBSCj4+Ci9YT2JqZWN0
+IDw8Ci9YNyA2IDAgUgo+PgovRm9udCA8PAovRjQgNyAwIFIKL0Y1IDggMCBS
+Ci9GNiA5IDAgUgo+Pgo+PgovTWVkaWFCb3ggWzAgMCA2MTIgNzkyXQovQW5u
+b3RzIFsxMCAwIFJdCi9Db250ZW50cyAxMSAwIFIKL1N0cnVjdFBhcmVudHMg
+MAovUGFyZW50IDIgMCBSCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9jYSAxCi9C
+TSAvTm9ybWFsCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9MZW5ndGggMjc3Mwov
+VHlwZSAvWE9iamVjdAovU3VidHlwZSAvSW1hZ2UKL1dpZHRoIDQwMAovSGVp
+Z2h0IDQwMAovQ29sb3JTcGFjZSAvRGV2aWNlUkdCCi9CaXRzUGVyQ29tcG9u
+ZW50IDgKL0ZpbHRlciAvRmxhdGVEZWNvZGUKPj4Kc3RyZWFtDQp4nO3Usa1Y
+VwwFwQ5U1k/Ufz12fgIlMrD3mTNgBeSCv34BAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwX/oH/kLdL7fUvfNtdb/c
+UvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy11
+73xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfO
+t9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb
+3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9
+ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb3S+3
+1L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9ckvd
+O99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb3S+31L3z
+bXW/3FL3zrfV/XJL3TvfVvfLLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS11
+76vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7P
+qvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977q
+fbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof
+3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr
+6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS11
+76vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7P
+qvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977q
+fbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof
+3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr
+6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS11
+76vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7P
+qvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977q
+fbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXv6/fPj/nD1PdZ
+db/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+
+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3
+WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3
+vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU
+91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS
+977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D4
+1PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/c
+Uve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw
++NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/
+3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH
+8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1
+v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977y
+h/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZ
+db/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+
+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3
+WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3
+vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU
+91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS
+977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D4
+1PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/c
+Uve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw
++NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/
+3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH
+8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1
+v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977y
+h/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZ
+db/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+
+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS98631f1yS90731b3yy1173xb3S+3
+1L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9ckvd
+O99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb3S+31L3z
+bXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9ckvdO99W
+98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb3S+31L3zbXW/
+3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9ckvdO99W98st
+de98W90vt9S98211v9xS98631f1yS90731b3yy1173xb3S+31L3zbXW/3FL3
+zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfOt9X9ckvdO99W98stde98
+W90vt9S98211vwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAP83/wKk89Q/DQplbmRzdHJlYW0KZW5kb2JqCjcgMCBv
+YmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUwCi9CYXNlRm9udCAv
+SW50ZXItUmVndWxhcgovRW5jb2RpbmcgL0lkZW50aXR5LUgKL0Rlc2NlbmRh
+bnRGb250cyBbMTIgMCBSXQovVG9Vbmljb2RlIDEzIDAgUgo+PgplbmRvYmoK
+OCAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTAKL0Jhc2VG
+b250IC9JbnRlci1TZW1pQm9sZAovRW5jb2RpbmcgL0lkZW50aXR5LUgKL0Rl
+c2NlbmRhbnRGb250cyBbMTQgMCBSXQovVG9Vbmljb2RlIDE1IDAgUgo+Pgpl
+bmRvYmoKOSAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTAK
+L0Jhc2VGb250IC9JbnRlci1NZWRpdW0KL0VuY29kaW5nIC9JZGVudGl0eS1I
+Ci9EZXNjZW5kYW50Rm9udHMgWzE2IDAgUl0KL1RvVW5pY29kZSAxNyAwIFIK
+Pj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9UeXBlIC9Bbm5vdAovU3VidHlwZSAv
+TGluawovRiA0Ci9Cb3JkZXIgWzAgMCAwXQovUmVjdCBbMzAgNTEwLjc1IDg2
+LjI1IDUyMl0KL0EgPDwKL1R5cGUgL0FjdGlvbgovUyAvVVJJCi9VUkkgKGh0
+dHBzOi8vaW52b2ljZS5zdHJpcGUuY29tL2kvYWNjdF8xUnN6QkgyU3R1UnIw
+bGJYL2xpdmVfWVdOamRGOHhVbk42UWtneVUzUjFVbkl3YkdKWUxGOVZhM0ZE
+TlZFeGRVMW5WVmszU0c0MVdUTkVhVk5zYTJadldsUk5NbmcxTERFM01qY3lO
+REkwTmcwMjAwVUtWNVBjbm4/cz1wZCkKPj4KPj4KZW5kb2JqCjExIDAgb2Jq
+Cjw8Ci9MZW5ndGggMjg3NAovRmlsdGVyIC9GbGF0ZURlY29kZQo+PgpzdHJl
+YW0NCnic7Vxbj922EX7fX6HnAtWSMxwOCRgG9nby1Ie2CzSvQZoLirXbpCnQ
+n9+hJIqUqDmStuvAcOIDe/eQIjl3fjOk3APG4U9n5PPHvvrKEbpvP9z8dJN6
+gMh2iMZ2P39387c/dB+l3fXWpz80jF1+k4G2S5+/fNWNv/z8w83tV9j98O9h
+vmB9Zw35NN33Q4tJj46/yKPph7fQufGB++eb24vrpOH5e5l4oDX9sNg9f7h5
+Z3yE993zP26enm/+LJ+fbiy4fmAEOjQQE23UARrhhE0fEIGOczLRPRHBPS2o
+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
+dERlc2NyaXB0b3IgMTggMCBSCi9CYXNlRm9udCAvSW50ZXItUmVndWxhcgov
+U3VidHlwZSAvQ0lERm9udFR5cGUyCi9DSURUb0dJRE1hcCAvSWRlbnRpdHkK
+L0NJRFN5c3RlbUluZm8gPDwKL1JlZ2lzdHJ5IChBZG9iZSkKL09yZGVyaW5n
+IChJZGVudGl0eSkKL1N1cHBsZW1lbnQgMAo+PgovVyBbMCBbOTk0LjMxODE4
+IDAgNjc2LjEzNjM1XQogNzMgWzcyNy4yNzI3MV0KIDg0IFs3MTguNzVdCiA5
+NSBbNTk4LjAxMTM1XQogMTM3IFs1ODYuNjQ3NzEgMCAwIDAgNzQyLjg5Nzcx
+XQoyOTEgWzg4OS4yMDQ1M10KIDM3NCBbNjM0Ljk0MzE4XQogMzgxIFs3NjEu
+MzYzNjVdCiAzOTUgWzYzNy43ODQxMl0KIDQwOSBbNjQyLjA0NTQ3XQo0MjEg
+Wzc0MS40NzcyOV0KIDQ1MyBbNjc2LjEzNjM1XQogNTA0IDUzNSA1NjMuOTIw
+NDcgNTc1IFs2MjAuNzM4NjVdCiA1ODIKNTg2IDU1OC4yMzg2NSA1OTQgWzYy
+MC43Mzg2NV0KIDYxMiA2MTUgNTgyLjM4NjM1IDY0NSBbMzYwLjc5NTQ0XQog
+NjUwCls2MDkuMzc1XQogNjYwIFs1OTAuOTA5MTJdCiA2NzkgNzIzIDIzNy4y
+MTU5MSA3NTIgWzg2OS4zMTgxOF0KIDc1OSBbNTg1LjIyNzI5XQo3NzUgWzU5
+Ni41OTA4OF0KIDgyNyBbNjA5LjM3NV0KIDgzNyBbMzcyLjE1OTA5XQogODY3
+IFs1MjIuNzI3MjldCiA4ODQgWzM2My42MzYzNV0KODk5IFs1ODAuOTY1ODhd
+CiA5MzIgOTUwIDU1Ni44MTgxOCAxMjYyIFs2MzcuNzg0MTJdCiAxMjk0IFs2
+MjUgNDY0LjQ4ODY1IDYwNS4xMTM2NSAwIDYzNi4zNjM2NSA2NDIuMDQ1NDcg
+NjA3Ljk1NDUzIDAgNjIzLjU3OTUzIDU3MS4wMjI3MQo2MTYuNDc3MjkgNjIz
+LjU3OTUzXQogMTM0NwpbOTM2LjA3OTUzXQogMTM1NSBbNjMwLjY4MTgyXQog
+MTM3NCBbNDYwLjIyNzI2XQogMTQwMyBbMjc5LjgyOTU2IDI3NS41NjgxOF0K
+IDE0NDEgWzY1OS4wOTA4OF0KIDE2ODEKMTY4MiAyODEuMjVdCi9EVyAwCj4+
+CmVuZG9iagoxMyAwIG9iago8PAovTGVuZ3RoIDQ4MAovRmlsdGVyIC9GbGF0
+ZURlY29kZQo+PgpzdHJlYW0NCnicXZPLjptAEEX3fEUvJ4sR/W6QLCQGG8mL
+PBQnH4Ch7SDFgNp44b9PU7dnEgUJS4d63KpyVd4c98dpXFn+Lcz9ya/sMk5D
+8Pf5EXrPzv46TpmQbBj7NRH99rduyfIYfHreV387Tpc52+0Yy79H630NT/ZS
+D/PZf8ryr2HwYZyu7OVnc4p8eizLb3/z08p4VlVs8JeY6XO3fOlunuUU9noc
+on1cn68x5q/Hj+fimSQWqKafB39fut6Hbrr6bMfjU7FdG58q89Pwn11bhJ0v
+/a8ukLuM7pxrUW2kS5AiMhqkQS3IEBXJ04L2ILeRkAq0J3KWyHAQPA3pieIN
+RHqiRE5DeqI2INITTSLSE21BZJGlRdyBSAoHopxSoWoriTRqsbDpGp5UtTSY
+hCV1adG7NaCUsyAqUIu1IGSxyFKmOHjWiLMl0R5zsQ1Ry0F7UPI8bKR4opZI
+YUqOJqg01B11pCxyOupIOag76kEVyUY9qDrZqGr1hkk4qkwfDkSS4oxO/x8H
+QV2SgjHw5LC5ZGtADYh6MLX4x9OWIJkIs645LWnaRvW+m++7bDiJGYFJKWgK
+iY9oR6EsYfERm6BsyotM2x1s9/pxZP0jhHhfdNR0WNtJjZP/uPtlXrao7f0D
+co8Azw0KZW5kc3RyZWFtCmVuZG9iagoxNCAwIG9iago8PAovVHlwZSAvRm9u
+dAovRm9udERlc2NyaXB0b3IgMTkgMCBSCi9CYXNlRm9udCAvSW50ZXItU2Vt
+aUJvbGQKL1N1YnR5cGUgL0NJREZvbnRUeXBlMgovQ0lEVG9HSURNYXAgL0lk
+ZW50aXR5Ci9DSURTeXN0ZW1JbmZvIDw8Ci9SZWdpc3RyeSAoQWRvYmUpCi9P
+cmRlcmluZyAoSWRlbnRpdHkpCi9TdXBwbGVtZW50IDAKPj4KL1cgWzAgWzEw
+MzEuMjUgMCA3MjMuNzIxNjJdCiA5NSBbNjA3LjU5OTQzXQogMTM3IFs1ODUu
+NTgyNF0KIDI2NSBbNTYwLjcyNDQzXQogMjk5IFs3NDAuNzY3MDNdCjM3NCBb
+NjQzLjQ2NTg4XQogMzk1IFs2NDkuMTQ3NzFdCiA0MjEgWzczMy42NjQ3OV0K
+IDQ1MyBbNzIzLjcyMTYyXQogNDYzIFs2OTAuMzQwODhdCjQ2OSBbNzA0LjU0
+NTQ3XQogNTA0IFs1NzQuNTczODVdCiA1ODIgWzU3Ny40MTQ3OV0KIDU5NCBb
+NjMwLjMyNjcyXQogNjEyIFs1OTIuNjg0NjNdCjY0NSBbMzc3LjEzMDY4XQog
+NjUwIFs2MjUuMzU1MV0KIDY2MCBbNjEyLjkyNjE1XQogNjc5IDcyMyAyNjAu
+NjUzNDEgNzUyCls4OTcuNzI3MjldCiA3NTkgWzYwOS43MzAxXQogNzc1IFs2
+MDcuOTU0NTNdCiA4MjcgWzYyNC42NDQ5XQogODM3IFszOTYuNjYxOTNdCiA4
+ODQKWzM3OS45NzE1OV0KIDg5OSA5MDYgNjA4LjMwOTYzIDkzMiA5NTAgNTc1
+Ljk5NDMyIDEyNjIgWzY0OS4xNDc3MV0KIDEyOTQKWzY2Ni45MDMzOCA0ODAu
+ODIzODUgNjIxLjQ0ODg1IDAgMCAwIDYzMi40NTc0IDAgNjQ4LjA4MjQgNTg3
+LjAwMjg3XQogMTM3NCBbNDY1LjkwOTA5XQogMTQwMyBbMjk1LjA5OTQzXQog
+MTY4MSAxNjgyIDI0OC4yMjQ0M10KL0RXIDAKPj4KZW5kb2JqCjE1IDAgb2Jq
+Cjw8Ci9MZW5ndGggNDM3Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCj4+CnN0cmVh
+bQ0KeJxdk91uozAQhe95Cl+2FxX+wTaRIiRKgpSL3a027QMQcLJIG4MccpG3
+X3PGbaVFAvQxM2dm0HHeHHYHPy4sfwtTf3QLO49+CO423UPv2MldRp8JyYax
+XxLh2V+7Octj8fFxW9z14M9Ttt0ylv+O0dsSHuypHqaTe87yX2FwYfQX9vTR
+HCMf7/P8112dXxjPqooN7hyVfnTzz+7qWI6yl8MQ4+PyeIk13xnvj9kxCRY0
+TT8N7jZ3vQudv7hsy+NVsW0brypzfvgvriyVnc79ny4gXcZ0zgtRraRbIg0q
+N0RmJcET1SD5SrQHWQPSHFRSTCtQrYmgKZpEpNlQP12Cdim2AbUlyGAyWVAH
+A02paWpTgOILhA6yJBVjiGoiC9qkTPSTtSVCP9koIuwnd4kaUMuJdkSpDrsr
+nqgFKdrd4k+ogmaxEmSpu8XUqqQOVhPRnC26qzplYgf1SrtbzFns9yAJFS0o
+U0FFa4pxdNeWZpHYwWwEESeiP1hz2CT5QX6649NNmkNQC9pfka4w9JEWVyZJ
+UNFquvVwfDm6v4cQzYwTBBev/h29+zpk8zSvVev9D5KR5DoNCmVuZHN0cmVh
+bQplbmRvYmoKMTYgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0ZvbnREZXNjcmlw
+dG9yIDIwIDAgUgovQmFzZUZvbnQgL0ludGVyLU1lZGl1bQovU3VidHlwZSAv
+Q0lERm9udFR5cGUyCi9DSURUb0dJRE1hcCAvSWRlbnRpdHkKL0NJRFN5c3Rl
+bUluZm8gPDwKL1JlZ2lzdHJ5IChBZG9iZSkKL09yZGVyaW5nIChJZGVudGl0
+eSkKL1N1cHBsZW1lbnQgMAo+PgovVyBbMCBbMTAxMi43ODQxMl0KIDg0IFs3
+MjEuNTkwODhdCiA1MDQgNTM1IDU2OS4yNDcxMyA1ODIgWzU2Ny44MjY3Ml0K
+IDU5NApbNjI1LjcxMDIxXQogNjEyIFs1ODcuMzU3OTddCiA2NjAgWzYwMS45
+MTc2XQogNjc5IDcwNyAyNDguOTM0NjYgNzUyIFs4ODMuNTIyNzFdCjc1OSBb
+NTk3LjMwMTE1XQogNzc1IFs2MDIuMjcyNzFdCiA4NjcgWzUzNS44NjY0Nl0K
+IDg4NCBbMzcxLjgwMzk5XQogODk5IFs1OTQuNDYwMjFdCjkzMiBbNTY2LjQw
+NjI1XQogMTI5NCBbNjQ1Ljk1MTcyIDAgNjEzLjI4MTI1XQogMTMwMiBbNjM1
+LjY1MzM4XQogMTY4MSBbMjY0LjkxNDc2XQpdCi9EVyAwCj4+CmVuZG9iagox
+NyAwIG9iago8PAovTGVuZ3RoIDMyOQovRmlsdGVyIC9GbGF0ZURlY29kZQo+
+PgpzdHJlYW0NCnicXdLNioMwEADgu0+RY/dQjInGFkSQtoKH/WHdPoBNxq6w
+xhDtwbffZCJd2IDCx8xkNJP41JwbPSwk/rCTbGEh/aCVhXl6WAnkBvdBRwkj
+apDLJnzLsTNR7IrbdV5gbHQ/RUVBSPzpovNiV7Kr1HSDlyh+twrsoO9kdz21
+zu3DmB8YQS+ERmVJFPRup9fOvHUjkBjL9o1y8WFZ967mL+NrNUAYOglfIycF
+s+kk2E7fISqoWyUparfKCLT6F2c0lN16+d1Zn56lLp3SNC2dkvqAEokXS3LU
+haNSEWJBGQvCOibCLiJDHTcdUFXYRRxRJx5UoWoadA7aMi9enG6qUSLU5did
+56FDjt35YYthd15tMeGV0QuKU1QS+nEWFP6IY6Y4JihG8eC2E/JH6Ef9nI98
+WOtGg/cBZ+KnMWh4XhkzGV/ln19p3KN7DQplbmRzdHJlYW0KZW5kb2JqCjE4
+IDAgb2JqCjw8Ci9UeXBlIC9Gb250RGVzY3JpcHRvcgovRm9udE5hbWUgL0lu
+dGVyLVJlZ3VsYXIKL0ZsYWdzIDQKL0FzY2VudCA5NjguNzUKL0Rlc2NlbnQg
+LTI0MS40NzcyOAovU3RlbVYgMzguNzA3Mzg2Ci9DYXBIZWlnaHQgNzI3LjI3
+MjcxCi9JdGFsaWNBbmdsZSAwCi9Gb250QkJveCBbLTczOC42MzYzNSAtMzE5
+LjYwMjI2IDI1ODMuMDk2NyAxMDkwLjkwOTA2XQovRm9udEZpbGUyIDIxIDAg
+Ugo+PgplbmRvYmoKMTkgMCBvYmoKPDwKL1R5cGUgL0ZvbnREZXNjcmlwdG9y
+Ci9Gb250TmFtZSAvSW50ZXItU2VtaUJvbGQKL0ZsYWdzIDQKL0FzY2VudCA5
+NjguNzUKL0Rlc2NlbnQgLTI0MS40NzcyOAovU3RlbVYgNTUuMzk3NzI4Ci9D
+YXBIZWlnaHQgNzI3LjI3MjcxCi9JdGFsaWNBbmdsZSAwCi9Gb250QkJveCBb
+LTczOC42MzYzNSAtMzE5LjYwMjI2IDI1ODMuMDk2NyAxMDkwLjkwOTA2XQov
+Rm9udEZpbGUyIDIyIDAgUgo+PgplbmRvYmoKMjAgMCBvYmoKPDwKL1R5cGUg
+L0ZvbnREZXNjcmlwdG9yCi9Gb250TmFtZSAvSW50ZXItTWVkaXVtCi9GbGFn
+cyA0Ci9Bc2NlbnQgOTY4Ljc1Ci9EZXNjZW50IC0yNDEuNDc3MjgKL1N0ZW1W
+IDQ0LjM4OTIwNgovQ2FwSGVpZ2h0IDcyNy4yNzI3MQovSXRhbGljQW5nbGUg
+MAovRm9udEJCb3ggWy03MzguNjM2MzUgLTMxOS42MDIyNiAyNTgzLjA5Njcg
+MTA5MC45MDkwNl0KL0ZvbnRGaWxlMiAyMyAwIFIKPj4KZW5kb2JqCjIxIDAg
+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
+KNn4rfwH0s9Z1I4iYpoZ9g5q00SyM4fHRy0IMj7ov9hf9xZh/+r9qN5hwfLt
+1s+LLwgeszVx6OwR1ji6RT771qkCI67+gFFH37ubH581rWrt+urpb+i0m2sz
+xTvDmcbLgob8Zy/exknyrEV59vYOHmLy1HvA85507kYx+zZ/GzrvzdgV6WiF
+sWydvWPMrnZJm4ZpN06ZvilQu7lNKYYaEDCk+N3Zvhy7A9d9ZwVhh1kXs7Iq
+Z6RWLVtePcdkqdCCLNU0tNTe3sbOTu2l7sxJaVNvrlw0N/R7treoGP0rlxrK
+E2rt+OUYtD6aDMbQPVOHpI1thYHOH7EfnD7FsP/5iSx+92/sfEX8jejNY2N3
+Rp1Z8ElEpyA/zYLP4shuXwCZpXI88GArrRWqlipPb28S78BLltqp+EN63Xdz
+zqWPXeH6Zwf/1yO0ArAr2KoGhPfXnoh0smBXFFYho+9mSF40bBDcpTnlRdxo
+9XJvL6W3l4r859rANgcPLynXfulTfkQ5u7Jdjf72w5bF5VTYOMbunr+XVW+T
+vLw7uo0tRhxgpccauNiwYcKe2CGdRvXM2o6uvlOHbsVBtQYMFh3O7n5/mLE0
+fkXCqZXvn5ueen5x5ukp5O9SWueUUqwli9UqD8liG5rpKmnuC5wbW4WhNt7f
+7dlwbR5blbtsfPZwfr4+hVKodm72AsZK9Z35nLU7tetEqz+knzeVYeRDK9Mq
+z7tQMoks7WyFUowpGpGSMmLkzJkCkNPOJQUEJiUFBiTRIOMhQxnXm0Zag6OY
+typbQXB10birpFh7tbyfTeq17bYutlatWkSPLiJuI0eIHO8W5P89BhHdESNC
+FJ3qmUtWcm5K6S5ctFI0SVzxlWB61+w1KU6Svib7HaQCVHVeuOcOO1Upjrbp
+WpWz7mxHa4//3foVWrCs1ZPmrWTrlyUNThtIM6J2flb23LQ17AYz1t7lTy5L
+3zxX/yZfNW3pkGXj9KPNMuVGkvlLryvu9/poG6+rO3J/mofk9iXjVmpFt4v8
+56xeyFiJ6PacXeR2TsoaX+JnBe3uWyGkXetX8yqomu0rLsYB1dU4oLiY7ftm
+Rl5AQN6MWVsCArY4HcHwa9cw8sgRlnPtGlt3BF0yLi3JvLxw4eXMJZcySFap
+oUwIl3SnHNWq1HYevThRlGm70GjcXVV83XZhllqK4XaOkbsyCrHdNlp9iufv
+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
+fY3l44BQKfnIKhDwF2WQLztMXDlWyk4OgsxDLHWyZH/57D+OCw1VPzVk34fZ
+L44P/rPmiReFSmFDTU9Nz7FBXTbuJD01j4ff8dfzbxW9LWQhC90zTbsnmvtA
+acdd6PpPE3nyAZPuf6LMX0jvPzD6siNxnX+Cgh5RyvlJKv5ROnrPdNFCFvp9
+Ee+LNK4DbbaQhR4JOno/CaCzl/h9w4L7BFkD+xuxBRZYYIEFFvy6EAZD1v+j
+7XuFMAhm/yz5L2DOfbGb/vPs/tYgFLBva/cH3Hb2tfLhgdtuOvQw7d0PdKq4
+e76Fxfe2F8LqR7sWHzVIv4Kce9UhcYIRv3StMP/+Pbu/2IeB7MutBRZYYIEF
+v1XInMH837k72X+x/BAChfUP1yMLLLDAgt8vpDPhwK/tw53AnQf4L/sa6PgN
+CmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDI0CjAwMDAwMDAwMDAgNjU1MzUg
+Zg0KMDAwMDAwMDAxNSAwMDAwMCBuDQowMDAwMDAwMTg1IDAwMDAwIG4NCjAw
+MDAwMDAwNjQgMDAwMDAgbg0KMDAwMDAwMDI0MiAwMDAwMCBuDQowMDAwMDAw
+NTIxIDAwMDAwIG4NCjAwMDAwMDA1NjAgMDAwMDAgbg0KMDAwMDAwMzUwNSAw
+MDAwMCBuDQowMDAwMDAzNjQ1IDAwMDAwIG4NCjAwMDAwMDM3ODYgMDAwMDAg
+bg0KMDAwMDAwMzkyNSAwMDAwMCBuDQowMDAwMDA0MjIyIDAwMDAwIG4NCjAw
+MDAwMDcxNzIgMDAwMDAgbg0KMDAwMDAwODE1MyAwMDAwMCBuDQowMDAwMDA4
+NzA4IDAwMDAwIG4NCjAwMDAwMDk1MzIgMDAwMDAgbg0KMDAwMDAxMDA0NCAw
+MDAwMCBuDQowMDAwMDEwNTc0IDAwMDAwIG4NCjAwMDAwMTA5NzggMDAwMDAg
+bg0KMDAwMDAxMTIxNyAwMDAwMCBuDQowMDAwMDExNDU3IDAwMDAwIG4NCjAw
+MDAwMTE2OTUgMDAwMDAgbg0KMDAwMDAxNzA2NiAwMDAwMCBuDQowMDAwMDIx
+MDQwIDAwMDAwIG4NCnRyYWlsZXIKPDwKL1NpemUgMjQKL1Jvb3QgMSAwIFIK
+L0luZm8gMyAwIFIKL0lEIFs8NjJEOTE0NEY3NDMxQTZENDFGNEE4MzFGNUVE
+MzJEMzE+IDw2MkQ5MTQ0Rjc0MzFBNkQ0MUY0QTgzMUY1RUQzMkQzMT5dCj4+
+CnN0YXJ0eHJlZgoyMzczMwolJUVPRgo=
+
+----==_mimepart_6a39f61945543_18d8e08c377831074
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename=Receipt-2782-1934.pdf
+
+JVBERi0xLjQKJfbk/N8KMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFn
+ZXMgMiAwIFIKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NyZWF0b3IgKCkKL1By
+b2R1Y2VyICgpCi9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA2MjMwMjU3MjgrMDAn
+MDAnKQovTW9kRGF0ZSAoRDoyMDI2MDYyMzAyNTcyOCswMCcwMCcpCj4+CmVu
+ZG9iagoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBb
+NCAwIFJdCj4+CmVuZG9iago0IDAgb2JqCjw8Ci9UeXBlIC9QYWdlCi9SZXNv
+dXJjZXMgPDwKL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VD
+IC9JbWFnZUldCi9FeHRHU3RhdGUgPDwKL0czIDUgMCBSCj4+Ci9YT2JqZWN0
+IDw8Ci9YNyA2IDAgUgo+PgovRm9udCA8PAovRjQgNyAwIFIKL0Y1IDggMCBS
+Ci9GNiA5IDAgUgo+Pgo+PgovTWVkaWFCb3ggWzAgMCA2MTIgNzkyXQovQ29u
+dGVudHMgMTAgMCBSCi9TdHJ1Y3RQYXJlbnRzIDAKL1BhcmVudCAyIDAgUgo+
+PgplbmRvYmoKNSAwIG9iago8PAovY2EgMQovQk0gL05vcm1hbAo+PgplbmRv
+YmoKNiAwIG9iago8PAovTGVuZ3RoIDI3NzMKL1R5cGUgL1hPYmplY3QKL1N1
+YnR5cGUgL0ltYWdlCi9XaWR0aCA0MDAKL0hlaWdodCA0MDAKL0NvbG9yU3Bh
+Y2UgL0RldmljZVJHQgovQml0c1BlckNvbXBvbmVudCA4Ci9GaWx0ZXIgL0Zs
+YXRlRGVjb2RlCj4+CnN0cmVhbQ0KeJzt1LGtWFcMBcEOVNZP1H89dn4CJTKw
+95kzYAXkgr9+AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAA8F/6B/5C3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXv
+fFvdL7fUvfNtdb/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS9863
+1f1yS90731b3yy1173xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvd
+L7fUvfNtdb/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1y
+S90731b3yy1173xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fU
+vfNtdb/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS907
+31b3yy1173xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNt
+db/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3
+yy1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28
+rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS
+977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7
+rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r
+3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3
+wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28
+rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS
+977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7
+rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r
+3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3
+wS1176vex+vq+6x6H9xS977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28
+rr7PqvfBLXXvq97H6+r7rHof3FL3vup9vK6+z6r3wS1176vex+vq+6x6H9xS
+977qfbyuvs+q98Etde+r3sfr6vuseh/cUve+6n28rr7PqvfBLXXvq97H6+r7
+rHof3FL3vup9vK6+z6r3wS117+v3z4/5w9T3WXW/3FL3vvKH8PjU91l1v9xS
+977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D4
+1PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/c
+Uve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw
++NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/
+3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH
+8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1
+v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977y
+h/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZ
+db/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+
+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3
+WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3
+vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU
+91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS
+977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D4
+1PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/c
+Uve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw
++NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/
+3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH
+8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1
+v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977y
+h/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZ
+db/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+
+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3
+WXW/3FL3vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3
+vvKH8PjU91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU
+91l1v9xS977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS
+977yh/D41PdZdb/cUve+8ofw+NT3WXW/3FL3vvKH8PjU91l1v9xS977yh/D4
+1PdZdb/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS907
+31b3yy1173xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNt
+db/cUvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3
+yy1173xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/c
+UvfOt9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy11
+73xb3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb/cUvfO
+t9X9ckvdO99W98stde98W90vt9S98211v9xS98631f1yS90731b3yy1173xb
+3S+31L3zbXW/3FL3zrfV/XJL3TvfVvfLLXXvfFvdL7fUvfNtdb8AAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/N/8C
+pPPUPw0KZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8Ci9UeXBlIC9Gb250
+Ci9TdWJ0eXBlIC9UeXBlMAovQmFzZUZvbnQgL0ludGVyLVJlZ3VsYXIKL0Vu
+Y29kaW5nIC9JZGVudGl0eS1ICi9EZXNjZW5kYW50Rm9udHMgWzExIDAgUl0K
+L1RvVW5pY29kZSAxMiAwIFIKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1R5cGUg
+L0ZvbnQKL1N1YnR5cGUgL1R5cGUwCi9CYXNlRm9udCAvSW50ZXItU2VtaUJv
+bGQKL0VuY29kaW5nIC9JZGVudGl0eS1ICi9EZXNjZW5kYW50Rm9udHMgWzEz
+IDAgUl0KL1RvVW5pY29kZSAxNCAwIFIKPj4KZW5kb2JqCjkgMCBvYmoKPDwK
+L1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUwCi9CYXNlRm9udCAvSW50ZXIt
+TWVkaXVtCi9FbmNvZGluZyAvSWRlbnRpdHktSAovRGVzY2VuZGFudEZvbnRz
+IFsxNSAwIFJdCi9Ub1VuaWNvZGUgMTYgMCBSCj4+CmVuZG9iagoxMCAwIG9i
+ago8PAovTGVuZ3RoIDMxODQKL0ZpbHRlciAvRmxhdGVEZWNvZGUKPj4Kc3Ry
+ZWFtDQp4nOVcS4/kthG+z6/QOUC0LBaLRQKLBebpUw5JBoivhmMbCGIndhwg
+Pz9FSXxIVLVa497NYrMDe3fIFlmPr56kerQYpz+DkZ/fj82vHO3w7Y93P9+l
+GUsEA6KB4Zfv7v7yu+EnGXcj+PSHpmfXv8mDMKSfP301zP/45Ye7d1/h8MO/
+pvUC+AEM+bTc99OISR+d/yEfTX95sIObP/DwevfuxQ0y8Pq9LDzRmv4CHF5/
+vHtvfLQfhte/3T2/3v1Rfn6+A+vGiRE7oLEx0UaDRSOcsBkDoqXrOVnoXojg
+kVZUENLIBoUUJjeTA+wnctzI3gJQWun1r4NMvMRlwtroUPhZJmy4XyZI1nJY
+xu95GoeROYKNZfyFl89jiBZ9s0PY38FHyCLSGPGyiyffMELm5fAhEtA4DPWh
+vJMdwUSMpjJDdqHNExEHXya8y9x4jkhniOYwOh+YdomewSA4qXAQJAsIog0j
+rDCA0+9p1fyv5qFr4ByRZ7BmBNIAEIQlXpBHp/ZbVncy7wXEPgwwL+9MmIam
+DeYhQpyGLJQREUYakcfzSJxHAuYRz7z5DMM8QjGPjNEKa+3/RQL9oEhDVnHG
+Dy5iS1UaWlM1fWhFVRpZU7X+TKIqjVSqkggcma1UnI/dUAjtUKOa6MOYNQPe
+jm/TjRezFzvL6yO6aSjYQoRIZ/pQYdBhnEYEHFUuPA1RkZQX2qeFqlwizCO0
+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
+vExEqd18Ly0iUazr3EenD0VaWSg0StQ3sWsUSISV9SN05tHxlwNXJ3d1qWzq
+QquJwcYualGqOZzjnV70FgunqVKf2CnE1npiEpP1tlXTUhOkY3gDMXQ1Qb97
+SWA2jGj6yAq/1DfFsNCj5phapn6rSkTNp043OfTqfX/j85m7SpKaJNfS3UnV
+0Jyfrc81et2QC+Ns2FlD/VX/zSMeJDExURBTnlGPbtTeXU6LuomcFfUnIPoh
+Wl4Kol0dlpezzhS4nLm+1aDyzsD/R7x3Viyp6PY1G9XknVjkbPKaaauWca73
+p3c81baAepauVnWqs9FqSt1LaGfdh3dKjo24yPzYiC1Nb+WE+synAfIhXiWL
+c6uDzyL5dd/l8LiOJZ/84ljsrMz1b75pJplejHEHd2jUBlS9zLw9Uj/dej9/
++eDpIIqxhCTCVEZUDj9zt3wzmM9vN+WGT8zHpkLpNccpH1cZhawvVBk791HD
+QMauc2+WstYZqcV62V59i1S7qvopDqVrjCPJJHYu0KrimNIlAUIVSQWCQI/2
+gMAhUtNAqkDYTGQgdAzqb8UUIHgPbGvHqwLB+oBNW68CId3hDt34uttx25fv
++rYu0RLGzHK3CMQIoqzUVIj3+XXg1Ltq4JBTnjiGYNsXiy80W+f+Qt+fyphL
+t+GjiB4Ody8v/5n0zoAztoPQ/6qlm60hdbsdEtaA94V1yJtK8LYvv6odOp9P
+IfJdHkrCj83Lokcdhb7htkhRClCBEfX38q/v8Bw2Wbo2ld4sWjDkx/SaO2IH
+h77HsiDoxBMa53pXTetUqf3Bwy6kE/TGqb9Udat1X1VO6vYevWPXPaF3IUli
+FqU3YMr2n7C91YHxU+DhUCVCxIjpKKiRiS0vD1jJAOvrPPmFzp2m5llwqU3e
+2zVtT6/0lsbzbr9fb+UuNZBK66V+iC+H/1AyaxdDexB8vvvw+HCwb/rWgXIl
+ubxdtL1gq03c8GqYvtSjdm1ULUVP39E4fefwhvzpUlc7cbqeDt4lm74/Avtc
++4squnYKThxdSF89cw3U87UtLyJ3ey9Nb1+g+nh31/Xr8uoLJgdvVt32q242
+Gd72S5cY9751qV82/YfGSV05vwN6/XfJNN+sw5JaNN938l90oMQvDQplbmRz
+dHJlYW0KZW5kb2JqCjExIDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9Gb250RGVz
+Y3JpcHRvciAxNyAwIFIKL0Jhc2VGb250IC9JbnRlci1SZWd1bGFyCi9TdWJ0
+eXBlIC9DSURGb250VHlwZTIKL0NJRFRvR0lETWFwIC9JZGVudGl0eQovQ0lE
+U3lzdGVtSW5mbyA8PAovUmVnaXN0cnkgKEFkb2JlKQovT3JkZXJpbmcgKElk
+ZW50aXR5KQovU3VwcGxlbWVudCAwCj4+Ci9XIFswIFs5OTQuMzE4MTggMCA2
+NzYuMTM2MzVdCiA3MyBbNzI3LjI3MjcxXQogODQgWzcxOC43NV0KIDk1IFs1
+OTguMDExMzVdCiAxMzcgWzU4Ni42NDc3MSAwIDAgMCA3NDIuODk3NzFdCjI4
+MCBbNTYyLjVdCiAyOTEgWzg4OS4yMDQ1M10KIDI5OSBbNzUyLjg0MDg4XQog
+Mzc0IFs2MzQuOTQzMThdCiAzODEgWzc2MS4zNjM2NV0KMzk1IFs2MzcuNzg0
+MTJdCiA0MDkgWzY0Mi4wNDU0N10KIDQyMSBbNzQxLjQ3NzI5XQogNDUzIFs2
+NzYuMTM2MzVdCiA1MDQgNTM1CjU2My45MjA0NyA1NzUgWzYyMC43Mzg2NV0K
+IDU4MiA1ODYgNTU4LjIzODY1IDU5NCBbNjIwLjczODY1XQogNjEyIDYxNQo1
+ODIuMzg2MzUgNjQ1IFszNjAuNzk1NDRdCiA2NTAgWzYwOS4zNzVdCiA2NjAg
+WzU5MC45MDkxMl0KIDY3OSA3MDcgMjM3LjIxNTkxCjcxNSBbNTQ0LjAzNDEy
+XQogNzIzIFsyMzcuMjE1OTFdCiA3NTIgWzg2OS4zMTgxOF0KIDc1OSBbNTg1
+LjIyNzI5XQogNzc1IFs1OTYuNTkwODhdCjgyNyBbNjA5LjM3NV0KIDgzNyBb
+MzcyLjE1OTA5XQogODY3IFs1MjIuNzI3MjldCiA4ODQgWzM2My42MzYzNV0K
+IDg5OSA5MDYKNTgwLjk2NTg4IDkzMiA5NTAgNTU2LjgxODE4IDEyNjIgWzYz
+Ny43ODQxMl0KIDEyOTQgWzYyNSA0NjQuNDg4NjUgNjA1LjExMzY1IDAgNjM2
+LjM2MzY1IDY0Mi4wNDU0NyA2MDcuOTU0NTMgMCA2MjMuNTc5NTMgNTcxLjAy
+MjcxCjYxNi40NzcyOSA2MjMuNTc5NTNdCiAxMzQ3IFs5MzYuMDc5NTNdCjEz
+NTUgWzYzMC42ODE4Ml0KIDEzNzQgWzQ2MC4yMjcyNl0KIDE0MDMgWzI3OS44
+Mjk1NiAyNzUuNTY4MThdCiAxNDQxIFs2NTkuMDkwODhdCiAxNjgxIDE2ODIK
+MjgxLjI1XQovRFcgMAo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0xlbmd0aCA1
+MDQKL0ZpbHRlciAvRmxhdGVEZWNvZGUKPj4Kc3RyZWFtDQp4nF2U3Y6bMBCF
+73kKX24vVvgH2yBFSASClIv+qGkfgICTIm0AOeQib79mjndbFSmRPmbm+MzA
+kNbH5jiNK0t/+Lk/uZVdxmnw7j4/fO/Y2V3HKRGSDWO/RqL//tYtSRqKT8/7
+6m7H6TInux1j6c8Qva/+yV6qYT67L0n63Q/Oj9OVvfyuT4FPj2V5czc3rYwn
+ZckGdwlKX7vlW3dzLKWy1+MQ4uP6fA01fzN+PRfHJLGAm34e3H3peue76eqS
+HQ9XyXZtuMrETcN/cR3Lzpf+T+cpXYZ0zjNRbpQVIEWkM1AGakGaKI+ZBtSA
+7EZC5KCaSCpQA9qDDkTWEGkOgoomLyJHpiYvosB5mryISoPIi6gjkRfR4nQD
+lRZ1ByIpLIg0pUJHRhJl8GIQyypkUkdSY0qGTpcGczEaFDVzohxejAFBxUCl
+iHXIrFBnCqIaUzIVCL2bPVETYzRP2XJQA4oqNE/FI7VECiqWpqsyOLPUrTLQ
+tNStsnBmqT+Vx5gGoYeWnKkqZlJ/ao+ZWeohOxyIJKnoLD53DoIXSedpjUyO
+mI2xGlSDqCNdiX8yTQGSkfBUKk6venyn1ccb/rERmtNhWmBuCmcKiZtoR8GW
+MLiJd0aZqAulbZu2rf9c1f7hfdhS+jTQem6LOU7u8+uxzMtWtf3eAb39DuEN
+CmVuZHN0cmVhbQplbmRvYmoKMTMgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Zv
+bnREZXNjcmlwdG9yIDE4IDAgUgovQmFzZUZvbnQgL0ludGVyLVNlbWlCb2xk
+Ci9TdWJ0eXBlIC9DSURGb250VHlwZTIKL0NJRFRvR0lETWFwIC9JZGVudGl0
+eQovQ0lEU3lzdGVtSW5mbyA8PAovUmVnaXN0cnkgKEFkb2JlKQovT3JkZXJp
+bmcgKElkZW50aXR5KQovU3VwcGxlbWVudCAwCj4+Ci9XIFswIFsxMDMxLjI1
+IDAgNzIzLjcyMTYyXQogOTUgWzYwNy41OTk0M10KIDEzNyBbNTg1LjU4MjRd
+CiAxNjEgWzc0My45NjMwN10KIDI2NSBbNTYwLjcyNDQzXQoyOTkgWzc0MC43
+NjcwM10KIDM3NCBbNjQzLjQ2NTg4XQogMzgyIFs2NTAuNTY4MThdCiAzOTUg
+WzY0OS4xNDc3MV0KIDQyMSBbNzMzLjY2NDc5XQo0NTMgWzcyMy43MjE2Ml0K
+IDQ2MyBbNjkwLjM0MDg4XQogNDY5IFs3MDQuNTQ1NDddCiA1MDQgWzU3NC41
+NzM4NV0KIDU3NSBbNjMwLjMyNjcyXQo1ODIgWzU3Ny40MTQ3OV0KIDU5NCBb
+NjMwLjMyNjcyXQogNjEyIFs1OTIuNjg0NjNdCiA2NDUgWzM3Ny4xMzA2OF0K
+IDY1MCBbNjI1LjM1NTFdCjY2MCBbNjEyLjkyNjE1XQogNjc5IDcyMyAyNjAu
+NjUzNDEgNzUyIFs4OTcuNzI3MjldCiA3NTkgWzYwOS43MzAxXQogNzc1Cjc4
+MSA2MDcuOTU0NTMgODI3IFs2MjQuNjQ0OV0KIDgzNyBbMzk2LjY2MTkzXQog
+ODY3IFs1NDkuMDA1NjhdCiA4ODQgWzM3OS45NzE1OV0KODk5IDkwNiA2MDgu
+MzA5NjMgOTUwIFs1NzUuOTk0MzJdCiAxMjYyIFs2NDkuMTQ3NzFdCiAxMjk0
+IFs2NjYuOTAzMzggNDgwLjgyMzg1IDYyMS40NDg4NSAwIDAgMCA2MzIuNDU3
+NCAwIDY0OC4wODI0IDU4Ny4wMDI4N10KIDEzNzQKWzQ2NS45MDkwOV0KIDE0
+MDMgWzI5NS4wOTk0M10KIDE2ODEgMTY4MiAyNDguMjI0NDNdCi9EVyAwCj4+
+CmVuZG9iagoxNCAwIG9iago8PAovTGVuZ3RoIDQ1NQovRmlsdGVyIC9GbGF0
+ZURlY29kZQo+PgpzdHJlYW0NCnicXZPdjpswEIXveQpfbi9WGBsbIkVILAQp
+F/1Rs30AAk6K1AAi5CJvX3OOdysVKYm+zM+ZGWbi6lgfx2EV8Y9l6k5uFZdh
+7Bd3nx5L58TZXYcxSpToh24NhO/u1s5R7INPz/vqbsfxMkX7vRDxT2+9r8tT
+vJT9dHZfovj70rtlGK/i5Vd18nx6zPMfd3PjKmRUFKJ3F5/pazt/a29OxAh7
+PfbePqzPVx/zz+P9OTuhwAmr6abe3ee2c0s7Xl20l/4pxL7xTxG5sf/Pnoaw
+86X73S5wV95dyjQpNjINyYDyHcmCyoSUb5TIYCtB6o10AGUWZCTpQFKgnJ5G
+g0pDgl5SBbIk1mKoVwfbDtTkIIuqlaanhYJKqW6hoAz7synI/4Cgp3LmtJZU
+kjLQLnhCXZUZCeqq0iT0rupAFaiRpJoU4jAXLQM1pBrUoE6tOZcMM9MpK8vQ
+kbZUyOiZsbIMHek82AyJPTSoTL9xEhmqTg98DwpxJmEWjThjaJNQNxlrUejI
+7vjelSRxnqXEeoU9Uh9b9bGFRiKhSTgNzbyJ5Z8cg7YhBYO2Zd2O6vMSusey
++CPA5WH7t70fRvd5nPM0b1Hb5y8kj+8zDQplbmRzdHJlYW0KZW5kb2JqCjE1
+IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9Gb250RGVzY3JpcHRvciAxOSAwIFIK
+L0Jhc2VGb250IC9JbnRlci1NZWRpdW0KL1N1YnR5cGUgL0NJREZvbnRUeXBl
+MgovQ0lEVG9HSURNYXAgL0lkZW50aXR5Ci9DSURTeXN0ZW1JbmZvIDw8Ci9S
+ZWdpc3RyeSAoQWRvYmUpCi9PcmRlcmluZyAoSWRlbnRpdHkpCi9TdXBwbGVt
+ZW50IDAKPj4KL1cgWzAgWzEwMTIuNzg0MTJdCiA4NCBbNzIxLjU5MDg4XQog
+Mjk5IFs3NDYuODAzOTZdCiA1MDQgWzU2OS4yNDcxM10KIDU3NSBbNjI1Ljcx
+MDIxXQo1ODIgWzU2Ny44MjY3Ml0KIDU5NCBbNjI1LjcxMDIxXQogNjEyIFs1
+ODcuMzU3OTddCiA2NTAgWzYxNy4xODc1XQogNjYwIFs2MDEuOTE3Nl0KNjc5
+IDcwNyAyNDguOTM0NjYgNzUyIFs4ODMuNTIyNzFdCiA3NTkgWzU5Ny4zMDEx
+NV0KIDc3NSBbNjAyLjI3MjcxXQogODI3Cls2MTcuMTg3NV0KIDgzNyBbMzg0
+LjIzMjk0XQogODg0IFszNzEuODAzOTldCiA4OTkgOTA2IDU5NC40NjAyMSAx
+Mjk0IFs2NDUuOTUxNzIgNDcyLjY1NjI1IDYxMy4yODEyNSAwIDY0NC4xNzYx
+NSA2NTQuMTE5MzIgMCAwIDYzNS42NTMzOCA1NzguODM1MjEKNjMxLjM5MjAz
+IDYzNS42NTMzOF0KMTM3NCBbNDYzLjA2ODE4XQogMTY4MSBbMjY0LjkxNDc2
+XQpdCi9EVyAwCj4+CmVuZG9iagoxNiAwIG9iago8PAovTGVuZ3RoIDM2NQov
+RmlsdGVyIC9GbGF0ZURlY29kZQo+PgpzdHJlYW0NCnicXZLNboMwDMfvPEWO
+3aEiJASKhJBYWyQO+9DYHoAG0yGNgAI98PYLNu2kRQLpZ/tvW7b9Y3kqTTcz
+/90OuoKZtZ1pLEzDzWpgF7h2xgsEazo9b4R/3dej5ztxtUwz9KVpBy9NGfM/
+nHea7cJ2eTNc4Mnz32wDtjNXtvs6Vo6r2zj+QA9mZtzLMtZA6zK91ONr3QPz
+UbYvG+fv5mXvNH8Rn8sITCAH1I0eGpjGWoOtzRW8lLuXsbRwL/PANP/8YpNd
+Wv1d2zVchS6c8zDMHAXimeiMVByQomAlIQsigRRGRBJJCSLMIiLKGSmkQ04U
+IyWb74CUx0QJ0lES5UgFJzoRbZHYmeQbFUiSuo45UqiIsE8ZU70YO5MHqhAr
+IuqswHpKnZE4ZomSAElwHOM2L3mf3n3aiqNIBdSrRK0KBBmpmJRkjMiYkDHa
+8lKmdVPrRT3OQN+sdReAZ4erX5feGXhc5jiMq2r9fgE5O7wiDQplbmRzdHJl
+YW0KZW5kb2JqCjE3IDAgb2JqCjw8Ci9UeXBlIC9Gb250RGVzY3JpcHRvcgov
+Rm9udE5hbWUgL0ludGVyLVJlZ3VsYXIKL0ZsYWdzIDQKL0FzY2VudCA5Njgu
+NzUKL0Rlc2NlbnQgLTI0MS40NzcyOAovU3RlbVYgMzguNzA3Mzg2Ci9DYXBI
+ZWlnaHQgNzI3LjI3MjcxCi9JdGFsaWNBbmdsZSAwCi9Gb250QkJveCBbLTcz
+OC42MzYzNSAtMzE5LjYwMjI2IDI1ODMuMDk2NyAxMDkwLjkwOTA2XQovRm9u
+dEZpbGUyIDIwIDAgUgo+PgplbmRvYmoKMTggMCBvYmoKPDwKL1R5cGUgL0Zv
+bnREZXNjcmlwdG9yCi9Gb250TmFtZSAvSW50ZXItU2VtaUJvbGQKL0ZsYWdz
+IDQKL0FzY2VudCA5NjguNzUKL0Rlc2NlbnQgLTI0MS40NzcyOAovU3RlbVYg
+NTUuMzk3NzI4Ci9DYXBIZWlnaHQgNzI3LjI3MjcxCi9JdGFsaWNBbmdsZSAw
+Ci9Gb250QkJveCBbLTczOC42MzYzNSAtMzE5LjYwMjI2IDI1ODMuMDk2NyAx
+MDkwLjkwOTA2XQovRm9udEZpbGUyIDIxIDAgUgo+PgplbmRvYmoKMTkgMCBv
+YmoKPDwKL1R5cGUgL0ZvbnREZXNjcmlwdG9yCi9Gb250TmFtZSAvSW50ZXIt
+TWVkaXVtCi9GbGFncyA0Ci9Bc2NlbnQgOTY4Ljc1Ci9EZXNjZW50IC0yNDEu
+NDc3MjgKL1N0ZW1WIDQ0LjM4OTIwNgovQ2FwSGVpZ2h0IDcyNy4yNzI3MQov
+SXRhbGljQW5nbGUgMAovRm9udEJCb3ggWy03MzguNjM2MzUgLTMxOS42MDIy
+NiAyNTgzLjA5NjcgMTA5MC45MDkwNl0KL0ZvbnRGaWxlMiAyMiAwIFIKPj4K
+ZW5kb2JqCjIwIDAgb2JqCjw8Ci9MZW5ndGggNTQ4NwovTGVuZ3RoMSAxNjk0
+NAovRmlsdGVyIC9GbGF0ZURlY29kZQo+PgpzdHJlYW0NCnic7TsLXFRV+ue7
+d+6d0SYcYHhk5A5CQK4p8XZ185G0ZGSUj2VdX8hTRBxxUMoX4SN8o6KZ4ntS
+8gUaJhEVKiIlGhv8jdypP/ln+7vubE2FOuLMmf3OnQHBzMhc8/9fz/e797y/
+873Od75zBwgQQh4k2YQnMc+P6Bs09/W54wiBWmydOGLk4JHfTv8sEuu5WI+K
+nxqnTVKP9yOEC8S2nslxM7TYrsKnCR9FctpLSeu2FvyJEJeRhLitTEmMS3j8
+eBybH4P9YSnY0OOS+wSs98a6b8pUXVbB6j4LCPHH+d2HpU2Lj8sRFhsJEbD/
+wYCpcVlacR+IOBbbiCY9bmqi3/A/nCeER/xwVjttho4GkwosK1m/NiNRmyIu
+X4RlAz7yUrAtKpatwG4CNhvphjkR15J8oiRaIme1dknAOm8v0kCG8yYJZ3Qt
+tMYS8kj2lcbmZq/UG3AQcY3Uwss+331hTMCEbgMukYcfkHoM3737MMs/HxVz
+9kqjZY5XqlKaQLg23EAUUk0tvX0JNys5RQfdCJmRlq4DFfbLsI/RyIEH5GFW
+ztbCdqwzFLbL+JLJ+2CfgOz7iRuxXmfP+XOkgsecI4KEAXGRVn7t6cURz41A
+vjWkxc5j10KuEMnaaidTwTINUUpz7TPV0tosl4ET5n7YL8OhGqS9N+lD+pHB
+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
+8zf42QZ0Kzf4WXUHP2utUAxq7uhoLfXCoJt4WpQc3yB6EtcOmnLza9OLqpdh
+affhauWovtqiRJFcyFjJcSb+wXE7UywhOD8f/UUIUt8LJS/vwzG1qt09PNyZ
+XbKT1z9cclG4f/0fZcchwy8TPOvVzy1MXvFudm7TmY9eo9+99Q9a81ij5q3V
+bxzX6myk7sRa244mEGSFA0ITh7wSH5vUMyLo9PaFtVk1lRFz5qyIj5n68ICg
+uq051RnVKMFYm5HPk2vREt0cvqn1sA/3YJsG1+V1lqYLxv7jQvyDugV6jh6S
+8MFc5p5A2xKVEO/dha/v4jq6eDGTh80oLBcdOz+YhZoSBkcAwZytbJvRqApr
+OpDXmG18b23skbmcjl/eQkCWuXM+QCVfaxlUWD2mDH2phIv5Un7B9RMX15iI
+1lohOqIKvOBgZCFUWKtN1mqM1ApVUMh8gUiuRciq2WhrhTTaVfKWKE/09+HS
+JG9w4kA7YLzLgNELk3/bu206EKuud85ea4Vrl1p35eTMLFHBcF3VzNoczSxu
+mw1j2y5s54bbuYSfGe3xgXpY+PMDPhv6nMvI9c8L+zh2VxEjMC7tRh6x70iM
+jqUdyS5Y/kEsQ3Nlre689jw9VvgmDGxshIFvFtJj5xvN0+vyv2jR1nldgU9h
+OETDp1ev0sdoCT1EH7tigGLIw2h4ZiV9lk7HYHj5MaahfSgcvSPuk64bocDr
+zUqq5Ih0VbDQEguwPycg9ajLRqQNfcWMUMBIr/Vs9mnzGiInBzdvt3pOP2vj
+s8mHps0smmDcBb95qwTct7xwspiG8KUlXFPO0b3j07aMjjuQWQKqDRso3TL9
+U3r1PapWSbegWpTBAHtsHslUE3xdNT4+ocHXj0hR7hMWJqkJV5a7uUt+hM+t
+oqcOKyyKrGMzF9botA0Fev3L70weu3t66rszBZP4NvgffB9Uaw5vOnbuMK32
+yv1+e/yq4WP1adP3TzLEbktL2Tj6udVJ27/Pfb1l9f7mvioNvXJ8N72ygVmT
+Hg+TNOnOyW5ooXix8mHsgjPbMnp+YX6CNVZWbrUYQV8j5NHKazUqAx0L5ycI
+H5glD2RrEswK6bd4O2eOMJ0ZnR+GzK4Y5/OSX7L7RH5kMf1qj8Lk9OXmeSem
+Z9YsGF816MIcWYClMEo58P3kcvB/s4ie8VreXLDs8MyPFyyuexmgfx8v3mSw
+6oOGvEU/OllJTx9klJfYzosBKFNvEoRr9+GYBbUPNAnfzhX7t4nYyR6FzJln
+qZ2XdAxc9++DB/c81NyzcsfX9BtQRWwqn1wMvsV76OmP532YOf3EvAn62U/P
++NCLG/tXmAVeoII3wHv9kuatS9+mk+jSUS8NKaKnq96nJ975Yl59zvy/zHk2
+Z/fYl+tz7PcdKQ5BO4yDUHYvB1Dz+dcaBY1FK0fTuGC+wPbxXrQOL8kK+5KB
+9j0S7od+ItTPD3M7S2gZbri/RTsr4ZKvFj1Ed3fXjlU+4Qw9UQyQcli79gDA
+Nnio5BB4bgcoypt2KBXgID15etlH6QAzT+UsOJ0JMLVmefreSQAT90yfsW88
+QNw+r7XA78r5fJ1a6WfbWXB55crLBTttfkr1us9zdlHrWsMYfbruUFLSIV26
+fgxfE7slNWXTqFGbUlK3xEpaaUKt/MaulcE9OLa9Hf5IMg3SPk70kNwWa7Zv
+PX4i00ryUfrP/fvo93s9m71P7PgnuKoiNpanFtO/Fr0JwbXtlaLwgvGf0aX0
+K/oN/RP9Yv2SSztWHIEt8PLIl4cUQXBVOfQr+++5ddnZf5n97ILdf876JAcp
+zLU2damUl5DhZDxSqPG1X999vTUywkzFfuT4s9tBH166AIa1BrNtpzhzuDLC
+Qggi826N4NttYsaToKNnaC9aod8NA+FD9PYPwW54ZJXXmHe3Pl2Yo1R6xm/N
+yKla9FTMqqPaBH2qk7J+/JikqY89s7aR1n3wD7qCWl99FbpALpD0s3rfiCdP
+fnlu8a7okfqsjO2jhm60Nu2GoXAW+sKjcAae2nOEfkjnnFlNz17d0Dtp9O9S
+npQJU965tPLVxsJEZddHn+mttWSNzF4Ovk2LQWg6EL+a/oNmXrNRHTWt6BWk
+LO0e0pP3Sju3q7A8etYJXfaXy4iMBKJnqJAiRPZFrxuz4WCAcG85OHK+HmKq
+afG1fI1g1rQYpAo1sIoUaUZUV1urWUnAoxp3QzW/RhYlS5ciTjzlZVGWbFm6
+gX33KkfPHAGe0hceuchJPtAlPJyLUDlHDvMsebDXb52U4JmWQS1fDR30CfCv
+au0+1YSzYtnfJ0W2C6dFWDgsNXXYsNQnXlCxLHXYEy8+wf5+SgkpYoiYJ/Fj
+PzdxQ/KBjRaLEAApQkBLA+fb2IiYuUCxVhah2CZR6uqN9WZQ02qxFmop+yM4
+KBVr+QpHP3i7ciZaDermtn5SL5bK9ilC2Nenwf6MLvsNyUONpiXtVFheWvRK
+v9iYUWH9ni8peiVyzNPD+/V7VixVvH7cP8j/TwNVBaUsZ7hM1kKuAI8tlH9i
+sFwKzHz87REZeFaqhuf818eKcbOTMhQxyimZr+ws6B8ZGYTBQVcT+waGrkfL
+7n73080S2nZhZ8fKL9jl2Zkk5nd+7K+ZRF1HOhW9Oy+P++k/O4mBnbfxLtW3
+HquI+r+xX+6FJFp+XFaKibe3f+Uysu225qlYhNv5pAj4dfX8/+ksFENIHnt+
+rbV/jXU7m8T6H7cz0bcj7TfWb4LrjvAqplzH0758NxNv/qH9iyWdo0XMZt8a
+70zCePauxhlcgc1wq37BcmvekN47xntnU5e8H19T1P4yevAOdE/v35+b0IY7
+JQ+Z593XI0tCBcn/pThkhMTe7lwx4Ra2dIu+O5lEDftufu/guZ/up/vpfrrX
+0u3exe5UEhtJoeBF9omF7Lcx6aeLWrzn6cVi+zkhGkiJGEVyxWqyl5V/TVo7
+m7pG3/qeKprYt+47kwQVqb5TuDqbeDUp5xWk9m6v+1NJPkj6H+376X76j09C
+Fhdoz6H0B33Zdl/7U4kzEdOdputWife05/8C7CTyYA0KZW5kc3RyZWFtCmVu
+ZG9iagoyMSAwIG9iago8PAovTGVuZ3RoIDQxNDUKL0xlbmd0aDEgMTUzMjgK
+L0ZpbHRlciAvRmxhdGVEZWNvZGUKPj4Kc3RyZWFtDQp4nO06CVxU5fbn3Dtz
+Z1QEBhnGJ4QzgINWrqw+S6WelOYGg4gWKjuiCMhoqEjgEqaipuJu7og+VwIz
+1Bc91JJKS7NehiSVbf+0//O5ATPf/M+9MyCamkuarz/n/O583/2Ws59zv3sB
+EABaQjbwMHiQoXO3rKipkQD4IY2OMoQFhf0y6Ys+dD+L7v8WkxyV+lxtr48B
+uCdpzDEhKj2Vxh3p+pYuZcLYSfFZxy50A3AKA3DonRgXFduxPErcP5jm/RNp
+wP2Sy0i6p/3glZhszOh4yXU9gG4xQJt+Y1Niov7Z/nB7ADnNt2yfHJWRKmxD
+gdb+TJd2XFRyXIcO/XcA8E8RjfOpKelG5gNl1LcT51PHx6UmCnNnUr+SLsVe
+tMzcJcujaUCLBRyoBWERLAY7SAWFeNcI5HTPW7usi0jzJkA7mheaIwAey75y
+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
+yc+vnJxVNX9BdY5VU6ElaapvrKmLi5NarfPTdeKkhG1QVy6qG/09211cgsGV
+88zlqXVqfgFGrE4khTF618RB2SNaY6j2TfaT+7sY8+9zpPGL/2BfVqRcTNww
+Ysz2hJOvvhPXMSJI/+p7yaR3IIDMXjkKeHCWaqGqlcrX35/Ya3hJU7WKP2gy
+fpNzauaIhZ7Pa4KfiDMIwH7A1rUgvL7yaLy7HftB4RA1vCZXsqJ5reAtRbMf
+UaPq7N1OKix+KrKfZyPdND5+UpbfaFM+vJz9sFWHwS5h85NXVDi5jdk5Yzer
+3iJZeWeiqzPG7WelHzYysXnt6F1jBnUc1iN/K3oGThy8GQfUmTFSNDir+f4Q
+Y9n8wtTji14/NSnryzl5JyaQvUup6iolX0saU0xLGjtRjqmkrBM4L7YEo538
+v9m19vx0tmTN/FFLh/AzTJmUvHXTlr7KWKmpE79i5XbDKlHrN+jnGWUM2dDB
+miO8B6WxSFLtLJRiUnF4Zmb40ClTBCCjnUoPCU1PDw1Jp02Wg+YyrhftdAQ3
+sWKonAWBkspbJfnar9X1ZLLOb3X2cHZo3TJxeDFRGxouUqwpLPhXEiJ6I8ZF
+KTo2EJe05LyU0l8JRC1FlcQnmhKsc80el/xkzWmrx6UGVPVWuGYOtaoUhzt1
+qVqx6vMnHX3+s/lTtGP5y8ZNX8RWz08fmN2fIqJuRv7SadnL2UVmqavhj82f
+uWGa6Rm+6uV5g+aPNA238ZRbiOeNVldcb/XhTn4/bltzbjqS2eeOXGQQzS7S
+z1k2i7G9otlX7CCzc1LWBBI9B2h7XYWQnqC/iquIaranpAT7VVdjv5IStuer
+yRtDQjZOnropJGST+2GMPX8e4w8fZivOn2erDqNH7rdz887OmnU2b+63uRaL
+lZdykaDn6YkCCiEWdkp/gyk1lwmxkk6UuwaVTv2r6qi6sTqWYqz6xurooGhc
+Hc1lyt7shvJoOirvfUN9JHvK9IKLeBpq5EOVvsFjIx0f/2iG+wt/0cR0ilk9
+XAALzHxdLmdvKlsOWRJtmiTSmEg1djnJ/zj5RC5VGo3gopFTflKV8dR6ebez
+RqIvJbJeH6CnZ5FWJs9ge+z7GMPSllPMTUDh1EnEzexfZew7VqjDqNarpuas
+jktitac/RVyNf9mL9hggS/LqFuEfPfDZMNfAzh9uev105rlPPRKTkgY+E64J
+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
+ftQgsSFTfu1a4fWfiKWfGDODGcxgBjP8/wGZLSmWepKtwiH2rylsa0m9zIP9
+b8gEAiWlQiDJEG6QYqyX/36SPp4g7U8af28ZzGAGMzxeIF3Iuf/eMvxS4K4S
+8g+3dA1HDQplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAyMwowMDAwMDAwMDAw
+IDY1NTM1IGYNCjAwMDAwMDAwMTUgMDAwMDAgbg0KMDAwMDAwMDE4NSAwMDAw
+MCBuDQowMDAwMDAwMDY0IDAwMDAwIG4NCjAwMDAwMDAyNDIgMDAwMDAgbg0K
+MDAwMDAwMDUwNCAwMDAwMCBuDQowMDAwMDAwNTQzIDAwMDAwIG4NCjAwMDAw
+MDM0ODggMDAwMDAgbg0KMDAwMDAwMzYyOCAwMDAwMCBuDQowMDAwMDAzNzY5
+IDAwMDAwIG4NCjAwMDAwMDM5MDggMDAwMDAgbg0KMDAwMDAwNzE2OCAwMDAw
+MCBuDQowMDAwMDA4MjE0IDAwMDAwIG4NCjAwMDAwMDg3OTMgMDAwMDAgbg0K
+MDAwMDAwOTY4MyAwMDAwMCBuDQowMDAwMDEwMjEzIDAwMDAwIG4NCjAwMDAw
+MTA4NjUgMDAwMDAgbg0KMDAwMDAxMTMwNSAwMDAwMCBuDQowMDAwMDExNTQ0
+IDAwMDAwIG4NCjAwMDAwMTE3ODQgMDAwMDAgbg0KMDAwMDAxMjAyMiAwMDAw
+MCBuDQowMDAwMDE3NjAwIDAwMDAwIG4NCjAwMDAwMjE4MzYgMDAwMDAgbg0K
+dHJhaWxlcgo8PAovU2l6ZSAyMwovUm9vdCAxIDAgUgovSW5mbyAzIDAgUgov
+SUQgWzw5Rjk2QkI1MkExMEE3ODJGNDNDMkYyNDY2NkNDMUIwQT4gPDlGOTZC
+QjUyQTEwQTc4MkY0M0MyRjI0NjY2Q0MxQjBBPl0KPj4Kc3RhcnR4cmVmCjI1
+MzE1CiUlRU9GCg==
+
+----==_mimepart_6a39f61945543_18d8e08c377831074--

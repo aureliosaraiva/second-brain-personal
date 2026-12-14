@@ -1,0 +1,713 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:7214:b0:28d:14fb:3a23 with SMTP id h20csp1061525rwa;
+        Thu, 30 Apr 2026 11:09:31 -0700 (PDT)
+X-Received: by 2002:a5d:588c:0:b0:43f:dfbc:8c71 with SMTP id ffacd0b85a97d-4493e2ba985mr7534299f8f.25.1777572571595;
+        Thu, 30 Apr 2026 11:09:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777572571; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lhbE4bv2K+f9Rzowf3o3XDxg2NECZ7IliuEcwL/orwuW4nL6LL9LOdmXdZjccSgBkd
+         rP22Z9YrQbLA/WbgRoAbWK6qvdd+FU+TYO9Gbte/DhQ+RF7a8Vl3D5GkVA4z+zo50F/8
+         tYTO5cTjBKmsmeUKottrnoexnUSIc0uY3UxasImNeSyNICLzYnai/AeBgMjknsnHwmKG
+         FUcTXca+4OhJKkOlilzHPo2rafKLy66MSLHDWh6VNsRmKc/6/Up2moN41BAI4S6IZf7+
+         4iqOyuaHqqqaEtTqlG2Fz5ha0xF+318omVw4LzHdRU1BEpzyaMBIRKBESDbg3lip4PC4
+         Kkiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:auto-submitted:content-transfer-encoding:mime-version
+         :subject:message-id:to:reply-to:from:date:dkim-signature
+         :dkim-signature;
+        bh=9iaUGOICD53BmieKxGUGwO9w5L09CepwJ8D2ZjDRRPE=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=Qbzc6aSMxYYmTz+ESoCiC/KhL7oD0e3Pf7Q4cYKVbSUVmvYMl0aqysWMG9EjBDFCJj
+         /VGUfdsL5C0vjf/hsU5FHC/MPq3jN1hncojxnDWW0yDkOxSi9celUq56zsNY0g16UaM3
+         LdJ+bHhNbHfGVOEVMZBzLPg/ovLul3RsxGvnW+JzoItz+ULQJWJ6YZJFmje1+Vnc5+Y0
+         4M0mVlYROLLguMCjaZoDWWMIvmtwZuRVMVDcir0PHX12eU0s9ObxwWwBQNHr9QFRMTsC
+         +O1RdQjiItuv9I6Zb3uQbBcYwrAHi1DaTaR4fnnbZ+uaNtpDhKg4W40tTBtAdy1RJrzR
+         KAaQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7 header.b=rcYkugAj;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=KKUUeY7H;
+       spf=pass (google.com: domain of 0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+Return-Path: <0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com>
+Received: from a89-130.smtp-out.eu-west-1.amazonses.com (a89-130.smtp-out.eu-west-1.amazonses.com. [54.240.89.130])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-449441bd6ecsi4794227f8f.51.2026.04.30.11.09.31
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 30 Apr 2026 11:09:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) client-ip=54.240.89.130;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@instructure.com header.s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7 header.b=rcYkugAj;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=KKUUeY7H;
+       spf=pass (google.com: domain of 0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com designates 54.240.89.130 as permitted sender) smtp.mailfrom=0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@mail-eu-west-1.instructure.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=instructure.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=o4jxcyt4hy5klu2mpn3bp6fqmvcylap7; d=instructure.com;
+	t=1777572571;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1fnXufL0iGRskZeuh4OHWFkxF/cYe8CISKcZBB2sfb0=;
+	b=rcYkugAjbHMT6ZW7Wl+I/KwiCdJRNkz7Sjaoc7G2yIG7VCzNf0z6G3arg49otJPR
+	W76AgBMCKHtCz3ggQbv+FnS6eGagtYiB//kCIROHmkY/9sIJniDX7xUnN1XATvtb8bP
+	lpcXSAIfu5cMddDgT/5JETCY71qFyCrqdz40pdMA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1777572571;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=1fnXufL0iGRskZeuh4OHWFkxF/cYe8CISKcZBB2sfb0=;
+	b=KKUUeY7H3e0vG+E+XHw9LxEk4+gySfOBZ8Fa7kJwitmZUANZctgc3tBMQVJpuna3
+	MEBw5yRn2kv6wdWgyOMThXCrYaZxwwviBnsq7QuIuNhSbYW0XvNlUHH1xSBMsj9nmzu
+	RDrVLVkOGzPcLU5lJI4NVtgBXkX8TQqn4zBzTXjk=
+X-On-bounce-route-to: notification-service-failures-dub-prod
+Date: Thu, 30 Apr 2026 18:09:31 +0000
+From: JORGE MORATALLA COLLADO <notifications@instructure.com>
+Reply-To: 
+	JORGE MORATALLA COLLADO via Canvas Notifications <reply+d2250c24f7592d4c-17424~124992421-1777572548@eu.notifications.canvaslms.com>
+To: aureliosaraiva@gmail.com
+Message-ID: <0102019ddf94e7c4-498b855f-b036-43bd-9026-dce84c0f0285-000000@eu-west-1.amazonses.com>
+Subject: =?UTF-8?Q?JORGE_MORATALLA_COLLADO_=28IA_FALL_25_M=C3=B3dulo_10:?=
+ =?UTF-8?Q?_TFM_Edici=C3=B3n_04=29_acaba_de_enviarle_un_mensaje_en_Canvas.?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_69f39adb1bb2_1a2bc2fd068294";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Auto-Submitted: auto-generated
+Feedback-ID: ::1.eu-west-1.CDFBpfQ07SahGQPZB7Ir4JqPGHM3SOPZFkMN2i69bek=:AmazonSES
+X-SES-Outgoing: 2026.04.30-54.240.89.130
+
+
+----==_mimepart_69f39adb1bb2_1a2bc2fd068294
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+  Tema: TFM
+
+Hola
+Te envi=C3=A9 un mail pero no me dijiste nada
+Ya tiene que ser la semana que viene
+
+El 30 abr 2026, a las 18:40, Aurelio SARAIVA <notifications@instructure.c=
+om> escribi=C3=B3:
+
+=EF=BB=BF
+TFM
+
+Hola Jorge, cuando podemos hablar?
+
+On Wed, Apr 22, 2026 at 9:51=E2=80=AFPM Aurelio Saraiva <aureliosaraiva@g=
+mail.com>
+wrote:
+
+
+mostrar texto citado
+> =C2=BFQu=C3=A9 d=C3=ADa y horario puedes?
+>
+> On Wed, Apr 22, 2026 at 6:30=E2=80=AFPM JORGE MORATALLA COLLADO <
+> notifications@instructure.com> wrote:
+>
+>> TFM
+>>
+>> Hola,
+>> Ya va a tener que ser la semana que viene
+>>
+>> Jorge Moratalla, PhD
+>> Departamento de Ciencia, Computaci=C3=B3n y Tecnolog=C3=ADa
+>> Escuela de Arquitectura, Ingenier=C3=ADa y Dise=C3=B1o
+>> universidadeuropea.es<http://universidadeuropea.es><http://universidad=
+europea.es/>
+>>
+>> [cid:image001.png@01DCD285.96650B40]
+>>
+>>
+>> ( Please consider your environmental responsibility before printing th=
+is
+>> e-mail.
+>> De conformidad con lo establecido en el Reglamento (UE) 2016/679 del
+>> Parlamento Europeo y del Consejo de 27 de abril de 2016, relativo a la=
+
+>> protecci=C3=B3n de las personas f=C3=ADsicas en lo que respecta al tra=
+tamiento de
+>> datos personales, le informamos que sus datos formar=C3=A1n parte de u=
+n
+>> tratamiento cuyo responsable es la entidad que le env=C3=ADa la presen=
+te
+>> comunicaci=C3=B3n perteneciente al Grupo Europa Education y cuya matri=
+z es
+>> Proyectos Educativos Europa, S.L., siendo su objetivo mantener la rela=
+ci=C3=B3n
+>> adquirida con usted, as=C3=AD como gestionar las comunicaciones realiz=
+adas a
+>> trav=C3=A9s del correo electr=C3=B3nico. La base de legitimaci=C3=B3n =
+del tratamiento es
+>> el mantenimiento de la relaci=C3=B3n contractual y el inter=C3=A9s leg=
+=C3=ADtimo. No se
+>> comunicar=C3=A1n o ceder=C3=A1n datos a terceros. Usted podr=C3=A1 eje=
+rcitar sus derechos
+>> de acceso, rectificaci=C3=B3n o supresi=C3=B3n, limitaci=C3=B3n de su =
+tratamiento,
+>> oposici=C3=B3n, portabilidad y a oponerse a decisiones individuales
+>> automatizadas, en cualquier momento, enviando un correo a
+>> dpo@universidadeuropea.es<mailto:dpo@universidadeuropea.es>. El
+>> contenido de este correo electr=C3=B3nico y sus documentos adjuntos va=
+ dirigido
+>> =C3=BAnicamente a la persona o entidad que se muestra como destinatari=
+o y puede
+>> contener datos confidenciales o privilegiados. Si Ud. no es el destina=
+tario
+>> y recibe este correo electr=C3=B3nico por error, rogamos se ponga en c=
+ontacto
+>> con nosotros y destruya de inmediato el mensaje por error recibido con=
+
+>> todos sus documentos adjuntos sin leerlos ni hacer ning=C3=BAn uso de =
+los datos
+>> que en ellos figuren, ateni=C3=A9ndose a las consecuencias que de un u=
+so
+>> indebido de dichos datos puedan derivarse.
+>> In accordance with the provisions of Regulation (EU) 2016/679 of the
+>> European Parliament and of the Council of 27 April 2016 on the protect=
+ion
+>> of individuals with regard to the processing of personal data, we here=
+by
+>> inform you that your data will form part of a processing operation, th=
+e
+>> controller of which is the entity sending you this communication belon=
+ging
+>> to the Europa Education Group and whose parent company is Proyectos
+>> Educativos Europa, S.L. Its purpose is to maintain the relationship
+>> acquired with you, as well as to manage the communications made via em=
+ail.
+>> The basis for the legitimacy of the processing is the maintenance of t=
+he
+>> contractual relationship and legitimate interest. No data will be
+>> communicated or passed on to third parties. You may exercise your righ=
+ts of
+>> access, rectification or erasure, restriction of processing, oppositio=
+n,
+>> portability and to object to automated individual decisions, at any ti=
+me,
+>> by sending an e-mail to dpo@universidadeuropea.es<mailto:
+>> dpo@universidadeuropea.es>. The content of this e-mail and its
+>> attachments is addressed only to the person or entity shown as the
+>> addressee and may contain confidential or privileged data. If you are =
+not
+>> the addressee and receive this e-mail in error, please contact us and
+>> immediately destroy the message received in error with all its attachm=
+ents
+>> without reading them or making any use of the data contained therein,
+>> subject to the consequences of any misuse of such data.
+>>
+>> De: Aurelio SARAIVA <notifications@instructure.com>
+>> Enviado el: domingo, 19 de abril de 2026 10:27
+>> Para: JORGE MORATALLA COLLADO <jorge.moratalla@universidadeuropea.es>
+>> Asunto: Aurelio SARAIVA (IA FALL 25 M=C3=B3dulo 10: TFM Edici=C3=B3n 0=
+4) acaba de
+>> enviarle un mensaje en Canvas.
+>>
+>> TFM
+>>
+>> Hola Jorge, podemos hablar martes en algun horario?
+>>
+>> [Aurelio SARAIVA]
+>> Aurelio SARAIVA
+>>
+>> Puede contestar a este mensaje en Canvas respondiendo directamente a e=
+ste
+>> correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie se=
+si=C3=B3n en
+>> Canvas y responda mediante la bandeja de entrada.
+>>
+>> [
+>> https://du11hjcvx0uqb.cloudfront.net/dist/images/email_signature-d2c58=
+80612.png
+>> ]
+>>
+>> Ver este mensaje en Mensajer=C3=ADa <
+>> https://campus.europaeducationgroup.es/conversations/2459816> |
+>> Actualice las configuraciones de sus notificaciones<
+>> https://campus.europaeducationgroup.es/profile/communication>
+>> [image: JORGE MORATALLA COLLADO]
+>> *JORGE MORATALLA COLLADO*
+>>
+>> Puede contestar a este mensaje en Canvas respondiendo directamente a e=
+ste
+>> correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie se=
+si=C3=B3n en
+>> Canvas y responda mediante la bandeja de entrada.
+>> Ver este mensaje en Mensajer=C3=ADa
+>> <https://campus.europaeducationgroup.es/conversations/2459816> | Actua=
+lice
+>> las configuraciones de sus notificaciones
+>> <https://campus.europaeducationgroup.es/profile/communication>
+>>
+>
+>
+> --
+>
+> *{* name : "Aur=C3=A9lio Saraiva",
+> title : "Software Engineer",
+>
+> phone : "+34 664857238",
+> location : "Valencia, Spain" *}*
+>
+>
+
+--
+
+*{* name : "Aur=C3=A9lio Saraiva",
+title : "Software Engineer",
+
+phone : "+34 664857238",
+location : "Valencia, Spain" *}*
+
+[Aurelio SARAIVA]
+Aurelio SARAIVA
+<mailto:>
+
+Puede contestar a este mensaje en Canvas respondiendo directamente a este=
+ correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie sesi=
+=C3=B3n en Canvas y responda mediante la bandeja de entrada.
+
+[https://du11hjcvx0uqb.cloudfront.net/dist/images/email_signature-d2c5880=
+612.png]
+Ver este mensaje en Mensajer=C3=ADa <https://campus.europaeducationgroup.=
+es/conversations/2459816>  |  Actualice las configuraciones de sus notifi=
+caciones<https://campus.europaeducationgroup.es/profile/communication>
+
+  Puede contestar a este mensaje en Canvas respondiendo directamente a es=
+te correo electr=C3=B3nico o mediante este v=C3=ADnculo: https://campus.e=
+uropaeducationgroup.es/conversations/2459816.  Si debe incluir un archivo=
+ adjunto, inicie sesi=C3=B3n en Canvas y responda mediante la bandeja de =
+entrada.
+
+
+
+
+
+
+
+________________________________________
+
+Ha recibido este mensaje de correo electr=C3=B3nico porque est=C3=A1 part=
+icipando en una o m=C3=A1s clases utilizando Canvas.  Para cambiar o desa=
+ctivar las notificaciones de correo electr=C3=B3nico, visite: =
+
+https://campus.europaeducationgroup.es/profile/communication
+
+
+----==_mimepart_69f39adb1bb2_1a2bc2fd068294
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html dir=3D"ltr" lang=3D"es">
+<head>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+  <style type=3D"text/css">
+/*
+Changes to font size (14->16) for smaller screens
+table[class=3Dbody] is the only selector that works for all vendors
+*/
+@media only screen and (max-width: 620px) {
+  table[class=3Dbody] p,
+  table[class=3Dbody] ul,
+  table[class=3Dbody] ol,
+  table[class=3Dbody] td,
+  table[class=3Dbody] span,
+  table[class=3Dbody] a {
+    font-size: 16px !important;
+  }
+  /* remove padding for mobile so no gray shows */
+  table[class=3Dbody] .bodycell {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  /* reduce padding from 20->10 for mobile */
+  table[class=3Dbody] .maincell {
+    padding: 10px !important;
+  }
+}
+/*
+ExternalClass fixes Outlook.com / Hotmail emails
+*/
+@media all {
+  .ExternalClass {
+    width: 100%;
+  }
+  .ExternalClass,
+  .ExternalClass p,
+  .ExternalClass span,
+  .ExternalClass font,
+  .ExternalClass td,
+  .ExternalClass div {
+    line-height: 100%;
+  }
+}
+  </style>
+</head>
+<!--
+background: white (could be gray)
+default sans serif fonts, 14px, 1.3, #444444
+vendor prefixes for Outlook (-ms) and iOS (-webkit)
+Margin is capitalized to fix Outlook.com
+-->
+<body class=3D"" style=3D"background-color:#ffffff; font-family:'Open San=
+s', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida Sans Unicode', T=
+ahoma, 'Sans Serif'; font-size:14px; color: #444444; line-height:1.3; Mar=
+gin:0; padding:0; -ms-text-size-adjust:100%; -webkit-font-smoothing:antia=
+liased; -webkit-text-size-adjust:100%;">
+
+  <!-- body: background table (if body has a color, this should match) --=
+>
+  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"body" =
+style=3D"border-collapse:separate; background-color:#ffffff; width:100%; =
+box-sizing:border-box; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+    <tr>
+      <!-- width and max-width so it can scale for mobile -->
+      <td class=3D"bodycell" style=3D"max-width:600px; width:100%; font-f=
+amily:'Open Sans', 'Lucida Grande', 'Segoe UI', Arial, Verdana, 'Lucida S=
+ans Unicode', Tahoma, 'Sans Serif'; font-size:14px; vertical-align:top; d=
+isplay:block; box-sizing:border-box; padding:10px; Margin:0 auto !importa=
+nt;">
+
+<!-- for older versions of Outlook that don't support max-width -->
+<!--[if (gte mso 9)|(IE)]>
+<table width=3D"600" align=3D"center" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0"><tr><td>
+<![endif]-->
+
+        <!-- main: white box for content -->
+        <table class=3D"main" style=3D"background:#fff; width:100%; borde=
+r-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">
+          <tr>
+            <td class=3D"maincell" style=3D"font-family:sans-serif; font-=
+size:14px; vertical-align:top; box-sizing:border-box; padding:20px;">
+
+                    =
+
+<h4>
+  TFM
+</h4>
+
+<p>
+  Hola<br/>
+Te envi=C3=A9 un mail pero no me dijiste nada<br/>
+Ya tiene que ser la semana que viene<br/>
+<br/>
+El 30 abr 2026, a las 18:40, Aurelio SARAIVA &lt;notifications@instructur=
+e.com&gt; escribi=C3=B3:<br/>
+<br/>
+=EF=BB=BF<br/>
+TFM<br/>
+<br/>
+Hola Jorge, cuando podemos hablar?<br/>
+<br/>
+On Wed, Apr 22, 2026 at 9:51=E2=80=AFPM Aurelio Saraiva &lt;aureliosaraiv=
+a@gmail.com&gt;<br/>
+wrote:<br/>
+<br/>
+<br/>
+mostrar texto citado<br/>
+<div class=3D'quoted_text_holder'><a href=3D'#' class=3D'show_quoted_text=
+_link'>mostrar texto citado</a><div class=3D'quoted_text' style=3D'displa=
+y: none;'>&gt; =C2=BFQu=C3=A9 d=C3=ADa y horario puedes?<br/>
+&gt;<br/>
+&gt; On Wed, Apr 22, 2026 at 6:30=E2=80=AFPM JORGE MORATALLA COLLADO &lt;=
+<br/>
+&gt; notifications@instructure.com&gt; wrote:<br/>
+&gt;<br/>
+&gt;&gt; TFM<br/>
+&gt;&gt;<br/>
+&gt;&gt; Hola,<br/>
+&gt;&gt; Ya va a tener que ser la semana que viene<br/>
+&gt;&gt;<br/>
+&gt;&gt; Jorge Moratalla, PhD<br/>
+&gt;&gt; Departamento de Ciencia, Computaci=C3=B3n y Tecnolog=C3=ADa<br/>=
+
+&gt;&gt; Escuela de Arquitectura, Ingenier=C3=ADa y Dise=C3=B1o<br/>
+&gt;&gt; <a href=3D'http://universidadeuropea.es'>universidadeuropea.es</=
+a>&lt;<a href=3D'http://universidadeuropea.es'>http://universidadeuropea.=
+es</a>&gt;&lt;<a href=3D'http://universidadeuropea.es/'>http://universida=
+deuropea.es/</a>&gt;<br/>
+&gt;&gt;<br/>
+&gt;&gt; [cid:image001.png@01DCD285.96650B40]<br/>
+&gt;&gt;<br/>
+&gt;&gt;<br/>
+&gt;&gt; ( Please consider your environmental responsibility before print=
+ing this<br/>
+&gt;&gt; e-mail.<br/>
+&gt;&gt; De conformidad con lo establecido en el Reglamento (UE) 2016/679=
+ del<br/>
+&gt;&gt; Parlamento Europeo y del Consejo de 27 de abril de 2016, relativ=
+o a la<br/>
+&gt;&gt; protecci=C3=B3n de las personas f=C3=ADsicas en lo que respecta =
+al tratamiento de<br/>
+&gt;&gt; datos personales, le informamos que sus datos formar=C3=A1n part=
+e de un<br/>
+&gt;&gt; tratamiento cuyo responsable es la entidad que le env=C3=ADa la =
+presente<br/>
+&gt;&gt; comunicaci=C3=B3n perteneciente al Grupo Europa Education y cuya=
+ matriz es<br/>
+&gt;&gt; Proyectos Educativos Europa, S.L., siendo su objetivo mantener l=
+a relaci=C3=B3n<br/>
+&gt;&gt; adquirida con usted, as=C3=AD como gestionar las comunicaciones =
+realizadas a<br/>
+&gt;&gt; trav=C3=A9s del correo electr=C3=B3nico. La base de legitimaci=C3=
+=B3n del tratamiento es<br/>
+&gt;&gt; el mantenimiento de la relaci=C3=B3n contractual y el inter=C3=A9=
+s leg=C3=ADtimo. No se<br/>
+&gt;&gt; comunicar=C3=A1n o ceder=C3=A1n datos a terceros. Usted podr=C3=A1=
+ ejercitar sus derechos<br/>
+&gt;&gt; de acceso, rectificaci=C3=B3n o supresi=C3=B3n, limitaci=C3=B3n =
+de su tratamiento,<br/>
+&gt;&gt; oposici=C3=B3n, portabilidad y a oponerse a decisiones individua=
+les<br/>
+&gt;&gt; automatizadas, en cualquier momento, enviando un correo a<br/>
+&gt;&gt; dpo@universidadeuropea.es&lt;mailto:dpo@universidadeuropea.es&gt=
+;. El<br/>
+&gt;&gt; contenido de este correo electr=C3=B3nico y sus documentos adjun=
+tos va dirigido<br/>
+&gt;&gt; =C3=BAnicamente a la persona o entidad que se muestra como desti=
+natario y puede<br/>
+&gt;&gt; contener datos confidenciales o privilegiados. Si Ud. no es el d=
+estinatario<br/>
+&gt;&gt; y recibe este correo electr=C3=B3nico por error, rogamos se pong=
+a en contacto<br/>
+&gt;&gt; con nosotros y destruya de inmediato el mensaje por error recibi=
+do con<br/>
+&gt;&gt; todos sus documentos adjuntos sin leerlos ni hacer ning=C3=BAn u=
+so de los datos<br/>
+&gt;&gt; que en ellos figuren, ateni=C3=A9ndose a las consecuencias que d=
+e un uso<br/>
+&gt;&gt; indebido de dichos datos puedan derivarse.<br/>
+&gt;&gt; In accordance with the provisions of Regulation (EU) 2016/679 of=
+ the<br/>
+&gt;&gt; European Parliament and of the Council of 27 April 2016 on the p=
+rotection<br/>
+&gt;&gt; of individuals with regard to the processing of personal data, w=
+e hereby<br/>
+&gt;&gt; inform you that your data will form part of a processing operati=
+on, the<br/>
+&gt;&gt; controller of which is the entity sending you this communication=
+ belonging<br/>
+&gt;&gt; to the Europa Education Group and whose parent company is Proyec=
+tos<br/>
+&gt;&gt; Educativos Europa, S.L. Its purpose is to maintain the relations=
+hip<br/>
+&gt;&gt; acquired with you, as well as to manage the communications made =
+via email.<br/>
+&gt;&gt; The basis for the legitimacy of the processing is the maintenanc=
+e of the<br/>
+&gt;&gt; contractual relationship and legitimate interest. No data will b=
+e<br/>
+&gt;&gt; communicated or passed on to third parties. You may exercise you=
+r rights of<br/>
+&gt;&gt; access, rectification or erasure, restriction of processing, opp=
+osition,<br/>
+&gt;&gt; portability and to object to automated individual decisions, at =
+any time,<br/>
+&gt;&gt; by sending an e-mail to dpo@universidadeuropea.es&lt;mailto:<br/=
+>
+&gt;&gt; dpo@universidadeuropea.es&gt;. The content of this e-mail and it=
+s<br/>
+&gt;&gt; attachments is addressed only to the person or entity shown as t=
+he<br/>
+&gt;&gt; addressee and may contain confidential or privileged data. If yo=
+u are not<br/>
+&gt;&gt; the addressee and receive this e-mail in error, please contact u=
+s and<br/>
+&gt;&gt; immediately destroy the message received in error with all its a=
+ttachments<br/>
+&gt;&gt; without reading them or making any use of the data contained the=
+rein,<br/>
+&gt;&gt; subject to the consequences of any misuse of such data.<br/>
+&gt;&gt;<br/>
+&gt;&gt; De: Aurelio SARAIVA &lt;notifications@instructure.com&gt;<br/>
+&gt;&gt; Enviado el: domingo, 19 de abril de 2026 10:27<br/>
+&gt;&gt; Para: JORGE MORATALLA COLLADO &lt;jorge.moratalla@universidadeur=
+opea.es&gt;<br/>
+&gt;&gt; Asunto: Aurelio SARAIVA (IA FALL 25 M=C3=B3dulo 10: TFM Edici=C3=
+=B3n 04) acaba de<br/>
+&gt;&gt; enviarle un mensaje en Canvas.<br/>
+&gt;&gt;<br/>
+&gt;&gt; TFM<br/>
+&gt;&gt;<br/>
+&gt;&gt; Hola Jorge, podemos hablar martes en algun horario?<br/>
+&gt;&gt;<br/>
+&gt;&gt; [Aurelio SARAIVA]<br/>
+&gt;&gt; Aurelio SARAIVA<br/>
+&gt;&gt;<br/>
+&gt;&gt; Puede contestar a este mensaje en Canvas respondiendo directamen=
+te a este<br/>
+&gt;&gt; correo electr=C3=B3nico. Si debe incluir un archivo adjunto, ini=
+cie sesi=C3=B3n en<br/>
+&gt;&gt; Canvas y responda mediante la bandeja de entrada.<br/>
+&gt;&gt;<br/>
+&gt;&gt; [<br/>
+&gt;&gt; <a href=3D'https://du11hjcvx0uqb.cloudfront.net/dist/images/emai=
+l_signature-d2c5880612.png'>https://du11hjcvx0uqb.cloudfront.net/dist/ima=
+ges/email_signature-d2c5880612.png</a><br/>
+&gt;&gt; ]<br/>
+&gt;&gt;<br/>
+&gt;&gt; Ver este mensaje en Mensajer=C3=ADa &lt;<br/>
+&gt;&gt; <a href=3D'https://campus.europaeducationgroup.es/conversations/=
+2459816'>https://campus.europaeducationgroup.es/conversations/2459816</a>=
+&gt; |<br/>
+&gt;&gt; Actualice las configuraciones de sus notificaciones&lt;<br/>
+&gt;&gt; <a href=3D'https://campus.europaeducationgroup.es/profile/commun=
+ication'>https://campus.europaeducationgroup.es/profile/communication</a>=
+&gt;<br/>
+&gt;&gt; [image: JORGE MORATALLA COLLADO]<br/>
+&gt;&gt; *JORGE MORATALLA COLLADO*<br/>
+&gt;&gt;<br/>
+&gt;&gt; Puede contestar a este mensaje en Canvas respondiendo directamen=
+te a este<br/>
+&gt;&gt; correo electr=C3=B3nico. Si debe incluir un archivo adjunto, ini=
+cie sesi=C3=B3n en<br/>
+&gt;&gt; Canvas y responda mediante la bandeja de entrada.<br/>
+&gt;&gt; Ver este mensaje en Mensajer=C3=ADa<br/>
+&gt;&gt; &lt;<a href=3D'https://campus.europaeducationgroup.es/conversati=
+ons/2459816'>https://campus.europaeducationgroup.es/conversations/2459816=
+</a>&gt; | Actualice<br/>
+&gt;&gt; las configuraciones de sus notificaciones<br/>
+&gt;&gt; &lt;<a href=3D'https://campus.europaeducationgroup.es/profile/co=
+mmunication'>https://campus.europaeducationgroup.es/profile/communication=
+</a>&gt;<br/>
+&gt;&gt;<br/>
+&gt;<br/>
+&gt;<br/>
+&gt; --<br/>
+&gt;<br/>
+&gt; *{* name : &quot;Aur=C3=A9lio Saraiva&quot;,<br/>
+&gt; title : &quot;Software Engineer&quot;,<br/>
+&gt;<br/>
+&gt; phone : &quot;+34 664857238&quot;,<br/>
+&gt; location : &quot;Valencia, Spain&quot; *}*<br/>
+&gt;<br/>
+&gt;<br/>
+</div></div>
+<br/>
+--<br/>
+<br/>
+*{* name : &quot;Aur=C3=A9lio Saraiva&quot;,<br/>
+title : &quot;Software Engineer&quot;,<br/>
+<br/>
+phone : &quot;+34 664857238&quot;,<br/>
+location : &quot;Valencia, Spain&quot; *}*<br/>
+<br/>
+[Aurelio SARAIVA]<br/>
+Aurelio SARAIVA<br/>
+&lt;mailto:&gt;<br/>
+<br/>
+Puede contestar a este mensaje en Canvas respondiendo directamente a este=
+ correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie sesi=
+=C3=B3n en Canvas y responda mediante la bandeja de entrada.<br/>
+<br/>
+[<a href=3D'https://du11hjcvx0uqb.cloudfront.net/dist/images/email_signat=
+ure-d2c5880612.png'>https://du11hjcvx0uqb.cloudfront.net/dist/images/emai=
+l_signature-d2c5880612.png</a>]<br/>
+Ver este mensaje en Mensajer=C3=ADa &lt;<a href=3D'https://campus.europae=
+ducationgroup.es/conversations/2459816'>https://campus.europaeducationgro=
+up.es/conversations/2459816</a>&gt;  |  Actualice las configuraciones de =
+sus notificaciones&lt;<a href=3D'https://campus.europaeducationgroup.es/p=
+rofile/communication'>https://campus.europaeducationgroup.es/profile/comm=
+unication</a>&gt;
+</p>
+
+  <table border=3D"0" style=3D"border-collapse: collapse">
+    <tr height=3D"30px">
+      <td></td>
+    </tr>
+    <tr >
+      <td align=3D"left" width=3D"50" style=3D"width: 50px"><img style=3D=
+"border-radius: 50px; height: 50px; width: 50px;" height=3D"50" width=3D"=
+50" src=3D"https://canvas.instructure.com/images/messages/avatar-50.png" =
+alt=3D"JORGE MORATALLA COLLADO"> </td>
+      <td width=3D"10"></td>
+      <td>
+        <table border=3D"0" style=3D"font-size: 14px; color: #444444; bac=
+kground-color: #ffffff; font-family: 'Open Sans', 'Lucida Grande', 'Segoe=
+ UI', Arial, Verdana, 'Lucida Sans Unicode', Tahoma, 'Sans Serif';" valig=
+n=3D"top" align=3D"left">
+          <tr>
+            <td valign=3D"bottom" align=3D"left">
+                <b>JORGE MORATALLA COLLADO</b>
+            </td>
+          </tr>
+          <tr>
+            <td valign=3D"top" align=3D"left">
+              <a href=3D"mailto:">
+                =
+
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+<p>Puede contestar a este mensaje en Canvas respondiendo directamente a e=
+ste correo electr=C3=B3nico. Si debe incluir un archivo adjunto, inicie s=
+esi=C3=B3n en Canvas y responda mediante la bandeja de entrada.</p>
+
+
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.main -->
+
+        <!-- logo: branding -->
+        <table class=3D"logo" style=3D"width:100%; box-sizing:border-box;=
+ border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; ">=
+
+          <tr>
+            <td class=3D"logocell" style=3D"text-align:center; vertical-a=
+lign:top; box-sizing:border-box; padding:10px;">
+              <img src=3D"https://du11hjcvx0uqb.cloudfront.net/dist/image=
+s/email_signature-d2c5880612.png" alt=3D"">
+            </td>
+          </tr>
+        </table>
+        <!-- /.logo -->
+
+        <!-- footer: gray text below main -->
+        <table class=3D"footer" style=3D"width:100%; box-sizing:border-bo=
+x; border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt; =
+">
+          <tr>
+            <td class=3D"footercell" style=3D"font-family:sans-serif; fon=
+t-size:14px; vertical-align:top; color:#a8b9c6; font-size:12px; text-alig=
+n:center; padding:10px; box-sizing:border-box; ">
+
+                <a href=3D"https://campus.europaeducationgroup.es/convers=
+ations/2459816">
+      Ver este mensaje en Mensajer=C3=ADa
+  </a> &nbsp;|&nbsp;
+
+                <a href=3D"https://campus.europaeducationgroup.es/profile=
+/communication" style=3D"white-space: nowrap;">Actualice las configuracio=
+nes de sus notificaciones</a>
+
+            </td>
+          </tr>
+        </table>
+        <!-- /.footer -->
+
+<!--[if (gte mso 9)|(IE)]>
+</td></tr></table>
+<![endif]-->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /.body -->
+
+</body>
+</html>
+
+----==_mimepart_69f39adb1bb2_1a2bc2fd068294--

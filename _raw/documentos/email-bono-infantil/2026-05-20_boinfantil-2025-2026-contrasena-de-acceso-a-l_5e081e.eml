@@ -1,0 +1,131 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:488b:b0:28d:14fb:3a23 with SMTP id
+ pe11csp2982476rwc;
+        Wed, 20 May 2026 03:07:55 -0700 (PDT)
+X-Received: by 2002:a05:6000:240b:b0:455:d927:1b30 with SMTP id
+ ffacd0b85a97d-45e5c5f5c36mr39513292f8f.28.1779271675248;
+        Wed, 20 May 2026 03:07:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1779271675; cv=none;
+        d=google.com; s=arc-20240605;
+        b=BP0hWESXsx3Sp0IGE04E9PCf9uySXP3MxxnvA1fG1ugRdySn2jKEZys1aH5ArxTSMY
+         uoejUYbOqJPvSezYT+2uG+KzKG/DPiAJhw7+VtKQRNkkkJrbOGHw7HYIhbji/FTnVM18
+         2J9E1f8c2efWSb2j9xA2w9fht2sYnvWR7s6MuswGEN3aib1hagrlzRpvDYpm0hEhZsjg
+         POEUFSowrQRoVpNK+V34u07/0kMPRwHi26qgtJNIPnjGFp/+N0C5yqWhfnLMOWd4581G
+         dplQMvL99hVpnQazGO1cLK5LwBBJQcgKK6+pYgMIhk0XK7c5tH06oql0ZKOeBAPKDpwh
+         6d5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20240605;
+        h=mime-version:feedback-id:list-unsubscribe:list-unsubscribe-post
+         :date:subject:to:from:message-id:dkim-signature:dkim-signature;
+        bh=gFsZ0lk2w+Ln1TFIVpUOfBWRmn45+N4j1StzHuk+mso=;
+        fh=UDsHdC708byoAnS7zO++zm0lc3XcTIwAsDB/Pm7IKs0=;
+        b=RYVAxUbJv6MIuYkZA8mVX2YgF58Mvb4E3/M1d4OO2tHsRHOkvFA0FiL0i9ZB2n9rsq
+         WfRm+lV5MrLeCj/uh4PK3BuGO7KKiQfs6DmIGg8svWZi/nPZy6JjcL5QK2yYPn3IHTZF
+         RnYaRtDTM5xkd3PssK1mW4XAiY8BPIsINXflqx9xUPgAlk4ad+RZMEWCBABp6OHJJ/o6
+         vDdJ0qQecKR9HpW6Z2f6uxZq/MZ8DvyoXlyhOPcyJntBxJxqt+z94GGqxKYRluo8DZea
+         Mv1f6gzXjiKBouJF+R9jVgXsytg3dA42ZJ4vbd8IigDSmrQCOhVXBR7Tdb+ig/biIRBY
+         invQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@memorandum.net header.s=mailjet header.b=GCDOx3MN;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet1
+ header.b=zzCDlIK5;
+       spf=pass (google.com: domain of
+ 58fe845f.caaackyhligaaaaaaaaaavukjtcaaaaaxcuaaaaaabzs3abqdyf6@a1895644.bnc3.mailjet.com
+ designates 185.189.236.12 as permitted sender)
+ smtp.mailfrom=58fe845f.CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6@a1895644.bnc3.mailjet.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=memorandum.net
+Return-Path: 
+ <58fe845f.CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6@a1895644.bnc3.mailjet.com>
+Received: from o12.p25.mailjet.com (o12.p25.mailjet.com. [185.189.236.12])
+        by mx.google.com with UTF8SMTPS id
+ ffacd0b85a97d-45da1a7ab76si46096919f8f.140.2026.05.20.03.07.55
+        for <Aureliosaraiva@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 20 May 2026 03:07:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of
+ 58fe845f.caaackyhligaaaaaaaaaavukjtcaaaaaxcuaaaaaabzs3abqdyf6@a1895644.bnc3.mailjet.com
+ designates 185.189.236.12 as permitted sender) client-ip=185.189.236.12;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@memorandum.net header.s=mailjet header.b=GCDOx3MN;
+       dkim=pass header.i=@bnc3.mailjet.com header.s=mailjet1
+ header.b=zzCDlIK5;
+       spf=pass (google.com: domain of
+ 58fe845f.caaackyhligaaaaaaaaaavukjtcaaaaaxcuaaaaaabzs3abqdyf6@a1895644.bnc3.mailjet.com
+ designates 185.189.236.12 as permitted sender)
+ smtp.mailfrom=58fe845f.CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6@a1895644.bnc3.mailjet.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=memorandum.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=memorandum.net; i=bonoinfantil@memorandum.net; s=mailjet; t=1779271675;
+ x=1779278875;
+  h=Message-Id: From: To: Subject: Date: List-Unsubscribe-Post:
+   List-Unsubscribe: Feedback-Id: X-CSA-Complaints: X-MJ-Mid:
+   X-REPORT-ABUSE-TO: MIME-Version: Content-Type: To: From:
+   Sender: Subject: Date;
+  bh=gFsZ0lk2w+Ln1TFIVpUOfBWRmn45+N4j1StzHuk+mso=;
+  b=GCDOx3MN27g9t7I98gd1NNxS2S07j1LXK5xQ3nqEHt3fL8UrOpIQOUicr
+ 6a11uwzOGoMKp7qEeL77+2vw/rNSNmxY8Jy2YjeRG+EfKvgo5BUI7YcASG2A
+ NVmsUM3bUmVS+HWtjMwpr7JSY2wELPsKBBZy9AOCl6IuOCjt1O1HlM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=bnc3.mailjet.com; s=mailjet1; t=1779271675; x=1779278875;
+  h=Message-Id: From: To: Subject: Date: List-Unsubscribe-Post:
+   List-Unsubscribe: Feedback-Id: X-CSA-Complaints: X-MJ-Mid:
+   X-REPORT-ABUSE-TO: MIME-Version: Content-Type: To: From:
+   Sender: Subject: Date;
+  bh=gFsZ0lk2w+Ln1TFIVpUOfBWRmn45+N4j1StzHuk+mso=;
+  b=zzCDlIK59LZKbJQLzfen3Cw12wJfYQMezEzqtgmuqyP4a8QXfOF8qdjdX
+ XFNx2C1TfzI1LMzJ8mOvJexFXxS4jReynkudtj1VzTWcDaeIyyLGA1SscKie
+ oJXGCVM+aIHx/S7qm8YeiVld9Vh1GESTonff1Ku0vWKec/RgHoU2aM=
+Return-Path: 
+ <58fe845f.CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6@a1895644.bnc3.mailjet.com>
+Message-Id: 
+ <58fe845f.CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6@mailjet.com>
+From: Bo Infantil <bonoinfantil@memorandum.net>
+To: Aureliosaraiva@gmail.com
+Subject: =?UTF-8?Q?BoInfantil_2025=2F2026=3A_contrase=C3=B1a_?=
+ =?UTF-8?Q?de_acceso_a_la_aplicaci=C3=B3n?=
+Date: Wed, 20 May 2026 10:07:54 +0000
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: 
+ <mailto:unsub-58fe845f.04mp1.x0v22pxmy3l9k@bnc3.mailjet.com>,
+	<https://04mp1.mjt.lu/unsub2?m=CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6vr5IqVuhSkWKRs-QsXbOngAVLHE&b=58fe845f&e=b7df389e&x=7W7REdrSno_gWRn__G-20MM9I9mgE8-U6VV0EYbz068>
+Feedback-Id: 42.1895644.1387633:MJ
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid: 
+ CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6vr5IqVuhSkWKRs-QsXbOngAVLHE
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=-AWR0PLpcTMpV3DzdaUTK"
+
+--=-AWR0PLpcTMpV3DzdaUTK
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+Qm9JbmZhbnRpbCAyMDI1LzIwMjYNCkVsIHNpc3RlbWEgaGEgZ2VuZXJhZG8gbGEgc2lndWllbnRl
+IGNvbnRyYXNlw7FhIGRlIGFjY2VzbzoNCg0KRE5JOiBbUkVESUdJRE8gUEVMTyBTRUdVTkRPIENF
+UkVCUk9dDQpDb250cmFzZcOxYTogW1JFRElHSURPIFBFTE8gU0VHVU5ETyBDRVJFQlJPXQ0KDQo=
+
+--=-AWR0PLpcTMpV3DzdaUTK
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<h1 style=3D'color: #ff4e14;'>BoInfantil 2025/2026</h1><hr />
+            <p>El sistema ha generado la siguiente contrase&ntilde;a de acc=
+eso:</p>
+            <p>DNI:&nbsp;<strong>Z0728019m</strong></p>
+            <p>Contrase&ntilde;a:&nbsp;<strong>DvBfsm</strong></p><br/><a s=
+tyle=3D"font-family: Arial, sans-serif;" href=3D"https://04mp1.mjt.lu/lnk/C=
+AAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6vr5IqVuhSkWKRs-QsXbOngAV=
+LHE/0/4Tg8fop2oToiIWzlprF4jA/aHR0cHM6Ly8wNG1wMS5tanQubHUv?b=3D1">&#8203;</a=
+><a style=3D"text-decoration: none; display: inline-block;" href=3D"https:/=
+/04mp1.mjt.lu/lnk/CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAAAABzs3ABqDYf6vr5Iq=
+VuhSkWKRs-QsXbOngAVLHE/0/4Tg8fop2oToiIWzlprF4jA/aHR0cHM6Ly8wNG1wMS5tanQubHU=
+v?b=3D3">
+<img src=3D"https://04mp1.mjt.lu/oo/CAAACKyHlIgAAAAAAAAAAvUkJtcAAAAAXCUAAAA=
+AABzs3ABqDYf6vr5IqVuhSkWKRs-QsXbOngAVLHE/e669ce38/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+</a>
+=
+
+--=-AWR0PLpcTMpV3DzdaUTK--

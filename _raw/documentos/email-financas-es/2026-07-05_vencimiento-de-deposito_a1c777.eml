@@ -1,0 +1,1265 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:7301:108:b0:30e:ed7b:d1cf with SMTP id gj8csp3869888dyb;
+        Sun, 5 Jul 2026 04:03:17 -0700 (PDT)
+X-Received: by 2002:a05:6214:212c:b0:8f5:974e:25 with SMTP id 6a1803df08f44-8f74a51a104mr115682206d6.1.1783249397581;
+        Sun, 05 Jul 2026 04:03:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783249397; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BrvZusf/KCHjgdQJCpux9qJiIvBAUI1lKjJbFq8bxr9T4ec3Y7UtPkPhOFyJgeUXHX
+         BB3iKNhwRwOgYa2evfJOAbZvOMlPix/i+ZYzLsYM5LA0u9Ev9KP5UJlcgB60ERF/TU8R
+         sdtKJkaF5nrejG6guDWzpC2rkd1fR9I2xAreZBi87+okW81fMmxbEFXTc2vGQGWJLi94
+         3r866u41m1r7rHzTFntjTGG+ZPVcrYstGs9/Tjk8uNiFJdG7APrwvPuLDVW0Z4I81FDI
+         JnUkV5KCuaEpu4upuGhHnRc4UKonMS2xFVY8ihDIAoyPliTrhF1hVuguwBR5xMm+Ltl9
+         4bMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:date:message-id:feedback-id:to:subject:from
+         :dkim-signature:dkim-signature;
+        bh=kXXC78hYiZaOFRTmeeO8GvGpuiGsu2oRKOajQHUxjZ8=;
+        fh=NaTbp61teLLULv22N+nc8u8gX3ezck4Pi4/Pvgyk+64=;
+        b=GwceAsWSK3/rb630OUvGPfTWdvghJlLH0WYP1rwUcxQtfxl/t/OB1KygG4b6sk+ldT
+         leSv3CNv1Ja022j1Mg8XdbheYgFFiLse2IiBNcoimMhuwYThhV8/l18U7k00QyN2QLV1
+         vytPw0QPM6tKIQfvVoXw5MUCW33N0LTtX9WJyMhc5iZBkWqyxRGKRKALx3DzFH6M/nH3
+         iWgkMk2JAC3B+2V4PZcfhR5GvlwD9cuNJTa6d23hUVjUwXU8iP1mrg4ynP1NXCyIxwbE
+         N+xiapaW8fGrqHQpcYmbLFBID44njM7xacofa2OazMsjrVIpNaGCOg00bIvXm1RAUSW4
+         5NyA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=SVoGTc6t;
+       dkim=pass header.i=@myinvestor.es header.s=mte1 header.b=OfQjKGUI;
+       spf=pass (google.com: domain of bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es designates 198.2.128.7 as permitted sender) smtp.mailfrom=bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+Return-Path: <bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es>
+Received: from mail128-7.atl41.mandrillapp.com (mail128-7.atl41.mandrillapp.com. [198.2.128.7])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8f4727b3a15si137529046d6.429.2026.07.05.04.03.17
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 05 Jul 2026 04:03:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es designates 198.2.128.7 as permitted sender) client-ip=198.2.128.7;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=SVoGTc6t;
+       dkim=pass header.i=@myinvestor.es header.s=mte1 header.b=OfQjKGUI;
+       spf=pass (google.com: domain of bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es designates 198.2.128.7 as permitted sender) smtp.mailfrom=bounce-md_31259826.6a4a39f5.v1-6548c63b34b14a38a45ea2c37aa2dc90@rpmail.myinvestor.es;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=myinvestor.es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandrillapp.com;
+	s=mte1; t=1783249397; x=1783519397;
+	bh=kXXC78hYiZaOFRTmeeO8GvGpuiGsu2oRKOajQHUxjZ8=;
+	h=From:Subject:To:Feedback-ID:Message-Id:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=SVoGTc6tJ6C/trdfBE2+VSFampQwc+/wv6T4AR4guVxyA7fSAVA54ZF6sxBihxjKF
+	 JVd2hesGBCBhS3ulD0DhJBhaIiGy8NEfaU2yjaPHPmurJ8D1vXvPpLPbKHURrKuiHv
+	 9yf+WAqaO/iQ5zdmTc8kVUI1Hnr2Gyyh5qPkTvB82bnYWPC24NZOa00PJCDqP/zg25
+	 vRRqOAjE0+KX/YdOEXla8dnVgvOtLtREUwzkjSDsDvDNVRgJJOvEiafIordlgRC9FB
+	 /ARQGp00FLHbNwuje5+4VRWevnUL8aPGOSxA7QNwrw8271SqvUfis/2cse8GkUmq6N
+	 F7on6d8UEgLnQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=myinvestor.es;
+	s=mte1; t=1783249397; x=1783509897; i=noreply@myinvestor.es;
+	bh=kXXC78hYiZaOFRTmeeO8GvGpuiGsu2oRKOajQHUxjZ8=;
+	h=From:Subject:To:Feedback-ID:Message-Id:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=OfQjKGUIOMClApjXtVtKOMn66pFVpxkHNnwCJwESMYCWB+zsXTjzmh2jOAVlfpelN
+	 wDZiXkfw6ns0RVnxxYTRPKanvcDrClJPXFSbk27bvN5TMdBodtizY9YKXAFsN9cmf3
+	 UfFjGp21IG329lpC97FVQhRvtBVx7IRstHZqYcaPsR/ZePmFESlgMYprYRx5w2FhOL
+	 iPMExQIYmyHEz1S4hiJMcAyAqxGh95z+6kbQSvFcW9hMUfJuMpq1fPJYvuxv3M6u83
+	 VCh6eGJut6qDeZHAAvpRx5yHM2Pw+Mc0QhVld+YI21POlJg9rG+06LRQiHVsQH4rcL
+	 3vl73JD/eoRJw==
+Received: from mta001-md-use2.delv.a.intuit.com (localhost [127.0.0.1])
+	by mail128-7.atl41.mandrillapp.com (Mailchimp) with ESMTP id 4gtPjd1mVkz6CQBdj
+	for <aureliosaraiva@gmail.com>; Sun,  5 Jul 2026 11:03:17 +0000 (UTC)
+From: MyInvestor <noreply@myinvestor.es>
+Subject: =?utf-8?Q?Vencimiento=20de=20dep=C3=B3sito?=
+Received: from [52.19.232.110] by mandrillapp.com id 6548c63b34b14a38a45ea2c37aa2dc90; Sun, 05 Jul 2026 11:03:17 +0000
+To: aureliosaraiva@gmail.com
+X-Native-Encoded: 1
+X-Report-Abuse: =?UTF-8?Q?Please=20forward=20a=20copy=20of=20this=20message,=20including=20all=20headers,=20to=20abuse@mandrill.com.=20You=20can=20also=20report=20abuse=20here:=20https://mandrillapp.com/contact/abuse=3Fid=3D31259826.6548c63b34b14a38a45ea2c37aa2dc90?=
+X-Mandrill-User: md_31259826
+Feedback-ID: 31259826:31259826.20260705:md
+Message-Id: <31259826.20260705110317.6a4a39f5344a44.48194843@mail128-7.atl41.mandrillapp.com>
+Date: Sun, 05 Jul 2026 11:03:17 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_av-Lcxrwn6DxGapA4KjY_d6Jw"
+
+--_av-Lcxrwn6DxGapA4KjY_d6Jw
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+ Tienes un dep=C3=B3sito a punto de vencer. Recibir=C3=A1s los intereses en=
+ tu
+cuenta asociada con su correspondiente retenci=C3=B3n fiscal del 19%. 
+   =C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0 
+                                
+         
+ 
+    
+            
+
+ =3D=3D=3D  Hola, AURELIO:  =3D=3D=3D
+
+  Tienes un dep=C3=B3sito a punto de vencer. Recibir=C3=A1s los intereses e=
+n tu
+cuenta asociada con su correspondiente retenci=C3=B3n fiscal del 19%.
+
+  =C2=BFY ahora qu=C3=A9?
+
+  Estos productos de ahorro pueden interesarte:
+
+    - Dep=C3=B3sito a 1 mes al 2,25% TAE si tienes o contratas una cartera
+automatizada con un m=C3=ADnimo de 150 euros. 2,05% TAE sin cartera.
+  - Dep=C3=B3sito a 3 meses al 2,25% TAE si tienes o contratas una cartera
+automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.
+  - Dep=C3=B3sito a 6 meses al 2,25% TAE si tienes o contratas una cartera
+automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.
+  - Dep=C3=B3sito a 12 meses al 2,25% TAE si tienes o contratas una cartera
+automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.
+  - Cartera Ahorro.
+<https://myinvestor.es/inversion/carteras-automatizadas/myinvestor/ahorro/>
+Invierte en renta fija a corto plazo con una expectativa de rentabilidad en
+l=C3=ADnea con los tipos de inter=C3=A9s del BCE.
+ 
+ 
+
+  Adem=C3=A1s, si quieres dar tus primeros pasos en el mundo de la inversi=
+=C3=B3n y
+sacar m=C3=A1s rendimiento a tu dinero con bajos costes, te ofrecemos:
+
+    - Carteras indexadas MyInvestor
+<https://myinvestor.es/inversion/carteras-automatizadas/myinvestor/>
+  - Carteras H=C3=ADbridas Finanbest
+<https://myinvestor.es/inversion/carteras-automatizadas/finanbest/>
+  - Cartera Sostenible
+<https://myinvestor.es/inversion/carteras-automatizadas/finanbest/sostenibl=
+e/>
+ 
+ 
+
+  Con MyInvestor, tu libertad financiera est=C3=A1 m=C3=A1s cerca.
+
+  Gracias por tu confianza,
+
+  MyInvestor
+
+             =C2=A0                            =C2=A0               Aviso l=
+egal:
+
+  1. La TIR neta (descontando comisiones) es variable. Dado que invierte en
+monetarios y renta fija de calidad a corto plazo, se ha calculado tomando
+como referencia la expectativa de tipos de inter=C3=A9s del BCE.
+
+  Ejemplo representativo de dep=C3=B3sitos:
+
+  Dep=C3=B3sito a 3 meses 2,00 % TAE (1,985 % TIN): Importe del dep=C3=B3si=
+to 10000
+=E2=82=AC a un plazo de 3 meses, con liquidaci=C3=B3n de intereses y dispon=
+ibilidad a
+vencimiento. Total intereses brutos: 48,95 =E2=82=AC. Practicando retenci=
+=C3=B3n del
+19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es, 9,30 =E2=82=AC, t=
+otal
+intereses netos: 39,65 =E2=82=AC. Gastos totales 0 =E2=82=AC. El tipo de in=
+ter=C3=A9s
+aplicable se mantiene fijo durante toda la vida del dep=C3=B3sito.
+ Dep=C3=B3sito a 3 meses 2,25 % TAE (2,231 % TIN) con cartera automatizada =
+con
+150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a un pl=
+azo de 3 meses,
+con liquidaci=C3=B3n de intereses y disponibilidad a vencimiento. Total
+intereses brutos: 55,01 =E2=82=AC. Practicando retenci=C3=B3n del 19.00 % I=
+RPF (o
+19.00 % Impuesto de Sociedades), esto es, 10,45 =E2=82=AC, total intereses =
+netos:
+44,56 =E2=82=AC. Gastos totales 0 =E2=82=AC. El tipo de inter=C3=A9s aplica=
+ble se mantiene
+fijo durante toda la vida del dep=C3=B3sito. 
+
+  Dep=C3=B3sito a 6 meses 2,00 % TAE (1,990 % TIN): Importe del dep=C3=B3si=
+to 10000
+=E2=82=AC a un plazo de 6 meses, con liquidaci=C3=B3n de intereses y dispon=
+ibilidad a
+vencimiento. Total intereses brutos: 98,14 =E2=82=AC. Practicando retenci=
+=C3=B3n del
+19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es, 18,65 =E2=82=AC, =
+total
+intereses netos: 79,49 =E2=82=AC. Gastos totales 0 =E2=82=AC. El tipo de in=
+ter=C3=A9s
+aplicable se mantiene fijo durante toda la vida del dep=C3=B3sito. 
+ Dep=C3=B3sito a 6 meses 2,25 % TAE (2,237 % TIN) con cartera automatizada =
+con
+150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a un pl=
+azo de 6 meses,
+con liquidaci=C3=B3n de intereses y disponibilidad a vencimiento. Total
+intereses brutos: 110,32 =E2=82=AC. Practicando retenci=C3=B3n del 19.00 % =
+IRPF (o
+19.00 % Impuesto de Sociedades), esto es, 20,96 =E2=82=AC, total intereses =
+netos:
+89,36 =E2=82=AC. Gastos totales 0 =E2=82=AC. El tipo de inter=C3=A9s aplica=
+ble se mantiene
+fijo durante toda la vida del dep=C3=B3sito. 
+
+  Dep=C3=B3sito a 12 meses 2,00 % TAE (2,000 % TIN): Importe del dep=C3=B3s=
+ito
+10000 =E2=82=AC a un plazo de 12 meses, con liquidaci=C3=B3n de intereses y
+disponibilidad a vencimiento. Total intereses brutos: 197,26 =E2=82=AC.
+Practicando retenci=C3=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedad=
+es),
+esto es, 37,48 =E2=82=AC, total intereses netos: 159,78 =E2=82=AC. Gastos t=
+otales 0
+=E2=82=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda =
+la vida
+del dep=C3=B3sito.
+ Dep=C3=B3sito a 12 meses 2,25 % TAE (2,250 % TIN) con cartera automatizada=
+ con
+150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a un pl=
+azo de 12 meses,
+con liquidaci=C3=B3n de intereses y disponibilidad a vencimiento. Total
+intereses brutos: 221,92 =E2=82=AC. Practicando retenci=C3=B3n del 19.00 % =
+IRPF (o
+19.00 % Impuesto de Sociedades), esto es, 42,16 =E2=82=AC, total intereses =
+netos:
+179,76 =E2=82=AC. Gastos totales 0 =E2=82=AC. El tipo de inter=C3=A9s aplic=
+able se mantiene
+fijo durante toda la vida del dep=C3=B3sito. 
+
+  Las carteras de MyInvestor son un servicio de gesti=C3=B3n discrecional d=
+e
+carteras prestado por MyInvestor Banco, S.A. y delegado en Andbank Wealth
+Managemente, SGIIC, S.A.U., inscrita en el Registro de la CNMV con el
+n=C3=BAmero 237. La entidad depositaria de los fondos gestionados por Andba=
+nk
+Wealth Management, SGIIC, S.A.U. en que invierten las carteras es Inversis
+Banco, S.A., entidad bancaria sujeta a la supervisi=C3=B3n del Banco de Esp=
+a=C3=B1a
+y de la Comisi=C3=B3n Nacional del Mercado de Valores e inscrita en el Regi=
+stro
+Oficial de Bancos con el n=C3=BAmero 0232. C=C3=B3digo BIC: INVLESMM. Para
+contratar el servicio, el cliente deber=C3=A1 realizar en todo caso el
+correspondiente Test de Idoneidad y firmar el contrato de gesti=C3=B3n
+discrecional con MyInvestor Banco, S.A.U. 
+
+  Toda inversi=C3=B3n en mercados financieros conlleva un riesgo, incluido =
+el
+potencial riesgo de p=C3=A9rdida del capital invertido o el de ausencia de
+rentabilidad. El nivel de riesgo y la informaci=C3=B3n de cada uno de los
+Fondos de Inversi=C3=B3n comercializados por MyInvestor est=C3=A1 detallado=
+ en el
+Folleto Informativo o Documento de Datos Fundamentales para el Inversor
+(DFI) de cada uno de los Fondos de Inversi=C3=B3n, disponible en la p=C3=A1=
+gina web
+de MyInvestor (www.myinvestor.es <http://www.myinvestor.es>) y en la
+p=C3=A1gina web de la Comisi=C3=B3n Nacional del Mercado de Valores (www.cn=
+mv.es
+<http://www.cnmv.es>). 
+
+  MyInvestor Banco S.A. es una entidad bancaria supervisada por el Banco de
+Espa=C3=B1a y por la CNMV. Tus ahorros est=C3=A1n garantizados por el Fondo=
+ de
+Garant=C3=ADa de Dep=C3=B3sitos en Espa=C3=B1a. <https://www.fgd.es> 
+
+  Puedes consultar todos los detalles de nuestros productos en
+www.myinvestor.es <https://www.myinvestor.es> 
+
+  En MyInvestor nos tomamos muy en serio el tratamiento de los datos
+personales de nuestros clientes o de quienes se interesan por nuestros
+productos y servicios. Por eso queremos que puedas consultar en cualquier
+momento la informaci=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que=
+ le
+aplica como cliente de MyInvestor en este enlace.
+<https://www.myinvestor.es/legal/informacion-legal/> 
+
+  =C2=BFNo quieres recibir comunicaciones comerciales de MyInvestor? Puedes
+darte de baja=C2=A0aqu=C3=AD. <{{unsubscribe_link}}> 
+
+                    MyInvestor Banco S.A.,=C2=A0 C/ Columela, 8,=C2=A0 Madr=
+id,
+Espa=C3=B1a
+
+--_av-Lcxrwn6DxGapA4KjY_d6Jw
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+Tienes un dep=C3=B3sito a punto de vencer. Recibir=C3=A1s los intereses en =
+tu cuenta asociada con su correspondiente retenci=C3=B3n fiscal del 19%.
+</div>
+<!-- el siguiente c=C3=B3digo es para separar la vista previa del cuerpo de=
+l email-->
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0
+</div>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=
+=3D1">
+</head>
+<body style=3D"-moz-box-sizing:border-box;-ms-text-size-adjust:100%;-webkit=
+-box-sizing:border-box;-webkit-text-size-adjust:100%;Margin:0;box-sizing:bo=
+rder-box;margin:0;min-width:100%;padding:0;width:100%!important">
+<style>@media screen and (min-width: 992px) {
+    .dashboard section {
+        padding-left: 275px
+    }
+
+    .dashboard section .loader {
+        position: fixed;
+        left: 275px
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .dashboard-sidebar {
+        left: -100%
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .column {
+        width: 100% !important
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .email-body {
+        width: 100% !important
+    }
+}
+
+@media only screen {
+    html {
+        min-height: 100%;
+        background: #d8d8d8
+    }
+}
+
+@media only screen and (max-width: 580px) {
+    table {
+        width: 100% !important
+    }
+
+    table.body img {
+        width: auto;
+        height: auto
+    }
+
+    table.body center {
+        min-width: 0 !important
+    }
+
+    table.body .container {
+        width: 95% !important
+    }
+
+    table.body .column, table.body .columns {
+        height: auto !important;
+        -moz-box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        padding-left: 0 !important;
+        padding-right: 0 !important
+    }
+
+    table.body .collapse > tbody > tr > .column, table.body .collapse > tbo=
+dy > tr > .columns {
+        padding-left: 0 !important;
+        padding-right: 0 !important
+    }
+
+    td.small-1, th.small-1 {
+        display: inline-block !important;
+        width: 8.33333% !important
+    }
+
+    td.small-2, th.small-2 {
+        display: inline-block !important;
+        width: 16.66667% !important
+    }
+
+    td.small-3, th.small-3 {
+        display: inline-block !important;
+        width: 25% !important
+    }
+
+    td.small-4, th.small-4 {
+        display: inline-block !important;
+        width: 33.33333% !important
+    }
+
+    td.small-5, th.small-5 {
+        display: inline-block !important;
+        width: 41.66667% !important
+    }
+
+    td.small-6, th.small-6 {
+        display: inline-block !important;
+        width: 50% !important
+    }
+
+    td.small-7, th.small-7 {
+        display: inline-block !important;
+        width: 58.33333% !important
+    }
+
+    td.small-8, th.small-8 {
+        display: inline-block !important;
+        width: 66.66667% !important
+    }
+
+    td.small-9, th.small-9 {
+        display: inline-block !important;
+        width: 75% !important
+    }
+
+    td.small-10, th.small-10 {
+        display: inline-block !important;
+        width: 83.33333% !important
+    }
+
+    td.small-11, th.small-11 {
+        display: inline-block !important;
+        width: 91.66667% !important
+    }
+
+    td.small-12, th.small-12 {
+        display: inline-block !important;
+        width: 100% !important
+    }
+
+    .column td.small-12, .column th.small-12, .columns td.small-12, .column=
+s th.small-12 {
+        display: block !important;
+        width: 100% !important
+    }
+
+    table.body td.small-offset-1, table.body th.small-offset-1 {
+        margin-left: 8.33333% !important;
+        Margin-left: 8.33333% !important
+    }
+
+    table.body td.small-offset-2, table.body th.small-offset-2 {
+        margin-left: 16.66667% !important;
+        Margin-left: 16.66667% !important
+    }
+
+    table.body td.small-offset-3, table.body th.small-offset-3 {
+        margin-left: 25% !important;
+        Margin-left: 25% !important
+    }
+
+    table.body td.small-offset-4, table.body th.small-offset-4 {
+        margin-left: 33.33333% !important;
+        Margin-left: 33.33333% !important
+    }
+
+    table.body td.small-offset-5, table.body th.small-offset-5 {
+        margin-left: 41.66667% !important;
+        Margin-left: 41.66667% !important
+    }
+
+    table.body td.small-offset-6, table.body th.small-offset-6 {
+        margin-left: 50% !important;
+        Margin-left: 50% !important
+    }
+
+    table.body td.small-offset-7, table.body th.small-offset-7 {
+        margin-left: 58.33333% !important;
+        Margin-left: 58.33333% !important
+    }
+
+    table.body td.small-offset-8, table.body th.small-offset-8 {
+        margin-left: 66.66667% !important;
+        Margin-left: 66.66667% !important
+    }
+
+    table.body td.small-offset-9, table.body th.small-offset-9 {
+        margin-left: 75% !important;
+        Margin-left: 75% !important
+    }
+
+    table.body td.small-offset-10, table.body th.small-offset-10 {
+        margin-left: 83.33333% !important;
+        Margin-left: 83.33333% !important
+    }
+
+    table.body td.small-offset-11, table.body th.small-offset-11 {
+        margin-left: 91.66667% !important;
+        Margin-left: 91.66667% !important
+    }
+
+    table.body table.columns td.expander, table.body table.columns th.expan=
+der {
+        display: none !important
+    }
+
+    table.body .right-text-pad, table.body .text-pad-right {
+        padding-left: 10px !important
+    }
+
+    table.body .left-text-pad, table.body .text-pad-left {
+        padding-right: 10px !important
+    }
+
+    table.menu {
+        width: 100% !important
+    }
+
+    table.menu td, table.menu th {
+        width: auto !important;
+        display: inline-block !important
+    }
+
+    table.menu.small-vertical td, table.menu.small-vertical th, table.menu.=
+vertical td, table.menu.vertical th {
+        display: block !important
+    }
+
+    table.menu[align=3Dcenter] {
+        width: auto !important
+    }
+
+    table.button.small-expand, table.button.small-expanded {
+        width: 100% !important
+    }
+
+    table.button.small-expand table, table.button.small-expanded table {
+        width: 100%
+    }
+
+    table.button.small-expand table a, table.button.small-expanded table a =
+{
+        text-align: center !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important
+    }
+
+    table.button.small-expand center, table.button.small-expanded center {
+        min-width: 0
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .column {
+        width: 100% !important
+    }
+}</style>
+<table width=3D"100%" style=3D"border-collapse:collapse;border-spacing:0;pa=
+dding:0;text-align:left;vertical-align:top">
+    <tr style=3D"padding:0;text-align:left;vertical-align:top">
+        <td align=3D"center" style=3D"-moz-hyphens:auto;-webkit-hyphens:aut=
+o;border-collapse:collapse!important;hyphens:auto;padding:0;text-align:left=
+;vertical-align:top;word-wrap:break-word">
+            <table class=3D"email-body container" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" align=3D"center" width=3D"600" style=3D"Margin:0 a=
+uto;background:#fff;border:1px solid #eaeaea;border-collapse:collapse;borde=
+r-radius:8px;border-spacing:0;display:block;margin:0 auto;max-width:600px;o=
+verflow:hidden;padding:0;text-align:inherit;vertical-align:top;width:100%">
+                <tbody>
+                <tr style=3D"padding:0;text-align:left;vertical-align:top">
+                    <td valign=3D"top" style=3D"-moz-hyphens:auto;-webkit-h=
+yphens:auto;border-collapse:collapse!important;hyphens:auto;padding:0;text-=
+align:left;vertical-align:top;word-wrap:break-word">
+                        <div class=3D"hse-column-container hse-border hse-b=
+order-top hse-border-m hse-border-top-m" style=3D"min-width:280px; max-widt=
+h:600px; Margin-left:auto; Margin-right:auto; border-left:1px solid #eaf0f6=
+; border-right:1px solid #eaf0f6; box-sizing:border-box; border-top:1px sol=
+id #eaf0f6; background-color:#ffffff" bgcolor=3D"#ffffff">
+    <!--<![endif]-->
+    
+    <!--[if (mso)|(IE)]>
+      <div class=3D"hse-column-container" style=3D"min-width:280px;max-widt=
+h:600px;width:100%;Margin-left:auto;Margin-right:auto;">
+      <table align=3D"center" style=3D"width:600px;border-left:1px solid #E=
+AF0F6;border-right:1px solid #EAF0F6;border-top:1px solid #EAF0F6" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"hse-border hse-b=
+order-top hse-border-m hse-border-top-m" width=3D"600" bgcolor=3D"#ffffff">
+      <tr style=3D"background-color:#ffffff;">
+    <![endif]-->
+
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-0-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module_16818178375568" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"=
+presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Arial, sans-serif; color:#23496d; word-break:break-word; text-align=
+:center; padding:24px; font-size:0px">
+        <img alt=3D"Frame 1055-1" src=3D"https://4268397.fs1.hubspotusercon=
+tent-na1.net/hub/4268397/hubfs/Frame%201055-1.png?upscale=3Dtrue&width=3D37=
+0&upscale=3Dtrue&name=3DFrame%201055-1.png" style=3D"outline:none; text-dec=
+oration:none; max-width:100%; font-size:16px" width=3D"185" align=3D"middle=
+">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+<div id=3D"hs_cos_wrapper_module_16818178375569" class=3D"hs_cos_wrapper hs=
+_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; fo=
+nt-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget=
+" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"pr=
+esentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; color:#23496d; word-break:break-word; text-align:center; padding:0px=
+; font-size:0px">
+        <img alt=3D"Divider =F0=9F=94=93" src=3D"https://4268397.fs1.hubspo=
+tusercontent-na1.net/hub/4268397/hubfs/Divider%20%F0%9F%94%93.png?upscale=
+=3Dtrue&width=3D1196&upscale=3Dtrue&name=3DDivider%20%F0%9F%94%93.png" styl=
+e=3D"outline:none; text-decoration:none; max-width:100%; font-size:16px" wi=
+dth=3D"598" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+
+    </div>
+                        <table class=3D"row" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" width=3D"600" style=3D"border-collapse:collapse;border-s=
+pacing:0;display:table;min-width:100%;padding:0;position:relative;text-alig=
+n:left;vertical-align:top;width:100%">
+                            <tbody>
+                            <tr style=3D"padding:0;text-align:left;vertical=
+-align:top">
+                                <td valign=3D"top" style=3D"-moz-hyphens:au=
+to;-webkit-hyphens:auto;border-collapse:collapse!important;hyphens:auto;pad=
+ding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                    <!--[if mso]>
+                                    <table align=3D"left" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0" width=3D100%
+                                           style=3D"width:100%;">
+                                        <tr>
+                                    <![endif]-->
+                                    <table class=3D"column column-xs-12 col=
+umn-lg-12" width=3D"600" style=3D"border-collapse:collapse;border-spacing:0=
+;padding:0;text-align:left;vertical-align:top;width:600px">
+                                        <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                            <td valign=3D"top" class=3D"pr-=
+2 pl-2" style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:col=
+lapse!important;hyphens:auto;padding:0;padding-left:32px!important;padding-=
+right:32px!important;text-align:left;vertical-align:top;word-wrap:break-wor=
+d">
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                   <img style=3D"width: 100=
+%;" src=3D"https://cdn.myinvestor.es/public/accounts/deposit/deposit-risk.p=
+ng">
+                                                    </p>
+                                                <h4 class=3D"text-e h4 semi=
+" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#=
+039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#0=
+39;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:1.56=
+3rem;font-weight:600;line-height:2.344rem;margin-bottom:16px">
+                                                    Hola, <span class=3D"te=
+xt-e h4 accent bold" style=3D"color:#ce28a3;font-family:&#039;Open Sans&#03=
+9;,&#039;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#03=
+9;Segoe UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#=
+039;;font-size:1.563rem;font-weight:700;line-height:2.344rem;margin-bottom:=
+16px">AURELIO:</span>
+                                                </h4>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    Tienes un dep=C3=B3sito=
+ a punto de vencer. Recibir=C3=A1s los intereses en tu cuenta asociada con =
+su correspondiente retenci=C3=B3n fiscal del 19%.</p>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    =C2=BFY ahora qu=C3=A9?=
+</p>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    Estos productos de ahor=
+ro pueden interesarte:</p>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    <ul class=3D"text-e p" =
+style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#03=
+9;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039=
+;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;=
+font-weight:400;line-height:1.35rem">
+                                                    =09
+                                                                           =
+                                
+    <li>Dep=C3=B3sito a 1 mes al 2,25% TAE si tienes o contratas una carter=
+a automatizada con un m=C3=ADnimo de 150 euros. 2,05% TAE sin cartera.</li>
+
+ 
+    <li>Dep=C3=B3sito a 3 meses al 2,25% TAE si tienes o contratas una cart=
+era automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.</l=
+i>
+
+ 
+    <li>Dep=C3=B3sito a 6 meses al 2,25% TAE si tienes o contratas una cart=
+era automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.</l=
+i>
+
+
+    <li>Dep=C3=B3sito a 12 meses al 2,25% TAE si tienes o contratas una car=
+tera automatizada con un m=C3=ADnimo de 150 euros. 2,00% TAE sin cartera.</=
+li>
+
+                                                
+                                                        <li><a href=3D"http=
+s://mandrillapp.com/track/click/31259826/myinvestor.es?p=3DeyJzIjoiUzFxT0R2=
+bHRPWE5pTUhYWDZQZWVZYVcwZjNrIiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjo=
+yLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL215aW52ZXN0b3IuZXNcXFwvaW52ZXJzaW9uXFxcL2=
+NhcnRlcmFzLWF1dG9tYXRpemFkYXNcXFwvbXlpbnZlc3RvclxcXC9haG9ycm9cXFwvXCIsXCJpZ=
+FwiOlwiNjU0OGM2M2IzNGIxNGEzOGE0NWVhMmMzN2FhMmRjOTBcIixcInVybF9pZHNcIjpbXCJh=
+ZDdhZmY4Mzc2ZDA4OWQ2YzBmNGJkNmU4YzcwYjRmZDI1MjNjNDFjXCJdLFwibXNnX3RzXCI6MTc=
+4MzI0OTM5N30ifQ" target=3D"_blank" class=3D"link-e primary underline" weigh=
+t=3D"bold" style=3D"color:#1c6fc9;text-decoration:underline;transition:.35s=
+ ease-in-out">Cartera Ahorro.</a> Invierte en renta fija a corto plazo con =
+una expectativa
+                                                    de rentabilidad en l=C3=
+=ADnea con los tipos de inter=C3=A9s del BCE.</li>
+                                                    </ul>
+                                                    </p>
+                                                    <p class=3D"text-e p" s=
+tyle=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039=
+;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;=
+,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;f=
+ont-weight:400;line-height:1.35rem">
+                                                    Adem=C3=A1s, si quieres=
+ dar tus primeros pasos en el mundo de la inversi=C3=B3n y sacar m=C3=A1s r=
+endimiento a tu dinero con bajos costes, te ofrecemos:</p>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    <ul class=3D"text-e p" =
+style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#03=
+9;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039=
+;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;=
+font-weight:400;line-height:1.35rem">
+                                                    =09<li><a href=3D"https=
+://mandrillapp.com/track/click/31259826/myinvestor.es?p=3DeyJzIjoibjlyMmdRV=
+0RaUUY0ZEdibGluQjVxbWR5R2I0IiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjoy=
+LFwidXJsXCI6XCJodHRwczpcXFwvXFxcL215aW52ZXN0b3IuZXNcXFwvaW52ZXJzaW9uXFxcL2N=
+hcnRlcmFzLWF1dG9tYXRpemFkYXNcXFwvbXlpbnZlc3RvclxcXC9cIixcImlkXCI6XCI2NTQ4Yz=
+YzYjM0YjE0YTM4YTQ1ZWEyYzM3YWEyZGM5MFwiLFwidXJsX2lkc1wiOltcIjVkZmZjNTVmNjRjM=
+Tg5ZTJjOWQ3ZTAwNDNiNTZkMzQ5NjgyYjFkYzNcIl0sXCJtc2dfdHNcIjoxNzgzMjQ5Mzk3fSJ9=
+" target=3D"_blank" class=3D"link-e primary underline" weight=3D"bold" styl=
+e=3D"color:#1c6fc9;text-decoration:underline;transition:.35s ease-in-out">C=
+arteras indexadas MyInvestor</a></li>
+                                                    =09<li><a href=3D"https=
+://mandrillapp.com/track/click/31259826/myinvestor.es?p=3DeyJzIjoieXZaSnFMM=
+3BjTlBWQ2trdlFoOU9oMGowM1ZzIiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjoy=
+LFwidXJsXCI6XCJodHRwczpcXFwvXFxcL215aW52ZXN0b3IuZXNcXFwvaW52ZXJzaW9uXFxcL2N=
+hcnRlcmFzLWF1dG9tYXRpemFkYXNcXFwvZmluYW5iZXN0XFxcL1wiLFwiaWRcIjpcIjY1NDhjNj=
+NiMzRiMTRhMzhhNDVlYTJjMzdhYTJkYzkwXCIsXCJ1cmxfaWRzXCI6W1wiNmExMDNmMDEwMzIwY=
+jhhYzQ2MzY2ZjY5MDI5MGE2YTI2OTY5ZjhjY1wiXSxcIm1zZ190c1wiOjE3ODMyNDkzOTd9In0"=
+ target=3D"_blank" class=3D"link-e primary underline" weight=3D"bold" style=
+=3D"color:#1c6fc9;text-decoration:underline;transition:.35s ease-in-out">Ca=
+rteras H=C3=ADbridas Finanbest </a></li>
+                                                    =09<li><a href=3D"https=
+://mandrillapp.com/track/click/31259826/myinvestor.es?p=3DeyJzIjoiNjZPU0dMd=
+F92d19JRjhMZF9kVS15UEpjMzdZIiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjoy=
+LFwidXJsXCI6XCJodHRwczpcXFwvXFxcL215aW52ZXN0b3IuZXNcXFwvaW52ZXJzaW9uXFxcL2N=
+hcnRlcmFzLWF1dG9tYXRpemFkYXNcXFwvZmluYW5iZXN0XFxcL3Nvc3RlbmlibGVcXFwvXCIsXC=
+JpZFwiOlwiNjU0OGM2M2IzNGIxNGEzOGE0NWVhMmMzN2FhMmRjOTBcIixcInVybF9pZHNcIjpbX=
+CJhY2U3ZjJjODg5NDRiNzVmYzgzMTI5YWFlZjRmMWE2N2E2YmM0OTI4XCJdLFwibXNnX3RzXCI6=
+MTc4MzI0OTM5N30ifQ" target=3D"_blank" class=3D"link-e primary underline" we=
+ight=3D"bold" style=3D"color:#1c6fc9;text-decoration:underline;transition:.=
+35s ease-in-out">Cartera Sostenible</a></li>
+                                                    </ul>
+                                                    </p>  
+                                                    <p class=3D"text-e p" s=
+tyle=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039=
+;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;=
+,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;f=
+ont-weight:400;line-height:1.35rem">
+                                                    Con MyInvestor, tu libe=
+rtad financiera est=C3=A1 m=C3=A1s cerca.</p>
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:400;line-height:1.35rem">
+                                                    Gracias por tu confianz=
+a,</p>  
+                                                <p class=3D"text-e p" style=
+=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Ar=
+ial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#0=
+39;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.9rem;font-=
+weight:800;line-height:1.35rem">
+                                                    MyInvestor</p>        
+                                                </td>
+                                                    
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <!--[if mso]>
+                                    </tr>
+                                    </table>
+                                    <![endif]--></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <table class=3D"spacer spacer-my" width=3D"100%" st=
+yle=3D"border-collapse:collapse;border-spacing:0;padding:0;text-align:left;=
+vertical-align:top;width:100%">
+                            <tbody>
+                            <tr style=3D"padding:0;text-align:left;vertical=
+-align:top">
+                                <td valign=3D"top" height=3D"16" style=3D"-=
+moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;fo=
+nt-size:16px;hyphens:auto;line-height:16px;mso-line-height-rule:exactly;pad=
+ding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                    =C2=A0
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <table class=3D"wrapper" style=3D"border-collapse:c=
+ollapse;border-spacing:0;padding:0;text-align:left;vertical-align:top">
+                            <tr style=3D"padding:0;text-align:left;vertical=
+-align:top">
+                                <td class=3D"wrapper-inner undefined" style=
+=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!importa=
+nt;hyphens:auto;padding:0;text-align:left;vertical-align:top;word-wrap:brea=
+k-word">
+                                    <table class=3D"wrapper" style=3D"borde=
+r-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-ali=
+gn:top">
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                            <td class=3D"wrapper-inner divi=
+der" style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collap=
+se!important;hyphens:auto;padding:0;text-align:left;vertical-align:top;word=
+-wrap:break-word">
+                                                <table class=3D"row" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"border-co=
+llapse:collapse;border-spacing:0;display:table;min-width:100%;padding:0;pos=
+ition:relative;text-align:left;vertical-align:top;width:100%">
+                                                    <tbody>
+                                                    <tr style=3D"padding:0;=
+text-align:left;vertical-align:top">
+                                                        <td valign=3D"top" =
+style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!im=
+portant;hyphens:auto;padding:0;text-align:left;vertical-align:top;word-wrap=
+:break-word">
+                                                            <!--[if mso]>
+                                                            <table align=3D=
+"left" border=3D"0" cellspacing=3D"0"
+                                                                   cellpadd=
+ing=3D"0" width=3D100% style=3D"width:100%;">
+                                                                <tr>
+                                                            <![endif]--> <i=
+mg src=3D"https://landing.myinvestor.es/hubfs/linea-degradado.png" width=3D=
+"90%" height=3D"2px" alt=3D"" style=3D"-ms-interpolation-mode:bicubic;clear=
+:both;display:block;max-width:100%;outline:0;text-decoration:none;width:aut=
+o">
+                                                            <!--[if mso]>
+                                                            </tr>
+                                                            </table>
+                                                            <![endif]--></t=
+d>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table class=3D"spacer spacer-my" width=
+=3D"100%" style=3D"border-collapse:collapse;border-spacing:0;padding:0;text=
+-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                            <td valign=3D"top" height=3D"36=
+" style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!=
+important;font-size:36px;hyphens:auto;line-height:36px;mso-line-height-rule=
+:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word"=
+>
+                                                =C2=A0
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class=3D"footer" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"border-collapse:co=
+llapse;border-spacing:0;padding:0;text-align:left;vertical-align:top">
+                                        <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                            <td valign=3D"top" style=3D"-mo=
+z-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;hyph=
+ens:auto;padding:0;text-align:left;vertical-align:top;word-wrap:break-word"=
+>
+                                                <!--[if mso]>
+                                                <table align=3D"left" borde=
+r=3D"0" cellspacing=3D"0" cellpadding=3D"0"
+                                                       width=3D100% style=
+=3D"width:100%;">
+                                                    <tr>
+                                                <![endif]-->
+                                                <table class=3D"text-legal"=
+ width=3D"600" style=3D"border-collapse:collapse;border-spacing:0;padding:0=
+;text-align:left;vertical-align:top;width:600px">
+                                                    <tbody>
+                                                    <tr style=3D"padding:0;=
+text-align:left;vertical-align:top">
+                                                        <td valign=3D"top" =
+class=3D"pr-2 pl-2" style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;border-=
+collapse:collapse!important;hyphens:auto;padding:0;padding-left:32px!import=
+ant;padding-right:32px!important;text-align:left;vertical-align:top;word-wr=
+ap:break-word">
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Aviso legal=
+:</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                1. La TIR n=
+eta (descontando comisiones) es variable. Dado que invierte en monetarios y=
+ renta fija de calidad a corto plazo, se ha calculado tomando como referenc=
+ia la expectativa de tipos de inter=C3=A9s del BCE.</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Ejemplo rep=
+resentativo de dep=C3=B3sitos:</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Dep=C3=B3si=
+to a 3 meses 2,00 % TAE (1,985 % TIN): Importe del dep=C3=B3sito 10000 =E2=
+=82=AC a un plazo de 3 meses, con liquidaci=C3=B3n de intereses y disponibi=
+lidad a vencimiento. Total intereses brutos: 48,95 =E2=82=AC. Practicando r=
+etenci=C3=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es,=
+ 9,30 =E2=82=AC, total intereses netos: 39,65 =E2=82=AC. Gastos totales 0 =
+=E2=82=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda =
+la vida del dep=C3=B3sito.<br>
+
+Dep=C3=B3sito a 3 meses 2,25 % TAE (2,231 % TIN) con cartera automatizada c=
+on 150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a un=
+ plazo de 3 meses, con liquidaci=C3=B3n de intereses y disponibilidad a ven=
+cimiento. Total intereses brutos: 55,01 =E2=82=AC. Practicando retenci=C3=
+=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es, 10,45 =
+=E2=82=AC, total intereses netos: 44,56 =E2=82=AC. Gastos totales 0 =E2=82=
+=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda la vid=
+a del dep=C3=B3sito.
+</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Dep=C3=B3si=
+to a 6 meses 2,00 % TAE (1,990  % TIN): Importe del dep=C3=B3sito 10000 =E2=
+=82=AC a un plazo de 6 meses, con liquidaci=C3=B3n de intereses y disponibi=
+lidad a vencimiento. Total intereses brutos: 98,14 =E2=82=AC. Practicando r=
+etenci=C3=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es,=
+ 18,65 =E2=82=AC, total intereses netos: 79,49 =E2=82=AC. Gastos totales 0 =
+=E2=82=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda =
+la vida del dep=C3=B3sito. <br>
+
+Dep=C3=B3sito a 6 meses 2,25 % TAE (2,237 % TIN) con cartera automatizada c=
+on 150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a un=
+ plazo de 6 meses, con liquidaci=C3=B3n de intereses y disponibilidad a ven=
+cimiento. Total intereses brutos: 110,32 =E2=82=AC. Practicando retenci=C3=
+=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es, 20,96 =
+=E2=82=AC, total intereses netos: 89,36 =E2=82=AC. Gastos totales 0 =E2=82=
+=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda la vid=
+a del dep=C3=B3sito.
+</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Dep=C3=B3si=
+to a 12 meses 2,00 % TAE (2,000  % TIN): Importe del dep=C3=B3sito 10000 =
+=E2=82=AC a un plazo de 12 meses, con liquidaci=C3=B3n de intereses y dispo=
+nibilidad a vencimiento. Total intereses brutos: 197,26 =E2=82=AC. Practica=
+ndo retenci=C3=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), est=
+o es, 37,48 =E2=82=AC, total intereses netos: 159,78 =E2=82=AC. Gastos tota=
+les 0 =E2=82=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante=
+ toda la vida del dep=C3=B3sito.<br>
+
+Dep=C3=B3sito a 12 meses 2,25 % TAE (2,250 % TIN) con cartera automatizada =
+con 150 =E2=82=AC invertidos: Importe del dep=C3=B3sito 10000 =E2=82=AC a u=
+n plazo de 12 meses, con liquidaci=C3=B3n de intereses y disponibilidad a v=
+encimiento. Total intereses brutos: 221,92 =E2=82=AC. Practicando retenci=
+=C3=B3n del 19.00 % IRPF (o 19.00 % Impuesto de Sociedades), esto es, 42,16=
+ =E2=82=AC, total intereses netos: 179,76 =E2=82=AC. Gastos totales 0 =E2=
+=82=AC. El tipo de inter=C3=A9s aplicable se mantiene fijo durante toda la =
+vida del dep=C3=B3sito.
+</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Las cartera=
+s de MyInvestor son un servicio de gesti=C3=B3n discrecional de carteras pr=
+estado por MyInvestor Banco, S.A. y delegado en Andbank Wealth Managemente,=
+ SGIIC, S.A.U., inscrita en el Registro de la CNMV con el n=C3=BAmero 237. =
+La entidad depositaria de los fondos gestionados por Andbank Wealth Managem=
+ent, SGIIC, S.A.U. en que invierten las carteras es Inversis Banco, S.A., e=
+ntidad bancaria sujeta a la supervisi=C3=B3n del Banco de Espa=C3=B1a y de =
+la Comisi=C3=B3n Nacional del Mercado de Valores e inscrita en el Registro =
+Oficial de Bancos con el n=C3=BAmero 0232. C=C3=B3digo BIC: INVLESMM. Para =
+contratar el servicio, el cliente deber=C3=A1 realizar en todo caso el corr=
+espondiente Test de Idoneidad y firmar el contrato de gesti=C3=B3n discreci=
+onal con MyInvestor Banco, S.A.U.
+</p>
+                                                                
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Toda invers=
+i=C3=B3n en mercados financieros conlleva un riesgo, incluido el potencial =
+riesgo de p=C3=A9rdida del capital invertido o el de ausencia de rentabilid=
+ad. El nivel de riesgo y la informaci=C3=B3n de cada uno de los Fondos de I=
+nversi=C3=B3n comercializados por MyInvestor est=C3=A1 detallado en el Foll=
+eto Informativo o Documento de Datos Fundamentales para el Inversor (DFI) d=
+e cada uno de los Fondos de Inversi=C3=B3n, disponible en la p=C3=A1gina we=
+b de MyInvestor (<span class=3D"text-e small-xs primary bold" style=3D"colo=
+r:#1c6fc9;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Arial,sans=
+-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#039;Segoe=
+ UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.64rem;font-weight:=
+700;line-height:.959rem"><a href=3D"https://mandrillapp.com/track/click/312=
+59826/www.myinvestor.es?p=3DeyJzIjoiNWpwUjN6REVPU1ZiWG5EdG9PSmdZX2JySlN3Iiw=
+idiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjoyLFwidXJsXCI6XCJodHRwOlxcXC9cXF=
+wvd3d3Lm15aW52ZXN0b3IuZXNcIixcImlkXCI6XCI2NTQ4YzYzYjM0YjE0YTM4YTQ1ZWEyYzM3Y=
+WEyZGM5MFwiLFwidXJsX2lkc1wiOltcImU5NDUwN2NiZDkxNWJkZDZkNDgzNDU0ZjJjMjFhMDFk=
+YWU3MjEzMDhcIl0sXCJtc2dfdHNcIjoxNzgzMjQ5Mzk3fSJ9" target=3D"_blank" class=
+=3D"link-e primary underline" weight=3D"bold" style=3D"color:#1c6fc9;text-d=
+ecoration:underline;transition:.35s ease-in-out">www.myinvestor.es</a></spa=
+n>) y en la p=C3=A1gina web de la Comisi=C3=B3n Nacional del Mercado de Val=
+ores (<span class=3D"text-e small-xs primary bold" style=3D"color:#1c6fc9;f=
+ont-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Arial,sans-serif,&#03=
+9;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#039;Segoe UI Symbol&=
+#039;,&#039;Noto Color Emoji&#039;;font-size:.64rem;font-weight:700;line-he=
+ight:.959rem"><a href=3D"https://mandrillapp.com/track/click/31259826/www.c=
+nmv.es?p=3DeyJzIjoiSEtfM2o1YUxyT3l5cHVMSnYyUmpDeDl1bU1FIiwidiI6MiwicCI6Intc=
+InVcIjozMTI1OTgyNixcInZcIjoyLFwidXJsXCI6XCJodHRwOlxcXC9cXFwvd3d3LmNubXYuZXN=
+cIixcImlkXCI6XCI2NTQ4YzYzYjM0YjE0YTM4YTQ1ZWEyYzM3YWEyZGM5MFwiLFwidXJsX2lkc1=
+wiOltcIjY5MzhkOGY5NzJmNTZkZTZhNWQxZTBlNzEzODBjMGYzNDhlOTIzMmZcIl0sXCJtc2dfd=
+HNcIjoxNzgzMjQ5Mzk3fSJ9" target=3D"_blank" class=3D"link-e primary underlin=
+e" weight=3D"bold" style=3D"color:#1c6fc9;text-decoration:underline;transit=
+ion:.35s ease-in-out">www.cnmv.es</a></span>).
+</p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                MyInvestor =
+Banco S.A. es una entidad bancaria supervisada por el Banco de Espa=C3=B1a =
+y por la CNMV. Tus ahorros est=C3=A1n garantizados por el <a style=3D"text-=
+decoration: none;font-weight: bold;color: #1C6FC9;" target=3D"_blank" href=
+=3D"https://mandrillapp.com/track/click/31259826/www.fgd.es?p=3DeyJzIjoia21=
+tb2xjM091X3hZZkYwODRDSkVhT3BnMmswIiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcIn=
+ZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5mZ2QuZXNcIixcImlkXCI6XCI2NTQ4Y=
+zYzYjM0YjE0YTM4YTQ1ZWEyYzM3YWEyZGM5MFwiLFwidXJsX2lkc1wiOltcIjVmNjkwOTNhNmFj=
+NzBjNTExMzA3MjNjNjJmMDczNTU0ZWIxZWRjMWRcIl0sXCJtc2dfdHNcIjoxNzgzMjQ5Mzk3fSJ=
+9">Fondo de Garant=C3=ADa de Dep=C3=B3sitos en Espa=C3=B1a.</a>
+                                                            </p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                Puedes cons=
+ultar todos los detalles de nuestros
+                                                                productos e=
+n <span class=3D"text-e small-xs primary bold" style=3D"color:#1c6fc9;font-=
+family:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Arial,sans-serif,&#039;Ap=
+ple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#039;Segoe UI Symbol&#039=
+;,&#039;Noto Color Emoji&#039;;font-size:.64rem;font-weight:700;line-height=
+:.959rem"><a href=3D"https://mandrillapp.com/track/click/31259826/www.myinv=
+estor.es?p=3DeyJzIjoia3dNak1HSVNzdXZLZXdfS1RwMWtmeFJkbUxBIiwidiI6MiwicCI6In=
+tcInVcIjozMTI1OTgyNixcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5teWlud=
+mVzdG9yLmVzXCIsXCJpZFwiOlwiNjU0OGM2M2IzNGIxNGEzOGE0NWVhMmMzN2FhMmRjOTBcIixc=
+InVybF9pZHNcIjpbXCI4NWEyN2E1ODZmMGExZWZjZjUxMTg2NDExMTY5Njc2MDU1OWJhOTliXCJ=
+dLFwibXNnX3RzXCI6MTc4MzI0OTM5N30ifQ" target=3D"_blank" class=3D"link-e prim=
+ary underline" weight=3D"bold" style=3D"color:#1c6fc9;text-decoration:under=
+line;transition:.35s ease-in-out">www.myinvestor.es</a></span>
+                                                            </p>
+                                                            <p class=3D"tex=
+t-e small-xs" style=3D"color:#282828;font-family:&#039;Open Sans&#039;,&#03=
+9;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe=
+ UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;fo=
+nt-size:.64rem;font-weight:400;line-height:.959rem">
+                                                                En MyInvest=
+or nos tomamos muy en serio el tratamiento de
+                                                                los datos p=
+ersonales de nuestros clientes o de quienes
+                                                                se interesa=
+n por nuestros productos y servicios. Por eso
+                                                                queremos qu=
+e puedas consultar en cualquier momento la
+                                                                informaci=
+=C3=B3n detallada de la Pol=C3=ADtica de Privacidad que
+                                                                le aplica c=
+omo cliente de MyInvestor en <span class=3D"text-e small-xs primary bold" s=
+tyle=3D"color:#1c6fc9;font-family:&#039;Open Sans&#039;,&#039;Segoe UI&#039=
+;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;Segoe UI Emoji&#039;=
+,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#039;;font-size:.64rem;=
+font-weight:700;line-height:.959rem"><a href=3D"https://mandrillapp.com/tra=
+ck/click/31259826/www.myinvestor.es?p=3DeyJzIjoiNmkzczhNUENlQTF0SkQyZkoyVEp=
+rcGpvWnBvIiwidiI6MiwicCI6IntcInVcIjozMTI1OTgyNixcInZcIjoyLFwidXJsXCI6XCJodH=
+RwczpcXFwvXFxcL3d3dy5teWludmVzdG9yLmVzXFxcL2xlZ2FsXFxcL2luZm9ybWFjaW9uLWxlZ=
+2FsXFxcL1wiLFwiaWRcIjpcIjY1NDhjNjNiMzRiMTRhMzhhNDVlYTJjMzdhYTJkYzkwXCIsXCJ1=
+cmxfaWRzXCI6W1wiODhmMmUxNmEyNzM2YWM3ZDcyZmZjZmM2YTA2ZGIxMWY2NjQ1NmZhZVwiXSx=
+cIm1zZ190c1wiOjE3ODMyNDkzOTd9In0" target=3D"_blank" class=3D"link-e primary=
+ underline" weight=3D"bold" style=3D"color:#1c6fc9;text-decoration:underlin=
+e;transition:.35s ease-in-out">este enlace.</a></span>
+                                                            </p>
+                                                            <p class=3D"tex=
+t-e small-xs mb-0" style=3D"color:#282828;font-family:&#039;Open Sans&#039;=
+,&#039;Segoe UI&#039;,Arial,sans-serif,&#039;Apple Color Emoji&#039;,&#039;=
+Segoe UI Emoji&#039;,&#039;Segoe UI Symbol&#039;,&#039;Noto Color Emoji&#03=
+9;;font-size:.64rem;font-weight:400;line-height:.959rem;margin-bottom:0!imp=
+ortant">
+                                                                =C2=BFNo qu=
+ieres recibir comunicaciones comerciales de MyInvestor? Puedes darte de baj=
+a<span class=3D"text-e small-xs primary bold" style=3D"color:#1c6fc9;font-f=
+amily:&#039;Open Sans&#039;,&#039;Segoe UI&#039;,Arial,sans-serif,&#039;App=
+le Color Emoji&#039;,&#039;Segoe UI Emoji&#039;,&#039;Segoe UI Symbol&#039;=
+,&#039;Noto Color Emoji&#039;;font-size:.64rem;font-weight:700;line-height:=
+.959rem"><a href=3D"{{unsubscribe_link}}" target=3D"_blank" class=3D"link-e=
+ primary underline" weight=3D"bold" style=3D"color:#1c6fc9;text-decoration:=
+underline;transition:.35s ease-in-out">=C2=A0aqu=C3=AD.</a></span>
+                                                            </p></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                                <!--[if mso]>
+                                                </tr>
+                                                </table>
+                                                <![endif]--></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <div id=3D"section_16818177705397" clas=
+s=3D"hse-section hse-section-last" style=3D"padding-left:10px; padding-righ=
+t:10px">
+
+    
+    
+    <!--[if !((mso)|(IE))]><!-- -->
+      <div class=3D"hse-column-container hse-border-bottom hse-border hse-b=
+order-bottom-m hse-border-m" style=3D"min-width:280px; max-width:600px; Mar=
+gin-left:auto; Margin-right:auto; border-left:1px solid #eaf0f6; border-rig=
+ht:1px solid #eaf0f6; box-sizing:border-box; border-bottom:1px solid #eaf0f=
+6; padding-bottom:20px; padding-top:20px">
+    <!--<![endif]-->
+    
+    <!--[if (mso)|(IE)]>
+      <div class=3D"hse-column-container" style=3D"min-width:280px;max-widt=
+h:600px;width:100%;Margin-left:auto;Margin-right:auto;">
+      <table align=3D"center" style=3D"width:600px;border-bottom:1px solid =
+#EAF0F6;border-left:1px solid #EAF0F6;border-right:1px solid #EAF0F6" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"hse-border-bo=
+ttom hse-border hse-border-bottom-m hse-border-m">
+      <tr>
+    <![endif]-->
+
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:598px;padding-bottom:20px; padding-top:=
+20px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"598" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:598px">
+<![endif]-->
+<div id=3D"column-17319158934793-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module_16818177705396" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module"><table role=3D"presentation" class=3D"hse-f=
+ooter hse-secondary" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" sty=
+le=3D"font-family:Arial, sans-serif; font-size:12px; line-height:135%; colo=
+r:#23496d; margin-bottom:0; padding:0">
+  <tbody>
+    <tr>
+      <td align=3D"center" valign=3D"top" style=3D"font-family:Arial, sans-=
+serif; font-size:15px; color:#23496d; word-break:break-word; text-align:cen=
+ter; margin-bottom:0; line-height:135%; padding:10px 20px">
+          <p style=3D"font-size: 13px; line-height: 125%;"><span style=3D"f=
+ont-family: Lato, Tahoma, sans-serif;">MyInvestor Banco S.A.,=C2=A0 C/ Colu=
+mela, 8,=C2=A0 Madrid, Espa=C3=B1a</span></p>
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+
+    </div>
+   
+  </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+<img src=3D"https://mandrillapp.com/track/open.php?u=3D31259826&id=3D6548c6=
+3b34b14a38a45ea2c37aa2dc90" height=3D"1" width=3D"1" alt=3D""></body>
+</html>
+
+--_av-Lcxrwn6DxGapA4KjY_d6Jw--
+

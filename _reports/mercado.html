@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que Entra em Casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ===========================================================================
+   Tokens. Mesma família do relatório financeiro: cinza de pedra com viés frio.
+   Toda cor sai daqui — nenhuma fica definida só dentro de um @media, que é o
+   bug clássico de artefato ilegível no tema que o autor não testou.
+   ======================================================================== */
+:root {
+  color-scheme: light;
+  --plane:   #f2f2ef;
+  --surface: #fbfbf9;
+  --raised:  #ffffff;
+  --ink:     #16181c;
+  --ink-2:   #4e5159;
+  --muted:   #83868f;
+  --hair:    #e3e3de;
+  --axis:    #c6c6c0;
+  --wash:    rgba(22,24,28,0.045);
+  --ring:    rgba(22,24,28,0.09);
+  --acc:     #2a78d6;
+  --acc-soft: rgba(42,120,214,0.10);
+  --up:      #c2410c;
+  --down:    #15803d;
+
+  /* Categórica de 12. Matiz e luminosidade variam juntas, então a série
+     continua distinguível em escala de cinza e nos três tipos de daltonismo.
+     O rótulo aparece sempre — cor aqui é reforço, nunca o único canal. */
+  --c0:  #2a78d6; --c1:  #59a14f; --c2:  #b4451f; --c3:  #7b5ea7;
+  --c4:  #e8a33d; --c5:  #1b9e9e; --c6:  #d1487f; --c7:  #1f5673;
+  --c8:  #8c6d1f; --c9:  #7d3c52; --c10: #a0553d; --c11: #4f7942;
+  --c12: #9aa0a6;
+
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane:   #0f1014;
+    --surface: #17181d;
+    --raised:  #1e2026;
+    --ink:     #f3f3f0;
+    --ink-2:   #b2b4bb;
+    --muted:   #7e818a;
+    --hair:    #2a2c33;
+    --axis:    #3a3d45;
+    --wash:    rgba(255,255,255,0.055);
+    --ring:    rgba(255,255,255,0.10);
+    --acc:     #3987e5;
+    --acc-soft: rgba(57,135,229,0.16);
+    --up:      #f97316;
+    --down:    #4ade80;
+    --c0:  #5d9ded; --c1:  #7cc471; --c2:  #e07a4f; --c3:  #a38bd0;
+    --c4:  #f0c069; --c5:  #48c4c4; --c6:  #e8769f; --c7:  #5b93b3;
+    --c8:  #c09a3c; --c9:  #c2809a; --c10: #c98268; --c11: #7fa36f;
+    --c12: #6b7078;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane:   #0f1014;
+  --surface: #17181d;
+  --raised:  #1e2026;
+  --ink:     #f3f3f0;
+  --ink-2:   #b2b4bb;
+  --muted:   #7e818a;
+  --hair:    #2a2c33;
+  --axis:    #3a3d45;
+  --wash:    rgba(255,255,255,0.055);
+  --ring:    rgba(255,255,255,0.10);
+  --acc:     #3987e5;
+  --acc-soft: rgba(57,135,229,0.16);
+  --up:      #f97316;
+  --down:    #4ade80;
+  --c0:  #5d9ded; --c1:  #7cc471; --c2:  #e07a4f; --c3:  #a38bd0;
+  --c4:  #f0c069; --c5:  #48c4c4; --c6:  #e8769f; --c7:  #5b93b3;
+  --c8:  #c09a3c; --c9:  #c2809a; --c10: #c98268; --c11: #7fa36f;
+  --c12: #6b7078;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+
+header.top { margin-bottom: 26px; }
+h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88, "wght" 760;
+  font-size: clamp(30px, 5.2vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  margin: 0 0 8px;
+}
+.dek { color: var(--ink-2); max-width: 62ch; margin: 0; }
+.stamp { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+/* --- abas ---------------------------------------------------------------- */
+.tabbar {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  border-bottom: 1px solid var(--hair);
+  margin: 26px 0 24px;
+}
+.tabbar button {
+  appearance: none; background: none; border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 9px 13px; margin-bottom: -1px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+  border-radius: 6px 6px 0 0;
+}
+.tabbar button:hover { color: var(--ink); background: var(--wash); }
+.tabbar button[aria-selected="true"] { color: var(--acc); border-bottom-color: var(--acc); }
+.tabbar button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.panel[hidden] { display: none; }
+
+/* --- cartões ------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.card > h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 94, "wght" 680;
+  font-size: 19px; letter-spacing: -0.012em;
+  margin: 0 0 4px;
+}
+.card > .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--raised); border: 1px solid var(--hair);
+  border-radius: 10px; padding: 14px 16px;
+}
+.kpi .lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.kpi .val {
+  font-family: var(--font-mono); font-weight: 600;
+  font-size: 25px; letter-spacing: -0.02em; margin-top: 4px;
+}
+.kpi .note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* --- barras -------------------------------------------------------------- */
+.rows { display: flex; flex-direction: column; gap: 7px; }
+.row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr auto; gap: 12px; align-items: center; }
+.row .name { font-size: 13.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .track { background: var(--wash); border-radius: 4px; height: 17px; overflow: hidden; }
+.row .fill { height: 100%; border-radius: 4px; background: var(--acc); }
+.row .amt { font-family: var(--font-mono); font-size: 13px; text-align: right; min-width: 82px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 12.5px; }
+.legend li { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+/* --- tabelas ------------------------------------------------------------- */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+th {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+  position: sticky; top: 0; background: var(--surface);
+}
+th:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+th[aria-sort="descending"]::after { content: " ↓"; color: var(--acc); }
+th[aria-sort="ascending"]::after { content: " ↑"; color: var(--acc); }
+td.num { font-family: var(--font-mono); text-align: right; }
+tbody tr:hover { background: var(--wash); }
+.tall { max-height: 560px; overflow-y: auto; }
+
+input[type="search"], select {
+  font-family: var(--font-body); font-size: 13.5px;
+  padding: 7px 11px; border-radius: 8px;
+  border: 1px solid var(--hair); background: var(--raised); color: var(--ink);
+}
+input[type="search"]:focus-visible, select:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+
+.pill {
+  font-family: var(--font-mono); font-size: 11.5px;
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--wash); color: var(--ink-2);
+}
+.up { color: var(--up); } .down { color: var(--down); }
+
+svg { display: block; max-width: 100%; }
+.gridline { stroke: var(--hair); stroke-width: 1; }
+.axis-txt { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
+.bar { fill: var(--acc); }
+.bar.empty { fill: var(--wash); }
+.spark { fill: none; stroke: var(--acc); stroke-width: 1.6; }
+
+.note-box {
+  border-left: 3px solid var(--axis); padding: 2px 0 2px 14px;
+  color: var(--ink-2); font-size: 14px; margin: 14px 0;
+}
+.note-box strong { color: var(--ink); }
+ul.tight { margin: 10px 0; padding-left: 20px; }
+ul.tight li { margin-bottom: 7px; color: var(--ink-2); }
+ul.tight li strong { color: var(--ink); }
+
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(92px, 130px) 1fr auto; }
+  .wrap { padding: 22px 14px 60px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>O que entra em casa</h1>
+  <p class="dek">Os tickets da Mercadona, item a item — a única fonte do cofre que sabe <em>o que</em> foi
+  comprado, e não só quanto saiu da conta.</p>
+  <p class="stamp" id="stamp"></p>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="Seções do dashboard">
+  <button role="tab" data-tab="geral" aria-selected="true">Panorama</button>
+  <button role="tab" data-tab="cat" aria-selected="false">Categorias</button>
+  <button role="tab" data-tab="prod" aria-selected="false">Produtos</button>
+  <button role="tab" data-tab="preco" aria-selected="false">Preços</button>
+  <button role="tab" data-tab="fontes" aria-selected="false">Fontes e ressalvas</button>
+</nav>
+
+<section class="panel" id="p-geral" role="tabpanel">
+  <div class="card">
+    <h2>O tamanho da coisa</h2>
+    <p class="sub" id="periodo"></p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="card">
+    <h2>Gasto por mês</h2>
+    <p class="sub">Só o que tem ticket. Mês sem barra é mês sem ticket nenhum — não é mês sem compra.</p>
+    <div id="chart-mes"></div>
+  </div>
+  <div class="card">
+    <h2>Quanto custa uma ida ao mercado</h2>
+    <p class="sub">Cada ponto é um ticket. A linha é a média móvel de 5 compras.</p>
+    <div id="chart-ticket"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-cat" role="tabpanel" hidden>
+  <div class="card">
+    <h2>Em que vai o dinheiro</h2>
+    <p class="sub" id="cat-sub"></p>
+    <div class="rows" id="rows-cat"></div>
+  </div>
+  <div class="card">
+    <h2>Composição, mês a mês</h2>
+    <p class="sub">Participação de cada categoria no gasto do mês. Passe o mouse para o valor.</p>
+    <ul class="legend" id="legend-cat"></ul>
+    <div id="chart-comp"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-prod" role="tabpanel" hidden>
+  <div class="card">
+    <h2>Todo produto comprado</h2>
+    <p class="sub">Clique no cabeçalho para ordenar. A busca casa qualquer parte do nome.</p>
+    <div class="controls">
+      <input type="search" id="q" placeholder="buscar produto…" aria-label="Buscar produto">
+      <select id="f-cat" aria-label="Filtrar por categoria"><option value="">todas as categorias</option></select>
+      <span class="pill" id="prod-count"></span>
+    </div>
+    <div class="scroll tall">
+      <table id="t-prod">
+        <thead><tr>
+          <th data-k="0" aria-sort="none">Produto</th>
+          <th data-k="1" aria-sort="none">Categoria</th>
+          <th data-k="3" class="num" aria-sort="none">Compras</th>
+          <th data-k="2" class="num" aria-sort="descending">Gasto</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-preco" role="tabpanel" hidden>
+  <div class="card">
+    <h2>O preço mudou?</h2>
+    <p class="sub" id="preco-sub"></p>
+    <div class="note-box">
+      Isto é o preço <strong>que ele pagou</strong>, não a etiqueta da prateleira. Promoção, troca de
+      formato e mudança de marca entram aqui como variação de preço — e o ticket não distingue nenhuma
+      das três. Trate como indício, e olhe a série antes de concluir.
+    </div>
+    <div class="scroll tall">
+      <table id="t-preco">
+        <thead><tr>
+          <th data-k="0" aria-sort="none">Produto</th>
+          <th data-k="4" class="num" aria-sort="none">Compras</th>
+          <th data-k="1" class="num" aria-sort="none">Primeiro</th>
+          <th data-k="2" class="num" aria-sort="none">Último</th>
+          <th data-k="3" class="num" aria-sort="descending">Variação</th>
+          <th>Série</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-fontes" role="tabpanel" hidden>
+  <div class="card">
+    <h2>O que esta página é, e o que ela não é</h2>
+    <div class="note-box" id="escopo"></div>
+    <ul class="tight">
+      <li><strong>Cobre só o que tem ticket.</strong> São os tickets digitais da Mercadona que chegaram
+        por e-mail. Dos lançamentos Mercadona do extrato, cerca de metade tem ticket — e a Mercadona é
+        só parte do gasto de mercado, que inclui Consum, Carrefour, padaria e açougue do bairro. Para o
+        total de verdade, a fonte é a categoria <code>alimentacao</code> do ledger, não esta página.</li>
+      <li><strong>Ticket não é transação.</strong> O extrato diz <code>MERCADONA -89,22</code>; o ticket
+        diz o que foi comprado. São registros distintos, e casam por (data, total, final do cartão).</li>
+      <li><strong>A classificação de produto é regra, não julgamento.</strong> Casamento por padrão no
+        nome, com prioridade por faixa. O que nenhuma regra alcança aparece como
+        <em>(sem categoria)</em> — visível de propósito, porque é ele que vira a fila de correção.</li>
+      <li><strong>Um produto que muda de nome vira dois.</strong> A normalização resolve caixa, acento e
+        espaço; não resolve uma letra trocada pelo fornecedor. O ledger já foi mordido por isso duas
+        vezes. A lista por gasto é onde um par duplicado salta à vista.</li>
+      <li><strong>A soma dos itens fecha contra o total do ticket</strong> nos 191, e o total do ticket
+        contra o assunto do e-mail. É a conferência que a ingestão roda; esta página só a herda.</li>
+    </ul>
+    <h2 style="margin-top:22px">Como regerar</h2>
+    <p class="sub" style="margin-bottom:10px">Depois de corrigir a taxonomia, ou de ingerir ticket novo:</p>
+    <div class="scroll"><table><tbody>
+      <tr><td><code>mercadona.py sync</code></td><td>ticket novo que chegou na sua conta</td></tr>
+      <tr><td><code>mercadona.py encaminhados &lt;id&gt;</code></td><td>ticket que chegou encaminhado</td></tr>
+      <tr><td><code>dashboard_mercado.py</code></td><td>regera esta página</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer>
+  <span id="foot"></span>
+</footer>
+</div>
+
+<script id="dados" type="application/json">{"gerado":"2026-11-22","categorias":["frutas","verduras","carnes","peixes","laticinios-ovos","padaria","mercearia","bebidas","limpeza","higiene","bebe","pet",""],"rotulos":["Frutas","Verduras e legumes","Carnes","Peixes e frutos do mar","Laticínios e ovos","Padaria","Mercearia","Bebidas","Limpeza","Higiene","Bebê","Pet","(sem categoria)"],"produtos":[["PAPAYA",0,730.83,94],["ENTRECOT",2,338.41,45],["PESCADO SALMON ENTERO",3,328.46,10],["BANANA",0,192.3,107],["CONTRAMUSLO DESHUESA",2,146.27,39],["24 HUEVOS FRESCOS",4,143.88,29],["TOALLITA BEBÉ AQUA",10,127.1,38],["COCKTAIL NATURAL",7,120.2,27],["NUEZ BRASIL",6,96.2,19],["T.CHERRY 500 GR",1,95.38,46],["DETERGENTE COLONIA",8,84.9,25],["BURGER VACUNO",2,78.8,13],["ROLLO COCINA GIGANTE",8,78.75,26],["QUESO RALLADO PIZZA",4,76.48,26],["FRAMBUESA",0,75.03,27],["QUESO GRANA PADANO",4,74.37,20],["MANTEQUILLA PAST.CON",4,70.65,29],["PAÑALES TALLA-3",10,69.5,10],["SOLOMILLO AÑOJO",2,68.66,6],["PAÑALES TALLA 4",10,66.45,11],["AGUACATE BANDEJA",0,65.77,18],["BROTES TIERNOS MAXI",1,61.7,37],["BURGER M VACUN 500G",2,60.3,11],["CHAMPIÑON LIMPIO LAM",1,60.05,29],["ZUMO FRESCO 1L",7,55.03,11],["SOLOMILLO CERDO",2,53.74,11],["PAÑALES TALLA 4 PACK",10,50.85,3],["MANGO",0,50.29,16],["PAPEL HIGIENICO 4 CA",8,46.9,13],["GRIEGO STRACCIAT.P-6",4,44.85,23],["PESCADO DORADA",3,40.41,3],["PANCETA SIN CORTEZA",2,40.25,11],["LIMONCELLO",7,39.0,2],["LAVAVAJILLAS ULTRA",8,37.45,10],["NUEZ TROCEADA",6,36.9,11],["TORTILLA PAT C/CEB",6,36.6,12],["SUAVI-HIPOALERGÉNICO",8,36.0,20],["PATATA GUARN. 1 KG.",1,35.5,13],["DET BLANCA Y COLOR",8,34.7,5],["PEREJIL TROCEADO",1,34.48,38],["ARENA AGLOMERANTE",11,33.25,7],["GRIEGO NATURAL P-6",4,32.8,22],["CEBOLLA TUBO",1,32.05,16],["CALABAZA TROZOS",1,32.03,13],["PECHUGA FAMILIAR",2,31.63,5],["PAPEL HUMEDO WC",8,31.0,13],["ACEITE VIRGEN EX",6,30.53,5],["DENT PRO EXPERT",9,30.25,6],["YUCA GRANEL",1,29.77,7],["Q. LONCHAS EDAM TIER",4,29.25,13],["+ PROTEÍNAS FRESA",4,28.91,19],["BURGER M VACUN 1000G",2,28.9,3],["SALMON ENTERO",3,28.48,1],["PACK 8 SPRITE",7,28.4,6],["MUSLO DESHUESADO",2,27.98,11],["JAMÓN COCIDO 92%",2,27.86,11],["ZUMO DE PIÑA",7,26.25,11],["FRESÓN",0,24.35,8],["CEPILLO ELÉCTRICO",9,24.0,1],["NECTAR MARACUYA",7,24.0,11],["LIMON MALLA",0,23.94,9],["DISCOS DESM REDONDO",9,23.8,16],["GRIEGO BICAPA FRESA",4,23.8,14],["KIWI AMARILLO BANDE",0,23.14,6],["ALBAHACA",1,22.93,15],["PIÑA S/AZ AÑADIDO",7,22.4,13],["ZUMO MANZANA",7,22.25,25],["NATA PARA COCINAR",4,22.1,12],["PACK JAMÓN IBÉRICO",2,22.0,1],["MEZCLA DE SEMILLAS",6,21.87,14],["FILETE PECHUGA",2,21.73,5],["ALAS PARTIDAS",2,21.64,7],["PIÑA UVA",0,21.6,15],["PAÑALES TALLA-2",10,21.45,2],["PERLAS MOZZARELLA",4,21.43,11],["BROCOLI",1,21.39,17],["FRESA",0,21.33,7],["PAÑAL SENSITIVE T2",10,20.95,1],["ARROZ VAPORIZADO",6,20.69,13],["DÁTIL MEDJOUL FRIO",0,20.41,5],["ALUBIA NEGRA",6,20.0,8],["UVA BLANCA S/SEM",0,20.0,6],["QUESO UNTAR LIGHT",4,20.0,14],["MEDIALUNAS CALABAZA",1,19.35,9],["QUESO FETA",4,19.2,7],["DODOT SECO T-4 58UD",10,18.95,1],["ALCOHOL DE LIMPIEZA",8,18.4,8],["RESERVA LONCHAS",2,18.38,4],["PECHUGA 2 UND",2,18.14,4],["SUAVIZANTE VIOLET",8,18.0,9],["ENTRECOT ANGUS",2,17.48,2],["CONTRAMUSLO SIN PIEL",2,17.17,5],["PAÑAL ABIERT T4 PACK",10,16.95,1],["SANDÍA PARTIDA B/S",0,16.06,4],["20 TOALLITAS LIMPIAD",8,16.0,8],["12 HUEVOS GRANDES-L",4,16.0,5],["MORA",0,15.44,6],["PITAYA",0,15.44,3],["CAFE DESCAFEINADO",7,15.3,9],["MANZ. ROJA DULCE",0,15.22,8],["SEPIA",3,15.06,2],["GEL LIMPIADOR FACIAL",9,15.0,6],["TORTILLA DE MAIZ",5,14.8,5],["COPOS DE AVENA",6,14.75,11],["BASTONCILLOS BEBÉ",10,14.7,11],["S.JAMON CEBO IB.",2,14.7,3],["LOMO BACAL P/S",3,14.56,2],["MEDIO SALMÓN",3,14.54,1],["BEBIDA AVENA CALCIO",7,14.4,9],["CH. PALO RIÑONAD",2,14.21,1],["PATATA",1,14.15,10],["+PROT CHOCO-NATA",4,14.15,5],["CHAMPÚ PERRO GATO",11,14.0,4],["PAELLA VALENCIANA",6,13.5,3],["REDUC.V.P.XIMENEZ",6,13.5,6],["LOMO BELLOTA LONCHAS",2,13.26,2],["PIÑA UVA P-6",0,13.2,8],["PAÑALES TALLA-1",10,13.2,2],["ALPRO SKYR FRESA",4,13.0,3],["NARANJA ZERO",0,12.72,5],["LECHE CONDENSADA ENT",4,12.7,3],["ESPINACAS",1,12.58,9],["AJO SECO 250 G",1,12.58,7],["CAMBIADOR DESECHABLE",10,12.45,3],["MIEL DE FLORES DOSIF",6,12.4,4],["ACEITE VIRGEN",6,12.2,2],["ROJA DULCE BOLSA",0,12.1,4],["BROTES TIERNOS",1,11.96,10],["ACEITE GRAN SELECCIO",6,11.9,2],["PESCADO LANGOSTINO COCIDO",3,11.84,3],["BAÑADOR TALLA-S",12,11.8,2],["GUACAMOLE 500 GR",1,11.75,3],["CALDO PAELLA/MARISCO",6,11.7,6],["FRESA ARÁNDANOS AVEN",0,11.7,9],["SORBETE AÇAÍ",0,11.6,3],["MINI BOMBONES SIN AZ",6,11.5,4],["LAVAVAJILLAS QUANTUM",8,11.25,3],["QUESO GOUDA LONCHAS",4,11.19,5],["MAXI HAMBURGUESA",2,11.15,12],["TOMATE PERA TARRINA",0,11.14,5],["TAGLIATELLE",6,10.74,8],["GOURMET MAXI",11,10.56,6],["TOMATE CONCENTRADO",1,10.5,9],["DORADA",3,10.42,1],["SAZONADOR BARBACOA",6,10.4,8],["JAMONCITOS DE POLLO",2,10.27,3],["LECHE ENTERA P6",4,10.26,6],["PAN S/CORT 100%INT",5,10.23,9],["GRIEGO BICAPA MANGO",4,10.2,6],["BATIDO PROT CHOCO",4,10.1,2],["TABLA QUESO NACIONAL",4,10.0,2],["ZANAHORIA 500 G",1,9.98,12],["REPAIR & PROTECT",9,9.9,2],["BOMBON CAJA SURTIDA",6,9.8,2],["ARÁNDANO 225 GR",0,9.75,3],["TERUEL TAPAS",2,9.68,2],["DETERG PIELES SENSIB",8,9.6,2],["GEL COCO",0,9.5,6],["TARTA 3 CHOCOLATES",6,9.5,1],["SANDIA BAJA SEMILLAS",0,9.46,2],["FRESA PLATANO 120G",0,9.45,6],["MIX FRUTOS ROJOS",0,9.26,4],["GEL WC PERFUMADO",8,9.2,6],["SPAGHETTI INTEGRAL",6,9.2,7],["PAN DE LECHE",4,9.1,5],["CEBOLLINO",1,9.0,5],["ESTROPAJO SALVAUÑAS",8,9.0,12],["PATATA PAJA",1,9.0,5],["TROPICAL S/AZ AÑADID",7,9.0,9],["SALSA DE TRUFA",6,8.9,5],["+PROT NATILLA CHOCO",4,8.8,5],["GEL HIDRATANTE",9,8.75,3],["GUANTES NITRILO P",8,8.65,3],["MAIZ DULCE",1,8.62,3],["JAMÓN COCIDO IBÉRICO",2,8.55,3],["PROTECTOR CAMA",10,8.5,1],["FRESÓN 1 KG.",0,8.42,2],["LECHE DE COCO",4,8.4,5],["INF. MANZANA CANELA",0,8.4,6],["PATATAS EXTRACRUNCH",6,8.1,6],["KÉTCHUP ZERO",6,8.0,5],["RICOTTA",4,8.0,5],["NARANJA",0,7.89,6],["MEDIALUNAS PARMIG.",5,7.8,3],["PIZZA PROSCIUTTO",6,7.8,2],["PLÁTANO MANZANA 120G",0,7.7,7],["RAVIOLI REQ.ESPINACA",1,7.6,4],["CINTA DENTAL PACK-2",9,7.5,3],["RECAMBIO SENSITIVE",9,7.5,2],["FRESÓN 1,3 KG",0,7.47,2],["EMPANADA POLLO SETAS",2,7.3,2],["GEL LAVAVAJILLAS",8,7.3,2],["TOMATE NATURAL RALLA",1,7.25,5],["GUACAMOLE 200 G",1,7.2,4],["TACO BACON",2,7.18,3],["PANNA COTTA",4,7.15,6],["Q. TIERNO CORTADO",4,7.14,2],["ANTIOX FRUTAS ROJAS",7,7.1,4],["ESP VERDE FINO",8,7.06,3],["CEBOLLA ROJA",1,7.0,5],["COSTILLAR 1/2 PATATA",1,7.0,1],["40 B.CIERRA FÁCIL",8,7.0,4],["PAÑAL BRAGUITA L",10,6.9,1],["PUERROS",1,6.81,4],["EMBUTIDO LONCHEADO",2,6.76,1],["LOMO AÑOJO",2,6.76,1],["CABEZA DE LOMO",2,6.75,1],["BENTO PEQUEÑO",12,6.75,1],["ESCALOPIN",2,6.73,1],["CALABACIN VERDE",1,6.7,8],["Q RALLADO EMMENTAL",4,6.68,4],["CIRUELA ROJA",0,6.67,5],["COLA ZERO",7,6.65,2],["CROISSANT MANTEQ.26%",5,6.6,4],["BATATA GRANEL",1,6.51,3],["ESPONJA DOBLE ACCIÓN",8,6.5,5],["PIMENTÓN DULCE LATA",12,6.5,5],["BOLSAS ZIP 5L",8,6.45,5],["PESCADO SEPIA PEQUEÑA",3,6.4,1],["CINTAS DE BACON",2,6.35,3],["VARITAS DIF BAMBÚ",8,6.35,2],["CERVEZA AMSTEL P12",7,6.24,1],["0% CON FRUTAS X8",4,6.15,3],["BEBIDA ALMENDRAS",6,6.1,4],["LIMPIAMUEBLE PARQUET",8,6.0,3],["BOLSAS ZIP 1L",8,6.0,5],["CIRUELA AMARILLA",0,5.93,3],["A. NEGRAS RODAJAS",12,5.9,3],["BAÑADOR T-M",12,5.9,1],["LAVAVAJILLAS FRESH",8,5.85,1],["FRUTAS CON YOGUR",4,5.8,2],["SALMÓN CON VERDURAS",3,5.75,1],["PAPILLA 8 CER MIEL",6,5.75,1],["QUESO CHEDDAR LONCHA",4,5.7,3],["CANÓNIGOS",1,5.69,5],["HARINA DE FUERZA",5,5.66,6],["ESPARADRAPO TEXTIL",12,5.6,3],["PUERRO CORTADO",1,5.57,2],["ACEITE VIRGEN EXTRA",6,5.56,2],["MACARRON",6,5.55,5],["SALSA BURGER",2,5.5,4],["40 B.MINI PAPELERA",12,5.5,4],["PAN H BRIOCHE",5,5.5,4],["CEPILLO INFANTIL",9,5.4,4],["HIERBABUENA 40 GR",12,5.4,4],["LECHE EN POLVO DESN",4,5.4,1],["QUINOA",12,5.4,2],["MANGO PAPAYA 120G",0,5.4,4],["ACEITE DE COCO",0,5.25,1],["ESPONJA RIZO PACK-2",8,5.2,4],["C. CARRILLERA",12,5.2,2],["FRUTA VARIADA 120G",12,5.15,5],["BURGER VACUNO GRUESA",2,5.1,1],["LANGOSTINO COCIDO",3,5.08,2],["QUESO LONCHAS VACA",4,5.05,2],["SEPIA LIMPIA PEQUEÑA",3,5.0,1],["LEJIA MULTIUSOS",8,5.0,3],["CACAO CRUNCH",6,5.0,2],["GAMBA PELADA CRUDA",3,4.95,1],["ARROZ INTEGRAL LARGO",6,4.95,3],["CAFÉ NATURAL HOGAR",7,4.9,1],["ATÚN CLARO OLIVA PK6",3,4.9,1],["CALABAZA PARTIDA",1,4.85,4],["SEPIA LIMPIA",3,4.82,1],["C. FRESA EXTRA 0%",0,4.8,3],["SPRITE FRESH LATA",7,4.8,3],["ANTICAL PISTOLA",12,4.8,3],["GEL OLIVA",12,4.8,3],["PROVOLONE",12,4.8,1],["COSTILLA CHURRASCO",12,4.79,1],["TOMATE CHERRY RAMA",1,4.7,1],["MOLDE RECTANGULAR",12,4.6,2],["ALPRO COCO NATURAL",0,4.6,1],["BIF NAT C FRESAS",12,4.56,2],["SALSA CARBONARA",6,4.55,3],["PERA CONFERENCIA",0,4.54,4],["LS PAELLA VALENCIANA",6,4.5,1],["ARROZ AL HORNO",6,4.5,1],["Q. EMMENTAL LONCHAS",4,4.5,2],["YAKISOBA",12,4.5,1],["MOPA ATRAPA POLVO",12,4.5,1],["MIEL DE FLORES KG",6,4.4,1],["VINO TINTO",7,4.4,2],["BIZCOCHO DE MANZANA",0,4.4,1],["DESINFECTANT TEJIDOS",12,4.4,2],["QUESO CURADO",4,4.38,1],["REFILL DERMO",12,4.3,3],["12 HUEVOS SUPER GRAN",4,4.3,1],["FRANKFURT TRIPA NATU",12,4.25,1],["CAFE LIGHT S/LAC",7,4.25,3],["LS 6 CROQUE POLLO",2,4.2,1],["PANEC. 100% INTEGRAL",12,4.2,4],["VARITAS PISTACHIO",12,4.2,1],["ROJA ACIDULCE BOLSA",12,4.11,1],["FUSILLI SIN GLUTEN",12,4.1,2],["BIZCOCHO PISTACHO",6,4.1,1],["QUESO BURGOS NATURAL",4,4.1,2],["ALCAPARRAS",12,4.0,3],["RUEDA VERDEJO",12,4.0,2],["FIDEO",12,4.0,5],["UVA ROJA S/S",0,4.0,1],["HAMBURGUESA DE LOMO",2,4.0,1],["PEPINO HOLANDES",1,3.9,4],["MULTIUSOS PERFUMADO",12,3.9,3],["TORTILLA AVENA 6 UN",12,3.9,2],["MASA FILO",12,3.9,2],["FRIEGASUELOS FLORAL",8,3.8,4],["DISUELVEMANCHAS",12,3.8,2],["GARBANZO M.COCIDO",6,3.8,5],["LONCHAS BURGER",2,3.8,2],["CEBOLLA",1,3.76,4],["MAIZ DULCE P-3",1,3.75,2],["MINICONO NATA SA X12",4,3.75,1],["MOLINILLO PTA. NEGRA",12,3.7,2],["JAMON EXTRAFINO TREV",2,3.7,1],["SUAVIZANTE FLORAL",8,3.65,2],["ROLLO COCINA JUMBO",8,3.65,1],["MELON PIEL SAPO",0,3.61,1],["SPRAY PRÓPOLIS",12,3.6,1],["LAVAVAJILLAS ALOE",8,3.6,2],["MORTADELA ITALIANA",12,3.6,2],["BUTIFARRA FRESCA",12,3.6,1],["B. AVENA CALCIO",12,3.6,2],["ABRILLANTADOR VAJILL",12,3.6,3],["CEREZA",12,3.55,1],["TOMATE PERA",0,3.52,5],["HIERBA PARA GATOS",12,3.5,1],["Q. UNTAR S/LACTOSA",4,3.48,2],["JAMÓN DE TERUEL",2,3.45,1],["Q BURGOS NATURAL X4",4,3.45,3],["AVENA MOLIDA",12,3.45,3],["BARRITA PROTEINA CHO",12,3.35,1],["MELON GALIA",0,3.35,1],["ÑOQUIS DE PATATA",1,3.3,3],["NUEZ MOSCADA MOLIDA",6,3.3,2],["30 B.ENVASES C.FÁCIL",12,3.3,2],["BIZCOCHO NUEZ",6,3.3,1],["PALITOS POLLO/TERNER",2,3.3,1],["SUERO FISIOLÓGICO",12,3.23,1],["LEJIA NORMAL",8,3.2,4],["CAFÉ LECHE CAPPUCCIN",4,3.2,4],["BURGER POLLO GRUESA",2,3.2,1],["LEVADURA PANADERIA",12,3.2,2],["TÓNICO VITAMINA C",12,3.2,1],["BURGER AMERICANA",2,3.2,1],["ENSALADA GOURMET",12,3.18,3],["APARATO SPRAY AUTOMA",12,3.1,1],["SALSA FRESCA QUESOS",6,3.1,1],["BERENJENA",1,3.09,5],["SEPIA PEQUEÑA",3,3.08,1],["UVA SABORES SIN SEM",0,3.07,1],["PINZAS DE ROPA",12,3.0,1],["MULTIVITAMINAS S/AZU",12,3.0,3],["LAVAVAJILLA TODO 1",12,2.95,1],["PAN M.CEREALES S/GLU",5,2.9,1],["GEL LIMPIADOR BAÑO",9,2.9,2],["TURRÓN PISTACHO",6,2.9,1],["GALLETAS MANTEQUILLA",4,2.85,1],["DENTIF PRO EXPERT",12,2.85,1],["CREMA 100% CACAHUETE",12,2.85,1],["LASAÑA ESPINACAS",1,2.85,1],["COCA COLA ZERO ZERO",7,2.85,1],["12 HUEVOS MEDIANOS-M",4,2.85,1],["ALBARICOQUE",12,2.83,1],["HIELO CUBITO 2KG",12,2.8,3],["GEL DERMO AVENA",12,2.8,1],["NÍSPERO BANDEJA",12,2.8,1],["ZUMO NARANJA EXP X6",7,2.8,1],["PREPARADO DE COCO",0,2.8,1],["CHILI CON CARNE",2,2.8,1],["30B.BASURA CUBO ALTO",8,2.75,1],["CHOCO GOTAS FUNDIR",12,2.75,1],["PIMIENTO ROJO",1,2.72,2],["DULCE DE LECHE",4,2.71,1],["VINO TINTO 2 LITROS",7,2.7,1],["FRESH 0%ALCOHOL ENJ.",12,2.7,2],["NUEZ NATURAL",6,2.7,1],["LASAÑA BOLOÑESA",12,2.7,1],["BASTONCILLO FAMIL",12,2.65,3],["BATATA",1,2.65,1],["ENS NUEVA TIERNA",12,2.64,2],["VACA CORTADO",12,2.63,1],["ZUMO MANZANA PACK",7,2.6,2],["50 TOALLITAS LIMP.BA",12,2.6,2],["FUET ESPETEC EXTRA",12,2.57,1],["DESCAF.NATURAL 250GR",12,2.55,1],["+PROTEINAS MOUSSE CH",4,2.55,1],["LAUREL HOJA",12,2.5,3],["DEO ROLL-ON DOVE",12,2.5,1],["MOSTAZA DIJON",6,2.5,2],["GALLETA CARAMELIZADA",6,2.5,1],["CHOCO ORANGE",12,2.5,1],["PROT. DRY MAXI",12,2.5,1],["SALSA SOJA S/GLUTEN",6,2.5,1],["GUANTES NITRILO M.",8,2.5,1],["MELOCOTON AMARILLO",12,2.49,1],["QUESO LONCHAS TIERNO",4,2.44,1],["CHOCO FUNDIR LECHE",4,2.4,1],["SALSA YOGURT",4,2.4,2],["ANACARDO NATURAL",6,2.4,1],["BURGER ESPINACAS",2,2.4,1],["AJO GRANULADO",1,2.4,2],["TOMATE CANARIO",1,2.39,3],["JENGIBRE",1,2.36,1],["BECHAMEL",12,2.35,1],["FRIZZANTE SANDÍA",0,2.35,1],["BACON SOBRES",2,2.35,1],["BRONCHALES 6X1,5L",12,2.34,1],["TOMATE RAMA",1,2.31,2],["CHAMPÚ AC MENTOL",9,2.3,1],["TOMATE SECO ACEITE",1,2.3,1],["SALCHICHÓN IB. 4PACK",2,2.3,1],["VERDEJO A. MANTRUS",12,2.3,1],["BACON",2,2.3,1],["JAMÓN S. S/ADITIVOS",2,2.3,1],["CALDO PAELLA CARNE",2,2.25,1],["SAL YODADA",6,2.25,5],["CHOCO FUNDIR NEGRO",12,2.25,1],["CHOCO FUNDIR BLANCO",12,2.25,1],["C. POLLO 100% NAT",2,2.2,1],["4 ESTACIONES",12,2.2,1],["40 B. BASURA ENVASES",8,2.2,1],["NECTARINA BANDEJA",7,2.2,1],["GARBANZO M.",6,2.15,1],["COMP.NORMAL C/A SUAV",12,2.15,1],["ARÁNDANOS",0,2.15,1],["G. CABRA Y CEBOLLA",1,2.15,1],["DEO ROLL ON ZERO",12,2.1,1],["VINAGRE JEREZ RVA 8º",6,2.1,1],["6 HUEVOS CAMPEROS",4,2.1,1],["EL PESCAITO BLANCO",12,2.1,1],["DUCHA LIMPIA",12,2.1,1],["HELADOS NARANJA",0,2.1,1],["IMPULSOR",12,2.1,3],["JAMÓN COCIDO LF",2,2.05,1],["3 RECIPIENTES 0,5L",12,2.05,1],["KAKI",12,2.04,1],["VINO BLANCO SEMI",7,2.0,1],["SAL ESCAMAS",6,2.0,1],["M.CROISS MANTEQUILLA",4,2.0,1],["LS P TORTILLA PAT/CE",6,2.0,1],["CALDO VERDURAS",6,2.0,2],["CAQUI MADURO",12,2.0,1],["GNOCCHI QUESOS",12,2.0,1],["LENTEJA",6,1.99,1],["APIO VERDE",1,1.99,2],["MAYONESA PEQUEÑA",6,1.95,2],["LIMPIADOR DESINFECTA",12,1.95,1],["ORÉGANO",6,1.95,2],["NECTARINA",7,1.95,2],["APOSITO CLASSIC",12,1.95,2],["SUAVIZANTE COLONIA",8,1.9,1],["TARTA QUESO",4,1.9,1],["LIMPIACRISTAL SPRAY",8,1.9,1],["GIRASOLES TOMATE F",1,1.9,1],["PATATAS HORNO",1,1.9,1],["SALSA PESTO FRESCO",6,1.9,1],["CHEETOS PELOTAZOS",12,1.89,1],["CHEETOS PANDILLAS",12,1.89,1],["BOLSAS B. CUBO ALTO",12,1.85,1],["FILM TRANSPARENTE",12,1.85,1],["PATATA PREFREG. FINA",1,1.85,1],["LIMON",0,1.84,2],["PARAGUAYO",0,1.81,1],["REC.AUT.ROPA LIMPIA",12,1.8,1],["PASAS SULTANAS",12,1.8,1],["6 HUEVOS GRANDES-L",4,1.8,1],["MINI HELADOS",12,1.8,1],["VINAGRE LIMPIEZA",6,1.8,1],["AGUA CORTES",7,1.78,2],["CERVEZA ESPECIAL",6,1.78,1],["LOTE 3 BAYETAS MICRO",12,1.75,1],["CLAVO EN GRANO",12,1.75,1],["BIZCOCHO",12,1.75,1],["MEZCLA 4 QUESOS",12,1.75,1],["CREMA CALABACÍN",12,1.7,1],["GRIEGO FRESA X6",4,1.7,1],["CREMA DE CALABAZA",1,1.7,1],["PAPEL VEGETAL 30H",12,1.7,1],["Q.UNTAR AZUL",4,1.68,1],["GEL WC DESINCRUSTANT",8,1.65,1],["SALSA SETAS",1,1.65,1],["MINI TORTILLAS",12,1.65,1],["PEPINILLOS AG PEQ.",12,1.65,1],["SALSA DE QUESO",4,1.65,1],["COCKTAIL DE FRUTA",7,1.6,1],["MANZ. ROJA ACIDULCE",0,1.6,1],["TOMATE TROCEADO",1,1.6,1],["PIÑA S/AZ AÑADIDO P6",7,1.6,1],["CAFÉ CON LECHE NAT",4,1.6,1],["QUESO FRESCO VACA",4,1.6,1],["GOLOSINA BRILLO MINI",12,1.6,1],["PROTE.MANGO MARACUYA",0,1.55,1],["SALSA LIGERA",6,1.55,1],["MARIA SIN GLUTEN",12,1.55,1],["+PROTEÍNAS COCO",4,1.55,1],["MELOCOTON S/AZ P6",12,1.5,1],["BARQUILLO AVELLANA",6,1.5,1],["CEPILLO + ACTION",9,1.5,1],["PATATAS 0% SAL",1,1.5,1],["P INTEGRAL TRIGO100%",12,1.5,1],["SÉSAMO/AJONJOLÍ",12,1.5,1],["PERA ERCOLINA",0,1.5,1],["CERVEZA LATA",7,1.48,1],["BARRA DE PAN",5,1.46,2],["AZUCAR",6,1.45,1],["CANELA RAMA",12,1.45,1],["BEBER PIÑA COCO 0%",0,1.45,1],["ALLIOLI TARRINA",12,1.45,1],["LA MANCHA BLANCO",12,1.45,1],["CHÍA",12,1.45,1],["TINTO VERANO S/ALC",12,1.4,1],["CHURROS",12,1.4,1],["30 TOALLITAS LIMPIAC",12,1.4,1],["MOSTAZA CLÁSICA",6,1.35,1],["CHAMPIÑÓN BLAN",12,1.35,1],["PATATINA EXTRACRUNCH",6,1.35,1],["HARINA ARROZ",5,1.31,1],["PAN M 35% AVENA",5,1.3,1],["ARROZ CON LECHE",4,1.3,1],["COCO RALLADO",0,1.3,1],["BOLSA RAFIA",12,1.3,2],["BRONCHALES 6L",12,1.28,1],["MANGO S/AZ AÑADIDO",7,1.25,1],["LAVAVAJILLAS NORMAL",8,1.25,1],["CALABACIN BLANCO",1,1.24,2],["HIERBAS PROVENZALES",12,1.2,1],["LINO",12,1.19,1],["+PROT PLA-AÇAÍ",4,1.15,1],["GEL WC AQUA",8,1.15,1],["ESPINACA BABY",1,1.15,1],["QUITAESMALTE C/ACET",12,1.15,1],["QUESO SANDWICH",4,1.15,1],["LECHE FRESCA ENT",4,1.15,1],["KIWI VERDE",0,1.14,2],["PASTEL CREMA 65%",12,1.1,1],["QUESO FRESCO DESNATA",4,1.1,1],["GELATINA NEUTRA",12,1.1,1],["BICARBONATO",12,1.1,1],["REMOLACHA COCIDA",1,1.05,1],["TOALL.BEBE FRESC.80",10,1.05,1],["PULGUITAS 6 UNIDS",12,1.04,1],["ZANAHORIA BOLSA",1,1.02,1],["CALDO CASERO PESCADO",6,1.0,1],["KIDS +6 MENTA",12,1.0,1],["CANELA MOLIDA",12,1.0,1],["MELOCOTON S/AZ",12,1.0,1],["MELOCOTÓN-UVA 1L",0,1.0,1],["ESTROPAJO BAÑO ESPON",8,1.0,1],["S. HIERBAS PROVENZAL",12,1.0,1],["PASTILLAS ENCENDIDO",12,1.0,1],["PEREJIL",1,1.0,1],["ENSALADA PRIMAVERA",12,0.98,1],["MELOCOTON",12,0.97,1],["GEL WC C/ LEJÍA",8,0.95,1],["ESTROPAJO ALMOHADILL",8,0.95,1],["CALDO COCIDO",6,0.9,1],["PAN HOT DOG",5,0.9,1],["NACHOS TEX MEX",12,0.9,1],["PANECILLO SIN SAL",6,0.84,1],["LLUVIA - MARAVILLA",12,0.8,1],["PENNE RIGATE",12,0.8,1],["SALVAUÑAS AZUL 3 UN.",12,0.75,1],["ESTROPAJO INOX",8,0.75,1],["ALCACHOFA",12,0.72,1],["TOMATE TRITURADO",1,0.65,1],["PIMIENTO VERDE",1,0.63,1],["POLVORON GRANEL",12,0.59,1],["SAL GRUESA",6,0.4,1],["PARKING",12,0.0,1]],"series":{"165":[["2024-08-01",1.8,false],["2024-10-21",1.8,false],["2025-02-15",1.8,false],["2025-09-13",1.8,false],["2025-10-16",1.8,false]],"215":[["2024-08-01",1.3,false],["2025-01-29",1.3,false],["2025-09-30",1.3,false],["2025-11-01",1.3,false],["2026-07-21",1.3,false]],"44":[["2024-08-01",5.17,false],["2024-10-07",6.24,false],["2025-01-02",6.01,false],["2025-02-15",6.26,false],["2026-05-02",7.95,false]],"147":[["2024-08-03",1.3,false],["2026-02-24",1.23,false],["2026-06-19",1.1,false],["2026-06-23",1.1,false],["2026-06-25",1.1,false],["2026-06-30",1.1,false],["2026-07-10",1.1,false],["2026-07-11",1.1,false],["2026-07-21",1.1,false]],"24":[["2024-08-03",3.99,false],["2024-08-07",3.99,false],["2025-03-04",4.5,false],["2025-11-06",5.9,false],["2026-04-02",4.95,false],["2026-05-30",4.95,false],["2026-07-04",4.95,false],["2026-07-10",4.95,false],["2026-07-25",4.95,false],["2026-09-05",5.95,false],["2026-10-19",5.95,false]],"71":[["2024-08-03",2.84,false],["2024-10-19",2.7,false],["2024-10-19",2.36,false],["2026-03-21",3.07,false],["2026-06-13",3.35,false],["2026-06-13",3.74,false],["2026-07-11",3.58,false]],"234":[["2024-08-03",0.91,false],["2025-08-01",1.18,false],["2025-10-27",1.2,false],["2026-02-13",1.2,false],["2026-05-22",1.2,false]],"13":[["2024-08-03",1.54,false],["2024-11-04",1.59,false],["2025-08-06",1.65,false],["2025-09-13",1.65,false],["2026-01-10",1.65,false],["2026-02-04",1.65,false],["2026-02-09",1.65,false],["2026-02-24",1.65,false],["2026-02-27",1.65,false],["2026-03-10",1.65,false],["2026-03-24",1.65,false],["2026-03-26",1.65,false],["2026-03-28",1.65,false],["2026-03-31",1.65,false],["2026-04-14",1.65,false],["2026-04-25",1.6,false],["2026-05-02",1.6,false],["2026-05-14",1.6,false],["2026-05-22",1.6,false],["2026-05-26",1.6,false],["2026-05-30",1.6,false],["2026-06-12",1.6,false],["2026-07-06",1.6,false],["2026-07-18",1.6,false],["2026-07-21",1.6,false],["2026-09-17",1.6,false]],"37":[["2024-08-03",2.45,false],["2025-01-11",2.55,false],["2025-02-27",2.55,false],["2025-08-18",2.55,false],["2025-11-14",2.55,false],["2025-11-17",2.55,false],["2025-12-30",2.55,false],["2026-02-13",2.55,false],["2026-03-21",2.55,false],["2026-06-01",2.55,false],["2026-06-19",2.55,false],["2026-06-26",2.55,false],["2026-09-05",2.55,false]],"137":[["2024-08-03",2.15,false],["2024-10-21",2.19,false],["2025-11-14",2.55,false],["2026-02-24",2.25,false],["2026-04-18",2.05,false]],"33":[["2024-08-14",1.9,false],["2025-05-02",3.95,false],["2025-07-21",3.95,false],["2025-08-12",3.95,false],["2025-08-25",3.95,false],["2025-09-10",3.95,false],["2025-10-04",3.95,false],["2025-11-01",3.95,false],["2025-12-06",3.95,false],["2026-07-25",3.95,false]],"40":[["2024-08-14",3.75,false],["2024-09-07",3.75,false],["2026-03-12",3.75,false],["2026-07-08",3.6,false],["2026-07-15",3.6,false],["2026-09-12",3.7,false],["2026-10-19",3.7,false]],"45":[["2024-08-14",1.55,false],["2024-10-19",1.55,false],["2025-01-02",1.55,false],["2025-08-12",1.55,false],["2025-08-25",1.55,false],["2025-12-06",1.55,false],["2026-01-08",1.55,false],["2026-03-24",1.55,false],["2026-04-04",1.55,false],["2026-05-07",1.55,false],["2026-06-01",1.55,false],["2026-07-06",1.55,false],["2026-07-21",1.55,false]],"94":[["2024-08-14",1.6,false],["2025-08-12",1.6,false],["2025-10-04",1.6,false],["2026-02-27",1.6,false],["2026-03-26",1.6,false],["2026-06-23",1.6,false],["2026-07-06",1.6,false],["2026-07-21",1.6,false]],"86":[["2024-08-14",2.3,false],["2024-10-21",2.3,false],["2025-09-06",2.3,false],["2025-10-07",2.3,false],["2025-10-14",2.3,false],["2026-04-02",2.3,false],["2026-04-21",2.3,false],["2026-06-23",2.3,false]],"140":[["2024-08-24",1.15,false],["2024-12-21",1.18,false],["2025-01-02",1.21,false],["2025-01-11",1.21,false],["2025-01-31",1.21,false],["2025-10-29",1.2,false],["2026-07-21",1.2,false],["2026-09-05",1.2,false]],"138":[["2024-08-29",0.9,false],["2024-12-21",0.9,false],["2025-10-11",0.85,false],["2026-03-17",0.85,false],["2026-03-21",0.85,false],["2026-03-31",0.85,false],["2026-04-02",0.85,false],["2026-04-04",0.85,false],["2026-04-28",0.85,false],["2026-05-25",0.85,false],["2026-06-06",0.85,false],["2026-06-19",0.85,false]],"5":[["2024-08-29",3.8,false],["2024-09-07",3.8,false],["2024-10-07",3.88,false],["2024-10-21",3.88,false],["2024-11-04",3.88,false],["2025-01-23",3.96,false],["2025-02-04",3.96,false],["2025-02-20",3.96,false],["2025-02-27",3.96,false],["2025-03-22",4.75,false],["2025-08-01",4.75,false],["2025-09-10",4.75,false],["2025-10-04",4.75,false],["2025-10-11",5.75,false],["2025-11-17",5.75,false],["2025-12-06",5.75,false],["2025-12-22",5.75,false],["2025-12-30",5.75,false],["2026-02-04",5.75,false],["2026-03-21",5.6,false],["2026-03-31",5.6,false],["2026-04-18",5.6,false],["2026-04-25",5.6,false],["2026-06-03",5.6,false],["2026-06-17",5.6,false],["2026-06-26",5.6,false],["2026-07-09",5.6,false],["2026-09-05",5.25,false],["2026-09-12",5.25,false]],"7":[["2024-08-29",2.4,false],["2025-02-15",2.8,false],["2025-03-04",2.8,false],["2025-04-11",2.8,false],["2025-07-23",2.8,false],["2025-08-09",2.8,false],["2025-08-20",2.8,false],["2025-08-25",2.8,false],["2025-09-04",2.8,false],["2025-09-10",2.8,false],["2025-10-04",2.8,false],["2025-10-14",2.8,false],["2025-11-01",2.8,false],["2025-11-10",2.8,false],["2025-11-17",2.8,false],["2026-01-05",2.8,false],["2026-01-14",2.8,false],["2026-02-04",2.7,false],["2026-02-13",2.7,false],["2026-03-02",2.7,false],["2026-03-24",2.7,false],["2026-03-26",2.7,false],["2026-04-21",2.6,false],["2026-05-30",2.6,false],["2026-07-15",2.6,false],["2026-09-05",2.6,false],["2026-10-19",2.6,false]],"121":[["2024-08-29",1.2,false],["2024-10-07",1.22,false],["2025-02-15",1.24,false],["2025-03-15",1.24,false],["2025-09-13",1.24,false],["2025-11-01",1.3,false],["2026-03-02",1.3,false],["2026-03-10",1.3,false],["2026-05-30",1.3,false]],"0":[["2024-08-29",6.77,true],["2024-09-07",2.9,true],["2024-10-19",3.69,true],["2024-11-16",9.95,true],["2024-12-21",10.12,true],["2025-01-02",6.5,true],["2025-01-20",11.27,true],["2025-01-31",10.1,true],["2025-02-04",3.48,true],["2025-02-20",5.68,true],["2025-02-27",10.55,true],["2025-03-04",7.76,true],["2025-03-15",7.65,true],["2025-04-11",5.96,true],["2025-05-02",7.92,true],["2025-05-14",5.78,true],["2025-06-20",9.53,true],["2025-07-17",9.6,true],["2025-07-21",10.02,true],["2025-07-24",6.19,true],["2025-07-31",10.5,true],["2025-08-08",10.59,true],["2025-08-12",10.48,true],["2025-08-18",5.57,true],["2025-08-25",9.33,true],["2025-09-04",9.85,true],["2025-09-10",8.15,true],["2025-09-13",8.85,true],["2025-10-04",10.35,true],["2025-10-07",6.27,true],["2025-10-10",10.4,true],["2025-10-14",8.79,true],["2025-10-16",9.41,true],["2025-10-25",9.23,true],["2025-10-27",12.65,true],["2025-11-01",5.96,true],["2025-11-04",12.52,true],["2025-11-06",4.79,true],["2025-11-10",10.48,true],["2025-11-12",5.21,true],["2025-11-15",13.12,true],["2025-11-24",11.67,true],["2025-12-22",6.33,true],["2025-12-22",8.8,true],["2025-12-26",9.84,true],["2025-12-30",10.17,true],["2026-01-05",13.37,true],["2026-01-08",6.7,true],["2026-01-14",10.9,true],["2026-01-19",5.59,true],["2026-01-21",5.11,true],["2026-02-02",5.71,true],["2026-02-04",4.7,true],["2026-02-07",8.78,true],["2026-02-13",3.36,true],["2026-02-17",6.93,true],["2026-02-24",6.76,true],["2026-02-27",8.69,true],["2026-03-02",7.59,true],["2026-03-12",6.53,true],["2026-03-21",9.98,true],["2026-03-26",9.61,true],["2026-03-28",9.19,true],["2026-03-31",5.58,true],["2026-04-04",3.47,true],["2026-04-15",10.25,true],["2026-04-18",11.41,true],["2026-04-21",5.11,true],["2026-04-25",8.7,true],["2026-04-28",8.37,true],["2026-05-02",8.17,true],["2026-05-04",3.44,true],["2026-05-07",4.62,true],["2026-05-25",7.04,true],["2026-05-26",4.21,true],["2026-06-01",7.12,true],["2026-06-06",7.56,true],["2026-06-12",7.68,true],["2026-06-17",7.78,true],["2026-06-23",8.07,true],["2026-06-25",5.57,true],["2026-07-02",9.28,true],["2026-07-06",10.63,true],["2026-07-07",6.16,true],["2026-07-11",4.54,true],["2026-07-13",4.55,true],["2026-07-15",6.21,true],["2026-07-21",2.25,true],["2026-07-21",5.02,true],["2026-09-05",9.7,true],["2026-09-12",9.45,true],["2026-09-17",8.15,true],["2026-10-13",3.76,true],["2026-10-19",6.75,true]],"180":[["2024-08-31",1.6,false],["2025-07-24",1.6,false],["2025-10-11",1.6,false],["2026-03-21",1.6,false],["2026-06-06",1.6,false]],"235":[["2024-08-31",0.91,false],["2026-01-10",0.95,false],["2026-04-25",0.95,false],["2026-05-30",0.95,false],["2026-06-25",0.95,false],["2026-10-10",0.95,false]],"103":[["2024-08-31",1.35,false],["2025-07-17",1.35,false],["2025-09-10",1.35,false],["2025-10-14",1.35,false],["2025-11-06",1.35,false],["2026-01-08",1.35,false],["2026-02-13",1.35,false],["2026-03-31",1.35,false],["2026-04-18",1.35,false],["2026-06-25",1.3,false],["2026-10-19",1.3,false]],"49":[["2024-08-31",2.05,false],["2025-02-20",2.35,false],["2025-07-24",2.4,false],["2025-09-13",2.4,false],["2025-10-07",2.4,false],["2025-10-10",2.4,false],["2025-10-18",2.4,false],["2025-12-06",2.3,false],["2026-01-03",2.3,false],["2026-03-28",2.1,false],["2026-06-03",2.05,false],["2026-06-15",2.05,false],["2026-06-23",2.05,false]],"20":[["2024-08-31",3.2,false],["2025-01-31",3.7,false],["2025-02-04",3.89,false],["2025-02-27",3.37,false],["2025-06-25",3.0,false],["2025-07-21",3.41,false],["2025-08-01",3.57,false],["2025-08-09",3.52,false],["2025-10-10",3.82,false],["2025-10-27",3.55,false],["2025-11-04",4.02,false],["2026-02-17",4.18,false],["2026-02-18",4.01,false],["2026-04-14",4.21,false],["2026-04-18",3.76,false],["2026-04-25",3.66,false],["2026-06-12",3.28,false],["2026-07-15",3.62,false]],"39":[["2024-08-31",0.79,false],["2024-10-19",0.79,false],["2024-11-16",0.79,false],["2025-02-15",0.79,false],["2025-02-27",0.79,false],["2025-03-15",0.79,false],["2025-03-22",0.79,false],["2025-05-02",0.85,false],["2025-07-21",0.85,false],["2025-08-07",0.85,false],["2025-09-13",0.85,false],["2025-10-10",0.85,false],["2025-11-01",0.9,false],["2025-11-10",0.9,false],["2025-11-14",0.9,false],["2025-12-22",0.9,false],["2026-01-05",0.9,false],["2026-01-10",0.9,false],["2026-01-14",0.9,false],["2026-02-09",0.9,false],["2026-03-02",0.9,false],["2026-03-26",0.9,false],["2026-03-31",0.9,false],["2026-04-07",0.9,false],["2026-04-14",0.9,false],["2026-04-25",0.9,false],["2026-04-28",0.9,false],["2026-05-04",0.9,false],["2026-05-22",0.9,false],["2026-05-30",0.9,false],["2026-06-17",0.95,false],["2026-06-26",0.95,false],["2026-06-30",0.95,false],["2026-07-06",0.95,false],["2026-07-07",0.95,false],["2026-09-05",0.95,false],["2026-09-17",0.95,false],["2026-10-10",0.95,false]],"122":[["2024-08-31",1.65,false],["2024-10-21",1.68,false],["2025-10-10",1.85,false],["2026-01-10",1.85,false],["2026-03-26",1.85,false],["2026-07-08",1.85,false],["2026-09-05",1.85,false]],"110":[["2024-08-31",1.38,true],["2024-11-16",2.03,true],["2025-10-10",1.03,true],["2025-11-15",1.6,true],["2025-12-22",1.74,true],["2026-03-26",1.46,true],["2026-03-28",1.28,true],["2026-04-07",0.64,true],["2026-05-30",1.75,true],["2026-06-01",1.24,true]],"8":[["2024-09-07",3.1,false],["2024-10-07",3.16,false],["2024-10-21",3.16,false],["2024-12-21",3.16,false],["2025-03-04",3.22,false],["2025-05-02",4.95,false],["2025-06-23",4.95,false],["2025-07-17",4.95,false],["2025-08-25",4.95,false],["2025-09-04",4.95,false],["2025-10-04",4.95,false],["2025-11-10",4.95,false],["2025-11-17",4.95,false],["2026-02-13",4.95,false],["2026-03-26",4.95,false],["2026-04-14",4.95,false],["2026-05-30",3.5,false],["2026-09-05",3.5,false],["2026-09-23",3.5,false]],"16":[["2024-09-07",2.05,false],["2024-10-07",2.05,false],["2025-01-02",2.3,false],["2025-02-27",2.3,false],["2025-05-02",2.25,false],["2025-08-06",2.25,false],["2025-08-25",2.25,false],["2025-10-11",2.25,false],["2025-10-14",2.25,false],["2025-11-17",2.25,false],["2025-12-06",2.25,false],["2026-01-02",2.25,false],["2026-01-08",2.25,false],["2026-02-04",2.1,false],["2026-02-18",2.1,false],["2026-03-21",2.1,false],["2026-03-31",2.1,false],["2026-04-18",2.1,false],["2026-04-25",2.1,false],["2026-04-28",2.1,false],["2026-05-26",2.1,false],["2026-06-06",2.1,false],["2026-06-17",2.1,false],["2026-06-23",2.1,false],["2026-06-30",2.1,false],["2026-07-06",2.05,false],["2026-09-05",2.05,false],["2026-09-12",2.05,false],["2026-10-13",2.05,false]],"348":[["2024-09-07",0.53,true],["2024-10-19",0.52,true],["2025-08-30",0.59,true],["2025-11-01",0.74,true],["2026-03-21",0.71,true]],"3":[["2024-09-07",1.55,true],["2024-10-07",2.0,true],["2024-10-19",1.34,true],["2024-11-04",2.48,true],["2024-11-16",1.7,true],["2025-01-02",1.51,true],["2025-01-29",1.49,true],["2025-02-04",1.5,true],["2025-02-20",2.35,true],["2025-03-04",1.67,true],["2025-03-15",1.88,true],["2025-04-11",2.15,true],["2025-05-05",1.77,true],["2025-05-05",1.77,true],["2025-06-25",1.88,true],["2025-06-26",1.62,true],["2025-07-17",2.01,true],["2025-07-21",1.91,true],["2025-07-31",1.62,true],["2025-08-06",1.45,true],["2025-08-12",1.81,true],["2025-08-20",1.59,true],["2025-08-25",1.48,true],["2025-08-30",1.78,true],["2025-09-04",1.7,true],["2025-09-06",1.22,true],["2025-09-10",1.59,true],["2025-09-13",1.42,true],["2025-10-04",1.84,true],["2025-10-07",1.65,true],["2025-10-14",1.48,true],["2025-10-18",1.88,true],["2025-10-25",1.76,true],["2025-10-27",1.78,true],["2025-11-01",1.62,true],["2025-11-04",1.93,true],["2025-11-06",1.78,true],["2025-11-10",1.54,true],["2025-11-12",1.11,true],["2025-11-14",1.4,true],["2025-11-15",2.47,true],["2025-11-17",1.47,true],["2025-12-22",2.5,true],["2025-12-26",2.07,true],["2025-12-30",1.88,true],["2026-01-02",1.76,true],["2026-01-05",1.98,true],["2026-01-08",2.23,true],["2026-01-10",1.93,true],["2026-01-14",2.77,true],["2026-01-19",1.65,true],["2026-01-21",1.95,true],["2026-02-07",1.69,true],["2026-02-13",1.58,true],["2026-02-17",3.11,true],["2026-02-27",1.77,true],["2026-03-02",1.32,true],["2026-03-12",1.97,true],["2026-03-21",2.11,true],["2026-03-24",2.13,true],["2026-03-26",1.76,true],["2026-03-31",2.45,true],["2026-04-04",2.04,true],["2026-04-14",3.34,true],["2026-04-18",1.4,true],["2026-04-18",1.56,true],["2026-04-21",1.8,true],["2026-04-25",1.91,true],["2026-04-28",2.36,true],["2026-05-02",1.95,true],["2026-05-04",1.97,true],["2026-05-07",1.18,true],["2026-05-22",1.4,true],["2026-05-25",1.62,true],["2026-05-30",1.36,true],["2026-05-30",1.72,true],["2026-06-06",2.01,true],["2026-06-12",3.22,true],["2026-06-13",1.95,true],["2026-06-15",2.79,true],["2026-06-17",1.5,true],["2026-06-19",2.34,true],["2026-06-19",1.87,true],["2026-06-23",2.09,true],["2026-06-25",2.64,true],["2026-06-26",1.51,true],["2026-06-30",1.01,true],["2026-07-02",1.8,true],["2026-07-04",1.14,true],["2026-07-06",2.28,true],["2026-07-07",1.3,true],["2026-07-10",1.63,true],["2026-07-13",1.42,true],["2026-07-15",2.81,true],["2026-07-18",1.83,true],["2026-07-20",1.15,true],["2026-07-21",0.86,true],["2026-07-21",1.27,true],["2026-07-23",1.37,true],["2026-07-25",1.12,true],["2026-07-27",1.48,true],["2026-09-05",1.61,true],["2026-09-05",1.32,true],["2026-09-12",1.83,true],["2026-09-17",1.47,true],["2026-09-23",2.04,true],["2026-10-10",1.47,true]],"28":[["2024-10-07",3.55,false],["2025-01-02",3.65,false],["2025-02-04",3.65,false],["2025-07-21",3.65,false],["2025-08-25",3.55,false],["2025-10-14",3.55,false],["2025-11-06",3.55,false],["2026-01-08",3.55,false],["2026-02-24",3.55,false],["2026-04-18",3.55,false],["2026-06-23",3.7,false],["2026-07-15",3.7,false],["2026-10-19",3.7,false]],"12":[["2024-10-07",2.9,false],["2025-01-02",2.95,false],["2025-02-27",2.95,false],["2025-07-21",2.95,false],["2025-08-20",2.9,false],["2025-09-06",2.9,false],["2025-10-14",2.9,false],["2025-11-01",2.9,false],["2025-11-17",2.9,false],["2025-12-06",2.9,false],["2026-01-08",2.9,false],["2026-02-17",2.9,false],["2026-02-24",2.9,false],["2026-03-12",2.9,false],["2026-04-04",2.9,false],["2026-04-07",2.9,false],["2026-04-21",2.9,false],["2026-05-07",2.9,false],["2026-05-19",2.9,false],["2026-06-01",2.9,false],["2026-06-12",2.95,false],["2026-06-19",2.95,false],["2026-06-23",2.95,false],["2026-07-15",2.95,false],["2026-10-13",2.95,false],["2026-10-19",2.95,false]],"50":[["2024-10-07",1.55,false],["2024-10-21",1.55,false],["2024-12-21",1.55,false],["2025-01-28",1.47,false],["2025-02-27",1.47,false],["2025-03-15",1.47,false],["2025-05-02",1.5,false],["2025-05-14",1.5,false],["2025-06-26",1.5,false],["2025-07-21",1.5,false],["2025-08-01",1.5,false],["2025-08-12",1.5,false],["2025-10-04",1.55,false],["2025-10-07",1.55,false],["2025-10-14",1.55,false],["2025-10-25",1.55,false],["2025-11-01",1.55,false],["2025-11-06",1.55,false],["2025-12-22",1.55,false]],"151":[["2024-10-07",0.87,false],["2024-10-19",0.87,false],["2025-02-27",0.89,false],["2025-08-30",0.8,false],["2025-10-07",0.8,false],["2025-12-22",0.8,false],["2026-01-19",0.8,false],["2026-03-12",0.85,false],["2026-04-14",0.85,false],["2026-04-28",0.85,false],["2026-06-13",0.8,false],["2026-09-05",0.8,false]],"139":[["2024-10-07",2.34,false],["2024-10-21",2.3,false],["2024-11-04",2.15,false],["2025-02-27",2.56,false],["2026-06-03",1.79,false]],"75":[["2024-10-07",1.66,true],["2024-10-21",0.89,true],["2025-08-12",1.42,true],["2025-09-13",1.05,true],["2025-10-04",1.47,true],["2025-11-14",0.92,true],["2025-12-30",1.08,true],["2026-01-19",1.1,true],["2026-02-09",1.03,true],["2026-02-13",1.48,true],["2026-03-26",1.01,true],["2026-03-28",1.05,true],["2026-05-02",1.73,true],["2026-05-19",1.62,true],["2026-05-22",1.53,true],["2026-06-01",1.05,true],["2026-06-17",1.3,true]],"27":[["2024-10-07",2.91,true],["2024-10-19",2.5,true],["2025-01-02",2.8,true],["2025-02-04",4.27,true],["2025-02-27",3.04,true],["2025-03-22",2.74,true],["2025-07-31",4.18,true],["2025-08-12",2.78,true],["2025-08-25",2.9,true],["2025-09-04",2.62,true],["2025-11-01",2.27,true],["2025-11-17",2.97,true],["2025-12-30",3.22,true],["2026-05-19",3.89,true],["2026-05-30",3.39,true],["2026-06-15",3.81,true]],"217":[["2024-10-19",1.3,false],["2026-02-07",1.3,false],["2026-04-25",1.3,false],["2026-06-30",1.3,false],["2026-09-05",1.25,false]],"166":[["2024-10-19",0.75,false],["2025-08-06",0.75,false],["2025-11-01",0.75,false],["2025-12-11",0.75,false],["2025-12-30",0.75,false],["2026-01-08",0.75,false],["2026-03-21",0.75,false],["2026-03-31",0.75,false],["2026-04-25",0.75,false],["2026-06-17",0.75,false],["2026-06-26",0.75,false],["2026-07-21",0.75,false]],"38":[["2024-10-21",5.65,false],["2025-01-02",5.65,false],["2026-06-30",5.85,false],["2026-07-11",5.85,false],["2026-09-05",5.85,false]],"66":[["2024-10-21",0.65,false],["2025-08-25",0.8,false],["2025-08-30",0.8,false],["2025-09-06",0.8,false],["2025-09-13",0.8,false],["2025-10-11",0.8,false],["2025-10-18",0.8,false],["2025-11-01",0.8,false],["2025-11-04",0.8,false],["2025-11-15",0.8,false],["2025-12-06",0.8,false],["2025-12-30",0.8,false],["2026-01-09",0.8,false],["2026-01-14",0.8,false],["2026-02-24",0.8,false],["2026-03-17",0.8,false],["2026-03-31",0.8,false],["2026-05-22",0.8,false],["2026-05-30",0.8,false],["2026-06-19",0.8,false],["2026-06-23",0.8,false],["2026-06-30",0.8,false],["2026-07-08",0.8,false],["2026-07-15",0.8,false],["2026-09-05",0.8,false]],"55":[["2024-10-21",2.41,false],["2025-10-07",2.35,false],["2025-11-10",2.35,false],["2025-11-17",2.35,false],["2025-12-06",2.35,false],["2026-01-03",2.35,false],["2026-02-24",2.35,false],["2026-03-17",2.25,false],["2026-03-31",2.25,false],["2026-04-18",2.25,false],["2026-06-23",2.25,false]],"127":[["2024-10-21",1.17,false],["2025-07-24",1.19,false],["2025-10-27",1.2,false],["2026-03-21",1.2,false],["2026-05-02",1.2,false],["2026-07-11",1.2,false],["2026-07-20",1.2,false],["2026-07-25",1.2,false],["2026-09-12",1.2,false],["2026-10-19",1.2,false]],"69":[["2024-10-21",1.43,false],["2025-06-23",1.46,false],["2025-08-09",1.46,false],["2025-10-11",1.46,false],["2025-11-01",1.46,false],["2025-11-10",1.46,false],["2025-11-17",1.46,false],["2026-01-05",1.46,false],["2026-01-14",1.46,false],["2026-02-13",1.46,false],["2026-03-02",1.46,false],["2026-03-26",1.46,false],["2026-04-14",1.46,false],["2026-09-05",1.46,false]],"9":[["2024-11-04",1.94,false],["2025-01-02",1.98,false],["2025-01-11",1.98,false],["2025-01-31",1.98,false],["2025-02-20",1.98,false],["2025-03-04",1.98,false],["2025-05-05",1.98,false],["2025-05-14",1.98,false],["2025-06-25",1.98,false],["2025-08-01",2.0,false],["2025-10-10",2.0,false],["2025-10-16",2.0,false],["2025-10-27",2.0,false],["2025-11-01",2.0,false],["2025-11-10",2.0,false],["2025-11-24",2.0,false],["2025-12-11",2.0,false],["2025-12-22",2.0,false],["2025-12-26",2.0,false],["2025-12-30",2.0,false],["2026-01-05",2.0,false],["2026-01-08",2.0,false],["2026-01-14",2.0,false],["2026-01-19",2.0,false],["2026-01-21",2.0,false],["2026-02-02",2.0,false],["2026-02-07",2.0,false],["2026-02-17",2.0,false],["2026-02-24",2.0,false],["2026-03-12",2.0,false],["2026-03-24",2.0,false],["2026-03-31",2.0,false],["2026-04-16",2.4,false],["2026-04-25",2.4,false],["2026-05-07",2.4,false],["2026-05-22",2.4,false],["2026-06-12",2.2,false],["2026-06-17",2.2,false],["2026-06-23",2.2,false],["2026-06-30",2.2,false],["2026-07-04",2.2,false],["2026-07-06",2.2,false],["2026-07-10",2.2,false],["2026-07-11",2.2,false],["2026-07-15",2.2,false],["2026-09-05",2.2,false]],"46":[["2024-11-16",8.2,false],["2025-01-02",6.88,false],["2025-03-15",5.85,false],["2025-08-12",4.65,false],["2026-06-01",4.95,false]],"167":[["2024-11-27",1.5,false],["2025-01-02",1.5,false],["2026-05-02",1.5,false],["2026-05-22",1.5,false],["2026-05-26",1.5,false]],"2":[["2024-12-11",32.26,true],["2025-01-11",37.12,true],["2025-01-20",35.85,true],["2025-02-15",28.93,true],["2025-08-18",37.63,true],["2025-11-07",28.86,true],["2025-11-17",32.48,true],["2026-03-28",32.38,true],["2026-06-01",36.95,true],["2026-06-19",26.0,true]],"169":[["2024-12-21",1.45,false],["2025-01-02",1.45,false],["2025-10-04",1.45,false],["2025-11-14",1.55,false],["2026-03-24",1.55,false]],"23":[["2025-01-02",2.1,false],["2025-02-04",1.83,false],["2025-02-15",1.9,false],["2025-02-27",2.22,false],["2025-03-15",2.22,false],["2025-03-22",1.93,false],["2025-05-02",2.08,false],["2025-05-02",2.01,false],["2025-11-10",2.08,false],["2025-11-14",2.12,false],["2025-11-17",2.22,false],["2025-11-24",2.17,false],["2025-12-06",2.03,false],["2025-12-22",2.11,false],["2025-12-26",2.03,false],["2026-01-05",1.94,false],["2026-01-19",2.1,false],["2026-02-02",2.07,false],["2026-02-09",1.87,false],["2026-02-18",2.2,false],["2026-02-24",2.26,false],["2026-03-26",2.05,false],["2026-03-28",1.98,false],["2026-03-28",2.26,false],["2026-04-14",1.99,false],["2026-04-21",2.1,false],["2026-05-02",2.01,false],["2026-05-22",2.12,false],["2026-05-30",2.05,false]],"67":[["2025-01-02",1.75,false],["2025-11-06",1.85,false],["2025-11-15",1.85,false],["2025-12-22",1.85,false],["2025-12-26",1.85,false],["2026-01-14",1.85,false],["2026-02-07",1.85,false],["2026-02-24",1.85,false],["2026-03-28",1.85,false],["2026-04-14",1.85,false],["2026-05-26",1.85,false],["2026-06-12",1.85,false]],"141":[["2025-01-02",1.76,false],["2025-03-04",1.76,false],["2025-03-15",1.76,false],["2025-04-01",1.76,false],["2025-05-02",1.76,false],["2025-05-14",1.76,false]],"82":[["2025-01-02",1.35,false],["2025-05-02",1.5,false],["2025-09-10",1.5,false],["2025-10-04",1.45,false],["2025-10-10",1.45,false],["2026-01-03",1.45,false],["2026-02-07",1.45,false],["2026-03-21",1.45,false],["2026-04-18",1.4,false],["2026-05-19",1.4,false],["2026-07-08",1.4,false],["2026-07-13",1.4,false],["2026-09-05",1.4,false],["2026-10-10",1.4,false]],"60":[["2025-01-11",1.99,false],["2025-08-18",2.95,false],["2026-01-10",2.25,false],["2026-03-28",2.3,false],["2026-06-01",2.85,false],["2026-06-17",3.2,false],["2026-07-06",3.1,false],["2026-09-17",2.65,false],["2026-10-03",2.65,false]],"35":[["2025-01-23",2.6,false],["2025-01-31",2.6,false],["2025-02-20",2.6,false],["2025-03-04",2.6,false],["2025-08-01",2.6,false],["2025-10-14",2.6,false],["2025-10-27",2.6,false],["2025-10-29",2.6,false],["2025-11-04",2.8,false],["2026-04-07",2.6,false],["2026-05-07",2.6,false],["2026-07-25",2.6,false]],"79":[["2025-01-23",4.01,false],["2025-10-25",4.1,false],["2026-06-25",4.1,false],["2026-07-16",4.1,false],["2026-07-18",4.1,false]],"70":[["2025-01-31",3.68,false],["2025-02-04",5.34,false],["2025-03-04",4.56,false],["2025-03-15",3.94,false],["2026-04-14",4.21,false]],"74":[["2025-01-31",1.93,false],["2025-10-14",2.0,false],["2026-01-05",2.0,false],["2026-01-08",2.0,false],["2026-01-20",2.0,false],["2026-02-02",2.0,false],["2026-03-31",1.9,false],["2026-04-14",1.9,false],["2026-06-01",1.9,false],["2026-07-09",1.9,false],["2026-07-10",1.9,false]],"61":[["2025-01-31",1.05,false],["2025-02-04",1.05,false],["2025-04-11",1.05,false],["2025-05-02",1.05,false],["2025-11-10",1.05,false],["2025-12-22",1.05,false],["2026-01-10",1.05,false],["2026-02-17",1.05,false],["2026-02-27",1.05,false],["2026-03-24",1.0,false],["2026-04-04",1.0,false],["2026-04-18",1.0,false],["2026-04-25",1.0,false],["2026-05-30",1.0,false],["2026-06-19",1.0,false],["2026-07-21",1.0,false]],"10":[["2025-02-04",3.3,false],["2025-02-27",3.4,false],["2025-07-21",3.4,false],["2025-08-01",3.4,false],["2025-08-12",3.4,false],["2025-08-25",3.4,false],["2025-09-06",3.4,false],["2025-09-10",3.4,false],["2025-10-18",3.4,false],["2025-10-27",3.4,false],["2025-11-15",3.4,false],["2025-11-17",3.4,false],["2026-01-08",3.4,false],["2026-01-14",3.4,false],["2026-02-13",3.4,false],["2026-03-02",3.4,false],["2026-03-21",3.4,false],["2026-03-28",3.4,false],["2026-03-31",3.4,false],["2026-04-25",3.4,false],["2026-05-04",3.4,false],["2026-05-07",3.4,false],["2026-05-30",3.4,false],["2026-06-19",3.4,false],["2026-06-23",3.4,false]],"170":[["2025-02-04",1.75,false],["2025-02-27",1.75,false],["2025-03-15",1.75,false],["2025-05-14",1.75,false],["2025-10-07",1.8,false]],"78":[["2025-02-04",1.67,false],["2025-03-22",1.67,false],["2025-05-02",1.65,false],["2025-11-10",1.65,false],["2026-01-08",1.65,false],["2026-02-27",1.55,false],["2026-04-14",1.55,false],["2026-05-02",1.55,false],["2026-05-29",1.55,false],["2026-06-01",1.55,false],["2026-06-06",1.55,false],["2026-07-07",1.55,false],["2026-09-05",1.55,false]],"53":[["2025-02-04",4.0,false],["2025-03-04",4.88,false],["2025-04-11",4.88,false],["2025-05-02",4.88,false],["2025-08-01",4.88,false],["2026-05-02",4.88,false]],"25":[["2025-02-15",5.42,false],["2025-02-27",5.43,false],["2025-03-01",4.35,false],["2025-03-01",3.47,false],["2025-03-22",4.71,false],["2025-03-22",4.61,false],["2025-03-22",5.62,false],["2025-05-02",5.33,false],["2025-05-02",5.57,false],["2026-02-09",4.44,false],["2026-02-09",4.79,false]],"182":[["2025-02-15",1.01,true],["2025-02-27",1.38,true],["2025-03-15",2.21,true],["2025-10-04",1.35,true],["2025-12-26",0.44,true],["2026-10-10",0.75,false]],"192":[["2025-02-20",1.45,false],["2025-10-07",1.45,false],["2025-10-11",1.45,false],["2025-10-18",1.45,false],["2025-12-06",1.45,false]],"21":[["2025-02-20",1.65,false],["2025-02-27",1.65,false],["2025-05-02",1.65,false],["2025-05-14",1.65,false],["2025-06-25",1.65,false],["2025-08-01",1.65,false],["2025-08-18",1.65,false],["2025-10-07",1.65,false],["2025-10-14",1.65,false],["2025-10-18",1.65,false],["2025-10-29",1.65,false],["2025-11-01",1.65,false],["2025-11-04",1.65,false],["2025-11-10",1.65,false],["2025-11-15",1.65,false],["2025-11-24",1.65,false],["2025-12-22",1.65,false],["2025-12-30",1.65,false],["2026-01-05",1.65,false],["2026-01-10",1.65,false],["2026-01-14",1.65,false],["2026-01-23",1.65,false],["2026-02-02",1.65,false],["2026-02-07",1.65,false],["2026-03-24",1.7,false],["2026-03-26",1.7,false],["2026-03-28",1.7,false],["2026-04-01",1.7,false],["2026-04-14",1.7,false],["2026-04-25",1.7,false],["2026-04-28",1.7,false],["2026-05-04",1.7,false],["2026-06-12",1.7,false],["2026-06-17",1.7,false],["2026-07-06",1.7,false],["2026-07-15",1.7,false],["2026-09-05",1.7,false]],"195":[["2025-02-27",1.15,false],["2025-09-30",1.2,false],["2025-10-04",1.2,false],["2025-10-10",1.2,false],["2025-11-04",1.2,false],["2025-12-06",1.2,false]],"57":[["2025-02-27",3.46,false],["2026-02-02",5.64,false],["2026-03-21",3.65,false],["2026-03-24",2.65,false],["2026-04-28",2.15,false],["2026-05-07",2.08,false],["2026-06-01",2.24,false],["2026-06-06",2.48,false]],"4":[["2025-03-15",4.03,false],["2025-03-15",4.43,false],["2025-03-15",3.7,false],["2025-08-30",3.95,false],["2025-08-30",3.92,false],["2025-10-10",3.07,false],["2025-10-10",3.26,false],["2025-12-11",3.71,false],["2025-12-11",3.8,false],["2025-12-22",3.74,false],["2025-12-22",3.85,false],["2025-12-26",3.77,false],["2026-02-17",4.74,false],["2026-02-17",3.37,false],["2026-02-17",3.54,false],["2026-02-24",4.77,false],["2026-02-24",4.97,false],["2026-02-27",3.74,false],["2026-02-27",3.86,false],["2026-03-10",3.71,false],["2026-03-12",3.89,false],["2026-03-12",4.15,false],["2026-03-24",3.3,false],["2026-03-24",2.85,false],["2026-03-24",3.24,false],["2026-04-16",3.7,false],["2026-04-16",3.92,false],["2026-04-25",3.72,false],["2026-04-25",4.08,false],["2026-05-04",2.68,false],["2026-05-04",2.88,false],["2026-05-07",2.68,false],["2026-05-07",3.42,false],["2026-05-22",4.3,false],["2026-05-22",4.5,false],["2026-05-26",3.15,false],["2026-05-30",3.63,false],["2026-07-16",3.81,false],["2026-07-16",4.44,false]],"42":[["2025-03-15",2.4,false],["2025-05-02",2.4,false],["2025-08-12",2.25,false],["2025-10-10",1.7,false],["2025-11-12",1.7,false],["2025-12-22",1.6,false],["2026-01-10",1.6,false],["2026-02-24",2.4,false],["2026-03-26",2.4,false],["2026-04-14",2.4,false],["2026-05-02",2.4,false],["2026-06-17",2.0,false],["2026-07-06",1.6,false],["2026-09-05",2.0,false],["2026-09-17",1.7,false],["2026-10-19",1.5,false]],"177":[["2025-03-15",1.35,false],["2025-05-02",1.35,false],["2025-11-06",1.45,false],["2026-03-12",1.45,false],["2026-04-21",1.45,false]],"15":[["2025-03-22",3.83,false],["2025-08-06",3.93,false],["2025-08-30",4.01,false],["2025-10-16",4.54,false],["2025-11-06",3.54,false],["2025-12-06",3.83,false],["2025-12-30",3.31,false],["2026-01-20",4.23,false],["2026-03-02",3.07,false],["2026-03-28",3.13,false],["2026-05-02",4.17,false],["2026-05-22",3.35,false],["2026-05-30",4.42,false],["2026-06-12",3.15,false],["2026-06-26",3.63,false],["2026-06-26",3.69,false],["2026-07-11",3.53,false],["2026-09-05",3.55,false],["2026-09-12",3.72,false],["2026-10-19",3.74,false]],"111":[["2025-04-01",2.9,false],["2025-10-18",2.9,false],["2025-10-25",2.9,false],["2025-11-01",2.9,false],["2026-05-22",2.55,false]],"179":[["2025-04-11",1.35,false],["2025-05-02",1.35,false],["2025-09-06",1.35,false],["2025-09-27",1.35,false],["2026-01-03",1.35,false],["2026-07-10",1.35,false]],"162":[["2025-04-11",1.15,false],["2025-07-23",1.15,false],["2025-09-06",1.15,false],["2025-10-27",1.15,false],["2026-02-13",1.15,false],["2026-06-12",1.15,false]],"157":[["2025-04-30",1.5,false],["2026-06-17",1.6,false],["2026-06-23",1.6,false],["2026-06-30",1.6,false],["2026-07-15",1.6,false],["2026-10-19",1.6,false]],"142":[["2025-05-02",1.05,false],["2025-07-23",1.05,false],["2025-08-12",1.05,false],["2025-11-12",1.05,false],["2026-04-04",1.05,false],["2026-05-02",1.05,false],["2026-06-17",1.05,false],["2026-06-26",1.05,false],["2026-10-10",1.05,false]],"104":[["2025-05-02",1.05,false],["2025-09-30",1.05,false],["2025-11-06",1.05,false],["2025-11-10",1.05,false],["2026-02-24",1.05,false],["2026-03-17",1.05,false],["2026-04-18",1.05,false],["2026-05-04",1.05,false],["2026-05-16",1.05,false],["2026-05-19",1.05,false],["2026-07-21",1.05,false]],"108":[["2025-05-05",1.2,false],["2025-07-21",1.2,false],["2025-08-12",1.2,false],["2025-09-10",1.2,false],["2025-10-04",1.2,false],["2025-11-10",1.2,false],["2025-12-30",1.2,false],["2026-01-19",1.2,false],["2026-05-22",1.2,false]],"17":[["2025-05-05",6.95,false],["2025-06-26",6.95,false],["2025-08-12",6.95,false],["2025-08-20",6.95,false],["2025-11-04",6.95,false],["2025-12-06",6.95,false],["2025-12-30",6.95,false],["2026-01-08",6.95,false],["2026-01-20",6.95,false],["2026-02-07",6.95,false]],"416":[["2025-05-14",0.45,false],["2025-12-06",0.45,false],["2026-01-08",0.45,false],["2026-04-28",0.45,false],["2026-09-23",0.45,false]],"14":[["2025-06-26",2.58,false],["2025-09-04",2.8,false],["2025-09-10",2.83,false],["2025-10-14",2.68,false],["2025-10-27",2.61,false],["2025-11-06",2.57,false],["2025-11-15",2.57,false],["2025-12-06",2.56,false],["2026-01-10",2.69,false],["2026-01-19",2.61,false],["2026-02-09",2.66,false],["2026-02-17",2.66,false],["2026-03-24",2.9,false],["2026-04-21",3.02,false],["2026-05-21",3.01,false],["2026-05-26",3.05,false],["2026-06-06",2.86,false],["2026-06-15",2.99,false],["2026-06-17",2.99,false],["2026-06-30",2.97,false],["2026-07-06",2.99,false],["2026-07-13",2.85,false],["2026-07-16",2.71,false],["2026-07-17",2.8,false],["2026-07-23",2.71,false],["2026-09-17",2.73,false],["2026-10-19",2.63,false]],"132":[["2025-07-21",2.0,false],["2025-08-12",2.0,false],["2025-11-12",2.0,false],["2026-04-04",1.9,false],["2026-06-17",1.9,false],["2026-06-26",1.9,false]],"36":[["2025-07-21",1.8,false],["2025-08-01",1.8,false],["2025-08-12",1.8,false],["2025-08-25",1.8,false],["2025-09-06",1.8,false],["2025-09-10",1.8,false],["2025-10-04",1.8,false],["2025-10-18",1.8,false],["2025-10-27",1.8,false],["2025-12-22",1.8,false],["2025-12-30",1.8,false],["2026-01-08",1.8,false],["2026-01-14",1.8,false],["2026-02-13",1.8,false],["2026-03-02",1.8,false],["2026-03-21",1.8,false],["2026-03-28",1.8,false],["2026-05-30",1.8,false],["2026-06-12",1.8,false],["2026-06-23",1.8,false]],"43":[["2025-07-21",2.44,false],["2025-09-13",2.48,false],["2025-11-01",2.73,false],["2025-11-01",2.17,false],["2025-11-10",2.32,false],["2026-02-09",2.55,false],["2026-02-09",2.6,false],["2026-03-10",2.39,false],["2026-03-24",2.49,false],["2026-03-24",2.45,false],["2026-07-06",2.67,false],["2026-07-06",2.54,false],["2026-09-17",2.2,false]],"18":[["2025-07-24",11.08,false],["2025-08-06",11.86,false],["2025-10-04",10.67,false],["2025-11-15",11.62,false],["2026-09-17",13.87,false],["2026-09-17",9.56,false]],"6":[["2025-08-01",1.7,false],["2025-08-12",1.7,false],["2025-08-25",1.7,false],["2025-09-06",1.7,false],["2025-09-30",1.7,false],["2025-10-14",1.7,false],["2025-10-27",1.7,false],["2025-11-06",1.7,false],["2025-11-10",1.7,false],["2025-12-30",1.7,false],["2026-01-10",1.7,false],["2026-01-20",1.7,false],["2026-02-04",1.7,false],["2026-02-07",1.7,false],["2026-02-27",1.7,false],["2026-03-12",1.7,false],["2026-03-17",1.7,false],["2026-03-24",1.7,false],["2026-03-28",1.7,false],["2026-04-07",1.7,false],["2026-04-14",1.7,false],["2026-04-18",1.7,false],["2026-04-21",1.5,false],["2026-05-04",1.5,false],["2026-05-19",1.5,false],["2026-05-26",1.5,false],["2026-06-01",1.5,false],["2026-06-06",1.5,false],["2026-06-17",1.5,false],["2026-06-19",1.5,false],["2026-06-23",1.5,false],["2026-06-26",1.5,false],["2026-07-11",1.5,false],["2026-07-15",1.5,false],["2026-07-20",1.5,false],["2026-07-21",1.5,false],["2026-09-05",1.5,false],["2026-10-13",1.5,false]],"199":[["2025-08-06",1.4,false],["2025-12-26",1.4,false],["2026-03-02",1.4,false],["2026-03-31",1.4,false],["2026-06-30",1.4,false]],"299":[["2025-08-07",0.8,false],["2025-11-12",0.8,false],["2026-04-04",0.8,false],["2026-06-19",0.8,false],["2026-06-27",0.8,false]],"96":[["2025-08-18",2.42,false],["2025-09-04",2.51,false],["2025-09-06",2.46,false],["2026-06-01",2.54,false],["2026-06-15",2.57,false],["2026-07-09",2.94,false]],"65":[["2025-08-20",1.0,false],["2025-10-11",1.0,false],["2025-10-18",1.0,false],["2025-11-01",1.1,false],["2025-11-12",1.1,false],["2025-11-15",1.1,false],["2025-11-17",1.1,false],["2025-12-30",1.1,false],["2026-01-09",1.1,false],["2026-01-10",1.1,false],["2026-01-14",1.1,false],["2026-01-19",1.1,false],["2026-05-30",0.95,false]],"216":[["2025-08-25",1.3,false],["2026-01-10",1.3,false],["2026-03-26",1.3,false],["2026-06-30",1.3,false],["2026-10-10",1.3,false]],"211":[["2025-08-25",0.58,true],["2025-10-07",1.92,true],["2025-10-25",1.12,true],["2026-06-25",1.44,true],["2026-07-07",1.61,true]],"47":[["2025-08-30",2.95,false],["2025-11-04",2.95,false],["2026-04-07",2.85,false],["2026-05-26",2.85,false],["2026-06-30",2.5,false],["2026-10-19",2.5,false]],"80":[["2025-09-13",2.5,false],["2026-01-14",2.5,false],["2026-04-14",2.5,false],["2026-04-28",2.5,false],["2026-06-26",2.5,false],["2026-07-07",2.5,false],["2026-09-05",2.5,false],["2026-10-19",2.5,false]],"11":[["2025-09-13",5.9,false],["2025-10-11",5.9,false],["2025-10-25",5.9,false],["2026-02-07",6.2,false],["2026-03-17",6.2,false],["2026-03-31",6.2,false],["2026-04-02",6.2,false],["2026-04-04",6.2,false],["2026-04-28",6.2,false],["2026-05-25",6.2,false],["2026-06-06",5.9,false],["2026-06-12",5.9,false],["2026-06-19",5.9,false]],"22":[["2025-09-13",5.3,false],["2026-01-10",5.5,false],["2026-01-21",5.5,false],["2026-03-02",5.5,false],["2026-03-31",5.5,false],["2026-04-25",5.5,false],["2026-05-30",5.5,false],["2026-07-06",5.5,false],["2026-07-09",5.5,false],["2026-07-21",5.5,false],["2026-09-17",5.5,false]],"31":[["2025-09-13",3.95,false],["2025-09-13",4.02,false],["2025-10-10",3.18,false],["2026-01-05",3.93,false],["2026-01-05",3.99,false],["2026-01-14",3.96,false],["2026-01-14",3.86,false],["2026-04-14",3.61,false],["2026-04-14",3.57,false],["2026-04-28",2.72,false],["2026-04-28",3.46,false]],"164":[["2025-09-13",1.8,false],["2025-10-07",1.8,false],["2025-11-12",1.8,false],["2026-03-17",1.85,false],["2026-03-24",1.85,false]],"98":[["2025-09-13",0.85,false],["2025-10-11",0.85,false],["2025-10-16",0.85,false],["2025-10-18",0.85,false],["2025-10-25",0.85,false],["2025-10-27",0.85,false],["2025-11-15",0.85,false],["2026-01-03",0.85,false],["2026-04-15",0.85,false]],"209":[["2025-09-13",0.83,true],["2025-12-22",1.28,true],["2025-12-30",0.76,true],["2026-01-05",1.28,true],["2026-02-02",0.92,true],["2026-03-21",0.52,true],["2026-04-14",0.44,true],["2026-06-01",0.67,true]],"146":[["2025-10-11",1.71,false],["2025-12-30",1.71,false],["2026-01-14",1.71,false],["2026-04-02",1.71,false],["2026-05-26",1.71,false],["2026-06-06",1.71,false]],"34":[["2025-10-14",1.9,false],["2025-11-01",1.9,false],["2025-11-12",1.9,false],["2026-01-09",1.9,false],["2026-01-14",1.9,false],["2026-02-04",1.8,false],["2026-02-13",1.8,false],["2026-03-26",1.8,false],["2026-04-21",1.8,false],["2026-05-30",1.8,false],["2026-09-12",1.8,false]],"64":[["2025-10-14",1.53,false],["2026-01-05",1.55,false],["2026-01-08",1.55,false],["2026-01-19",1.55,false],["2026-01-21",1.55,false],["2026-02-02",1.55,false],["2026-02-27",1.55,false],["2026-03-21",1.25,false],["2026-03-31",1.55,false],["2026-04-14",1.55,false],["2026-06-17",1.55,false],["2026-07-09",1.55,false],["2026-07-10",1.55,false],["2026-07-11",1.55,false],["2026-07-15",1.55,false]],"56":[["2025-10-16",1.75,false],["2025-12-06",1.75,false],["2026-01-21",1.75,false],["2026-02-07",1.75,false],["2026-03-26",1.75,false],["2026-05-02",1.75,false],["2026-05-07",1.75,false],["2026-06-01",1.75,false],["2026-06-17",1.75,false],["2026-06-23",1.75,false],["2026-09-12",1.75,false]],"63":[["2025-10-16",4.01,false],["2025-10-25",3.65,false],["2025-11-10",4.16,false],["2026-05-02",3.88,false],["2026-06-15",3.91,false],["2026-07-13",3.53,false]],"325":[["2025-10-16",0.92,true],["2026-02-24",0.62,true],["2026-03-10",0.65,true],["2026-03-31",0.96,true],["2026-07-11",0.37,true]],"41":[["2025-10-25",1.55,false],["2025-10-27",1.55,false],["2025-11-10",1.55,false],["2025-11-15",1.55,false],["2025-12-26",1.55,false],["2026-01-05",1.55,false],["2026-01-14",1.55,false],["2026-03-21",1.55,false],["2026-04-02",1.55,false],["2026-04-14",1.45,false],["2026-04-21",1.45,false],["2026-04-25",1.45,false],["2026-05-02",1.45,false],["2026-05-22",1.45,false],["2026-06-01",1.45,false],["2026-06-06",1.45,false],["2026-06-12",1.45,false],["2026-06-17",1.45,false],["2026-06-23",1.45,false],["2026-07-06",1.45,false],["2026-07-17",1.45,false],["2026-09-05",1.45,false]],"114":[["2025-10-27",2.25,false],["2025-11-15",2.25,false],["2026-01-14",2.25,false],["2026-03-31",2.25,false],["2026-04-28",2.25,false],["2026-05-26",2.25,false]],"83":[["2025-10-27",2.15,false],["2025-10-29",2.15,false],["2025-11-01",2.15,false],["2025-11-04",2.15,false],["2025-11-06",2.15,false],["2026-01-02",2.15,false],["2026-01-05",2.15,false],["2026-01-21",2.15,false],["2026-03-24",2.15,false]],"225":[["2025-11-10",1.2,false],["2026-02-07",1.2,false],["2026-04-25",1.2,false],["2026-06-30",1.2,false],["2026-09-05",1.2,false]],"81":[["2025-11-12",3.45,false],["2025-11-24",3.41,false],["2025-12-30",3.33,false],["2026-06-26",3.33,false],["2026-07-09",3.09,false],["2026-07-16",3.39,false]],"101":[["2025-11-15",2.5,false],["2026-01-20",2.5,false],["2026-04-04",2.5,false],["2026-06-03",2.5,false],["2026-07-15",2.5,false],["2026-10-19",2.5,false]],"89":[["2025-11-15",1.8,false],["2025-11-17",1.8,false],["2026-03-31",1.8,false],["2026-04-25",1.8,false],["2026-05-04",1.8,false],["2026-05-07",1.8,false],["2026-06-19",1.8,false],["2026-07-11",1.8,false],["2026-09-05",1.8,false]],"99":[["2025-11-15",1.58,true],["2026-03-17",2.04,true],["2026-03-31",2.62,true],["2026-04-21",2.46,true],["2026-05-07",2.01,true],["2026-06-06",2.21,true],["2026-06-25",1.12,true],["2026-07-02",1.18,true]],"178":[["2025-11-17",1.4,false],["2026-01-08",1.4,false],["2026-01-20",1.4,false],["2026-02-17",1.4,false],["2026-02-27",1.4,false],["2026-03-24",1.4,false]],"1":[["2025-12-06",7.08,false],["2025-12-06",7.74,false],["2025-12-11",7.53,false],["2025-12-11",7.13,false],["2025-12-30",8.22,false],["2025-12-30",7.82,false],["2026-02-09",7.08,false],["2026-02-09",6.28,false],["2026-03-02",8.0,false],["2026-03-21",8.11,false],["2026-03-24",8.0,false],["2026-04-07",9.06,false],["2026-04-18",7.84,false],["2026-04-18",7.9,false],["2026-04-21",7.34,false],["2026-04-25",8.03,false],["2026-05-22",9.09,false],["2026-05-30",7.74,false],["2026-05-30",7.92,false],["2026-06-06",6.7,false],["2026-06-06",6.52,false],["2026-06-06",6.92,false],["2026-06-12",7.82,false],["2026-06-12",7.79,false],["2026-06-13",7.29,false],["2026-06-17",6.52,false],["2026-06-17",6.41,false],["2026-06-23",6.63,false],["2026-06-23",5.96,false],["2026-06-26",7.69,false],["2026-06-26",7.98,false],["2026-06-30",8.27,false],["2026-07-04",7.31,false],["2026-07-18",9.59,false],["2026-07-20",7.45,false],["2026-07-21",7.23,false],["2026-07-25",6.84,false],["2026-09-05",7.63,false],["2026-09-05",7.05,false],["2026-09-05",7.92,false],["2026-09-12",7.34,false],["2026-09-12",6.86,false],["2026-09-17",7.34,false],["2026-10-19",7.99,false],["2026-10-19",7.45,false]],"48":[["2025-12-06",4.51,true],["2026-03-21",5.05,true],["2026-04-14",3.75,true],["2026-06-19",4.48,true],["2026-06-25",4.68,true],["2026-07-11",3.83,true],["2026-07-16",3.47,true]],"163":[["2025-12-22",1.15,false],["2026-01-08",1.15,false],["2026-01-10",1.15,false],["2026-02-02",1.15,false],["2026-02-27",1.15,false],["2026-04-18",1.15,false],["2026-05-02",1.15,false]],"29":[["2026-02-07",1.9,false],["2026-02-18",1.9,false],["2026-02-27",1.9,false],["2026-03-02",1.9,false],["2026-03-12",1.9,false],["2026-03-17",1.9,false],["2026-03-21",1.9,false],["2026-03-26",1.9,false],["2026-03-31",1.9,false],["2026-04-07",1.85,false],["2026-04-14",1.85,false],["2026-04-21",1.85,false],["2026-04-25",1.85,false],["2026-05-02",1.85,false],["2026-05-30",1.85,false],["2026-06-06",1.85,false],["2026-06-12",1.85,false],["2026-06-17",1.85,false],["2026-06-23",1.85,false],["2026-06-30",1.85,false],["2026-07-06",1.85,false],["2026-07-13",1.85,false],["2026-09-05",1.85,false]],"116":[["2026-02-07",1.65,false],["2026-03-17",1.65,false],["2026-03-26",1.65,false],["2026-04-07",1.65,false],["2026-04-21",1.65,false],["2026-06-06",1.65,false],["2026-06-30",1.65,false],["2026-07-04",1.65,false]],"72":[["2026-02-07",1.2,false],["2026-03-12",1.2,false],["2026-03-17",1.2,false],["2026-03-24",1.2,false],["2026-03-31",1.2,false],["2026-04-07",1.2,false],["2026-04-28",1.2,false],["2026-05-22",1.2,false],["2026-06-12",1.2,false],["2026-06-30",1.2,false],["2026-07-08",1.2,false],["2026-07-15",1.2,false],["2026-09-05",1.2,false],["2026-09-12",1.2,false],["2026-10-19",1.2,false]],"19":[["2026-02-17",5.85,false],["2026-05-30",5.85,false],["2026-06-06",5.85,false],["2026-06-15",5.85,false],["2026-06-17",5.85,false],["2026-06-30",5.85,false],["2026-07-06",5.85,false],["2026-07-15",5.85,false],["2026-09-05",6.55,false],["2026-09-05",6.55,false],["2026-10-13",6.55,false]],"62":[["2026-02-17",1.7,false],["2026-02-24",1.7,false],["2026-03-21",1.7,false],["2026-03-26",1.7,false],["2026-04-18",1.7,false],["2026-04-25",1.7,false],["2026-05-26",1.7,false],["2026-06-12",1.7,false],["2026-06-17",1.7,false],["2026-06-23",1.7,false],["2026-07-06",1.7,false],["2026-07-18",1.7,false],["2026-07-23",1.7,false],["2026-09-05",1.7,false]],"148":[["2026-02-17",1.7,false],["2026-03-26",1.7,false],["2026-04-07",1.7,false],["2026-04-18",1.7,false],["2026-06-30",1.7,false],["2026-07-13",1.7,false]],"144":[["2026-02-17",1.3,false],["2026-02-24",1.3,false],["2026-02-27",1.3,false],["2026-03-12",1.3,false],["2026-03-21",1.3,false],["2026-03-24",1.3,false],["2026-04-25",1.3,false],["2026-06-13",1.3,false]],"251":[["2026-02-18",0.9,false],["2026-04-04",0.85,false],["2026-04-21",0.85,false],["2026-05-04",0.85,false],["2026-05-07",0.85,false]],"160":[["2026-02-18",0.9,false],["2026-04-04",0.85,false],["2026-04-21",0.85,false],["2026-05-19",0.85,false],["2026-07-15",0.85,false],["2026-07-21",0.85,false]],"185":[["2026-02-18",0.9,false],["2026-04-04",0.85,false],["2026-04-21",0.85,false],["2026-05-04",0.85,false],["2026-05-19",0.85,false],["2026-07-11",0.85,false],["2026-07-15",0.85,false]],"168":[["2026-02-24",1.0,false],["2026-03-12",1.0,false],["2026-04-21",1.0,false],["2026-04-28",1.0,false],["2026-05-02",1.0,false],["2026-05-22",1.0,false],["2026-05-30",1.0,false],["2026-06-01",1.0,false],["2026-06-17",1.0,false]],"181":[["2026-03-02",1.6,false],["2026-03-10",1.6,false],["2026-03-24",1.6,false],["2026-03-28",1.6,false],["2026-03-31",1.6,false]],"84":[["2026-03-02",2.4,false],["2026-03-12",2.4,false],["2026-03-24",2.4,false],["2026-03-31",2.4,false],["2026-06-30",2.4,false],["2026-07-06",2.4,false],["2026-09-17",2.4,false]],"308":[["2026-03-02",0.75,false],["2026-03-12",0.75,false],["2026-03-31",0.75,false],["2026-06-30",0.8,false],["2026-07-09",0.75,false]],"239":[["2026-03-21",1.2,false],["2026-05-02",0.8,false],["2026-05-22",1.2,false],["2026-06-30",1.2,false],["2026-09-05",1.15,false]],"59":[["2026-03-24",1.5,false],["2026-03-26",1.5,false],["2026-03-31",1.5,false],["2026-04-07",1.5,false],["2026-04-18",1.5,false],["2026-04-21",1.5,false],["2026-04-28",1.5,false],["2026-05-02",1.5,false],["2026-05-07",1.5,false],["2026-06-12",1.5,false],["2026-06-17",1.5,false]],"133":[["2026-04-04",0.9,false],["2026-04-21",0.9,false],["2026-05-04",0.9,false],["2026-05-07",0.9,false],["2026-06-26",0.9,false],["2026-07-11",0.9,false],["2026-07-15",0.9,false],["2026-07-20",0.9,false],["2026-07-21",0.9,false]],"95":[["2026-05-02",3.2,false],["2026-05-19",3.2,false],["2026-05-25",3.2,false],["2026-07-08",3.2,false],["2026-07-21",3.2,false]],"76":[["2026-06-15",3.43,false],["2026-07-02",2.84,false],["2026-09-05",2.79,false],["2026-09-17",3.06,false],["2026-09-23",3.02,false],["2026-10-13",2.75,false],["2026-10-19",3.44,false]],"119":[["2026-07-04",0.69,false],["2026-07-11",0.69,false],["2026-07-18",0.8,false],["2026-07-25",0.8,false],["2026-10-10",0.69,false]],"102":[["2026-07-04",1.85,false],["2026-07-07",1.85,false],["2026-07-09",1.85,false],["2026-07-17",1.85,false],["2026-07-18",1.85,false]]},"tickets":[["2024-08-01",18.77,9],["2024-08-03",6.89,3],["2024-08-03",24.31,13],["2024-08-07",4.88,2],["2024-08-14",22.15,11],["2024-08-24",5.75,3],["2024-08-29",19.87,8],["2024-08-31",46.27,23],["2024-09-07",42.54,16],["2024-10-07",45.44,18],["2024-10-19",31.94,17],["2024-10-21",43.66,18],["2024-11-04",12.04,5],["2024-11-16",38.17,12],["2024-11-27",1.5,1],["2024-12-11",32.26,1],["2024-12-21",25.46,8],["2025-01-02",84.39,26],["2025-01-11",55.05,10],["2025-01-20",55.62,3],["2025-01-23",10.57,3],["2025-01-28",1.47,1],["2025-01-29",25.05,10],["2025-01-31",31.65,10],["2025-02-04",50.95,18],["2025-02-05",6.6,1],["2025-02-12",5.8,2],["2025-02-15",84.19,23],["2025-02-20",29.96,11],["2025-02-27",67.37,24],["2025-03-01",7.82,2],["2025-03-04",54.43,17],["2025-03-15",56.0,19],["2025-03-22",50.04,17],["2025-03-29",19.65,8],["2025-04-01",20.16,4],["2025-04-11",79.16,17],["2025-04-30",3.15,2],["2025-05-02",79.43,28],["2025-05-02",2.7,1],["2025-05-05",16.53,6],["2025-05-14",15.71,8],["2025-06-20",9.53,1],["2025-06-23",12.76,3],["2025-06-25",8.51,4],["2025-06-26",12.65,4],["2025-07-03",2.57,1],["2025-07-17",19.66,5],["2025-07-21",60.78,20],["2025-07-23",13.9,6],["2025-07-24",28.71,8],["2025-07-31",16.3,3],["2025-08-01",38.26,16],["2025-08-06",30.24,12],["2025-08-07",11.03,4],["2025-08-08",10.59,1],["2025-08-09",30.98,7],["2025-08-09",3.0,3],["2025-08-12",55.04,19],["2025-08-13",2.9,1],["2025-08-18",57.29,9],["2025-08-20",21.34,6],["2025-08-25",51.64,19],["2025-08-30",21.7,11],["2025-08-30",2.3,1],["2025-09-04",28.43,8],["2025-09-06",31.56,14],["2025-09-10",37.92,12],["2025-09-13",56.39,22],["2025-09-27",13.0,6],["2025-09-30",15.0,7],["2025-10-04",67.14,19],["2025-10-07",39.94,18],["2025-10-10",6.76,1],["2025-10-10",45.21,16],["2025-10-11",58.37,22],["2025-10-14",56.06,19],["2025-10-16",31.68,9],["2025-10-18",30.73,14],["2025-10-25",33.46,10],["2025-10-27",54.1,21],["2025-10-29",9.5,5],["2025-11-01",83.51,32],["2025-11-04",80.89,17],["2025-11-06",58.04,23],["2025-11-07",39.28,2],["2025-11-10",88.24,29],["2025-11-12",41.39,17],["2025-11-14",31.29,13],["2025-11-15",56.41,19],["2025-11-17",82.11,18],["2025-11-24",20.9,5],["2025-12-06",93.65,23],["2025-12-11",27.11,7],["2025-12-22",55.86,20],["2025-12-26",27.8,10],["2025-12-30",84.35,28],["2026-01-02",11.36,5],["2026-01-03",17.59,10],["2026-01-05",47.95,16],["2026-01-08",68.46,26],["2026-01-09",9.3,4],["2026-01-10",45.15,21],["2026-01-14",63.16,22],["2026-01-19",25.45,13],["2026-01-20",20.48,6],["2026-01-21",23.31,8],["2026-01-23",1.65,1],["2026-02-02",26.04,11],["2026-02-04",31.1,9],["2026-02-07",54.67,19],["2026-02-09",43.85,14],["2026-02-13",41.18,16],["2026-02-17",50.83,16],["2026-02-18",30.11,12],["2026-02-24",60.86,26],["2026-02-27",78.75,24],["2026-03-02",67.83,26],["2026-03-10",13.49,8],["2026-03-12",56.51,22],["2026-03-17",54.89,18],["2026-03-21",2.05,2],["2026-03-21",69.72,28],["2026-03-24",95.32,30],["2026-03-26",74.9,31],["2026-03-28",81.37,22],["2026-03-31",73.61,33],["2026-04-01",3.1,2],["2026-04-02",8.26,5],["2026-04-02",12.0,3],["2026-04-04",52.95,22],["2026-04-07",58.95,20],["2026-04-07",2.2,2],["2026-04-14",1.6,1],["2026-04-14",76.59,29],["2026-04-15",28.9,3],["2026-04-16",10.02,3],["2026-04-18",73.83,24],["2026-04-21",57.63,25],["2026-04-25",86.06,31],["2026-04-28",52.81,23],["2026-05-02",67.25,25],["2026-05-04",51.52,16],["2026-05-07",43.32,20],["2026-05-14",6.45,2],["2026-05-16",22.65,2],["2026-05-19",25.85,13],["2026-05-21",8.26,3],["2026-05-22",63.59,28],["2026-05-25",28.46,7],["2026-05-26",42.68,15],["2026-05-29",1.55,1],["2026-05-30",100.23,32],["2026-06-01",85.56,21],["2026-06-03",12.64,5],["2026-06-06",82.87,27],["2026-06-12",71.94,24],["2026-06-13",28.07,8],["2026-06-15",32.22,9],["2026-06-17",108.25,36],["2026-06-19",61.69,16],["2026-06-23",65.0,23],["2026-06-23",4.95,3],["2026-06-25",36.08,15],["2026-06-26",79.14,22],["2026-06-27",0.8,1],["2026-06-30",82.87,37],["2026-07-02",30.84,9],["2026-07-04",44.36,12],["2026-07-06",75.61,25],["2026-07-07",23.41,10],["2026-07-08",12.05,6],["2026-07-09",30.63,10],["2026-07-10",21.98,11],["2026-07-11",55.96,22],["2026-07-13",17.3,7],["2026-07-15",58.14,22],["2026-07-16",38.42,10],["2026-07-17",9.4,4],["2026-07-17",1.3,1],["2026-07-18",36.52,10],["2026-07-20",17.5,6],["2026-07-21",51.09,23],["2026-07-21",11.79,3],["2026-07-23",39.23,9],["2026-07-25",31.26,12],["2026-07-27",2.13,2],["2026-09-05",119.64,40],["2026-09-05",24.3,5],["2026-09-12",89.22,22],["2026-09-17",82.22,17],["2026-09-23",17.19,7],["2026-10-03",33.98,3],["2026-10-10",10.0,8],["2026-10-13",23.11,6],["2026-10-19",86.1,22]],"meses":["2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"mes_total":[148.89,42.54,121.04,51.71,57.72,263.8,244.87,187.94,102.47,114.37,43.45,141.92,336.31,182.3,432.95,582.06,288.77,333.86,417.39,589.69,524.9,461.81,752.08,608.92,0.0,332.57,153.19],"mes_tickets":[8,1,3,3,2,7,6,5,3,4,4,6,13,6,11,10,5,11,9,10,14,12,14,20,0,5,4],"mes_cat":[[13.17,19.12,14.96,6.04,15.67,3.17,27.35,15.76,11.1,2.3,0.0,3.75,16.5],[8.06,0.53,7.3,0.0,7.9,0.0,5.6,2.7,0.0,0.0,0.0,3.75,6.7],[18.63,12.09,13.71,0.0,19.2,0.0,21.99,2.3,23.5,0.0,0.0,0.0,9.62],[17.73,6.26,0.0,0.0,11.07,0.0,8.2,0.0,4.8,0.0,0.0,0.0,3.65],[13.24,0.0,2.25,32.26,1.55,0.0,8.42,0.0,0.0,0.0,0.0,0.0,0.0],[45.56,19.91,13.19,86.34,14.5,0.0,24.22,1.3,17.25,1.05,15.1,5.26,20.12],[47.44,31.65,32.58,28.93,32.19,2.9,9.72,6.8,32.2,2.55,6.6,0.0,11.31],[25.51,12.84,67.27,0.0,20.08,1.65,19.19,17.08,1.8,1.45,0.0,3.52,17.55],[9.61,0.0,13.57,0.0,9.1,0.0,3.0,7.68,1.15,26.1,25.6,1.76,4.9],[18.9,15.65,21.9,0.0,11.2,0.0,15.34,7.28,3.95,2.1,8.0,3.52,6.53],[18.61,3.63,0.0,0.0,1.5,0.0,11.36,0.0,0.0,0.0,6.95,0.0,1.4],[56.35,5.53,11.08,9.95,3.9,4.2,10.9,10.3,18.05,0.0,0.0,0.0,11.66],[74.1,28.39,33.94,47.01,24.94,1.1,19.56,23.62,46.5,3.85,19.0,0.0,14.3],[49.07,10.85,19.17,0.0,19.0,0.0,16.0,15.8,29.5,0.0,13.7,0.0,9.21],[111.41,47.01,81.1,5.75,71.64,0.5,38.51,27.7,30.75,3.4,5.1,0.0,10.08],[107.21,57.96,42.04,103.97,47.42,2.75,67.17,43.27,36.7,10.5,39.55,0.0,23.52],[52.74,37.73,99.05,0.0,43.65,0.0,1.6,8.95,17.25,2.1,17.3,0.0,8.4],[68.97,44.07,49.68,0.0,33.43,6.15,29.87,32.1,20.7,4.6,20.7,3.5,20.09],[98.47,40.57,63.53,0.0,57.35,7.13,46.41,16.1,20.95,5.65,45.45,0.0,15.78],[97.02,76.4,89.51,32.38,98.7,1.31,28.67,30.25,35.0,3.85,50.55,3.75,42.3],[109.13,40.96,111.24,9.0,66.31,0.95,52.81,25.0,31.25,16.75,29.5,3.5,28.5],[98.75,41.41,72.49,4.9,61.5,2.25,32.2,56.53,26.65,9.55,41.65,0.0,13.93],[146.28,48.69,152.19,94.2,94.94,5.35,21.65,16.86,58.11,23.95,45.45,3.5,40.91],[165.87,58.0,110.42,0.0,57.63,18.1,16.2,48.0,45.9,11.55,34.65,7.2,35.4],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[65.63,26.04,91.78,14.54,35.02,0.0,25.11,12.85,29.05,0.0,14.6,7.4,10.55],[35.18,7.1,15.44,28.48,12.09,0.95,3.8,11.15,13.25,7.5,9.55,7.4,1.3]],"por_categoria":[1572.64,692.39,1229.39,503.75,871.48,58.46,564.85,439.38,555.36,138.8,449.0,57.81,384.21],"resumo":{"total":7517.52,"tickets":196,"itens":2536,"produtos":570,"sem_itens":0,"cobertura_gasto":94.9,"descartados_serie":425,"min_compras_serie":5,"primeiro":"2024-08-01","ultimo":"2026-10-19"},"origem_regras":"semente"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("dados").textContent);
+const eur = n => n.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+const eur0 = n => n.toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " €";
+const CORES = i => `var(--c${Math.min(i, 12)})`;
+const MES_LBL = m => { const [a, b] = m.split("-"); return b + "/" + a.slice(2); };
+
+/* --- abas ---------------------------------------------------------------- */
+const tabs = [...document.querySelectorAll(".tabbar button")];
+tabs.forEach(b => b.addEventListener("click", () => {
+  tabs.forEach(o => o.setAttribute("aria-selected", String(o === b)));
+  document.querySelectorAll(".panel").forEach(p => { p.hidden = true; });
+  document.getElementById("p-" + b.dataset.tab).hidden = false;
+}));
+
+/* --- cabeçalho ----------------------------------------------------------- */
+const R = D.resumo;
+document.getElementById("stamp").textContent =
+  `gerado em ${D.gerado} · taxonomia: ${D.origem_regras === "planilha" ? "aba «produtos» da planilha" : "regras semente do repositório"}`;
+document.getElementById("periodo").textContent = `De ${R.primeiro} a ${R.ultimo}.`;
+document.getElementById("foot").textContent =
+  `${R.tickets} tickets · ${R.itens} itens · ${R.produtos} produtos distintos · fonte: _normalized/financas/mercadona/`;
+
+const ticketMedio = R.total / R.tickets;
+const kpis = [
+  ["Gasto total", eur(R.total), `${R.tickets} tickets`],
+  ["Ticket médio", eur(ticketMedio), `${(R.itens / R.tickets).toFixed(1)} itens por compra`],
+  ["Produtos distintos", R.produtos.toLocaleString("pt-BR"), `${R.itens.toLocaleString("pt-BR")} linhas de item`],
+  ["Classificado", R.cobertura_gasto.toFixed(1) + "%", "do gasto, por categoria"],
+];
+document.getElementById("kpis").innerHTML = kpis.map(([l, v, n]) =>
+  `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`).join("");
+
+/* --- gasto por mês ------------------------------------------------------- */
+(function () {
+  const W = 1040, H = 260, P = {t: 12, r: 12, b: 34, l: 52};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const max = Math.max(...D.mes_total, 1);
+  const bw = iw / D.meses.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gasto por mês">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = P.t + ih - (ih * g / 4);
+    s += `<line class="gridline" x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}"/>`;
+    s += `<text class="axis-txt" x="${P.l - 8}" y="${y + 3}" text-anchor="end">${eur0(max * g / 4)}</text>`;
+  }
+  D.meses.forEach((m, i) => {
+    const v = D.mes_total[i], h = ih * v / max;
+    const x = P.l + i * bw + bw * 0.16, w = bw * 0.68;
+    s += `<rect class="bar${v ? "" : " empty"}" x="${x}" y="${P.t + ih - h}" width="${w}" height="${Math.max(h, v ? 1 : 2)}" rx="2">`
+       + `<title>${m} · ${eur(v)} · ${D.mes_tickets[i]} ticket(s)</title></rect>`;
+    if (i % 2 === 0 || D.meses.length < 14) {
+      s += `<text class="axis-txt" x="${x + w / 2}" y="${H - 12}" text-anchor="middle">${MES_LBL(m)}</text>`;
+    }
+  });
+  s += "</svg>";
+  document.getElementById("chart-mes").innerHTML = s;
+})();
+
+/* --- dispersão dos tickets ---------------------------------------------- */
+(function () {
+  const W = 1040, H = 230, P = {t: 12, r: 12, b: 30, l: 52};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const vals = D.tickets.map(t => t[1]);
+  const max = Math.max(...vals, 1);
+  const n = vals.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valor de cada ticket ao longo do tempo">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = P.t + ih - (ih * g / 4);
+    s += `<line class="gridline" x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}"/>`;
+    s += `<text class="axis-txt" x="${P.l - 8}" y="${y + 3}" text-anchor="end">${eur0(max * g / 4)}</text>`;
+  }
+  D.tickets.forEach((t, i) => {
+    const x = P.l + (n < 2 ? iw / 2 : iw * i / (n - 1));
+    const y = P.t + ih - ih * t[1] / max;
+    s += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)" opacity=".5"><title>${t[0]} · ${eur(t[1])} · ${t[2]} itens</title></circle>`;
+  });
+  const k = 5, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - k + 1);
+    const m = vals.slice(a, i + 1).reduce((x, y) => x + y, 0) / (i - a + 1);
+    pts.push(`${P.l + (n < 2 ? iw / 2 : iw * i / (n - 1))},${P.t + ih - ih * m / max}`);
+  }
+  s += `<polyline class="spark" points="${pts.join(" ")}"/>`;
+  const first = D.tickets[0], last = D.tickets[n - 1];
+  s += `<text class="axis-txt" x="${P.l}" y="${H - 10}">${first[0]}</text>`;
+  s += `<text class="axis-txt" x="${W - P.r}" y="${H - 10}" text-anchor="end">${last[0]}</text>`;
+  s += "</svg>";
+  document.getElementById("chart-ticket").innerHTML = s;
+})();
+
+/* --- categorias ---------------------------------------------------------- */
+(function () {
+  const total = D.por_categoria.reduce((a, b) => a + b, 0);
+  const ordem = D.categorias.map((c, i) => i).sort((a, b) => D.por_categoria[b] - D.por_categoria[a]);
+  const max = Math.max(...D.por_categoria, 1);
+  document.getElementById("cat-sub").textContent =
+    `${D.categorias.length - 1} categorias sobre ${eur(total)}. O «sem categoria» fica visível de propósito.`;
+  document.getElementById("rows-cat").innerHTML = ordem.map(i => {
+    const v = D.por_categoria[i], pc = total ? (v / total * 100) : 0;
+    return `<div class="row"><div class="name">${D.rotulos[i]}</div>`
+         + `<div class="track"><div class="fill" style="width:${(v / max * 100).toFixed(2)}%;background:${CORES(i)}"></div></div>`
+         + `<div class="amt">${eur(v)} <span class="pill">${pc.toFixed(1)}%</span></div></div>`;
+  }).join("");
+  document.getElementById("legend-cat").innerHTML = ordem.map(i =>
+    `<li><span class="swatch" style="background:${CORES(i)}"></span>${D.rotulos[i]}</li>`).join("");
+
+  const W = 1040, H = 300, P = {t: 12, r: 12, b: 34, l: 40};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const bw = iw / D.meses.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Composição por categoria, mês a mês">`;
+  D.meses.forEach((m, mi) => {
+    const linha = D.mes_cat[mi];
+    const tot = linha.reduce((a, b) => a + b, 0);
+    const x = P.l + mi * bw + bw * 0.16, w = bw * 0.68;
+    if (!tot) {
+      s += `<rect class="bar empty" x="${x}" y="${P.t + ih - 2}" width="${w}" height="2"/>`;
+    } else {
+      let acc = 0;
+      ordem.forEach(ci => {
+        const v = linha[ci];
+        if (!v) return;
+        const h = ih * v / tot;
+        const y = P.t + ih - acc - h;
+        s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${CORES(ci)}">`
+           + `<title>${m} · ${D.rotulos[ci]} · ${eur(v)} (${(v / tot * 100).toFixed(1)}%)</title></rect>`;
+        acc += h;
+      });
+    }
+    if (mi % 2 === 0 || D.meses.length < 14) {
+      s += `<text class="axis-txt" x="${x + w / 2}" y="${H - 12}" text-anchor="middle">${MES_LBL(m)}</text>`;
+    }
+  });
+  for (let g = 0; g <= 4; g++) {
+    const y = P.t + ih - (ih * g / 4);
+    s += `<text class="axis-txt" x="${P.l - 6}" y="${y + 3}" text-anchor="end">${g * 25}%</text>`;
+  }
+  s += "</svg>";
+  document.getElementById("chart-comp").innerHTML = s;
+})();
+
+/* --- tabela de produtos -------------------------------------------------- */
+(function () {
+  const tbody = document.querySelector("#t-prod tbody");
+  const sel = document.getElementById("f-cat");
+  const q = document.getElementById("q");
+  const count = document.getElementById("prod-count");
+  D.categorias.forEach((c, i) => {
+    const o = document.createElement("option");
+    o.value = String(i); o.textContent = D.rotulos[i];
+    sel.appendChild(o);
+  });
+  let ordK = 2, ordDesc = true;
+  function pinta() {
+    const termo = q.value.trim().toUpperCase();
+    const cat = sel.value;
+    let linhas = D.produtos.filter(p =>
+      (!termo || p[0].toUpperCase().includes(termo)) && (cat === "" || String(p[1]) === cat));
+    linhas = linhas.slice().sort((a, b) => {
+      const x = a[ordK], y = b[ordK];
+      const c = typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y;
+      return ordDesc ? -c : c;
+    });
+    const soma = linhas.reduce((a, p) => a + p[2], 0);
+    count.textContent = `${linhas.length} produto(s) · ${eur(soma)}`;
+    tbody.innerHTML = linhas.slice(0, 600).map(p =>
+      `<tr><td>${p[0]}</td><td><span class="swatch" style="display:inline-block;background:${CORES(p[1])}"></span> ${D.rotulos[p[1]]}</td>`
+      + `<td class="num">${p[3]}</td><td class="num">${eur(p[2])}</td></tr>`).join("");
+  }
+  document.querySelectorAll("#t-prod th").forEach(th => {
+    const act = () => {
+      const k = Number(th.dataset.k);
+      if (k === ordK) { ordDesc = !ordDesc; } else { ordK = k; ordDesc = k !== 0; }
+      document.querySelectorAll("#t-prod th").forEach(o =>
+        o.setAttribute("aria-sort", o === th ? (ordDesc ? "descending" : "ascending") : "none"));
+      pinta();
+    };
+    th.tabIndex = 0;
+    th.addEventListener("click", act);
+    th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  });
+  q.addEventListener("input", pinta);
+  sel.addEventListener("change", pinta);
+  pinta();
+})();
+
+/* --- preços -------------------------------------------------------------- */
+(function () {
+  const chaves = Object.keys(D.series);
+  document.getElementById("preco-sub").textContent =
+    `${chaves.length} produtos comprados em ${R.min_compras_serie} datas distintas ou mais. `
+    + `Outros ${R.descartados_serie} ficaram de fora: com poucos pontos, "variação" é ruído.`;
+  const linhas = chaves.map(k => {
+    const serie = D.series[k];
+    const nome = D.produtos[Number(k)][0];
+    const p0 = serie[0][1], p1 = serie[serie.length - 1][1];
+    const varr = p0 ? (p1 - p0) / p0 * 100 : 0;
+    return [nome, p0, p1, varr, serie.length, serie];
+  });
+  const tbody = document.querySelector("#t-preco tbody");
+  let ordK = 3, ordDesc = true;
+  function spark(serie) {
+    const w = 130, h = 26;
+    const vs = serie.map(p => p[1]);
+    const lo = Math.min(...vs), hi = Math.max(...vs), amp = (hi - lo) || 1;
+    const pts = serie.map((p, i) =>
+      `${(w * i / Math.max(serie.length - 1, 1)).toFixed(1)},${(h - 3 - (h - 6) * (p[1] - lo) / amp).toFixed(1)}`);
+    return `<svg width="${w}" height="${h}" role="img" aria-label="série de preço"><polyline class="spark" points="${pts.join(" ")}"/></svg>`;
+  }
+  function pinta() {
+    const ord = linhas.slice().sort((a, b) => {
+      const x = a[ordK], y = b[ordK];
+      const c = typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y;
+      return ordDesc ? -c : c;
+    });
+    tbody.innerHTML = ord.map(r => {
+      const cls = r[3] > 0.5 ? "up" : (r[3] < -0.5 ? "down" : "");
+      const sinal = r[3] > 0 ? "+" : "";
+      return `<tr><td>${r[0]}</td><td class="num">${r[4]}</td>`
+        + `<td class="num">${r[1].toFixed(2)}</td><td class="num">${r[2].toFixed(2)}</td>`
+        + `<td class="num ${cls}">${sinal}${r[3].toFixed(1)}%</td><td>${spark(r[5])}</td></tr>`;
+    }).join("");
+  }
+  document.querySelectorAll("#t-preco th[data-k]").forEach(th => {
+    const act = () => {
+      const k = Number(th.dataset.k);
+      if (k === ordK) { ordDesc = !ordDesc; } else { ordK = k; ordDesc = k !== 0; }
+      document.querySelectorAll("#t-preco th[data-k]").forEach(o =>
+        o.setAttribute("aria-sort", o === th ? (ordDesc ? "descending" : "ascending") : "none"));
+      pinta();
+    };
+    th.tabIndex = 0;
+    th.addEventListener("click", act);
+    th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  });
+  pinta();
+})();
+
+/* --- escopo -------------------------------------------------------------- */
+document.getElementById("escopo").innerHTML =
+  `Esta página descreve <strong>${eur(R.total)}</strong> em ${R.tickets} tickets da Mercadona, `
+  + `entre ${R.primeiro} e ${R.ultimo}. Não é o seu gasto de mercado: é a parte dele que veio com `
+  + `nota detalhada.`;
+</script>
+</body>
+</html>

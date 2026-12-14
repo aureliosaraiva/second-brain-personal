@@ -1,0 +1,467 @@
+Delivered-To: aureliosaraiva@gmail.com
+Received: by 2002:a05:6358:488b:b0:28d:14fb:3a23 with SMTP id pe11csp82108rwc;
+        Fri, 15 May 2026 03:28:13 -0700 (PDT)
+X-Received: by 2002:a05:6a00:398d:b0:83e:d957:e5b6 with SMTP id d2e1a72fcca58-83f33de50e3mr3624581b3a.36.1778840892923;
+        Fri, 15 May 2026 03:28:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778840892; cv=none;
+        d=google.com; s=arc-20240605;
+        b=GXLPbRVpZmWG+R/Ua0bw2D3K1CX8LoUnGPMG/pMih3u4WuE/xZGXH85vqW6XjqLQav
+         vPqvPjYpPoUtuzs8bTsmX7EQL1NYr0txtbFAWc5u6YoZTYMmJOqNxsK5hBCHW3W8dW4p
+         vv0iSnaxtH7okSBpsFK5TCwe8QuixxLGYMPqDpzjWdHden61XxbGH1JnV7pHt95L4UeH
+         f1+KxVdPp6h+8NpT4e1hxaYBueXURN47MkrEo8Qm6FgnYijyYIo7VP3qQd4EBx10vJDA
+         cZSZ6/TXnNUUDspAaMjnk3X9QeKvdS0HzI5VZwXyLoYwb3C5U3KWa+bHHfW+SaQakAzI
+         RtIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:date:feedback-id:to:message-id:reply-to:subject:from
+         :dkim-signature:dkim-signature;
+        bh=y10qWPBVLcm4MkcZOY47TWTuuAfXJ1NdLM8G+9ebO1I=;
+        fh=xRhNt4vm41wJL1W6cXmUlIX0sLwDlYrED1lIH49O880=;
+        b=llK6ez+Up+EfkCbN1jXRFvVVkCKNbvvtr/yLBFU5kn86pPjzPg5ssCoLNhSRDd9ubC
+         XPIi37LXT2NoGwls0XyGlh04ZWs7YjQD0rasSMHP1W3zTWy/dP3RwTsNkiZoXvyQCMJi
+         cIF4oQwYCSZ5/mHrKgort/rEZS/OUjditaHvwUY6+EZ51TmCrPgcuOiSLJou9AJqIQ0b
+         v3JvlT9Z54N7qntXYNTLfT0ryKXLE9k5MJn8famDqNFl+gppzzUFzLCAXDqVrO1PLOcE
+         mJ/Vgk/MSarKjpEiE/OUZFgh89JvltiSL2aNWY/RYroqxYQ7DX1cASvsWnJwILRlY0I1
+         DmGA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=BtVTcMu8;
+       dkim=pass header.i=@booksy.com header.s=mte1 header.b=W2uSdfMg;
+       spf=pass (google.com: domain of bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com designates 198.2.186.20 as permitted sender) smtp.mailfrom=bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=booksy.com
+Return-Path: <bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com>
+Received: from mail186-20.suw21.mandrillapp.com (mail186-20.suw21.mandrillapp.com. [198.2.186.20])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-83f1a0d7165si12006746b3a.264.2026.05.15.03.28.12
+        for <aureliosaraiva@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 15 May 2026 03:28:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com designates 198.2.186.20 as permitted sender) client-ip=198.2.186.20;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=BtVTcMu8;
+       dkim=pass header.i=@booksy.com header.s=mte1 header.b=W2uSdfMg;
+       spf=pass (google.com: domain of bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com designates 198.2.186.20 as permitted sender) smtp.mailfrom=bounce-md_30558554.6a06f53c.v1-7c6618f42a434bb49ef8c8fa1b7ac501@mandrillapp.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=booksy.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandrillapp.com;
+	s=mte1; t=1778840892; x=1779110892;
+	bh=y10qWPBVLcm4MkcZOY47TWTuuAfXJ1NdLM8G+9ebO1I=;
+	h=From:Subject:Reply-To:Message-Id:To:Feedback-ID:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=BtVTcMu8n7+Py0RV7RwPVxgeF0lopD7EqusnUxeNB7fv4ReoDLP1K/OdXXPeOw+Qp
+	 OhCVJMj8kohp3+mpKk9267a/QCOk/gz/xvnHZSsrmt5921tVZGYzTY4boiSIIcNZPL
+	 uW5kRzcukn9MRQzwbYLjXtc/uT+QUYQdkUZaYdpoUPKmW/XZtxqPJIW7qxuta/9AZH
+	 DEn2gLwBlxRRv8FDAZ7HWQGYlWYQm29Ot029oAO/kQeyX7SD1ad+6tH3FWI6lUa9yV
+	 W7ULoaA6/uOg7tfva+0F+9q/9g+kscxmSzp3CQbLjrIMoTBpMa/G8mbZs+jxOzoex8
+	 3aOTjTNrCHNEg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=booksy.com; s=mte1;
+	t=1778840892; x=1779101392; i=no-reply@booksy.com;
+	bh=y10qWPBVLcm4MkcZOY47TWTuuAfXJ1NdLM8G+9ebO1I=;
+	h=From:Subject:Reply-To:Message-Id:To:Feedback-ID:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=W2uSdfMgJNMq5k2H9Slnd8jPMTM6qxRtTDCltgyjZOz6JfI2bI8DY4Xswalwyn6kv
+	 K1LosfBX1LvAD2deH0voUC8CUn8Jzd1BjX/hBBVk0I+Osi0uEW1UnS/WmxwbGhD8LC
+	 xbypuDc9/RcFmJUBs4bOYW1Guab4FoAJEBDoOI7I0LHNkGf3eoWIEu58ztns0lFkpo
+	 Qx6nXQmHKc9tQKubDBYm+itN/MTZuzG6fmgMIGmrhqVR6ffByWTx2P9r2LFW0n5tVI
+	 pKTZPDzxFfOvr3/XdDcKUNgvn7wbJYfFMtVXj7RZ5QEQ74u8/vZEMdTZrlq9/TLoJl
+	 R/zZkM6K22aQA==
+Received: from mta002-md-usw2.delv.a.intuit.com (localhost [127.0.0.1])
+	by mail186-20.suw21.mandrillapp.com (Mailchimp) with ESMTP id 4gH3Lh4jGGz6CQ8Bx
+	for <aureliosaraiva@gmail.com>; Fri, 15 May 2026 10:28:12 +0000 (UTC)
+From: "=?utf-8?Q?Peluquer=C3=ADa=20Daniel=20Gallego?=" <no-reply@booksy.com>
+Subject: =?utf-8?Q?El=20negocio=20ha=20cambiado=20la=20fecha=20de=20tu=20cita=20y=20est=C3=A1=20esperando=20confirmaci=C3=B3n?=
+Received: from [104.199.14.189] by mandrillapp.com id 7c6618f42a434bb49ef8c8fa1b7ac501; Fri, 15 May 2026 10:28:12 +0000
+Reply-To: no-reply@booksy.com
+Message-Id: <177884089241.27024.16394318748359294639@core-es-celery-priority-worker-59678c8f89-6s778>
+To: "Aurelio Saraiva" <aureliosaraiva@gmail.com>
+X-Native-Encoded: 1
+X-Report-Abuse: =?UTF-8?Q?Please=20forward=20a=20copy=20of=20this=20message,=20including=20all=20headers,=20to=20abuse@mandrill.com.=20You=20can=20also=20report=20abuse=20here:=20https://mandrillapp.com/contact/abuse=3Fid=3D30558554.7c6618f42a434bb49ef8c8fa1b7ac501?=
+X-Mandrill-User: md_30558554
+Feedback-ID: 30558554:30558554.20260515:md
+Date: Fri, 15 May 2026 10:28:12 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_av-EKsgYHou1KYrDI0bPiUBPg"
+
+--_av-EKsgYHou1KYrDI0bPiUBPg
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+ https://booksy.com/es-es/ - =09
+Dir=C3=ADgete a https://booksy.com/es-es/dl/appointment?appointmentUid=3D25=
+7887238&appointmentId=3D257887238&email=3Daureliosaraiva%40gmail.com&phone=
+=3D%2B34664857238&secret=3D12100ee6-2eeb-4177-ac9c-e9dc77e30f9a - booksy.co=
+mo la app de Booksy para confirmar o cambiar la fecha y hora propuestas.
+        Si no recibimos la confirmaci=C3=B3n del cambio propuesto, tu cita =
+puede ser cancelada.
+
+Nueva fecha de la citaviernes, 15 de mayo de 2026a las:13:00.
+
+Peluquer=C3=ADa Daniel Gallego
+
+Gran V=C3=ADa de Ram=C3=B3n y Cajal, 3, Valencia
+
+viernes, 15 de mayo de 2026, 13:00 - 13:40
+
+=09PACK's: Corte de Pelo + Lavado + Peinado + Barba Express
+
+26,00=C2=A0=E2=82=AC,
+
+                        13:00 - 13:40
+
+con
+                        Brian Gonzalez
+
+=09
+
+Comentario del negocio:
+
+Para cualquier cambio o modificaci=C3=B3n contactar llamando al 960911134 o=
+ enviando un WhatsApp al 674304804.
+Gracias!
+
+ https://maps.google.com/maps?q=3D39.46317,-0.37975 - =09 https://maps.goog=
+le.com/maps?q=3D39.46317,-0.37975 - Como llegar=09
+
+=09
+=09
+
+=09
+Reservatranquilidad.
+
+ https://itunes.apple.com/us/app/booksy-smarter-way-to-find/id723961236 -  =
+https://play.google.com/store/apps/details?id=3Dnet.booksy.customer -
+
+ https://www.facebook.com/booksyspain -  https://www.instagram.com/booksysp=
+ain/ -  https://www.linkedin.com/company/booksy-spain/about/ -  https://www=
+.youtube.com/channel/UCDqgzlQimvHDzTlFXKfDY6g -
+
+ mailto:help.es@booksy.com - help.es@booksy.comHaz click aqu=C3=AD si desea=
+s https://booksy.com/es-es/unsubscribe-email/36587950-8b6718fb-883bb627 - d=
+arte de bajade esta lista
+
+=09
+
+
+
+
+--_av-EKsgYHou1KYrDI0bPiUBPg
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//ENhttp://www.w3.=
+org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+ <head>
+  <title>
+   El negocio ha cambiado la fecha de tu cita y est=C3=A1 esperando confirm=
+aci=C3=B3n
+  </title>
+  <meta content=3D"text/html; charset=3Dutf-8" http-equiv=3D"Content-Type" =
+/>
+ </head>
+ <body bgcolor=3D"#f9f9f9" leftmargin=3D"0" marginheight=3D"20" marginwidth=
+=3D"20" offset=3D"0" topmargin=3D"0">
+  <center>
+   <table bgcolor=3D"#fff" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"max-width: 500px; width: 100%;">
+    <!--HEADER-->
+    <tr>
+     <td>
+      <a href=3D"https://mandrillapp.com/track/click/30558554/booksy.com?p=
+=3DeyJzIjoiYThUUTNCdmQ5OE9LTk5kUGxaR2Zvc012UFM0IiwidiI6MiwicCI6IntcInVcIjoz=
+MDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2Jvb2tzeS5jb21cXFwvZXM=
+tZXNcXFwvXCIsXCJpZFwiOlwiN2M2NjE4ZjQyYTQzNGJiNDllZjhjOGZhMWI3YWM1MDFcIixcIn=
+VybF9pZHNcIjpbXCJjYzMzMTdiZjI5ZTZjNjAwNGQ0MGU1MDdjNmJhMmQ4OGUwNDBkMWY5XCJdL=
+FwibXNnX3RzXCI6MTc3ODg0MDg5Mn0ifQ">
+       <img alt=3D"Booksy" src=3D"https://static.booksy.com/static/live/es/=
+scenarios/header-b2c-500px.png" />
+      </a>
+     </td>
+    </tr>
+    <!--HEADER-->
+    <!--CONTENT-->
+    <tr>
+     <td valign=3D"top">
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"bord=
+er-left: 1px solid #f9f9f9; border-right: 1px solid #f9f9f9;" width=3D"100%=
+">
+       <tr>
+        <td style=3D"background: #fff;" valign=3D"top">
+         <div id=3D"inserted_content" style=3D"padding: 40px 0 0;">
+          <span style=3D"color: #5e5e5e; font-family: arial; font-size: 16p=
+x; line-height: 26px;">
+           Dir=C3=ADgete a
+           <a href=3D"https://mandrillapp.com/track/click/30558554/booksy.c=
+om?p=3DeyJzIjoicTRaV3pJblFSTnh3MVVTQnlhQk9UWmFlcVVBIiwidiI6MiwicCI6IntcInVc=
+IjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2Jvb2tzeS5jb21cXFw=
+vZXMtZXNcXFwvZGxcXFwvYXBwb2ludG1lbnQ_YXBwb2ludG1lbnRVaWQ9MjU3ODg3MjM4JmFwcG=
+9pbnRtZW50SWQ9MjU3ODg3MjM4JmVtYWlsPWF1cmVsaW9zYXJhaXZhJTQwZ21haWwuY29tJnBob=
+25lPSUyQjM0NjY0ODU3MjM4JnNlY3JldD0xMjEwMGVlNi0yZWViLTQxNzctYWM5Yy1lOWRjNzdl=
+MzBmOWFcIixcImlkXCI6XCI3YzY2MThmNDJhNDM0YmI0OWVmOGM4ZmExYjdhYzUwMVwiLFwidXJ=
+sX2lkc1wiOltcImNlZDQyNmFhZjc5NWMwZWNlOTg5ZDUyOWMyNmQzMDE2MzIyZWZiMDhcIl0sXC=
+Jtc2dfdHNcIjoxNzc4ODQwODkyfSJ9" style=3D"color: #26cbc5; text-decoration: u=
+nderline;">
+            <b>
+             booksy.com
+            </b>
+           </a>
+           o la app de Booksy para confirmar o cambiar la fecha y hora prop=
+uestas.
+        Si no recibimos la confirmaci=C3=B3n del cambio propuesto, tu cita =
+puede ser cancelada.
+          </span>
+          <br />
+          <br />
+          <span style=3D"color: #5e5e5e; font-family: arial; font-size: 16p=
+x; line-height: 26px;">
+           Nueva fecha de la cita
+           <b>
+            viernes, 15 de mayo de 2026
+           </b>
+           a las:
+           <b>
+            13:00
+           </b>
+           .
+          </span>
+          <br />
+          <br />
+          <div style=3D"line-height: 18px">
+           <div style=3D"background-color:#f4f4f4; padding: 15px 20px; bord=
+er: 1px solid #fff;-webkit-box-shadow:  1px 3px 3px #ccc !important;-moz-bo=
+x-shadow:  1px 3px 3px #ccc !important;box-shadow:  1px 3px 3px #ccc !impor=
+tant;">
+            <div>
+             <b>
+              Peluquer=C3=ADa Daniel Gallego
+             </b>
+            </div>
+            <div>
+             Gran V=C3=ADa de Ram=C3=B3n y Cajal, 3, Valencia
+            </div>
+           </div>
+           <div style=3D"padding: 15px 0 10px 0;">
+            <b>
+             viernes, 15 de mayo de 2026, 13:00 - 13:40
+            </b>
+           </div>
+           <div style=3D"background: #9D9D9D; height: 1px; line-height:1px;=
+ font-size: 1px;">
+           </div>
+           <table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-botto=
+m: solid 1px #ccc;  line-height: 18px; font-size: 12px; width: 100%; border=
+-collapse:collapse;">
+            <tr>
+             <td style=3D"padding: 10px 0; vertical-align: middle;" valign=
+=3D"middle" width=3D"80px">
+              <img src=3D"https://d375139ucebi94.cloudfront.net/region2/es/=
+1552/resource_photos/24154e86dd58443dbe29ab247015ee-peluqueria-daniel-galle=
+go-brian-gonzalez-1bdf675a0ed04e0d97d5442871bacf-booksy.jpeg?size=3D100x100=
+" style=3D"background-color: #bbb; border-radius: 50px; width: 80px; height=
+: 80px; border: solid 1px #bbb; vertical-align: middle;">
+              </img>
+             </td>
+             <td style=3D"padding-left: 20px; text-align: left;" valign=3D"=
+middle">
+              <div>
+               PACK's: Corte de Pelo + Lavado + Peinado + Barba Express
+              </div>
+              <div>
+               26,00=C2=A0=E2=82=AC,
+                        
+                        13:00 - 13:40
+              </div>
+              <div>
+               con
+                        Brian Gonzalez
+              </div>
+             </td>
+            </tr>
+           </table>
+           <br />
+           <div style=3D"font-size: 10px; line-height: 110%; color: #000; p=
+adding-bottom: 5px;">
+            Comentario del negocio:
+           </div>
+           <div style=3D"padding-bottom: 15px;">
+            Para cualquier cambio o modificaci=C3=B3n contactar llamando al=
+ 960911134 o enviando un WhatsApp al 674304804.
+Gracias!
+           </div>
+           <div style=3D"text-align: center; padding-top: 20px">
+            <div style=3D"display: inline-block;">
+             <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border: 1px solid #0ba3ad; border-radius: 32px; -webkit-border-radius: =
+32px; background: #fff;">
+              <tr>
+               <td valign=3D"middle">
+                <a href=3D"https://mandrillapp.com/track/click/30558554/map=
+s.google.com?p=3DeyJzIjoiSDd1X3BjT0k0YTdGSnItd1V2UHNNc0hfajZnIiwidiI6MiwicC=
+I6IntcInVcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL21hcHMuZ=
+29vZ2xlLmNvbVxcXC9tYXBzP3E9MzkuNDYzMTcsLTAuMzc5NzVcIixcImlkXCI6XCI3YzY2MThm=
+NDJhNDM0YmI0OWVmOGM4ZmExYjdhYzUwMVwiLFwidXJsX2lkc1wiOltcIjkyNTQ4OThkMWQ3Y2Q=
+0Y2QwMDkxNDllMWRhNDA1OTIzODBiMjdiMzZcIl0sXCJtc2dfdHNcIjoxNzc4ODQwODkyfSJ9" =
+style=3D"color: #fff; display: inline-block; font-family: arial; font-size:=
+ 12px; line-height: normal; padding: 10px 5px 10px 15px; text-decoration: n=
+one;">
+                 <img src=3D"https://static.booksy.com/static/live/es/scena=
+rios/map.png" />
+                </a>
+               </td>
+               <td valign=3D"middle">
+                <a href=3D"https://mandrillapp.com/track/click/30558554/map=
+s.google.com?p=3DeyJzIjoiSDd1X3BjT0k0YTdGSnItd1V2UHNNc0hfajZnIiwidiI6MiwicC=
+I6IntcInVcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL21hcHMuZ=
+29vZ2xlLmNvbVxcXC9tYXBzP3E9MzkuNDYzMTcsLTAuMzc5NzVcIixcImlkXCI6XCI3YzY2MThm=
+NDJhNDM0YmI0OWVmOGM4ZmExYjdhYzUwMVwiLFwidXJsX2lkc1wiOltcIjkyNTQ4OThkMWQ3Y2Q=
+0Y2QwMDkxNDllMWRhNDA1OTIzODBiMjdiMzZcIl0sXCJtc2dfdHNcIjoxNzc4ODQwODkyfSJ9" =
+style=3D"color: #0ba3ad; display: inline-block; font-family: arial; font-si=
+ze: 16px; line-height: normal; padding: 10px 15px 10px 5px; text-decoration=
+: none;">
+                 Como llegar
+                </a>
+               </td>
+              </tr>
+             </table>
+             <br />
+             <br />
+            </div>
+           </div>
+          </div>
+          <br />
+         </div>
+        </td>
+       </tr>
+       <tr>
+        <td style=3D"background: #f3f3f3; height: 1px;" valign=3D"top">
+        </td>
+       </tr>
+      </table>
+     </td>
+    </tr>
+    <!--CONTENT-->
+    <!--FOOTER-->
+    <tr>
+     <td style=3D"background-color:#0ba3ad;padding:20px 20px 20px 20px">
+      <p style=3D"font-size: 24px; line-height: 1.2; text-align: center; wo=
+rd-break: break-word; font-family: Arial, Helvetica Neue, Helvetica, sans-s=
+erif; mso-line-height-alt: 29px;color: #ffffff;margin: 0;">
+       <span style=3D"font-size: 24px;">
+        <strong>
+         Reserva
+         <br />
+         tranquilidad.
+         <br />
+        </strong>
+       </span>
+      </p>
+      <div style=3D"text-align:center;padding: 20px 10px 10px 10px;">
+       <a href=3D"https://mandrillapp.com/track/click/30558554/itunes.apple=
+.com?p=3DeyJzIjoiWkxUNnp5V202LURFWDJET0VNb0t5dnNCRmZrIiwidiI6MiwicCI6IntcIn=
+VcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2l0dW5lcy5hcHBsZ=
+S5jb21cXFwvdXNcXFwvYXBwXFxcL2Jvb2tzeS1zbWFydGVyLXdheS10by1maW5kXFxcL2lkNzIz=
+OTYxMjM2XCIsXCJpZFwiOlwiN2M2NjE4ZjQyYTQzNGJiNDllZjhjOGZhMWI3YWM1MDFcIixcInV=
+ybF9pZHNcIjpbXCJjOTk0Njg3NGYxYzIxODljYTgyOTBkMWQ5ZGQ3NmM3OWFjMmYzNTRlXCJdLF=
+wibXNnX3RzXCI6MTc3ODg0MDg5Mn0ifQ" style=3D"margin-right:5px;  text-decorati=
+on: none;" target=3D"_blank" title=3D"Booksy para iOS">
+        <img alt=3D"Booksy para iOS" height=3D"40" src=3D"https://static.bo=
+oksy.com/static/live/es/scenarios/apple-es.png" style=3D"vertical-align: mi=
+ddle;" title=3D"Booksy para iOS" width=3D"135" />
+       </a>
+       <a href=3D"https://mandrillapp.com/track/click/30558554/play.google.=
+com?p=3DeyJzIjoiVDlacWdWRF9DRXBHemh5d20yVDNqNG1PVnFjIiwidiI6MiwicCI6IntcInV=
+cIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3BsYXkuZ29vZ2xlLm=
+NvbVxcXC9zdG9yZVxcXC9hcHBzXFxcL2RldGFpbHM_aWQ9bmV0LmJvb2tzeS5jdXN0b21lclwiL=
+FwiaWRcIjpcIjdjNjYxOGY0MmE0MzRiYjQ5ZWY4YzhmYTFiN2FjNTAxXCIsXCJ1cmxfaWRzXCI6=
+W1wiYWRhMmMxYmYzZWVmMDAyNDcwM2IyYjU3ZjJjZjI3N2E1NjAyMmI1NVwiXSxcIm1zZ190c1w=
+iOjE3Nzg4NDA4OTJ9In0" target=3D"_blank" title=3D"Booksy para Android">
+        <img alt=3D"Booksy para Android" height=3D"40" src=3D"https://stati=
+c.booksy.com/static/live/es/scenarios/google-es.png" style=3D"vertical-alig=
+n: middle;" title=3D"Booksy para Android" width=3D"135" />
+       </a>
+      </div>
+      <div style=3D"text-align:center;padding: 0 10px 10px 10px;">
+       <a href=3D"https://mandrillapp.com/track/click/30558554/www.facebook=
+.com?p=3DeyJzIjoiaklyRTB5QXNiMFVIUDNoNWxlN01RNVlHc3AwIiwidiI6MiwicCI6IntcIn=
+VcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5mYWNlYm9va=
+y5jb21cXFwvYm9va3N5c3BhaW5cIixcImlkXCI6XCI3YzY2MThmNDJhNDM0YmI0OWVmOGM4ZmEx=
+YjdhYzUwMVwiLFwidXJsX2lkc1wiOltcIjhlMjMyY2FkZjYzYmQ1OThkZDRkODdlYjVjNTg3OWV=
+mMzgzYTc1MzVcIl0sXCJtc2dfdHNcIjoxNzc4ODQwODkyfSJ9" style=3D"padding: 10px 5=
+px 10px 5px; text-decoration: none;" target=3D"_blank">
+        <img alt=3D"Facebook" height=3D"32" src=3D"https://d2fi4ri5dhpqd1.c=
+loudfront.net/public/resources/social-networks-icon-sets/t-outline-circle-w=
+hite/facebook@2x.png" style=3D"vertical-align: middle;" title=3D"Facebook" =
+width=3D"32" />
+       </a>
+       <a href=3D"https://mandrillapp.com/track/click/30558554/www.instagra=
+m.com?p=3DeyJzIjoici12azRkRERoX3kxVHRDcWgyeVJHRGxtank4IiwidiI6MiwicCI6IntcI=
+nVcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5pbnN0YWdy=
+YW0uY29tXFxcL2Jvb2tzeXNwYWluXFxcL1wiLFwiaWRcIjpcIjdjNjYxOGY0MmE0MzRiYjQ5ZWY=
+4YzhmYTFiN2FjNTAxXCIsXCJ1cmxfaWRzXCI6W1wiMjA3MTQwZDJiNDAwYTAwOTlmOTJmM2QwNz=
+ZmMGExZjgyMjQ5MjEzZlwiXSxcIm1zZ190c1wiOjE3Nzg4NDA4OTJ9In0" style=3D"padding=
+: 10px 5px 10px 5px; text-decoration: none;" target=3D"_blank">
+        <img alt=3D"Instagram" height=3D"32" src=3D"https://d2fi4ri5dhpqd1.=
+cloudfront.net/public/resources/social-networks-icon-sets/t-outline-circle-=
+white/instagram@2x.png" style=3D"vertical-align: middle;" title=3D"Instagra=
+m" width=3D"32" />
+       </a>
+       <a href=3D"https://mandrillapp.com/track/click/30558554/www.linkedin=
+.com?p=3DeyJzIjoiVkdBRlgyZmk0Y004WkpRRHV5YkpMbHN3RFh3IiwidiI6MiwicCI6IntcIn=
+VcIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy5saW5rZWRpb=
+i5jb21cXFwvY29tcGFueVxcXC9ib29rc3ktc3BhaW5cXFwvYWJvdXRcXFwvXCIsXCJpZFwiOlwi=
+N2M2NjE4ZjQyYTQzNGJiNDllZjhjOGZhMWI3YWM1MDFcIixcInVybF9pZHNcIjpbXCJkOWI5YjV=
+iYzdkMTBmYmUzNzA1MmQwOTY0ZTg2NGI3OWQ1Njc3NWZhXCJdLFwibXNnX3RzXCI6MTc3ODg0MD=
+g5Mn0ifQ" style=3D"padding: 10px 5px 10px 5px; text-decoration: none;" targ=
+et=3D"_blank">
+        <img alt=3D"Linkedin" height=3D"32" src=3D"https://d2fi4ri5dhpqd1.c=
+loudfront.net/public/resources/social-networks-icon-sets/t-outline-circle-w=
+hite/linkedin@2x.png" style=3D"vertical-align: middle;" title=3D"Linkedin" =
+width=3D"32" />
+       </a>
+       <a href=3D"https://mandrillapp.com/track/click/30558554/www.youtube.=
+com?p=3DeyJzIjoid25zbEJMOFo0Rnlod0lvcURhbzFmbVlkQ20wIiwidiI6MiwicCI6IntcInV=
+cIjozMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL3d3dy55b3V0dWJlLm=
+NvbVxcXC9jaGFubmVsXFxcL1VDRHFnemxRaW12SER6VGxGWEtmRFk2Z1wiLFwiaWRcIjpcIjdjN=
+jYxOGY0MmE0MzRiYjQ5ZWY4YzhmYTFiN2FjNTAxXCIsXCJ1cmxfaWRzXCI6W1wiMTQ4ODUzMTBh=
+MWQxOGYwNTg1ZTRlNzkzZGJkNWU1NjNlMWFmMzM1MFwiXSxcIm1zZ190c1wiOjE3Nzg4NDA4OTJ=
+9In0" style=3D"padding: 10px 5px 10px 5px; text-decoration: none;" target=
+=3D"_blank">
+        <img alt=3D"Youtube" height=3D"32" src=3D"https://d2fi4ri5dhpqd1.cl=
+oudfront.net/public/resources/social-networks-icon-sets/t-outline-circle-wh=
+ite/youtube@2x.png" style=3D"vertical-align: middle;" title=3D"Youtube" wid=
+th=3D"32" />
+       </a>
+      </div>
+      <p style=3D"font-size: 11px; line-height: 1.2; word-break: break-word=
+; margin: 0px; text-align: center;color:#ffffff;font-family:Arial,Helvetica=
+,sans-serif;">
+       <a href=3D"mailto:help.es@booksy.com" rel=3D"noopener" style=3D"colo=
+r:#ffffff;text-decoration:none" target=3D"_blank">
+        help.es@booksy.com
+       </a>
+       <br />
+       <span style=3D"text-decoration:none;margin-top:20px">
+        Haz click aqu=C3=AD si deseas
+        <a href=3D"https://mandrillapp.com/track/click/30558554/booksy.com?=
+p=3DeyJzIjoicWhkTUdpR2xRM1k2djN2MkxxZjNqQ19FX1FBIiwidiI6MiwicCI6IntcInVcIjo=
+zMDU1ODU1NCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2Jvb2tzeS5jb21cXFwvZX=
+MtZXNcXFwvdW5zdWJzY3JpYmUtZW1haWxcXFwvMzY1ODc5NTAtOGI2NzE4ZmItODgzYmI2MjdcI=
+ixcImlkXCI6XCI3YzY2MThmNDJhNDM0YmI0OWVmOGM4ZmExYjdhYzUwMVwiLFwidXJsX2lkc1wi=
+OltcImNlZDQyNmFhZjc5NWMwZWNlOTg5ZDUyOWMyNmQzMDE2MzIyZWZiMDhcIl0sXCJtc2dfdHN=
+cIjoxNzc4ODQwODkyfSJ9" rel=3D"noopener" style=3D"text-decoration: underline=
+; color:#ffffff;" target=3D"_blank">
+         darte de baja
+        </a>
+        de esta lista
+       </span>
+      </p>
+     </td>
+    </tr>
+    <!--FOOTER-->
+   </table>
+  </center>
+ <img src=3D"https://mandrillapp.com/track/open.php?u=3D30558554&id=3D7c661=
+8f42a434bb49ef8c8fa1b7ac501" height=3D"1" width=3D"1" alt=3D""></body>
+</html>
+
+
+
+--_av-EKsgYHou1KYrDI0bPiUBPg--
+

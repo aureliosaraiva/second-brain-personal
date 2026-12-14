@@ -3,7 +3,7 @@
 Workspace **pessoal** do Personal OS: conhecimento curado e memória em Markdown.
 
 - Código: repositório `second-brain-engine`. Este repositório não contém código.
-- Dados brutos (`_raw/`), normalizados (`_normalized/`) e relatórios (`_reports/`) ficam fora do Git, no volume privado `../volumes/personal`, e aparecem aqui como links simbólicos locais. Para recriá-los: `ln -s ../volumes/personal/_raw _raw` (idem para os demais).
+- Dados brutos (`_raw/`), normalizados (`_normalized/`) e relatórios (`_reports/`) são versionados aqui, sem conversão de quebra de linha (ver `.gitattributes`): o conteúdo no Git é byte a byte o original.
 - Configuração do workspace (identificadores, sem segredos): `workspace/config.env`.
 - Para operar o engine sobre este vault: `SECOND_BRAIN_ROOT=<caminho deste repositório>`.
 

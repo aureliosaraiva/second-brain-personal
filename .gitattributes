@@ -1,4 +1,16 @@
+# Dados brutos, normalizados e relatórios são prova: o Git não converte quebra
+# de linha neles. No legado, core.autocrlf=input alterou 111 originais (.eml e
+# .ics) e 37 CSVs no commit; esta regra impede que isso se repita.
+_raw/**         -text
+_normalized/**  -text
+_reports/**     -text
+
 # Arquivos append-only escritos por mais de uma sessão: união de linhas no merge.
-memory/*/daily/*.md      merge=union
-state/*/runs.ndjson      merge=union
-state/graph-historico.ndjson merge=union
+memory/*/daily/*.md                           merge=union
+_raw/manifest.ndjson                          merge=union -text
+_normalized/conteudo/linkedin/metricas.ndjson merge=union -text
+state/*/runs.ndjson                           merge=union
+state/graph-historico.ndjson                  merge=union
+
+# Cache de embeddings: binário, sem diff nem merge de texto.
+state/embeddings/*.npz binary
