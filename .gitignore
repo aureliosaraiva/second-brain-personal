@@ -1,0 +1,27 @@
+# Uma gitignore global pode ignorar .claude/ em todo repositório; aqui as skills são versionadas.
+!.claude/
+.claude/data/
+.claude/models/
+.claude/context.json
+
+# Dados brutos, normalizados e relatórios vivem no volume privado do workspace
+# (ADR-0002) e aparecem aqui como links locais.
+/_raw
+/_normalized
+/_reports
+/state/embeddings
+
+__pycache__/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+*token*.json
+client_secret*.json
+.DS_Store
+.obsidian/
+memory/conteudo/artigos/img/*.build.html

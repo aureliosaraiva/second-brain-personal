@@ -1,0 +1,256 @@
+---
+type: indice
+titulo: Board de tarefas
+fonte: github-issues
+atualizado: 2026-12-13
+---
+
+# Board de tarefas
+
+_**Gerado** por `tarefas.py resumo` a partir das issues de [`aureliosaraiva/second-brain`](https://github.com/aureliosaraiva/second-brain/issues). **Não edite aqui**: a fonte são as issues, e toda edição manual se perde na próxima regeneração. O board do GitHub Projects foi aposentado em 2026-11-22; este arquivo é o board._
+
+_190 aberta(s) · 39 pedindo atenção · gerado 05:11 Madrid / 01:11 BRT._
+
+## ⚠️ Atenção — vencidas, vencendo em 48h e P0
+
+- [#68 ART-4 · O loop do agente de KTLO: arquitetura, o primeiro mês e o preço do rework](https://github.com/aureliosaraiva/second-brain/issues/68) — `P1` · Conteúdo · venceu há 72d (2026-10-02) · [rascunho](https://docs.google.com/document/d/1WUligkSHQWyL4pFIDFzcPAe573n0AQ_0raijM0HeN48/edit)
+- [#69 Post #13 · Limitei o que o agente autônomo pode fazer, e o gargalo não era ele](https://github.com/aureliosaraiva/second-brain/issues/69) — `P1` · Conteúdo · venceu há 68d (2026-10-06) · [rascunho](https://docs.google.com/document/d/1DrFmO3ckN6eC3Rf-Vk3fkmtGI8sPMWu6z-tJtV4shPI/edit)
+- [#78 Confirmar com o Gabriel Mocelin se o repo de normalizacao ficou pronto](https://github.com/aureliosaraiva/second-brain/issues/78) — `P1` · Creditas · venceu há 65d (2026-10-09)
+- [#92 Decidir com a Ana Lucia o que fazer com o leadtime de proposta do Consignado](https://github.com/aureliosaraiva/second-brain/issues/92) — `P1` · Creditas · venceu há 61d (2026-10-13)
+- [#93 Confirmar o deposito do TFM e fechar a convocatoria extraordinaria de 22/10](https://github.com/aureliosaraiva/second-brain/issues/93) — `P1` · Pessoal · venceu há 52d (2026-10-22)
+- [#210 Chave SSH recusa assinatura e deixa o sync.sh sem fetch nem push no Mac](https://github.com/aureliosaraiva/second-brain/issues/210) — `P1` · Cérebro · venceu há 9d (2026-12-04)
+- [#204 Revisar o loan-application#1033 (AFB-1557) do Rodolfo Ferreira de Lima](https://github.com/aureliosaraiva/second-brain/issues/204) — `P1` · Creditas · venceu há 8d (2026-12-05)
+- [#207 Levantar o backlog dos componentes core (Person, Assets, Accounts/Trust) para o comite de engenharia in-person](https://github.com/aureliosaraiva/second-brain/issues/207) — `P1` · Creditas · venceu há 3d (2026-12-10)
+- [#45 Corrigir a legenda de producao versus depreciado no desenho de arquitetura](https://github.com/aureliosaraiva/second-brain/issues/45) — `P2` · Creditas · venceu há 79d (2026-09-25)
+- [#96 Responder os quatro itens da Karoline sobre o design-creator](https://github.com/aureliosaraiva/second-brain/issues/96) — `P2` · Creditas · venceu há 51d (2026-10-23)
+- [#32 Ajustar o cron do heartbeat de 8-14 para 9-15 quando o horario de verao europeu acabar](https://github.com/aureliosaraiva/second-brain/issues/32) — `P2` · Cérebro · venceu há 49d (2026-10-25)
+- [#87 Confirmar se o token OAuth do Google pessoal parou de expirar em 7 dias](https://github.com/aureliosaraiva/second-brain/issues/87) — `P3` · Cérebro · venceu há 61d (2026-10-13)
+- [#46 Revisar os slides de arquitetura Home Equity que o Macan vai compartilhar](https://github.com/aureliosaraiva/second-brain/issues/46) — Creditas · venceu há 79d (2026-09-25)
+- [#54 Post #2 · O contrato anti-recursao que meu agente precisou ter no primeiro dia](https://github.com/aureliosaraiva/second-brain/issues/54) — Conteúdo · venceu há 75d (2026-09-29) · [rascunho](https://docs.google.com/document/d/1EpqDGlbLkiWgX5dcyaYSx5l7MeRdrtcOwvNYEYmJPvs/edit)
+- [#55 Post #3 · Como a gente mede AI em engenharia (e por que medir foi a parte dificil)](https://github.com/aureliosaraiva/second-brain/issues/55) — Conteúdo · venceu há 61d (2026-10-13) · [rascunho](https://docs.google.com/document/d/1158qVFU9R72VCf0GUTPxUI0QcZNCxHJJFNukFYtG-6Q/edit)
+- [#56 Post #4 · A escolha do modelo pesa mais que a estrategia de recuperacao](https://github.com/aureliosaraiva/second-brain/issues/56) — Conteúdo · venceu há 54d (2026-10-20) · [rascunho](https://docs.google.com/document/d/1TXWF64XI9HMyN1euX-2tQ-7FS5haGycR_GJ6dlGiyYs/edit)
+- [#57 Post #5 · PR aberto e decisao em validacao. Merge e so registro](https://github.com/aureliosaraiva/second-brain/issues/57) — Conteúdo · venceu há 47d (2026-10-27) · [rascunho](https://docs.google.com/document/d/1ck6_ltBrDc9YgnZ5T60kzyUO5DWwXWsWYB0CSuqe4Pc/edit)
+- [#58 ART-2 · A auditoria da copia fiel: 223 documentos, cinco diferentes](https://github.com/aureliosaraiva/second-brain/issues/58) — Conteúdo · venceu há 44d (2026-10-30) · [rascunho](https://docs.google.com/document/d/1BnAtiZnO28xlOQkF3N_sWZfBpO056QmEe_94iYwoVAY/edit)
+- [#59 Post #6 · Pedi ao agente que copiasse 223 documentos. Cinco sairam diferentes](https://github.com/aureliosaraiva/second-brain/issues/59) — Conteúdo · venceu há 40d (2026-11-03) · [rascunho](https://docs.google.com/document/d/1RfHw9uFAk6eCQ5JhTwCVPY9oHPOIC-JbAPka7QWHCYk/edit)
+- [#60 Post #7 · O juiz que se autoelogia, e a metrica que reprova quem acertou](https://github.com/aureliosaraiva/second-brain/issues/60) — Conteúdo · venceu há 33d (2026-11-10) · [rascunho](https://docs.google.com/document/d/11Az3sc_dkIdYvr0LYnp5ZO84RYAk14zUrIjhE8uNtjQ/edit)
+- [#61 Post #8 · Agente que rascunha, humano que envia](https://github.com/aureliosaraiva/second-brain/issues/61) — Conteúdo · venceu há 19d (2026-11-24) · [rascunho](https://docs.google.com/document/d/1vVA5nXhtIDQOujTNR0OWH2zaLwHqnNjQdTncRFR5daI/edit)
+- [#162 Preencher os slides da MR de Arquitetura (Admin → Servicing, legado)](https://github.com/aureliosaraiva/second-brain/issues/162) — Creditas · venceu há 18d (2026-11-25)
+- [#171 Acompanhar a volta da intranet do Kzas com o Thyago Ranzula Nemeth](https://github.com/aureliosaraiva/second-brain/issues/171) — Creditas · venceu há 16d (2026-11-27)
+- [#188 Responder as sete perguntas do Igor Oliveira sobre o Zelador para a MR de KTLO](https://github.com/aureliosaraiva/second-brain/issues/188) — Creditas · venceu há 16d (2026-11-27)
+- [#62 Post #9 · Catalogo nao e documentacao. E a fonte que o agente consulta](https://github.com/aureliosaraiva/second-brain/issues/62) — Conteúdo · venceu há 12d (2026-12-01) · [rascunho](https://docs.google.com/document/d/1Wo6ZbkLGHBjjSUIvhq9gv5eeTmbPGA2ye7kv81R6mE8/edit)
+- [#205 Responder ao Eduardo Costa onde fica a configuracao que libera o comportamento em Pricing](https://github.com/aureliosaraiva/second-brain/issues/205) — Creditas · venceu há 9d (2026-12-04)
+- [#206 Responder a Larissa Castioni em #tech-devops sobre aprovar PRs depois da skill de review](https://github.com/aureliosaraiva/second-brain/issues/206) — Creditas · venceu há 9d (2026-12-04)
+- [#213 Auditar a edição de persons por agente de IA sem autenticação do cliente (ai-factory-sales-mcp)](https://github.com/aureliosaraiva/second-brain/issues/213) — Creditas · venceu há 9d (2026-12-04)
+- [#64 Post #10 · Os dois erram, e erram coisas diferentes](https://github.com/aureliosaraiva/second-brain/issues/64) — Conteúdo · venceu há 5d (2026-12-08) · [rascunho](https://docs.google.com/document/d/1ztJRlva1nyhxYQPMD7ItQVBmN0M6Co8FbpGe7znJFOI/edit)
+- [#224 Concluir o treinamento Pare, verifique, reporte na Kipon](https://github.com/aureliosaraiva/second-brain/issues/224) — Creditas · venceu há 4d (2026-12-09)
+- [#225 Revisar item a item a planilha de requisitos da KTLO Agent Platform (87 itens) antes do checkpoint](https://github.com/aureliosaraiva/second-brain/issues/225) — Creditas · venceu há 4d (2026-12-09)
+- [#227 Religar a lambda de PH que a mesa de crédito e a auditoria do Autofin usam (BOPE-10365)](https://github.com/aureliosaraiva/second-brain/issues/227) — Creditas · venceu há 4d (2026-12-09)
+- [#228 Rodar na réplica do loan-application as consultas de contas APPROVED sem validação PIX (INCSI012)](https://github.com/aureliosaraiva/second-brain/issues/228) — Creditas · venceu há 4d (2026-12-09)
+- [#208 Marcar as sessoes com o Sergio e o Fabio sobre renda familiar e sobre accounts](https://github.com/aureliosaraiva/second-brain/issues/208) — Creditas · venceu há 3d (2026-12-10)
+- [#231 Decidir o escopo por grupo e a ordem de retirada da R126 no payroll-bff (INCSI012, importação do Portal RH parada)](https://github.com/aureliosaraiva/second-brain/issues/231) — Creditas · venceu há 3d (2026-12-10)
+- [#230 Compartilhar com o Gabriel Mocelin o levantamento de custo de modelos para código](https://github.com/aureliosaraiva/second-brain/issues/230) — Creditas · venceu há 2d (2026-12-11)
+- [#232 Decidir se o Mr. Krabs migra ou vira mock para remover o sandbox do consignado (NUCLEON-4316)](https://github.com/aureliosaraiva/second-brain/issues/232) — Creditas · venceu há 2d (2026-12-11)
+- [#154 Confirmar a cita da Camila e o passaporte espanhol para 23/12](https://github.com/aureliosaraiva/second-brain/issues/154) — `P1` · Família · prazo 2026-12-15
+- [#65 Post #11 · O que aprendi colocando agente para revisar PR](https://github.com/aureliosaraiva/second-brain/issues/65) — Conteúdo · prazo 2026-12-15 · [rascunho](https://docs.google.com/document/d/1B4Fe4quG9LqpYENGD5KiEdw8qFttpGktMryKEQzrhnA/edit)
+
+## Em andamento (3)
+
+- [#54 Post #2 · O contrato anti-recursao que meu agente precisou ter no primeiro dia](https://github.com/aureliosaraiva/second-brain/issues/54) — Conteúdo · venceu há 75d (2026-09-29) · [rascunho](https://docs.google.com/document/d/1EpqDGlbLkiWgX5dcyaYSx5l7MeRdrtcOwvNYEYmJPvs/edit)
+- [#55 Post #3 · Como a gente mede AI em engenharia (e por que medir foi a parte dificil)](https://github.com/aureliosaraiva/second-brain/issues/55) — Conteúdo · venceu há 61d (2026-10-13) · [rascunho](https://docs.google.com/document/d/1158qVFU9R72VCf0GUTPxUI0QcZNCxHJJFNukFYtG-6Q/edit)
+- [#37 Decidir o que fazer com as reunioes recorrentes das 20h Madrid dentro do bloco Out of office](https://github.com/aureliosaraiva/second-brain/issues/37) — Creditas
+
+## Próximas (181)
+
+- [#68 ART-4 · O loop do agente de KTLO: arquitetura, o primeiro mês e o preço do rework](https://github.com/aureliosaraiva/second-brain/issues/68) — `P1` · Conteúdo · venceu há 72d (2026-10-02) · [rascunho](https://docs.google.com/document/d/1WUligkSHQWyL4pFIDFzcPAe573n0AQ_0raijM0HeN48/edit)
+- [#69 Post #13 · Limitei o que o agente autônomo pode fazer, e o gargalo não era ele](https://github.com/aureliosaraiva/second-brain/issues/69) — `P1` · Conteúdo · venceu há 68d (2026-10-06) · [rascunho](https://docs.google.com/document/d/1DrFmO3ckN6eC3Rf-Vk3fkmtGI8sPMWu6z-tJtV4shPI/edit)
+- [#78 Confirmar com o Gabriel Mocelin se o repo de normalizacao ficou pronto](https://github.com/aureliosaraiva/second-brain/issues/78) — `P1` · Creditas · venceu há 65d (2026-10-09)
+- [#92 Decidir com a Ana Lucia o que fazer com o leadtime de proposta do Consignado](https://github.com/aureliosaraiva/second-brain/issues/92) — `P1` · Creditas · venceu há 61d (2026-10-13)
+- [#93 Confirmar o deposito do TFM e fechar a convocatoria extraordinaria de 22/10](https://github.com/aureliosaraiva/second-brain/issues/93) — `P1` · Pessoal · venceu há 52d (2026-10-22)
+- [#210 Chave SSH recusa assinatura e deixa o sync.sh sem fetch nem push no Mac](https://github.com/aureliosaraiva/second-brain/issues/210) — `P1` · Cérebro · venceu há 9d (2026-12-04)
+- [#204 Revisar o loan-application#1033 (AFB-1557) do Rodolfo Ferreira de Lima](https://github.com/aureliosaraiva/second-brain/issues/204) — `P1` · Creditas · venceu há 8d (2026-12-05)
+- [#207 Levantar o backlog dos componentes core (Person, Assets, Accounts/Trust) para o comite de engenharia in-person](https://github.com/aureliosaraiva/second-brain/issues/207) — `P1` · Creditas · venceu há 3d (2026-12-10)
+- [#45 Corrigir a legenda de producao versus depreciado no desenho de arquitetura](https://github.com/aureliosaraiva/second-brain/issues/45) — `P2` · Creditas · venceu há 79d (2026-09-25)
+- [#96 Responder os quatro itens da Karoline sobre o design-creator](https://github.com/aureliosaraiva/second-brain/issues/96) — `P2` · Creditas · venceu há 51d (2026-10-23)
+- [#32 Ajustar o cron do heartbeat de 8-14 para 9-15 quando o horario de verao europeu acabar](https://github.com/aureliosaraiva/second-brain/issues/32) — `P2` · Cérebro · venceu há 49d (2026-10-25)
+- [#87 Confirmar se o token OAuth do Google pessoal parou de expirar em 7 dias](https://github.com/aureliosaraiva/second-brain/issues/87) — `P3` · Cérebro · venceu há 61d (2026-10-13)
+- [#56 Post #4 · A escolha do modelo pesa mais que a estrategia de recuperacao](https://github.com/aureliosaraiva/second-brain/issues/56) — Conteúdo · venceu há 54d (2026-10-20) · [rascunho](https://docs.google.com/document/d/1TXWF64XI9HMyN1euX-2tQ-7FS5haGycR_GJ6dlGiyYs/edit)
+- [#57 Post #5 · PR aberto e decisao em validacao. Merge e so registro](https://github.com/aureliosaraiva/second-brain/issues/57) — Conteúdo · venceu há 47d (2026-10-27) · [rascunho](https://docs.google.com/document/d/1ck6_ltBrDc9YgnZ5T60kzyUO5DWwXWsWYB0CSuqe4Pc/edit)
+- [#58 ART-2 · A auditoria da copia fiel: 223 documentos, cinco diferentes](https://github.com/aureliosaraiva/second-brain/issues/58) — Conteúdo · venceu há 44d (2026-10-30) · [rascunho](https://docs.google.com/document/d/1BnAtiZnO28xlOQkF3N_sWZfBpO056QmEe_94iYwoVAY/edit)
+- [#59 Post #6 · Pedi ao agente que copiasse 223 documentos. Cinco sairam diferentes](https://github.com/aureliosaraiva/second-brain/issues/59) — Conteúdo · venceu há 40d (2026-11-03) · [rascunho](https://docs.google.com/document/d/1RfHw9uFAk6eCQ5JhTwCVPY9oHPOIC-JbAPka7QWHCYk/edit)
+- [#60 Post #7 · O juiz que se autoelogia, e a metrica que reprova quem acertou](https://github.com/aureliosaraiva/second-brain/issues/60) — Conteúdo · venceu há 33d (2026-11-10) · [rascunho](https://docs.google.com/document/d/11Az3sc_dkIdYvr0LYnp5ZO84RYAk14zUrIjhE8uNtjQ/edit)
+- [#61 Post #8 · Agente que rascunha, humano que envia](https://github.com/aureliosaraiva/second-brain/issues/61) — Conteúdo · venceu há 19d (2026-11-24) · [rascunho](https://docs.google.com/document/d/1vVA5nXhtIDQOujTNR0OWH2zaLwHqnNjQdTncRFR5daI/edit)
+- [#162 Preencher os slides da MR de Arquitetura (Admin → Servicing, legado)](https://github.com/aureliosaraiva/second-brain/issues/162) — Creditas · venceu há 18d (2026-11-25)
+- [#171 Acompanhar a volta da intranet do Kzas com o Thyago Ranzula Nemeth](https://github.com/aureliosaraiva/second-brain/issues/171) — Creditas · venceu há 16d (2026-11-27)
+- [#188 Responder as sete perguntas do Igor Oliveira sobre o Zelador para a MR de KTLO](https://github.com/aureliosaraiva/second-brain/issues/188) — Creditas · venceu há 16d (2026-11-27)
+- [#62 Post #9 · Catalogo nao e documentacao. E a fonte que o agente consulta](https://github.com/aureliosaraiva/second-brain/issues/62) — Conteúdo · venceu há 12d (2026-12-01) · [rascunho](https://docs.google.com/document/d/1Wo6ZbkLGHBjjSUIvhq9gv5eeTmbPGA2ye7kv81R6mE8/edit)
+- [#205 Responder ao Eduardo Costa onde fica a configuracao que libera o comportamento em Pricing](https://github.com/aureliosaraiva/second-brain/issues/205) — Creditas · venceu há 9d (2026-12-04)
+- [#206 Responder a Larissa Castioni em #tech-devops sobre aprovar PRs depois da skill de review](https://github.com/aureliosaraiva/second-brain/issues/206) — Creditas · venceu há 9d (2026-12-04)
+- [#213 Auditar a edição de persons por agente de IA sem autenticação do cliente (ai-factory-sales-mcp)](https://github.com/aureliosaraiva/second-brain/issues/213) — Creditas · venceu há 9d (2026-12-04)
+- [#64 Post #10 · Os dois erram, e erram coisas diferentes](https://github.com/aureliosaraiva/second-brain/issues/64) — Conteúdo · venceu há 5d (2026-12-08) · [rascunho](https://docs.google.com/document/d/1ztJRlva1nyhxYQPMD7ItQVBmN0M6Co8FbpGe7znJFOI/edit)
+- [#224 Concluir o treinamento Pare, verifique, reporte na Kipon](https://github.com/aureliosaraiva/second-brain/issues/224) — Creditas · venceu há 4d (2026-12-09)
+- [#225 Revisar item a item a planilha de requisitos da KTLO Agent Platform (87 itens) antes do checkpoint](https://github.com/aureliosaraiva/second-brain/issues/225) — Creditas · venceu há 4d (2026-12-09)
+- [#227 Religar a lambda de PH que a mesa de crédito e a auditoria do Autofin usam (BOPE-10365)](https://github.com/aureliosaraiva/second-brain/issues/227) — Creditas · venceu há 4d (2026-12-09)
+- [#228 Rodar na réplica do loan-application as consultas de contas APPROVED sem validação PIX (INCSI012)](https://github.com/aureliosaraiva/second-brain/issues/228) — Creditas · venceu há 4d (2026-12-09)
+- [#208 Marcar as sessoes com o Sergio e o Fabio sobre renda familiar e sobre accounts](https://github.com/aureliosaraiva/second-brain/issues/208) — Creditas · venceu há 3d (2026-12-10)
+- [#231 Decidir o escopo por grupo e a ordem de retirada da R126 no payroll-bff (INCSI012, importação do Portal RH parada)](https://github.com/aureliosaraiva/second-brain/issues/231) — Creditas · venceu há 3d (2026-12-10)
+- [#230 Compartilhar com o Gabriel Mocelin o levantamento de custo de modelos para código](https://github.com/aureliosaraiva/second-brain/issues/230) — Creditas · venceu há 2d (2026-12-11)
+- [#232 Decidir se o Mr. Krabs migra ou vira mock para remover o sandbox do consignado (NUCLEON-4316)](https://github.com/aureliosaraiva/second-brain/issues/232) — Creditas · venceu há 2d (2026-12-11)
+- [#154 Confirmar a cita da Camila e o passaporte espanhol para 23/12](https://github.com/aureliosaraiva/second-brain/issues/154) — `P1` · Família · prazo 2026-12-15
+- [#151 Renovar os passaportes brasileiros (Aurelio e Camila) até 26/02/2027](https://github.com/aureliosaraiva/second-brain/issues/151) — `P1` · Família · prazo 2027-02-26
+- [#22 Oficializar o Creditas/authorization com Renato Zannon](https://github.com/aureliosaraiva/second-brain/issues/22) — `P1` · Creditas
+- [#48 Revisar o ADR de precificacao dinamica de auto fin no PR 120](https://github.com/aureliosaraiva/second-brain/issues/48) — `P1` · Creditas
+- [#72 ART-1 · Revisar e publicar o artigo do Zelador](https://github.com/aureliosaraiva/second-brain/issues/72) — `P1` · Conteúdo · [rascunho](https://docs.google.com/document/d/1zRCF013xsT0_igJIGhuVZzMqBElNV2IJ4P7memc4njc/edit)
+- [#73 Rotacionar a credencial creditasscd e acabar com o compartilhamento entre times](https://github.com/aureliosaraiva/second-brain/issues/73) — `P1` · Creditas
+- [#74 Fechar a autorizacao do endpoint request-payment do banquinho](https://github.com/aureliosaraiva/second-brain/issues/74) — `P1` · Creditas
+- [#76 Enviar a InfoSec a lista de projetos antigos migrados no SGI-134051](https://github.com/aureliosaraiva/second-brain/issues/76) — `P1` · Creditas
+- [#91 Revisar a consolidacao das AWS Organizations Fintech e SCD no PR 132](https://github.com/aureliosaraiva/second-brain/issues/91) — `P1` · Creditas
+- [#152 Desligar o LaunchAgent e o /loop do heartbeat no Mac](https://github.com/aureliosaraiva/second-brain/issues/152) — `P1` · Cérebro
+- [#193 Corrigir o falso conflito do sync start no clone raso do container](https://github.com/aureliosaraiva/second-brain/issues/193) — `P1` · Cérebro
+- [#203 Decidir a desativacao das entradas DNS do login do RH e mapear outros casos](https://github.com/aureliosaraiva/second-brain/issues/203) — `P1` · Creditas
+- [#216 Fechar o INCSI012 (payroll-bff): resolver o conflito do #812 e tirar do Kong o acesso público](https://github.com/aureliosaraiva/second-brain/issues/216) — `P1` · Creditas
+- [#150 Comprar passagens Madrid ⇄ São Paulo das 9 viagens de 2027](https://github.com/aureliosaraiva/second-brain/issues/150) — `P2` · Creditas · prazo 2026-12-31
+- [#4 Reconfigurar o workflow Item closed do projeto pela UI do GitHub](https://github.com/aureliosaraiva/second-brain/issues/4) — `P2` · Cérebro
+- [#8 Pedir as 7 faturas do cartao Nubank que faltam](https://github.com/aureliosaraiva/second-brain/issues/8) — `P2` · Finanças
+- [#41 Revisar o PRR de home-fin-extranet em architecture-decision-record#119](https://github.com/aureliosaraiva/second-brain/issues/41) — `P2` · Creditas
+- [#43 Responder ao pedido de instalacao do Snyk.io US na org GitHub Creditas](https://github.com/aureliosaraiva/second-brain/issues/43) — `P2` · Creditas
+- [#49 Responder ao Rodrigo Lima sobre tags de cache semantico no gateway da ai-platform-client-node](https://github.com/aureliosaraiva/second-brain/issues/49) — `P2` · Creditas
+- [#70 Logar o LinkedIn na sessão de Chrome do segundo cérebro](https://github.com/aureliosaraiva/second-brain/issues/70) — `P2` · Cérebro
+- [#75 Fechar o post-mortem BOPE-10023 do incidente do Greencare](https://github.com/aureliosaraiva/second-brain/issues/75) — `P2` · Creditas
+- [#77 Enderecar os comentarios do Rafael e do GRC na ADR 130 de owners](https://github.com/aureliosaraiva/second-brain/issues/77) — `P2` · Creditas
+- [#79 Entregar ao Renato Filippelli o slide de referencia de C4](https://github.com/aureliosaraiva/second-brain/issues/79) — `P2` · Creditas
+- [#80 Levantar para o Filippelli os repos nao aderentes a ADR Global 0013](https://github.com/aureliosaraiva/second-brain/issues/80) — `P2` · Creditas
+- [#81 Decidir sobre os tres pedidos de permissao do GitHub App Claude](https://github.com/aureliosaraiva/second-brain/issues/81) — `P2` · Creditas
+- [#82 Responder ao pedido de instalacao do Cursor na org GitHub Creditas](https://github.com/aureliosaraiva/second-brain/issues/82) — `P2` · Creditas
+- [#84 Responder aos dois PRs pedidos em DM: authorization 141 e loan-products 1](https://github.com/aureliosaraiva/second-brain/issues/84) — `P2` · Creditas
+- [#86 Identificar a origem do heartbeat que roda de hora em hora na nuvem](https://github.com/aureliosaraiva/second-brain/issues/86) — `P2` · Cérebro
+- [#88 Conferir o resultado do catch-up retroativo de reunioes desde 15/09](https://github.com/aureliosaraiva/second-brain/issues/88) — `P2` · Cérebro
+- [#94 Escrever a ADR de continuacao prometida no merge da 0019](https://github.com/aureliosaraiva/second-brain/issues/94) — `P2` · Creditas
+- [#95 Corrigir a sintaxe da busca por mencao do Slack no HEARTBEAT.md e no USER.md](https://github.com/aureliosaraiva/second-brain/issues/95) — `P2` · Cérebro
+- [#148 Decidir como o ciclo agendado commita com o 1Password travado de madrugada](https://github.com/aureliosaraiva/second-brain/issues/148) — `P2` · Cérebro
+- [#153 Ligar as três tarefas agendadas da conta P](https://github.com/aureliosaraiva/second-brain/issues/153) — `P2` · Cérebro
+- [#156 Corrigir o parser do Gemini para a nota em formato_desconhecido de 21/10](https://github.com/aureliosaraiva/second-brain/issues/156) — `P2` · Cérebro
+- [#173 Responder Marcelo Nogueira sobre a taxonomia de reestruturação e o ContractChangeType](https://github.com/aureliosaraiva/second-brain/issues/173) — `P2` · Creditas
+- [#174 Dar à Jessica Ximenes o retorno dos acessos do eGuard](https://github.com/aureliosaraiva/second-brain/issues/174) — `P2` · Creditas
+- [#175 Responder Charley Oliveira sobre quem conserta a exclusão de dados da PDP](https://github.com/aureliosaraiva/second-brain/issues/175) — `P2` · Creditas
+- [#176 Decidir o destino da ata retida da videoconferência de certificado digital (RCEPRO)](https://github.com/aureliosaraiva/second-brain/issues/176) — `P2` · Cérebro
+- [#201 sync.sh start: aprofundar o checkout antes de declarar conflito](https://github.com/aureliosaraiva/second-brain/issues/201) — `P2` · Cérebro
+- [#209 Escrever os testes automatizados do reunioes_dia.py](https://github.com/aureliosaraiva/second-brain/issues/209) — `P2` · Cérebro
+- [#7 Preencher a taxonomia das 114 reunioes sem metadado curado](https://github.com/aureliosaraiva/second-brain/issues/7) — `P3` · Cérebro
+- [#9 Ingerir o extrato das instituicoes que faltam no ledger](https://github.com/aureliosaraiva/second-brain/issues/9) — `P3` · Finanças
+- [#10 Categorizar os 15% de lancamentos que sobraram](https://github.com/aureliosaraiva/second-brain/issues/10) — `P3` · Finanças
+- [#12 Preencher o bloco de 2026 na planilha Valencia Cuentas](https://github.com/aureliosaraiva/second-brain/issues/12) — `P3` · Finanças
+- [#15 Casar as reunioes do Gemini com as do Notion](https://github.com/aureliosaraiva/second-brain/issues/15) — `P3` · Cérebro
+- [#19 Ligar publicar_artigo.py ao fluxo de conteudo do board](https://github.com/aureliosaraiva/second-brain/issues/19) — `P3` · Cérebro
+- [#42 Dar ao fechamento agendado o acesso que ele nao tem (gh sem token, MCP ausente)](https://github.com/aureliosaraiva/second-brain/issues/42) — `P3` · Cérebro
+- [#83 Decidir a governanca e a telemetria de skills e plugins](https://github.com/aureliosaraiva/second-brain/issues/83) — `P3` · Creditas
+- [#85 Confirmar que o revert dev-experience 154 destravou e entrou](https://github.com/aureliosaraiva/second-brain/issues/85) — `P3` · Creditas
+- [#177 Restaurar a config do grafo do Obsidian removida no commit bfcbf8a](https://github.com/aureliosaraiva/second-brain/issues/177) — `P3` · Cérebro
+- [#65 Post #11 · O que aprendi colocando agente para revisar PR](https://github.com/aureliosaraiva/second-brain/issues/65) — Conteúdo · prazo 2026-12-15 · [rascunho](https://docs.google.com/document/d/1B4Fe4quG9LqpYENGD5KiEdw8qFttpGktMryKEQzrhnA/edit)
+- [#66 ART-3 · Um ano de segundo cerebro: o que sobreviveu e o que nao](https://github.com/aureliosaraiva/second-brain/issues/66) — Conteúdo · prazo 2026-12-18 · [rascunho](https://docs.google.com/document/d/1KCCiFARatDzAZjO07p0AL0iLQ971s8xYbuMnEFs5iJQ/edit)
+- [#67 Post #12 · Um ano de segundo cerebro](https://github.com/aureliosaraiva/second-brain/issues/67) — Conteúdo · prazo 2026-12-22 · [rascunho](https://docs.google.com/document/d/1puZLXkB4pcYpZl0cWmZzo9oHYIoFXJGlsw1utdcuVDc/edit)
+- [#6 Decidir se as 4,2M palavras de transcricao entram no indice RAG](https://github.com/aureliosaraiva/second-brain/issues/6) — Cérebro
+- [#26 Mover a secao de Financas do MEMORY.md para memory/pessoal/financas/](https://github.com/aureliosaraiva/second-brain/issues/26) — Cérebro
+- [#27 Decidir o que a densidade do grafo deve medir (corpus de voz e Inbox distorcem)](https://github.com/aureliosaraiva/second-brain/issues/27) — Cérebro
+- [#30 Decidir a regra do cursor de DM do Slack: avancar sempre ou aceitar janela aberta](https://github.com/aureliosaraiva/second-brain/issues/30) — Cérebro
+- [#34 Decidir o que fazer com os 33 arquivos de _raw/reunioes sem testemunha no transcript](https://github.com/aureliosaraiva/second-brain/issues/34) — Cérebro
+- [#39 Revisar o ADR 0005 de sinais de telemetria em architecture-decision-record#107](https://github.com/aureliosaraiva/second-brain/issues/39) — Creditas
+- [#51 Revisar o catalogo de permissoes de collections-platform em authorization#135](https://github.com/aureliosaraiva/second-brain/issues/51) — Creditas
+- [#97 Fazer o fechamento agendado puxar do remoto antes de ler os daily logs](https://github.com/aureliosaraiva/second-brain/issues/97) — Cérebro
+- [#98 Responder ao Leonardo Mastelini sobre o Estacao IA de 19-10, que cai nas ferias](https://github.com/aureliosaraiva/second-brain/issues/98) — Creditas
+- [#99 Responder ao Felipe Dias os dois pontos travados na PR 111 da ADR de modelos](https://github.com/aureliosaraiva/second-brain/issues/99) — Creditas
+- [#100 Fechar a fila de readmissao de teams do GitHub aberta pela remocao em massa](https://github.com/aureliosaraiva/second-brain/issues/100) — Creditas
+- [#101 Circular a planilha de repositorio por squad antes de refletir no GitHub](https://github.com/aureliosaraiva/second-brain/issues/101) — Creditas
+- [#102 Desbloquear a publicacao do design-creator e do lemon-pie-harness para a Karoline](https://github.com/aureliosaraiva/second-brain/issues/102) — Creditas
+- [#103 Definir como bloquear CPF que ja passou pelas politicas de proposta](https://github.com/aureliosaraiva/second-brain/issues/103) — Creditas
+- [#104 Rodar cliditas init no loan-products para o Renato Filippelli](https://github.com/aureliosaraiva/second-brain/issues/104) — Creditas
+- [#105 Aprovar o PR 214 do creditas-plugins-official do Manoel Neto](https://github.com/aureliosaraiva/second-brain/issues/105) — Creditas
+- [#106 Responder o review do developerhub 480 pedido pelo Manoel Neto](https://github.com/aureliosaraiva/second-brain/issues/106) — Creditas
+- [#107 Preencher o template de senioridade na era da IA que o Daniel compartilhou](https://github.com/aureliosaraiva/second-brain/issues/107) — Creditas
+- [#108 Fechar o post-mortem BOPE-10064 dos cessionarios na tela do GC](https://github.com/aureliosaraiva/second-brain/issues/108) — Creditas
+- [#109 Ajustar a ADR com a coluna extra criada em tribe](https://github.com/aureliosaraiva/second-brain/issues/109) — Creditas
+- [#110 Fazer o ciclo distinguir DM respondida de DM pendente](https://github.com/aureliosaraiva/second-brain/issues/110) — Cérebro
+- [#111 Avaliar as tres skills de cobertura de teste que o Felipe Dias ofereceu ao zelador](https://github.com/aureliosaraiva/second-brain/issues/111) — Cérebro
+- [#113 Artigo: Medir IA em engenharia comecou dois anos antes da IA](https://github.com/aureliosaraiva/second-brain/issues/113) — Conteúdo · [rascunho](https://docs.google.com/document/d/1vh1IHw5EgvvA--W0QLq-g-dl1Q3ia2VYIQoWS88oKMs/edit)
+- [#114 Consolidar o MEMORY.md, que passou das 300 linhas](https://github.com/aureliosaraiva/second-brain/issues/114) — Cérebro
+- [#115 Decidir se o context.json gerado entra no gitignore](https://github.com/aureliosaraiva/second-brain/issues/115) — Cérebro
+- [#116 Limpar as tres branches orfas do remoto](https://github.com/aureliosaraiva/second-brain/issues/116) — Cérebro
+- [#117 Pedir o extrato Nubank de 09-2026, que nao chegou por e-mail](https://github.com/aureliosaraiva/second-brain/issues/117) — Finanças
+- [#118 Decidir se mexe nos slides do Zelador que o Masuchi abriu](https://github.com/aureliosaraiva/second-brain/issues/118) — Creditas
+- [#119 Investigar a perda de 81 arestas do grafo entre 15/10 e 19/10](https://github.com/aureliosaraiva/second-brain/issues/119) — Cérebro
+- [#121 Decidir qual e o sobrenome certo da Deise de RP: Santos ou Almeida](https://github.com/aureliosaraiva/second-brain/issues/121) — Cérebro
+- [#122 Mover o PR 121 dele em architecture-decision-record, parado ha 25 dias](https://github.com/aureliosaraiva/second-brain/issues/122) — Creditas
+- [#123 Renomear ia-backoffice-agents para ai-analysis-engine pelo safe-settings](https://github.com/aureliosaraiva/second-brain/issues/123) — Creditas
+- [#124 Resolver os 5 documentos do Gemini parados no staging sem catalogo](https://github.com/aureliosaraiva/second-brain/issues/124) — Cérebro
+- [#125 Dar push nos 21 commits do cofre parados no disco desde 16/10](https://github.com/aureliosaraiva/second-brain/issues/125) — Cérebro
+- [#128 Dizer ao Henrique Sousa se a politica de biometria e documentoscopia ganha step propria](https://github.com/aureliosaraiva/second-brain/issues/128) — Creditas
+- [#129 Resolver como o Zelador aprova deploy-to-preview e alcanca stg.creditas.io](https://github.com/aureliosaraiva/second-brain/issues/129) — Creditas
+- [#130 Dizer a Amanda se o cenario da eGuardian impede desligar o payments person](https://github.com/aureliosaraiva/second-brain/issues/130) — Creditas
+- [#131 Responder ao Manoel Neto sobre por o Zelador num worker da Cloudflare](https://github.com/aureliosaraiva/second-brain/issues/131) — Creditas
+- [#132 Fazer o briefing diario voltar a rodar, parado ha 27 dias](https://github.com/aureliosaraiva/second-brain/issues/132) — Cérebro
+- [#133 Decidir como marcar os cinco pilares de habitos, que vem arquivando em branco](https://github.com/aureliosaraiva/second-brain/issues/133) — Cérebro
+- [#134 Revisar e aprovar o PRR do ktlo-agents-platform no PR 137](https://github.com/aureliosaraiva/second-brain/issues/134) — Creditas
+- [#135 Revisar o PRR do ai-analysis-engine no PR 138 e o PESD-13755](https://github.com/aureliosaraiva/second-brain/issues/135) — Creditas
+- [#136 Revisar o PR 2691 do Kong com a rota do pre-filter de Auto Equity](https://github.com/aureliosaraiva/second-brain/issues/136) — Creditas
+- [#137 Classificar o que e agente na Creditas e obrigar a declaracao no LiteLLM](https://github.com/aureliosaraiva/second-brain/issues/137) — Creditas
+- [#138 Criar a forma de aproximacao dos times sem lideranca tecnica ou principal](https://github.com/aureliosaraiva/second-brain/issues/138) — Creditas
+- [#139 Reaprovar o PRR do creditas-wm na PR 139, cuja revisao dele foi dismissed](https://github.com/aureliosaraiva/second-brain/issues/139) — Creditas
+- [#140 Decidir a instalacao da App maestro-agente-ingestion na org e fechar o PRR 115](https://github.com/aureliosaraiva/second-brain/issues/140) — Creditas
+- [#141 Retomar a migracao e tirar do ar as apps arquivadas do SGI-134051](https://github.com/aureliosaraiva/second-brain/issues/141) — Creditas
+- [#142 Definir a tribe dona do infocar-adapter e do zapay-connector no rollout da ADR 0019](https://github.com/aureliosaraiva/second-brain/issues/142) — Creditas
+- [#155 Decidir se libera send_later no hook e huggingface.co no environment](https://github.com/aureliosaraiva/second-brain/issues/155) — Cérebro
+- [#157 Resolver o conflito do heartbeat duplicado em conflito/trabalho/20261123-104228](https://github.com/aureliosaraiva/second-brain/issues/157) — Cérebro
+- [#158 Criar as secrets de org da action jira-request (Manoel) e rotacionar o token exposto na DM](https://github.com/aureliosaraiva/second-brain/issues/158) — Creditas
+- [#159 Revisar os 4 PRs do Qi e Zelador da squad autofin (Vinicius Fragalli)](https://github.com/aureliosaraiva/second-brain/issues/159) — Creditas
+- [#161 Responder Gabriel Mocelin: checks obrigatórios na main, runs em queued e configs do cliditas](https://github.com/aureliosaraiva/second-brain/issues/161) — Creditas
+- [#163 Responder o Ricardo Forcano Garcia sobre os ataques à Payflow](https://github.com/aureliosaraiva/second-brain/issues/163) — Creditas
+- [#164 Revisar eventlib-kotlin 110 (Filippelli) e microservice-toolkit 722 (Willers)](https://github.com/aureliosaraiva/second-brain/issues/164) — Creditas
+- [#166 Decidir o escopo do Cowork no segundo cerebro](https://github.com/aureliosaraiva/second-brain/issues/166) — Cérebro
+- [#167 Decidir se o briefing passa para o primeiro ciclo do dia](https://github.com/aureliosaraiva/second-brain/issues/167) — Cérebro
+- [#168 Definir quais grupos do Slack entram na caixa de respostas](https://github.com/aureliosaraiva/second-brain/issues/168) — Cérebro
+- [#169 Enumerar as reunioes de 2025 no Drive e no Notion para o backfill retroativo](https://github.com/aureliosaraiva/second-brain/issues/169) — Cérebro
+- [#170 Apagar o rascunho antigo com placeholder na DM do Gabriel Mocelin](https://github.com/aureliosaraiva/second-brain/issues/170) — Creditas
+- [#172 Aprovar dev-experience#203 do Manoel Neto (aviso de deploy no Slack)](https://github.com/aureliosaraiva/second-brain/issues/172) — Creditas
+- [#182 Investigar ACLs de Kafka órfãs do mulesoft-consumer e do flowditas (OL-1508)](https://github.com/aureliosaraiva/second-brain/issues/182) — Creditas
+- [#183 Montar a proposta de foco do time em plataforma para acelerar Home](https://github.com/aureliosaraiva/second-brain/issues/183) — Creditas
+- [#184 Revisar o stack do Person PJ (persons 1040/1042/1043/1045, events 3285, toolkit 725)](https://github.com/aureliosaraiva/second-brain/issues/184) — Creditas
+- [#185 Dar opinião ao Ronaldo Dias sobre o fluxo de comprovação de vínculo do Trust](https://github.com/aureliosaraiva/second-brain/issues/185) — Creditas
+- [#186 Olhar a thread do Gabriel Mocelin sobre o direcionamento da plataforma de agentes](https://github.com/aureliosaraiva/second-brain/issues/186) — Creditas
+- [#187 Aprovar as ADRs 0022 e 0024 (comentários do Mocelin em R4 e R6)](https://github.com/aureliosaraiva/second-brain/issues/187) — Creditas
+- [#189 Dar opinião ao Renato Filippelli sobre o Request header is too large da loan-application](https://github.com/aureliosaraiva/second-brain/issues/189) — Creditas
+- [#190 Responder Marcos Masuchi sobre bypass de aprovação para PR do bot com risk:auto-merge](https://github.com/aureliosaraiva/second-brain/issues/190) — Creditas
+- [#191 Responder Marcelo Rodrigues sobre o OL-1499 (LAP nova herdando renda confirmada da person)](https://github.com/aureliosaraiva/second-brain/issues/191) — Creditas
+- [#192 Revisar o stack backoffice-platform/1444 do Renato Filippelli](https://github.com/aureliosaraiva/second-brain/issues/192) — Creditas
+- [#194 Compilar a documentação da CCB mãe e conectar aos repositórios](https://github.com/aureliosaraiva/second-brain/issues/194) — Creditas
+- [#195 Responder a Joicy Santos sobre conta de pagamento no cadastro do eGuardian](https://github.com/aureliosaraiva/second-brain/issues/195) — Creditas
+- [#196 Alterar a volta do Offsite Sozo de março de quinta para quarta](https://github.com/aureliosaraiva/second-brain/issues/196) — Creditas
+- [#198 Lancar as horas de novembro no Factorial para o Eduardo Macan aprovar](https://github.com/aureliosaraiva/second-brain/issues/198) — Creditas
+- [#199 Verificar mobile-bff#1770 e mobile-shared-flows#262 pedidos pelo Fernando Matheus](https://github.com/aureliosaraiva/second-brain/issues/199) — Creditas
+- [#200 Avaliar o bug do auto-rollback em dry-run no cliditas-deploy.yaml@v2 apontado pelo Mateus Teixeira Castro](https://github.com/aureliosaraiva/second-brain/issues/200) — Creditas
+- [#202 Comunicar no chat o direcionamento da comprovação de vínculo: PH3A direto via Trust, Crivo só como motor de decisão](https://github.com/aureliosaraiva/second-brain/issues/202) — Creditas
+- [#211 Dar andamento ao BOPE-10343 (queda de conversão na assinatura de contrato em 30/11), atribuído pelo Renato Filippelli](https://github.com/aureliosaraiva/second-brain/issues/211) — Creditas
+- [#212 Resumir no canal do e-Guardian a decisao de nao restaurar o payments person](https://github.com/aureliosaraiva/second-brain/issues/212) — Creditas
+- [#214 Revisar o microservice-toolkit#736 pedido pelo Vinicius Rodrigues](https://github.com/aureliosaraiva/second-brain/issues/214) — Creditas
+- [#215 Dar ao Eduardo Maçan a data em que a solução de dados externos cobre CEP (renovação do FindCEP)](https://github.com/aureliosaraiva/second-brain/issues/215) — Creditas
+- [#217 Decidir qual ponta roda o fechamento: a tarefa agendada da cloud ou a sessao local](https://github.com/aureliosaraiva/second-brain/issues/217) — Cérebro
+- [#218 Revisar o events#3295 (schema loan_analysis_updated_v1_0, AFB-1558) do Rodolfo Ferreira de Lima](https://github.com/aureliosaraiva/second-brain/issues/218) — Creditas
+- [#219 Responder ao Daniel Gonçalves sobre incluir o classificador de PRs em loan-products, loan-application e crm-bridge](https://github.com/aureliosaraiva/second-brain/issues/219) — Creditas
+- [#220 Destravar o acesso da Vivian Yamassaki à configuração dos repositórios de Data Science](https://github.com/aureliosaraiva/second-brain/issues/220) — Creditas
+- [#221 Revisar os quatro PRs da PPHS-1311 (Kzas/Kredito) que o Thyago Ranzula Nemeth pediu](https://github.com/aureliosaraiva/second-brain/issues/221) — Creditas
+- [#222 Investigar o consumo de Durable Objects que estourou o limite diário da conta Cloudflare](https://github.com/aureliosaraiva/second-brain/issues/222) — Creditas
+- [#223 Responder ao Pietro Maragno (Pricing) sobre padronização de GitHub e migração de N8N para Cloudflare](https://github.com/aureliosaraiva/second-brain/issues/223) — Creditas
+- [#226 Aceitar a transferência do GitHub App gmud-pr-delegation para a Creditas Enterprise (SGI-138986)](https://github.com/aureliosaraiva/second-brain/issues/226) — Creditas
+- [#229 Desativar o client OAuth do Google exposto no minutador-ng (KTLOA-229)](https://github.com/aureliosaraiva/second-brain/issues/229) — Creditas
+- [#233 Responder à Giovanna Almeida Sousa se a ADR 0018 de decomposição de PRs (ADR #105) será reaberta](https://github.com/aureliosaraiva/second-brain/issues/233) — Creditas
+- [#234 Responder à Giovanna Almeida Sousa se a B18 exclui services/staging no pull-request-analyzer antes de sair do dry-run](https://github.com/aureliosaraiva/second-brain/issues/234) — Creditas
+
+## Aguardando (2)
+
+- [#46 Revisar os slides de arquitetura Home Equity que o Macan vai compartilhar](https://github.com/aureliosaraiva/second-brain/issues/46) — Creditas · venceu há 79d (2026-09-25)
+- [#38 Receber do Thyago a apresentacao de Rentals de ponta a ponta](https://github.com/aureliosaraiva/second-brain/issues/38) — Creditas
+
+## Inbox (4)
+
+- [#235 Atualizar o parser do Gemini para a guia Notas rápidas (resumo perdido desde 11/12)](https://github.com/aureliosaraiva/second-brain/issues/235) — `P2` · Cérebro
+- [#236 Validar se o prazo informado à CETIP no gravame causa baixa automática (CCB mãe)](https://github.com/aureliosaraiva/second-brain/issues/236) — Creditas
+- [#237 Responder ao Willian Dos Reis sobre o parcial do Zelador: investimento ou FYI, e foco no semgrep](https://github.com/aureliosaraiva/second-brain/issues/237) — Creditas
+- [#238 Decidir o que fazer com o qi.yaml solto na raiz do repositorio no Mac](https://github.com/aureliosaraiva/second-brain/issues/238) — Cérebro

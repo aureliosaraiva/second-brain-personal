@@ -1,0 +1,4 @@
+# Arquivos append-only escritos por mais de uma sessão: união de linhas no merge.
+memory/*/daily/*.md      merge=union
+state/*/runs.ndjson      merge=union
+state/graph-historico.ndjson merge=union

@@ -1,0 +1,109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+* { margin:0; padding:0; }
+body { background:#fff; -webkit-font-smoothing:antialiased; }
+.arte { width:1200px; height:1300px; overflow:hidden; background:#fbfcfb;
+        font-family:'Instrument Sans',-apple-system,sans-serif; }
+.tit  { font-size:40px; font-weight:700; fill:#16231e; letter-spacing:-.018em; }
+.sub  { font-size:19px; font-weight:500; fill:#5c7a6e; }
+.cx-t { font-size:21px; font-weight:700; fill:#16231e; }
+.cx-v { font-size:21px; font-weight:700; fill:#2f6f5e; }
+.cx-e { font-size:21px; font-weight:700; fill:#0f3d31; }
+.cx-b { font-size:16px; font-weight:400; fill:#44625a; }
+.cx-q { font-size:17px; font-weight:500; fill:#16231e; }
+.inv-t{ font-size:21px; font-weight:700; fill:#ffffff; }
+.inv-b{ font-size:15px; font-weight:400; fill:#ffffff; fill-opacity:.82; }
+.rot  { font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600;
+        letter-spacing:.14em; fill:#5c7a6e; }
+.pe-n { font-size:30px; font-weight:700; fill:#ffffff; }
+.pe-b { font-size:15.5px; font-weight:400; fill:#ffffff; fill-opacity:.80; }
+</style></head><body><div class="arte">
+<svg width="1200" height="1300" viewBox="0 0 1200 1300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="sc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f6f5e"/>
+    </marker>
+    <marker id="se" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f3d31"/>
+    </marker>
+    <marker id="sn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8fa9a0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1300" fill="#fbfcfb"/>
+
+  <!-- ===== título ===== -->
+  <text x="600" y="84" text-anchor="middle" class="tit">Como uma pergunta vira duas respostas</text>
+  <text x="600" y="128" text-anchor="middle" class="tit">que dá para comparar</text>
+  <text x="600" y="172" text-anchor="middle" class="sub">A regra do experimento: só a camada de conhecimento pode variar.</text>
+
+  <!-- ===== 1. a pergunta ===== -->
+  <rect x="300" y="218" width="600" height="136" rx="10" fill="#ffffff" stroke="#dfe9e4" stroke-width="1.5"/>
+  <text x="600" y="256" text-anchor="middle" class="cx-t">Uma pergunta do banco</text>
+  <text x="600" y="290" text-anchor="middle" class="cx-q">«Quais serviços publicam o evento contract.signed?»</text>
+  <text x="600" y="322" text-anchor="middle" class="cx-b">Com resposta esperada e fontes válidas. São 120 delas.</text>
+
+  <!-- bifurcação -->
+  <path d="M 600 354 V 384" stroke="#8fa9a0" stroke-width="2" fill="none"/>
+  <path d="M 600 384 H 330 V 412" stroke="#2f6f5e" stroke-width="2" fill="none" marker-end="url(#sc)"/>
+  <path d="M 600 384 H 870 V 412" stroke="#0f3d31" stroke-width="2" fill="none" marker-end="url(#se)"/>
+
+  <!-- ===== 2. os dois enfoques ===== -->
+  <rect x="70" y="420" width="520" height="146" rx="10" fill="#ffffff" stroke="#2f6f5e" stroke-width="2"/>
+  <text x="330" y="462" text-anchor="middle" class="cx-v">Não estruturado · RAG</text>
+  <text x="330" y="498" text-anchor="middle" class="cx-b">Recupera os k trechos de documentação</text>
+  <text x="330" y="524" text-anchor="middle" class="cx-b">mais parecidos com a pergunta.</text>
+  <text x="330" y="550" text-anchor="middle" class="rot">512 TOKENS · TOP-K 5</text>
+
+  <rect x="610" y="420" width="520" height="146" rx="10" fill="#ffffff" stroke="#0f3d31" stroke-width="2"/>
+  <text x="870" y="462" text-anchor="middle" class="cx-e">Estruturado · grafo</text>
+  <text x="870" y="498" text-anchor="middle" class="cx-b">Recupera as entidades detectadas</text>
+  <text x="870" y="524" text-anchor="middle" class="cx-b">e a vizinhança delas no grafo.</text>
+  <text x="870" y="550" text-anchor="middle" class="rot">1 SALTO · 201 NÓS · 669 ARESTAS</text>
+
+  <path d="M 330 566 V 620" stroke="#2f6f5e" stroke-width="2" fill="none" marker-end="url(#sc)"/>
+  <path d="M 870 566 V 620" stroke="#0f3d31" stroke-width="2" fill="none" marker-end="url(#se)"/>
+
+  <!-- ===== 3. as respostas, dentro da cinta do que não muda ===== -->
+  <rect x="50" y="606" width="1100" height="148" rx="14" fill="none"
+        stroke="#c3d5cd" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="310" y="592" width="580" height="28" fill="#fbfcfb"/>
+  <text x="600" y="612" text-anchor="middle" class="rot">O QUE NÃO MUDA: MODELO · TEMPERATURA 0 · PROMPT · CONTRATO</text>
+
+  <rect x="70" y="638" width="520" height="94" rx="10" fill="#2f6f5e"/>
+  <text x="330" y="680" text-anchor="middle" class="inv-t">Resposta A</text>
+  <text x="330" y="710" text-anchor="middle" class="inv-b">a partir do contexto recuperado pelo RAG</text>
+
+  <rect x="610" y="638" width="520" height="94" rx="10" fill="#0f3d31"/>
+  <text x="870" y="680" text-anchor="middle" class="inv-t">Resposta B</text>
+  <text x="870" y="710" text-anchor="middle" class="inv-b">a partir do contexto recuperado no grafo</text>
+
+  <!-- cada resposta é avaliada pelos dois níveis -->
+  <path d="M 300 768 V 856" stroke="#2f6f5e" stroke-width="2" fill="none" marker-end="url(#sc)"/>
+  <path d="M 420 768 L 800 854" stroke="#2f6f5e" stroke-width="1.8" fill="none" marker-end="url(#sc)" opacity="0.5"/>
+  <path d="M 900 768 V 856" stroke="#0f3d31" stroke-width="2" fill="none" marker-end="url(#se)"/>
+  <path d="M 780 768 L 400 854" stroke="#0f3d31" stroke-width="1.8" fill="none" marker-end="url(#se)" opacity="0.5"/>
+  <rect x="356" y="802" width="488" height="24" fill="#fbfcfb"/>
+  <text x="600" y="820" text-anchor="middle" class="rot">AS DUAS PASSAM PELOS DOIS NÍVEIS</text>
+
+  <!-- ===== 4. os dois níveis de avaliação ===== -->
+  <rect x="70" y="864" width="520" height="164" rx="10" fill="#ffffff" stroke="#dfe9e4" stroke-width="1.5"/>
+  <text x="330" y="906" text-anchor="middle" class="cx-t">Nível 1 · heurístico</text>
+  <text x="330" y="942" text-anchor="middle" class="cx-b">Similaridade léxica com a resposta esperada:</text>
+  <text x="330" y="968" text-anchor="middle" class="cx-b">correta, parcial ou incorreta.</text>
+  <text x="330" y="1002" text-anchor="middle" class="rot">DETERMINISTA · PENALIZA PARÁFRASE</text>
+
+  <rect x="610" y="864" width="520" height="164" rx="10" fill="#ffffff" stroke="#dfe9e4" stroke-width="1.5"/>
+  <text x="870" y="906" text-anchor="middle" class="cx-t">Nível 2 · painel de 3 juízes</text>
+  <text x="870" y="942" text-anchor="middle" class="cx-b">0 a 3 em correção, completude,</text>
+  <text x="870" y="968" text-anchor="middle" class="cx-b">fundamentação e clareza.</text>
+  <text x="870" y="1002" text-anchor="middle" class="rot">CROSS-FAMILY · O JUIZ DA CASA SAI</text>
+
+  <!-- ===== rodapé ===== -->
+  <rect x="70" y="1080" width="1060" height="150" rx="12" fill="#0f3d31"/>
+  <text x="600" y="1132" text-anchor="middle" class="pe-n">18 execuções · 2.160 respostas · 6.480 julgamentos</text>
+  <text x="600" y="1170" text-anchor="middle" class="pe-b">2 enfoques × 3 modelos geradores × 3 repetições. Os dois lados respondem à mesma pergunta,</text>
+  <text x="600" y="1196" text-anchor="middle" class="pe-b">então a comparação é pareada (McNemar) e os intervalos de 95% saem por bootstrap.</text>
+</svg></div></body></html>

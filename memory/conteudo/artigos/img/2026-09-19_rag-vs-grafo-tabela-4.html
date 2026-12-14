@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#fff; padding:40px; display:inline-block; -webkit-font-smoothing:antialiased;
+}
+table { border-collapse:collapse; min-width:660px; }
+caption {
+  text-align:left; font-size:12px; font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; color:#5c7a6e; padding-bottom:18px; white-space:nowrap;
+}
+th {
+  font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  color:#5c7a6e; text-align:left; padding:0 26px 10px 0; white-space:nowrap;
+  border-bottom:1.5px solid #2f6f5e;
+}
+td { font-size:17px; color:#1d2b25; padding:14px 26px 14px 0; border-bottom:1px solid #eaefec;
+     vertical-align:top; line-height:1.45; }
+tr:last-child td { border-bottom:none; }
+th:last-child, td:last-child { padding-right:0; }
+.num { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:16px;
+       font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* Destaque só por peso e cor, sem preenchimento: repetido em quatro tabelas,
+   bloco de cor cansa e contraste de texto não. Linha inteira quando o negrito
+   marca UMA linha entre outras; só a célula quando todas as linhas têm negrito
+   — senão a tabela inteira fica destacada, que é o mesmo que nenhuma. */
+tr.destaque td { color:#0f3d31; font-weight:600; }
+td.forte { color:#0f3d31; font-weight:600; }
+footer { margin-top:16px; font-size:12.5px; color:#8a9a93; }
+</style></head><body>
+<table><caption>Tabela 4 — Painel de juízes, média cross-family</caption>
+<thead><tr><th>Célula</th><th>Média do painel (0–3)</th></tr></thead><tbody><tr><td>Estruturado / claude-sonnet-4-6</td><td class="num">2,13</td></tr><tr><td>Estruturado / gpt-5.5</td><td class="num">2,23</td></tr><tr><td>Estruturado / grok-build-0.1</td><td class="num">2,03</td></tr><tr><td>RAG / claude-sonnet-4-6</td><td class="num">2,30</td></tr><tr class="destaque"><td>RAG / gpt-5.5</td><td class="num">2,45</td></tr><tr><td>RAG / grok-build-0.1</td><td class="num">2,28</td></tr></tbody></table><footer>Escala 0–3 · o juiz da família do gerador é excluído de cada resposta.</footer>
+</body></html>
