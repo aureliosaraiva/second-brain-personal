@@ -1,12 +1,9 @@
 # second-brain-personal
 
-Workspace **pessoal** do Personal OS: conhecimento curado e memória em Markdown.
+Workspace **pessoal** do Personal OS. Este repositório contém **só dados**: conhecimento e memória em Markdown (`memory/`), originais (`_raw/`), dados normalizados (`_normalized/`), relatórios, estado dos ciclos (`state/`) e a configuração do workspace (`workspace/config.env`, identificadores sem segredos).
 
-- Código: repositório `second-brain-engine`. Este repositório não contém código.
-- Dados brutos (`_raw/`), normalizados (`_normalized/`) e relatórios (`_reports/`) são versionados aqui, sem conversão de quebra de linha (ver `.gitattributes`): o conteúdo no Git é byte a byte o original.
-- Configuração do workspace (identificadores, sem segredos): `workspace/config.env`.
-- Para operar o engine sobre este vault: `SECOND_BRAIN_ROOT=<caminho deste repositório>`.
+Não há código, hooks nem configuração de assistente aqui. Os agentes não operam dentro deste repositório: eles falam com o `second-brain-engine`, que expõe as operações por MCP e recebe este vault como volume.
 
-Origem: copiado sem alteração de conteúdo do repositório legado `second-brain` no commit `02b3b07` (2026-12-14), preservando os caminhos relativos para manter links e referências.
+`.gitattributes` impede conversão de quebra de linha em `_raw/`, `_normalized/` e `_reports/`: o conteúdo no Git é byte a byte o original.
 
-Contém `memory/pessoal`, `memory/conteudo`, `memory/respostas`, os arquivos de identidade e memória comum da raiz de `memory/`, modelos, inbox e as skills de escrita.
+Origem: copiado sem alteração de conteúdo do repositório legado `second-brain` no commit `02b3b07` (2026-12-14), preservando os caminhos relativos.

@@ -1,9 +1,3 @@
-# Uma gitignore global pode ignorar .claude/ em todo repositório; aqui as skills são versionadas.
-!.claude/
-.claude/data/
-.claude/models/
-.claude/context.json
-
 
 __pycache__/
 *.db
